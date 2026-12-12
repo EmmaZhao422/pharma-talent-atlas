@@ -310,6 +310,8 @@ th[aria-sort="descending"] button::before { content: "↓ "; }
 .ghost { position: relative; background: var(--sheet); border-top: 2px solid var(--ink); padding: 0.75rem; }
 .ghost svg .gridline { stroke-dasharray: none; }
 .ghost .msg { position: relative; margin: -0.25rem 0 0.25rem; max-width: 34rem; border: 1px dashed var(--axis); background: var(--paper); padding: 0.8rem 1rem 0.9rem; }
+/* on a phone the note comes first, the empty axes after it */
+@media (max-width: 39.99rem) { .ghost { display: flex; flex-direction: column; } .ghost .msg { order: -1; margin: 0 0 0.6rem; } }
 @media (min-width: 40rem) { .ghost .msg { position: absolute; left: 4.5rem; top: 50%; transform: translateY(-58%); margin: 0; width: min(34rem, calc(100% - 6.5rem)); } }
 .empty { border: 1px dashed var(--axis); padding: 0.9rem 1.1rem 1rem; max-width: 46rem; }
 .empty .et, .ghost .msg .et { font-family: var(--sans); font-stretch: 82%; font-weight: 700; font-size: 1.05rem; line-height: 1.25; margin-bottom: 0.2rem; }
