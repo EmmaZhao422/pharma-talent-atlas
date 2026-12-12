@@ -2,98 +2,98 @@
  "workday_lilly": {
   "url": "https://lilly.wd5.myworkdayjobs.com/wday/cxs/lilly/LLY/jobs",
   "status": 429,
-  "bytes": 28684,
+  "bytes": 28574,
   "parse_error": "Expecting value: line 1 column 1 (char 0)",
   "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
  },
  "workday_pfizer": {
   "url": "https://pfizer.wd1.myworkdayjobs.com/wday/cxs/pfizer/PfizerCareers/jobs",
   "status": 429,
-  "bytes": 28728,
+  "bytes": 28618,
   "parse_error": "Expecting value: line 1 column 1 (char 0)",
   "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
  },
  "workday_merck": {
   "url": "https://msd.wd5.myworkdayjobs.com/wday/cxs/msd/SearchJobs/jobs",
   "status": 429,
-  "bytes": 28693,
+  "bytes": 28583,
   "parse_error": "Expecting value: line 1 column 1 (char 0)",
   "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
  },
  "workday_sanofi": {
   "url": "https://sanofi.wd3.myworkdayjobs.com/wday/cxs/sanofi/SanofiCareers/jobs",
   "status": 429,
-  "bytes": 28732,
+  "bytes": 28623,
   "parse_error": "Expecting value: line 1 column 1 (char 0)",
   "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
  },
  "workday_astrazeneca": {
   "url": "https://astrazeneca.wd3.myworkdayjobs.com/wday/cxs/astrazeneca/Careers/jobs",
   "status": 429,
-  "bytes": 28746,
+  "bytes": 28639,
   "parse_error": "Expecting value: line 1 column 1 (char 0)",
   "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
  },
  "workday_novartis": {
   "url": "https://novartis.wd3.myworkdayjobs.com/wday/cxs/novartis/Novartis_Careers/jobs",
   "status": 429,
-  "bytes": 28750,
+  "bytes": 28644,
   "parse_error": "Expecting value: line 1 column 1 (char 0)",
   "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
  },
  "workday_roche": {
   "url": "https://roche.wd3.myworkdayjobs.com/wday/cxs/roche/roche-ext/jobs",
   "status": 429,
-  "bytes": 28703,
+  "bytes": 28589,
   "parse_error": "Expecting value: line 1 column 1 (char 0)",
   "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
  },
  "workday_gsk": {
   "url": "https://gsk.wd5.myworkdayjobs.com/wday/cxs/gsk/GSKCareers/jobs",
   "status": 429,
-  "bytes": 28696,
+  "bytes": 28584,
   "parse_error": "Expecting value: line 1 column 1 (char 0)",
   "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
  },
  "workday_amgen": {
   "url": "https://amgen.wd1.myworkdayjobs.com/wday/cxs/amgen/Careers/jobs",
   "status": 429,
-  "bytes": 28698,
+  "bytes": 28585,
   "parse_error": "Expecting value: line 1 column 1 (char 0)",
   "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
  },
  "workday_gilead": {
   "url": "https://gilead.wd1.myworkdayjobs.com/wday/cxs/gilead/gileadcareers/jobs",
-  "status": 200,
-  "bytes": 31495,
+  "status": 429,
+  "bytes": 28615,
   "parse_error": "Expecting value: line 1 column 1 (char 0)",
-  "head": "<!DOCTYPE html>\n<html lang=\"en\" dir=\"ltr\">\n<head>\n    <meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n    <meta name=\"msapplication-config\" content=\"none\">\n    <meta name=\"MobileOp"
+  "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
  },
  "workday_bms": {
   "url": "https://bristolmyerssquibb.wd5.myworkdayjobs.com/wday/cxs/bristolmyerssquibb/BMS/jobs",
   "status": 429,
-  "bytes": 28769,
+  "bytes": 28666,
   "parse_error": "Expecting value: line 1 column 1 (char 0)",
   "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
  },
  "workday_abbvie": {
   "url": "https://abbvie.wd1.myworkdayjobs.com/wday/cxs/abbvie/abbvie/jobs",
   "status": 429,
-  "bytes": 28690,
+  "bytes": 28586,
   "parse_error": "Expecting value: line 1 column 1 (char 0)",
   "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
  },
  "workday_takeda": {
   "url": "https://takeda.wd3.myworkdayjobs.com/wday/cxs/takeda/External/jobs",
   "status": 429,
-  "bytes": 28705,
+  "bytes": 28602,
   "parse_error": "Expecting value: line 1 column 1 (char 0)",
   "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
  },
  "workday_regeneron": {
   "url": "https://regeneron.wd1.myworkdayjobs.com/wday/cxs/regeneron/Careers/jobs",
   "status": 429,
-  "bytes": 28722,
+  "bytes": 28616,
   "parse_error": "Expecting value: line 1 column 1 (char 0)",
   "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
  },
@@ -108,75 +108,75 @@
    "timeType",
    "locationMainGroup"
   ],
-  "detail_status": 200
+  "detail_status": 429
  },
  "workday_biogen": {
   "url": "https://biibhr.wd3.myworkdayjobs.com/wday/cxs/biibhr/external/jobs",
   "status": 429,
-  "bytes": 28707,
+  "bytes": 28596,
   "parse_error": "Expecting value: line 1 column 1 (char 0)",
   "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
  },
  "workday_jnj": {
   "url": "https://jj.wd5.myworkdayjobs.com/wday/cxs/jj/JJ/jobs",
   "status": 429,
-  "bytes": 28659,
+  "bytes": 28554,
   "parse_error": "Expecting value: line 1 column 1 (char 0)",
   "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
  },
  "workday_bayer": {
   "url": "https://bayer.wd3.myworkdayjobs.com/wday/cxs/bayer/External/jobs",
   "status": 429,
-  "bytes": 28703,
+  "bytes": 28584,
   "parse_error": "Expecting value: line 1 column 1 (char 0)",
   "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
  },
  "workday_novonordisk": {
   "url": "https://novonordisk.wd3.myworkdayjobs.com/wday/cxs/novonordisk/External/jobs",
   "status": 429,
-  "bytes": 28749,
+  "bytes": 28635,
   "parse_error": "Expecting value: line 1 column 1 (char 0)",
   "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
  },
  "workday_boehringer": {
   "url": "https://boehringer.wd3.myworkdayjobs.com/wday/cxs/boehringer/External/jobs",
   "status": 429,
-  "bytes": 28741,
+  "bytes": 28630,
   "parse_error": "Expecting value: line 1 column 1 (char 0)",
   "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
  },
  "workday_daiichi": {
   "url": "https://daiichisankyo.wd1.myworkdayjobs.com/wday/cxs/daiichisankyo/DSI/jobs",
   "status": 429,
-  "bytes": 28741,
+  "bytes": 28633,
   "parse_error": "Expecting value: line 1 column 1 (char 0)",
   "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
  },
  "workday_moderna": {
   "url": "https://modernatx.wd1.myworkdayjobs.com/wday/cxs/modernatx/M_tx/jobs",
   "status": 429,
-  "bytes": 28711,
+  "bytes": 28610,
   "parse_error": "Expecting value: line 1 column 1 (char 0)",
   "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
  },
  "workday_biontech": {
   "url": "https://biontech.wd3.myworkdayjobs.com/wday/cxs/biontech/BioNTech/jobs",
   "status": 429,
-  "bytes": 28721,
+  "bytes": 28610,
   "parse_error": "Expecting value: line 1 column 1 (char 0)",
   "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
  },
  "workday_teva": {
   "url": "https://teva.wd3.myworkdayjobs.com/wday/cxs/teva/External/jobs",
   "status": 429,
-  "bytes": 28703,
+  "bytes": 28594,
   "parse_error": "Expecting value: line 1 column 1 (char 0)",
   "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
  },
  "workday_astellas": {
   "url": "https://astellas.wd5.myworkdayjobs.com/wday/cxs/astellas/Astellas_Careers/jobs",
   "status": 429,
-  "bytes": 28751,
+  "bytes": 28643,
   "parse_error": "Expecting value: line 1 column 1 (char 0)",
   "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
  },
@@ -212,15 +212,15 @@
  },
  "sec_submissions_lilly": {
   "url": "https://data.sec.gov/submissions/CIK0000059478.json",
-  "status": 200,
-  "bytes": 159303,
-  "content_type": "application/json"
+  "status": 403,
+  "bytes": 4819,
+  "content_type": "text/html"
  },
  "sec_fts": {
   "url": "https://efts.sec.gov/LATEST/search-index?q=%22tirzepatide%22&forms=8-K&dateRange=custom&startdt=2026-10-01&enddt=2026-12-12",
-  "status": 200,
-  "bytes": 10532,
-  "content_type": "application/json"
+  "status": 403,
+  "bytes": 4819,
+  "content_type": "text/html"
  },
  "fda_press_rss": {
   "url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml",
@@ -261,13 +261,13 @@
  "google_news_rss": {
   "url": "https://news.google.com/rss/search?q=Wegovy+OR+Zepbound+when:7d&hl=en-US&gl=US&ceid=US:en",
   "status": 200,
-  "bytes": 127693,
+  "bytes": 128152,
   "content_type": "application/xml; charset=utf-8"
  },
  "globenewswire_novo": {
   "url": "https://www.globenewswire.com/RssFeed/organization/hNVHlKJOgBzVUOZ3bXlbrA==",
   "status": 403,
-  "bytes": 436,
+  "bytes": 434,
   "content_type": "text/html"
  },
  "stooq_lly": {
@@ -321,7 +321,7 @@
  "jnj_sitemap": {
   "url": "https://www.careers.jnj.com/sitemap.xml",
   "status": 200,
-  "bytes": 3735437,
+  "bytes": 3734030,
   "content_type": "text/xml"
  },
  "novonordisk_sitemap": {
@@ -330,5 +330,5 @@
   "bytes": 103810,
   "content_type": "text/xml;charset=UTF-8"
  },
- "_run_at_utc": "2026-12-12T09:23:47Z"
+ "_run_at_utc": "2026-12-12T14:55:49Z"
 }
