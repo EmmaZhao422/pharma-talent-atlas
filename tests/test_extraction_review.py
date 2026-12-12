@@ -129,6 +129,21 @@ def test_real_modality_content_is_still_tagged():
     assert modalities("Join our radioligand therapy manufacturing site, where we produce lutetium-based medicines.") == {
         "radiopharmaceutical"}
     assert "in_vivo_cell_therapy" in modalities("We are building an in vivo CAR-T platform using targeted LNPs")
+    # found in the use-case test: the guard must not apply to titles, and "sales" is not a sector word
+    assert modalities("", "req 10094887 radioligand therapies rlt sales specialist long island") == {"radiopharmaceutical"}
+    assert modalities("", "Vaccines Sales Representative - Ohio") == {"vaccine"}
+    assert "vaccine" in modalities("You will be responsible for vaccine sales in the territory.")
+    assert modalities("", "Senior Scientist, In Vitro & In Vivo Cell Therapy Pharmacology") == {"cell_therapy"}
+    assert "in_vivo_cell_therapy" in modalities("Knowledge of ex-vivo and in-vivo cell therapy technologies")
+    assert "cell_therapy" in modalities("mAbs, vaccines, mRNA, and cell and/or gene therapies")
+    assert "peptide" in modalities("early phase synthetic small molecule, synthetic peptide and siRNA programs")
+
+
+def test_modality_labels_contain_the_words_people_search_for():
+    labels = {cid: label.lower() for (facet, cid), label in ONTO.labels().items() if facet == "modality"}
+    for cid, word in [("radiopharmaceutical", "radioligand"), ("cell_therapy", "car-t"), ("adc", "adc"),
+                      ("rna_therapeutics", "mrna"), ("gene_therapy", "aav"), ("in_vivo_cell_therapy", "in vivo car-t")]:
+        assert word in labels[cid], (cid, word)
     assert modalities("Entwicklung von Impfstoffen und Zelltherapien") == {"vaccine", "cell_therapy"}
     assert modalities("", "疫苗事业部-Commercial Intern-广州") == {"vaccine"}
 

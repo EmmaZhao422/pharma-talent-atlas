@@ -101,6 +101,20 @@ atlas crawl --company teva   # live crawl of one company (network; be considerat
 duckdb data/derived/atlas.duckdb "select company, count(*) from open_postings group by 1 order by 2 desc"
 ```
 
+A worked question, "which companies are hiring for radioligand therapy right now, and
+where?" (answers are for the covered companies only, and a mention is not a requirement):
+
+```bash
+duckdb data/derived/atlas.duckdb "
+  select company, sum(postings) as open_postings, sum(in_title) as in_title,
+         string_agg(city || ' (' || postings || ')', ', ' order by postings desc) as sites
+  from modality_sites where concept_id = 'radiopharmaceutical'
+  group by 1 order by 2 desc"
+```
+
+On the dashboard the same question is the Postings page with "radioligand" in the search
+box (it searches titles and modality labels); the `modality_sites` download has the table.
+
 CLI stages (`atlas --help`): `crawl`, `coverage`, `verify-snapshots`, `normalize`,
 `lifecycle`, `extract`, `analyze`, `build-site`, `run-all`. Every stage after `crawl` reads
 and writes files only, is idempotent and deterministic.

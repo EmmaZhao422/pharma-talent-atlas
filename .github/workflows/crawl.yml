@@ -16,6 +16,11 @@ on:
         description: "Single company slug (empty = all)"
         required: false
         default: ""
+      dry_run:
+        description: "Plumbing test: skip the crawl step (no request to any employer site); everything else runs"
+        type: boolean
+        required: false
+        default: false
   # No push trigger on purpose: a code push must never cause an extra crawl. Each company is
   # crawled at most once a day (docs/operations.md). Use workflow_dispatch for a manual run.
 
@@ -55,6 +60,8 @@ jobs:
           key: descriptions-${{ matrix.shard }}-${{ github.run_id }}
           restore-keys: descriptions-${{ matrix.shard }}-
       - name: Crawl shard ${{ matrix.shard }}/${{ env.SHARDS }}
+        # skipped only by a manual dry run; a scheduled run has no inputs and always crawls
+        if: ${{ !inputs.dry_run }}
         env:
           ONLY_COMPANY: ${{ github.event.inputs.company }}
         run: |
@@ -72,8 +79,13 @@ jobs:
           mkdir -p data/features "data/snapshots/${CRAWL_DATE}"
           python scripts/audit_personal_data.py "data/snapshots/${CRAWL_DATE}" data/features
           atlas verify-snapshots
-      - name: Pack this shard's snapshot + feature files
-        run: tar czf shard.tgz "data/snapshots/${CRAWL_DATE}" data/features
+      # Only files this shard created or changed: a shard must never ship its stale copy of
+      # another shard's files, which would overwrite that shard's fresh ones at merge time.
+      - name: Pack this shard's new and changed snapshot + feature files
+        run: |
+          git ls-files -m -o --exclude-standard -- data/snapshots data/features > "$RUNNER_TEMP/changed.txt"
+          echo "files from this shard: $(wc -l < "$RUNNER_TEMP/changed.txt")"
+          tar czf shard.tgz -T "$RUNNER_TEMP/changed.txt"
       - uses: actions/upload-artifact@v4
         with:
           name: shard-${{ matrix.shard }}

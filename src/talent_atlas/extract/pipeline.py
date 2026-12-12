@@ -43,7 +43,7 @@ log = logging.getLogger(__name__)
 
 # Bump when ontology / parsers / vocabulary change materially. 0.2.0 (review round 1):
 # term sets + sketches + language, modality context guards, degree-parser fixes.
-EXTRACTOR_VERSION = "0.2.0"
+EXTRACTOR_VERSION = "0.2.1"
 RD_FUNCTIONS = ("research", "clinical_development", "data_computational")
 MODEL_MIN_CONFIDENCE = 0.5
 TRAIN_MAX_DOCS = 6000  # deterministic sample caps keep the daily run to a few minutes

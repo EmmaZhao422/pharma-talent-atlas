@@ -37,11 +37,11 @@ Three views of each share of open postings:
 | function: research | 6.4% | 6.3% | 4.8% to 29.3% | 5.6% to 17.9% | 5.9% to 6.7% |
 | function: commercial | 24.4% | 24.5% | 18.4% to 42.9% | 21.4% to 33.6% | 23.5% to 25.5% |
 | function: manufacturing / CMC | 16.6% | 17.2% | 12.6% to 37.0% | 14.6% to 26.8% | 16.1% to 17.1% |
-| modality: monoclonal_antibody | 4.9% | 5.1% | 3.7% to 28.1% | 4.3% to 16.5% | 4.4% to 5.3% |
-| modality: vaccine | 4.1% | 3.4% | 3.1% to 27.6% | 3.6% to 15.9% | 2.7% to 4.5% |
+| modality: monoclonal_antibody | 5.0% | 5.4% | 3.8% to 28.2% | 4.4% to 16.6% | 4.5% to 5.4% |
+| modality: vaccine | 4.2% | 3.5% | 3.1% to 27.6% | 3.7% to 15.9% | 2.7% to 4.5% |
 | modality: cell_therapy | 1.5% | 1.3% | 1.1% to 25.6% | 1.3% to 13.5% | 0.8% to 1.6% |
 | modality: adc | 1.1% | 1.1% | 0.9% to 25.3% | 1.0% to 13.2% | 1.0% to 1.2% |
-| modality: radiopharmaceutical | 0.4% | 0.4% | 0.3% to 24.8% | 0.4% to 12.6% | 0.3% to 0.5% |
+| modality: radiopharmaceutical | 0.5% | 0.4% | 0.4% to 24.8% | 0.4% to 12.6% | 0.3% to 0.5% |
 
 ## How to read it
 

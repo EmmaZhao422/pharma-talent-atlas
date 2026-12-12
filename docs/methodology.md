@@ -137,7 +137,7 @@ automatically; geographic analysis uses fractional location weights instead.
 ## 3. Extraction
 
 Everything that needs the description *text* is computed once, when the text has just been
-crawled, and stored as derived facts in `data/features/` (extractor version 0.2.0): ontology
+crawled, and stored as derived facts in `data/features/` (extractor version 0.2.1): ontology
 hits, degree / experience / pay facts, the language, the description's **term set** and its
 repost **sketch**. Everything else on this page is computed from those stored facts. A
 build from a fresh clone of the repository, which has no description text, therefore gives
@@ -193,19 +193,7 @@ VP and C-level are `executive`); trainee and graduate programmes are `entry`, no
   judged each assigned tag; "abstentions" (`other`, `unknown`, no degree found) are not
   counted. Sample A: 60 postings, stratified by predicted function, tags as first
   published. Sample B: 40 fresh postings, tags after the fixes that sample A prompted.
-
-  | Field | Sample A (before fixes) | Sample B (after fixes, held out) |
-  |---|---|---|
-  | function | 42/55 = 76% (Wilson 95%: 64–86) | 34/37 = 92% (79–97) |
-  | seniority | 43/49 = 88% (76–94) | 37/38 = 97% (87–99) |
-  | lowest degree | 34/43 = 79% (65–89) | 31/32 = 97% (84–99) |
-  | modality, per tag | 16/25 = 64% (45–80) | 13/16 = 81% (57–93) |
-
-  Read these as: precision only (what a tag misses was not measured); small samples; judged
-  by an AI, not by a person; the strata are proportional to predicted function with a floor
-  of two, so the pooled figures are close to, but not exactly, population precision. The
-  errors found in sample B were fixed afterwards as well, and no third sample was drawn, so
-  the current rules have no clean estimate of their own.
+  The table below this list has the figures.
 - *Rules vs. gold titles.* 125 real titles from the first crawl, labelled by Claude without
   seeing the rule output (`resources/gold_titles.jsonl`). Before any tuning the rules
   scored 70.4% on function and 87.2% on seniority; after tuning on the same titles 80.8% /
@@ -214,6 +202,21 @@ VP and C-level are `executive`); trainee and graduate programmes are `entry`, no
   `executive`, the two conventions the review changed. A person should settle both.
 - *Model vs. silver labels.* Company-grouped cross-validation (no company in both train and
   test): 68% agreement with the rules on an unseen employer. This is not accuracy.
+
+Share of assigned tags judged right, with Wilson 95% intervals (AI-judged):
+
+| Field | Sample A (n=60, before fixes) | Sample B (n=40, after fixes, held out) |
+|---|---|---|
+| function | 42/55 = 76% (64–86) | 34/37 = 92% (79–97) |
+| seniority | 43/49 = 88% (76–94) | 37/38 = 97% (87–99) |
+| lowest degree | 34/43 = 79% (65–89) | 31/32 = 97% (84–99) |
+| modality, per tag | 16/25 = 64% (45–80) | 13/16 = 81% (57–93) |
+
+Read these as: precision only (what a tag misses was not measured); small samples; judged
+by an AI, not by a person; the strata are proportional to predicted function with a floor
+of two, so the pooled figures are close to, but not exactly, population precision. The
+errors found in sample B were fixed afterwards as well (extractor 0.2.1), and no third
+sample was drawn, so the current rules have no clean estimate of their own.
 
 ### 3.3 Ontology matching
 

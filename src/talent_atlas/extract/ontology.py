@@ -47,7 +47,7 @@ _LIST_LEAD_RE = re.compile(
 # "<hit> industry", "<hit> sales experience", "<hit> companies": a sector, not a modality
 _SECTOR_TAIL_RE = re.compile(
     r"\s*(?:,|/|\band/or\b|\bor\b|\band\b|&)?\s*(?:[A-Za-z-]+\s+){0,2}?"
-    r"(?:industr(?:y|ies)|sectors?|compan(?:y|ies)|businesses|sales(?: experience)?|selling|space|arena)\b",
+    r"(?:industr(?:y|ies)|sectors?|compan(?:y|ies)|businesses|space|arena)\b",
     re.I,
 )
 _SENT_BREAK_RE = re.compile(r"[.!?;\n]")
@@ -109,11 +109,15 @@ class Ontology:
         return {(c.facet, c.concept_id): c.label for c in self.concepts}
 
     def match(self, title: str, core_text: str) -> list[Hit]:
-        """All concept hits for one posting (title + boilerplate-free description)."""
+        """All concept hits for one posting (title + boilerplate-free description).
+
+        The industry-list / company-blurb guards apply to description text only. A title is
+        about the job: "Radioligand Therapies (RLT) Sales Specialist" is a radioligand role.
+        """
         hits: list[Hit] = []
         for c in self.concepts:
             n_text = _count(c, core_text)
-            n_title = _count(c, title)
+            n_title = _count(c, title, guards=False)
             if n_text or n_title:
                 hits.append(Hit(c.facet, c.concept_id, c.label, n_text + n_title, n_title > 0))
         return hits
@@ -156,7 +160,7 @@ def is_generic_mention(text: str, start: int, end: int) -> bool:
     return bool(_COMPANY_BLURB_RE.search(text[lo : nxt.start() if nxt else end + 300]))
 
 
-def _count(concept: Concept, text: str) -> int:
+def _count(concept: Concept, text: str, guards: bool = True) -> int:
     if not text:
         return 0
     n = 0
@@ -169,7 +173,7 @@ def _count(concept: Concept, text: str) -> int:
                 continue
             if any(a <= m.start() and m.end() <= b for a, b in excluded):
                 continue
-            if concept.facet == "modality" and is_generic_mention(text, m.start(), m.end()):
+            if guards and concept.facet == "modality" and is_generic_mention(text, m.start(), m.end()):
                 continue
             n += 1
     return n

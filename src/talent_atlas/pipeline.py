@@ -320,6 +320,20 @@ def stage_analyze(paths: Paths) -> dict[str, pd.DataFrame]:
     prev = prev.merge(n_open, on="company")
     prev["share"] = (prev["postings"] / prev["open_postings"]).round(4)
     tables["concept_prevalence"] = prev.sort_values(["company", "facet", "postings"], ascending=[True, True, False])
+    # "who is hiring for X, and where": open postings per modality, company and site
+    open_sites = post[post["status"] == "open"][["posting_key", "company", "city", "country"]]
+    mod_sites = hits[hits["facet"] == "modality"].merge(open_sites, on="posting_key")
+    mod_sites = mod_sites.assign(
+        city=mod_sites["city"].fillna("(unknown)"), country=mod_sites["country"].fillna("(unknown)")
+    )
+    tables["modality_sites"] = (
+        mod_sites.groupby(["concept_id", "label", "company", "country", "city"])
+        .agg(postings=("posting_key", "nunique"), in_title=("in_title", "sum"))
+        .reset_index()
+        .astype({"postings": int, "in_title": int})
+        .sort_values(["concept_id", "postings", "company", "country", "city"], ascending=[True, False, True, True, True])
+        .reset_index(drop=True)
+    )
     tables["coverage_strata"], tables["coverage_bias"] = _coverage_bias_tables(paths, post, hits)
     for name, df in tables.items():
         write_table(df, paths.derived / f"{name}.parquet")

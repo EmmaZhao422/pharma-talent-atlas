@@ -330,6 +330,18 @@ UTC. `posting_key` is the join key everywhere.
 | `other` | The other company. |
 | `similarity` | Cosine similarity of TF-IDF-weighted skill + modality profiles. |
 
+## `modality_sites`
+
+| Column | Definition |
+|---|---|
+| `concept_id` | Modality concept id. |
+| `label` | Display label of the modality. |
+| `company` | Registry slug. |
+| `country` | ISO country of the posting's first listed location, or '(unknown)'. |
+| `city` | City of the first listed location as parsed, or '(unknown)'. |
+| `postings` | Open postings of that company at that site that mention the modality. |
+| `in_title` | Of those, postings with the modality in the title (a stronger signal than a mention). |
+
 ## `coverage_strata`
 
 | Column | Definition |

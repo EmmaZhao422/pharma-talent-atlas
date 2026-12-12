@@ -299,7 +299,7 @@ def build_downloads(paths: Paths, out: Path) -> list[dict[str, Any]]:
         "distinctive_terms": _read(paths, "distinctive_terms"),
         "hubs_summary": _read(paths, "hubs_summary"),
     }
-    for optional in ("coverage_strata", "coverage_bias"):  # who is missing, and what it could change
+    for optional in ("modality_sites", "coverage_strata", "coverage_bias"):
         if (paths.derived / f"{optional}.parquet").exists():
             extracts[optional] = _read(paths, optional)
     for name, df in extracts.items():

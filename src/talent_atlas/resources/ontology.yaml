@@ -17,38 +17,40 @@ modality:
     label: Small molecules
     patterns: ["small[- ]molecules?", "medicinal chemi\\w+", "synthetic organic chemi\\w+", "structure[- ]activity relationships?", "cs:SAR", "hit[- ]to[- ]lead", "lead optimi[sz]ation"]
   protein_degrader:
-    label: Targeted protein degradation
+    label: Targeted protein degradation (PROTAC, molecular glue)
     patterns: ["protein degrad\\w+", "cs:PROTACs?", "molecular glues?", "degraders?"]
   monoclonal_antibody:
-    label: Antibodies / biologics
+    label: Antibodies / biologics (mAb, bispecific)
     patterns: ["monoclonal antibod\\w+", "cs:mAbs?", "Antikörper\\w*", "anticorps", "anticuerpos?", "抗体", "antibody (?:discovery|engineering|therapeutics?)", "biologics?", "therapeutic proteins?", "bispecifics?", "bi-?specific antibod\\w+", "multispecific\\w*", "T[- ]cell engagers?", "cs:BiTEs?"]
   adc:
-    label: Antibody-drug conjugates
+    label: Antibody-drug conjugates (ADC)
     patterns: ["antibody[- ]drug conjugates?", "cs:ADCs?", "bioconjugat\\w+", "linker[- ]payloads?"]
   cell_therapy:
-    label: Cell therapy
-    patterns: ["cell therap\\w+", "cell (?:&|and|/) gene therap\\w+", "cellular therap\\w+", "Zelltherapie\\w*", "thérapies? cellulaires?", "terapias? celular(?:es)?", "细胞治疗", "細胞治療", "CAR[- ]?T\\b", "cs:TCR-T", "cs:TILs?", "chimeric antigen receptors?", "cs:iPSCs?", "induced pluripotent", "allogeneic", "autologous", "cs:NK cells?"]
+    label: Cell therapy (CAR-T, TCR-T, iPSC)
+    patterns: ["cell therap\\w+", "cell (?:&|and|/|and/or) gene therap\\w+", "cellular therap\\w+", "Zelltherapie\\w*", "thérapies? cellulaires?", "terapias? celular(?:es)?", "细胞治疗", "細胞治療", "CAR[- ]?T\\b", "cs:TCR-T", "cs:TILs?", "chimeric antigen receptors?", "cs:iPSCs?", "induced pluripotent", "allogeneic", "autologous", "cs:NK cells?"]
   in_vivo_cell_therapy:
     label: In vivo cell therapy (in vivo CAR-T)
     patterns: ["in[- ]vivo CAR(?:[- ]?T)?\\b", "in[- ]vivo (?:cell|cellular) (?:therap\\w+|engineering|reprogramming)", "in[- ]vivo (?:T[- ]cell|immune[- ]cell) (?:engineering|reprogramming|programming|editing)", "in[- ]situ CAR(?:[- ]?T)?\\b", "in[- ]vivo generated CAR"]
+    # "in vitro & in vivo cell therapy pharmacology" is animal work on an ex vivo product
+    exclude: ["in[- ]vitro (?:&|and|/|or|and/or) in[- ]vivo cell\\w* therap\\w+", "in[- ]vivo cell\\w* therap\\w+ (?:pharmacology|models?|studies|efficacy|experiments?)"]
   gene_therapy:
-    label: Gene therapy
+    label: Gene therapy (AAV, lentiviral vectors)
     patterns: ["gene therap\\w+", "Gentherapie\\w*", "thérapies? géniques?", "terapias? g[eé]nicas?", "基因治疗", "遺伝子治療", "cs:AAV\\d*", "adeno[- ]associated vir\\w+", "lentivir\\w+", "viral vectors?", "capsids?"]
   gene_editing:
-    label: Gene editing
+    label: Gene editing (CRISPR, base editing)
     patterns: ["gene edit\\w+", "genome edit\\w+", "CRISPR(?:[-/]Cas\\d*)?", "base edit\\w+", "prime edit\\w+"]
   rna_therapeutics:
-    label: RNA therapeutics
+    label: RNA therapeutics (mRNA, siRNA, antisense, LNP)
     patterns: ["cs:mRNA", "cs:siRNA", "cs:RNAi", "antisense", "oligonucleotides?", "cs:GalNAc", "RNA therapeutics?", "lipid nanoparticles?", "cs:LNPs?"]
   peptide:
-    label: Peptides
-    patterns: ["peptide (?:therapeutics?|chemistry|synthesis|drugs?)", "therapeutic peptides?", "macrocycl\\w+", "cs:GLP-1", "incretins?", "amylin", "cs:SPPS"]
+    label: Peptides (GLP-1, macrocycles)
+    patterns: ["peptide (?:therapeutics?|chemistry|synthesis|drugs?)", "(?:therapeutic|synthetic) peptides?", "macrocycl\\w+", "cs:GLP-1", "incretins?", "amylin", "cs:SPPS"]
   vaccine:
     label: Vaccines
     patterns: ["vaccines?", "vaccinology", "adjuvants?", "immunogen\\w*", "Impfstoff\\w*", "vaccins?", "vacunas?", "vacinas?", "vaccini?", "疫苗", "ワクチン"]
     exclude: ["(?:employee|staff|hepatitis(?: [ABC])?|flu|influenza|covid(?:-19)?)[ -]+vaccin\\w+(?: (?:program|programme|clinic|requirements?|status|mandates?|polic(?:y|ies)|records?|series))?", "vaccin\\w+ (?:requirements?|status|mandates?|polic(?:y|ies)|exemptions?|records?)", "(?:fully|be) vaccinated", "proof of vaccin\\w+"]
   radiopharmaceutical:
-    label: Radiopharmaceuticals
+    label: Radiopharmaceuticals (radioligand therapy, theranostics)
     patterns: ["radiopharmaceuticals?", "radioligands?", "\\bRLT\\b", "radio[- ]?isotopes?", "radiolabel\\w+", "radiopharma\\w*", "nuclear medicine", "targeted alpha therap\\w+", "放射性药物", "放射性医薬品", "radio-?conjugates?", "theranostics?", "radiochemi\\w+", "radionuclides?", "lutetium|actinium", "cs:PSMA"]
   plasma_derived:
     label: Plasma-derived / blood products
