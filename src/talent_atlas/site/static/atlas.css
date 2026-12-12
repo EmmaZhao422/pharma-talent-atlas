@@ -84,7 +84,7 @@ main:focus { outline: none; }
 .btn.link { border: 0; padding: 0.3rem 0; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.18em; }
 @media (max-width: 71.99rem) {
   .bar { gap: 0 1rem; padding-block: 0.7rem 0.3rem; align-items: flex-start; }
-  .brand { flex-direction: column; gap: 0; }
+  .brand { flex: 1 1 10rem; min-width: 0; flex-direction: column; gap: 0; }
   .site-nav { order: 3; width: 100%; margin-top: 0.15rem; }
   .site-nav ul { gap: 0 1.05rem; }
   .site-nav a { padding-block: 0.5rem 0.3rem; }
@@ -196,7 +196,7 @@ a.unit:hover, .unit:focus-visible { background: var(--ink); }
 /* ---- filters ---- */
 .filters { display: flex; flex-wrap: wrap; gap: 0.6rem 0.8rem; align-items: flex-end; font-stretch: 88%; }
 .filters label { display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.84rem; font-weight: 580; color: var(--muted); }
-select, input[type="search"] { font: inherit; font-family: var(--sans); font-stretch: 88%; font-size: 0.95rem; color: var(--ink); background: var(--sheet); border: 1px solid var(--axis); border-radius: 3px; padding: 0.36rem 0.5rem; min-height: 2.2rem; max-width: 100%; }
+select, input[type="search"] { font: inherit; font-family: var(--sans); font-stretch: 88%; font-size: 0.95rem; color: var(--ink); background: var(--sheet); border: 1px solid var(--deemph); border-radius: 3px; padding: 0.36rem 0.5rem; min-height: 2.2rem; max-width: 100%; }
 select:hover, input:hover { border-color: var(--ink); }
 .filters .grow { flex: 1 1 14rem; }
 .filters .grow input { width: 100%; }
@@ -238,6 +238,10 @@ th[aria-sort="descending"] button::before { content: "↓ "; }
   table.stack td[data-l]::before { content: attr(data-l) ": "; color: var(--muted); font-size: 0.86em; }
   table.stack td.num { text-align: left; }
   table.stack td:empty { display: none; }
+  /* long registers (postings) run the secondary fields together to stay short */
+  table.stack.inline td:not(:first-child) { display: inline; }
+  table.stack.inline td:not(:first-child):not(:last-child)::after { content: "; "; color: var(--muted); }
+  table.stack.inline td:first-child { font-size: 1.02em; margin-bottom: 0.15rem; }
 }
 
 /* status marks: a filled dot is complete, a half dot partial, a ring means none, a cross failed */
@@ -269,7 +273,11 @@ th[aria-sort="descending"] button::before { content: "↓ "; }
 .hbar .hv { font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; font-size: 0.9rem; }
 .hbar:hover .hl { color: var(--accent); }
 .hbar:hover .hv { color: var(--ink); }
-@media (max-width: 30rem) { .hbar { --lw: 8.5rem; } }
+/* where the list is narrow the bar drops under its name */
+@media (max-width: 30rem) {
+  .hbars > .hbar { grid-template-columns: minmax(0, 1fr); padding: 0.28rem 0; }
+  .hbars > .hbar .hl { text-align: left; white-space: normal; }
+}
 
 /* small multiples: one panel per company, same functions in the same order */
 .sm { display: grid; grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr)); gap: 0 1.75rem; border-top: 2px solid var(--ink); }
@@ -300,13 +308,14 @@ th[aria-sort="descending"] button::before { content: "↓ "; }
 
 /* an empty chart says what will appear and when; it never draws invented data */
 .ghost { position: relative; background: var(--sheet); border-top: 2px solid var(--ink); padding: 0.75rem; }
-.ghost svg { opacity: 0.55; }
+.ghost svg .gridline { stroke-dasharray: none; }
 .ghost .msg { position: relative; margin: -0.25rem 0 0.25rem; max-width: 34rem; border: 1px dashed var(--axis); background: var(--paper); padding: 0.8rem 1rem 0.9rem; }
 @media (min-width: 40rem) { .ghost .msg { position: absolute; left: 4.5rem; top: 50%; transform: translateY(-58%); margin: 0; width: min(34rem, calc(100% - 6.5rem)); } }
 .empty { border: 1px dashed var(--axis); padding: 0.9rem 1.1rem 1rem; max-width: 46rem; }
-.empty h4, .ghost .msg h4 { font-family: var(--sans); font-stretch: 82%; font-weight: 700; font-size: 1.05rem; margin-bottom: 0.2rem; }
+.empty .et, .ghost .msg .et { font-family: var(--sans); font-stretch: 82%; font-weight: 700; font-size: 1.05rem; line-height: 1.25; margin-bottom: 0.2rem; }
 .empty p, .ghost .msg p { font-family: var(--sans); font-stretch: 90%; font-size: 0.93rem; line-height: 1.42; }
-.empty p + p, .ghost .msg p + p { margin-top: 0.4rem; }
+.empty p + p:not(.et), .ghost .msg p + p { margin-top: 0.4rem; }
+.empty .et + p, .ghost .msg .et + p { margin-top: 0; }
 
 .tooltip { position: fixed; z-index: 40; pointer-events: none; display: none; background: var(--ink); color: var(--paper); font-family: var(--sans); font-stretch: 88%; font-size: 0.86rem; line-height: 1.35; padding: 0.5rem 0.65rem; border-radius: 3px; max-width: min(22rem, calc(100vw - 1.5rem)); }
 .tooltip .t { font-weight: 700; margin-bottom: 0.1rem; }
@@ -353,7 +362,7 @@ th[aria-sort="descending"] button::before { content: "↓ "; }
 .foot p + p { margin-top: 0.5rem; }
 .foot-notes p:first-child { color: var(--ink); font-weight: 560; }
 .foot a { color: var(--ink); }
-.foot .sep { margin-inline: 0.5rem; color: var(--axis); }
+.foot .sep { margin-inline: 0.5rem; color: var(--muted); }
 
 @media (prefers-reduced-motion: no-preference) {
   a, .btn, .theme, select, input, .unit { transition: color 0.15s, background-color 0.15s, border-color 0.15s; }

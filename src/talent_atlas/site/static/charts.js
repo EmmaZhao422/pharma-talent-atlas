@@ -92,7 +92,7 @@
   /* An empty state names what is missing, why, and when it will appear. */
   function empty(container, o) {
     const box = h("div", "empty", null, container);
-    h("h4", null, o.title, box);
+    h("p", "et", o.title, box);
     (o.text || []).forEach((t) => h("p", null, t, box));
     return box;
   }
@@ -109,7 +109,7 @@
     xT.forEach((t, i) => { const x = m.l + (i / Math.max(1, xT.length - 1)) * (W - m.l - m.r); const tx = el("text", { x, y: H - m.b + 15, "text-anchor": i === 0 ? "start" : i === xT.length - 1 ? "end" : "middle" }, svg); tx.textContent = t; });
     if (o.xLabel) { const tx = el("text", { x: m.l + (W - m.l - m.r) / 2, y: H - 3, "text-anchor": "middle" }, svg); tx.textContent = o.xLabel; }
     const msg = h("div", "msg", null, frame);
-    h("h4", null, o.title, msg);
+    h("p", "et", o.title, msg);
     (o.text || []).forEach((t) => h("p", null, t, msg));
   }
 
@@ -224,7 +224,7 @@
       }
       countEl = h("p", "count", null, tools); countEl.setAttribute("aria-live", "polite");
     }
-    const wrap = h("div", "table-wrap" + (opts.stickyFirst ? " sticky-first" : ""), null, container), table = h("table", opts.stack ? "stack" : null, null, wrap);
+    const wrap = h("div", "table-wrap" + (opts.stickyFirst ? " sticky-first" : ""), null, container), table = h("table", opts.stack ? (opts.stack === "inline" ? "stack inline" : "stack") : null, null, wrap);
     const headRow = h("tr", null, null, h("thead", null, null, table)), tbody = h("tbody", null, null, table);
     const pager = size ? h("div", "pager", null, container) : null;
     const ths = [];

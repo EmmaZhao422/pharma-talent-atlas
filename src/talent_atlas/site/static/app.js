@@ -92,7 +92,7 @@
           more.replaceChildren();
           if (ranked.length > limit) { const b = h("button", "btn", `Show all ${ranked.length} companies`, more); b.type = "button"; b.addEventListener("click", () => draw(ranked.length)); }
         };
-        draw(12);
+        draw(window.innerWidth < 640 ? 6 : 12);
       }).catch(fail);
 
       A.dataTable($("companies"), { sortKey: "open_postings", pageSize: 20, noun: "companies", stickyFirst: true, search: { keys: ["name", "top_site"], label: "Find a company", placeholder: "Company or site" }, rows: companies, columns: [
@@ -319,7 +319,7 @@
       fillSelect($("ps-company"), [{ value: "", label: "All companies" }].concat(companies), param("c") || "");
       fillSelect($("ps-function"), [{ value: "", label: "All functions" }].concat(functions), "");
       const safe = (u) => (/^https?:\/\//i.test(u || "") ? u : null);
-      const table = A.dataTable($("ps-table"), { pageSize: 50, sortKey: "first_seen", noun: "postings", stack: true, rows: [], empty: "No posting matches these filters.", columns: [
+      const table = A.dataTable($("ps-table"), { pageSize: 50, sortKey: "first_seen", noun: "postings", stack: "inline", rows: [], empty: "No posting matches these filters.", columns: [
         { key: "title", label: "Title", w: "28%", cls: "name", render: (td, r) => { const u = safe(r.apply_url); if (u) { const a = link(td, r.title || "Untitled", u); a.rel = "noopener noreferrer"; a.target = "_blank"; } else td.textContent = r.title || "Untitled"; } },
         { key: "company_name", label: "Company" }, { key: "function", label: "Function", format: fn }, { key: "seniority", label: "Seniority", format: titleCase },
         { key: "place", label: "Location", format: (v) => v || "–" }, { key: "first_seen", label: "First seen", format: A.niceDate, cls: "nowrap" }, { key: "last_seen", label: "Last seen", format: A.niceDate, cls: "nowrap" },

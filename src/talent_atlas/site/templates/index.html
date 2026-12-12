@@ -10,7 +10,7 @@
       <p class="summary">Daily snapshots of public job postings, turned into posting lifecycles (when a job opens, changes and closes) and structured tags: function, seniority, modality, skills and therapeutic area.</p>
     </div>
     <aside class="note" aria-label="How to read this site"><ul>
-      <li><strong>{% if d == 1 %}This is day one of the record.{% else %}{{ d }} crawl days so far.{% endif %}</strong>{% if d < 56 %} A single day shows what is open, not how long roles stay open or what is changing. Durations need roughly 8 to 12 weeks of daily crawls.{% else %} Durations and trends are estimates and carry the caveats on each page.{% endif %}</li>
+      <li><strong>{% if d == 1 %}This is day one of the record.{% else %}{{ d }} crawl days so far.{% endif %}</strong>{% if d == 1 %} A single day shows what is open, not how long roles stay open or what is changing. Durations need roughly 8 to 12 weeks of daily crawls.{% elif d < 56 %} Durations need roughly 8 to 12 weeks of daily crawls, so duration and trend figures are thin until then.{% else %} Durations and trends are estimates and carry the caveats on each page.{% endif %}</li>
       <li><strong>Postings are not hires.</strong> A posting can be cancelled, filled internally, kept open as a pipeline, or cover several hires.</li>
       <li>Function, seniority and modality tags are machine-made and lightly validated. The <a href="terms.html">evaluation</a> says how they score and how to read the score.</li>
     </ul></aside>
@@ -25,7 +25,8 @@
   </div>
   <aside class="note"><ul>
     <li><strong>Coverage is partial and the gaps are not random.</strong> The missing companies are mostly those whose only known route is a gated Workday tenant, plus most hiring in Japan and China. Nothing here describes the largest 50 as a whole.</li>
-    <li>A bot challenge, an HTTP 429 or a 403 is a stop sign. The route is recorded as gated and left alone; the crawler has no workaround.</li>
+    <li>A bot challenge, an HTTP 429 or a 403 is a stop sign. The route is recorded as gated and left alone; the crawler has no workaround.</li>{% if meta.simulated %}
+    <li><strong>This build is a simulated demo.</strong> The squares show the real registry; the postings and companies everywhere else on the site are synthetic.</li>{% endif %}
   </ul></aside>
 </div></section>
 
