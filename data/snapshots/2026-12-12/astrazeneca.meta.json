@@ -12,7 +12,8 @@
  "notes": [
   "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
   "detail error for 102610428272: HttpError: HTTP 404 for https://careers.astrazeneca.com/job/santa-monica/associate-director-cmc-program-management/7684/102610428272",
-  "detail error for 104120087200: HttpError: HTTP 404 for https://careers.astrazeneca.com/job/macclesfield/strategy-and-performance-finance-director-global-biologics-operations/7684/104120087200"
+  "detail error for 104120087200: HttpError: HTTP 404 for https://careers.astrazeneca.com/job/macclesfield/strategy-and-performance-finance-director-global-biologics-operations/7684/104120087200",
+  "corrected by the review of 2026-12-12 (was 'complete'): capped listing, the sitemap lists at most 500 postings, so this enumeration is not evidence that an unlisted posting is closed. The crawler now records this itself (listing_cap in the registry)."
  ],
  "reported_total": 500,
  "requests": 502,
@@ -20,5 +21,5 @@
  "runner": "local",
  "simulated": false,
  "started_at": "2026-12-12T09:49:19Z",
- "status": "complete"
+ "status": "partial"
 }

@@ -6,7 +6,7 @@ Registry: **34 of 50 companies have a permitted route that answered when last ch
 
 Routes in use: eightfold 2, greenhouse 1, jsonld 11, phenom 9, successfactors 11.
 
-Crawl data: 1 crawl day(s), 2026-12-12 to 2026-12-12. Latest crawl per company: **34 companies complete, 21,643 postings, 18,929 with description analysed**.
+Crawl data: 1 crawl day(s), 2026-12-12 to 2026-12-12. Latest crawl per company: **33 companies complete, 21,643 postings, 18,929 with description analysed**.
 
 Repository size of `data/snapshots`: 3.2 MB (149 bytes per posting-day); `data/features`: 4.9 MB; local-only `data/descriptions`: 0.0 MB.
 
@@ -17,7 +17,7 @@ Repository size of `data/snapshots`: 3.2 MB (149 bytes per posting-day); `data/f
 | 3 | Pfizer | no permitted route | - | - | - | - | - | - | workday: gated |
 | 4 | AbbVie | ok | jsonld | 2026-12-12 | complete | 1,807 | 1,804 | 1,804 | smartrecruiters: disallowed |
 | 5 | Johnson & Johnson (Innovative Medicine) | ok | jsonld | 2026-12-12 | complete | 1,389 | 1,000 | 1,000 | workday: gated |
-| 6 | AstraZeneca | ok | jsonld | 2026-12-12 | complete | 500 | 498 | 495 | workday: gated |
+| 6 | AstraZeneca | ok | jsonld | 2026-12-12 | partial | 500 | 498 | 495 | workday: gated |
 | 7 | Roche (incl. Genentech) | ok | phenom | 2026-12-12 | complete | 1,229 | 995 | 989 | workday: gated |
 | 8 | Novartis | ok | jsonld | 2026-12-12 | complete | 1,165 | 1,000 | 1,000 | workday: gated |
 | 9 | Sanofi | ok | jsonld | 2026-12-12 | complete | 1,118 | 1,000 | 996 | workday: gated |
