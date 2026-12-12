@@ -83,7 +83,12 @@ def fetch_sitemap_entries(
         body = resp.content
         if body[:2] == b"\x1f\x8b":
             body = gzip.decompress(body)
-        entries, children = parse_sitemap(body.decode("utf-8", errors="replace"))
+        text = body.decode("utf-8", errors="replace")
+        if not re.search(r"<(?:urlset|sitemapindex)\b", text, re.I):
+            # an HTML error / maintenance page served with HTTP 200 is not "an empty sitemap"
+            failures.append(f"{url} (not a sitemap document)")
+            continue
+        entries, children = parse_sitemap(text)
         queue.extend(children)
         for e in entries:
             out.setdefault(e.url, e)

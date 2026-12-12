@@ -1,0 +1,82 @@
+#
+# robots.txt
+#
+# This file is to prevent the crawling and indexing of certain parts
+# of your site by web crawlers and spiders run by sites like Yahoo!
+# and Google. By telling these "robots" where not to go on your site,
+# you save bandwidth and server resources.
+#
+# This file will be ignored unless it is at the root of your host:
+# Used:    http://example.com/robots.txt
+# Ignored: http://example.com/site/robots.txt
+#
+# For more information about the robots.txt standard, see:
+# http://www.robotstxt.org/robotstxt.html
+
+User-agent: *
+Disallow: /search?
+Disallow: /index.php/search?
+# CSS, JS, Images
+Allow: /core/*.css$
+Allow: /core/*.css?
+Allow: /core/*.js$
+Allow: /core/*.js?
+Allow: /core/*.gif
+Allow: /core/*.jpg
+Allow: /core/*.jpeg
+Allow: /core/*.png
+Allow: /core/*.svg
+Allow: /profiles/*.css$
+Allow: /profiles/*.css?
+Allow: /profiles/*.js$
+Allow: /profiles/*.js?
+Allow: /profiles/*.gif
+Allow: /profiles/*.jpg
+Allow: /profiles/*.jpeg
+Allow: /profiles/*.png
+Allow: /profiles/*.svg
+# Directories
+Disallow: /core/
+Disallow: /profiles/
+# Files
+
+Disallow: /web.config
+# Paths (clean URLs)
+
+Disallow: /comment/reply/
+Disallow: /filter/tips
+
+Disallow: /search/
+
+
+
+
+# Paths (no clean URLs)
+
+Disallow: /index.php/comment/reply/
+Disallow: /index.php/filter/tips
+
+Disallow: /index.php/search/
+
+
+
+
+Disallow: /*printable
+Disallow: /de-de/sites/novartis_de/files/*FAQ*
+Disallow: /de-de/sites/novartis_de/files/*RMP*
+Disallow: /de-de/sites/novartis_de/files/*FAQ*
+Disallow: /de-de/sites/novartis_de/files/*RMP*
+Disallow: /*/spc/*FAQ*
+Disallow: /*/spc/*RMP*
+Disallow: /*FAQ*
+Disallow: /*RMP*
+
+User-agent: GPTBot
+Crawl-delay: 2
+
+User-agent: bingbot
+Crawl-delay: 2
+
+User-agent: GoogleOther
+Crawl-delay: 2
+Disallow: /export/site-selector.json

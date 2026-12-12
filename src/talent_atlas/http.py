@@ -3,13 +3,17 @@
 Every network request in the project goes through :class:`PoliteClient`, which enforces:
 
 * a descriptive ``User-Agent`` with a contact URL;
-* robots.txt (fetched once per host per run and cached; RFC 9309 semantics);
+* robots.txt (fetched once per host per run and cached; RFC 9309 semantics), checked for
+  every URL **including every redirect target**: redirects are followed by this client, one
+  hop at a time (never by the transport), so a redirect to another host is rate-limited and
+  robots-checked like any other request;
 * a per-host minimum interval between requests (default: one request every 2 s; a larger
-  robots.txt ``Crawl-delay`` is honoured);
+  robots.txt ``Crawl-delay`` is honoured in full, and a host asking for more than
+  ``max_crawl_delay_s`` is not crawled at all rather than crawled faster than it asked);
 * bounded retries with exponential backoff + full jitter on 429 / 5xx / network errors,
   honouring ``Retry-After``;
-* block detection: 403, repeated 429, or an HTML page where JSON was expected raise
-  :class:`Blocked`. Being blocked is a signal to stop, **never** to evade: there is no
+* block detection: 403, repeated 429, an HTML page where JSON was expected, or a bot-challenge
+  interstitial served with HTTP 200 raise :class:`Blocked`. Being blocked is a signal to stop, **never** to evade: there is no
   proxy / IP-rotation / header-spoofing support in this project, by design;
 * a hard request budget per run (``BudgetExceeded`` once it is spent);
 * a per-company circuit breaker that opens after too many consecutive failures.
@@ -20,14 +24,16 @@ replay recorded fixtures without touching the network.
 
 from __future__ import annotations
 
+import email.utils
 import json as json_lib
 import logging
 import random
+import re
 import time
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from typing import Any, Protocol
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 
 from talent_atlas.robots import RobotsRules
 
@@ -38,6 +44,39 @@ DEFAULT_USER_AGENT = (
     "academic research; public job postings only)"
 )
 RETRYABLE_STATUS = frozenset({408, 425, 429, 500, 502, 503, 504})
+REDIRECT_STATUS = frozenset({301, 302, 303, 307, 308})
+MAX_REDIRECTS = 5  # RFC 9309 asks crawlers to follow at least five hops for robots.txt
+
+# Bot-challenge interstitials that arrive with HTTP 200 (or any status). Markers are specific
+# strings of the challenge pages themselves; ordinary career pages mention "captcha" in their
+# widget configuration all the time, so generic words are deliberately not used.
+_CHALLENGE_MARKERS = re.compile(
+    rb"<title>\s*(?:Just a moment\.\.\.|Attention Required!|Access Denied|Pardon Our Interruption|"
+    rb"Security Check|Are you a robot\?|Bot Verification|Human Verification|Request Rejected|"
+    rb"ERROR: The request could not be satisfied|Robot Check)[^<]{0,40}</title>|"
+    rb"window\._cf_chl_opt|/cdn-cgi/challenge-platform/|cf-browser-verification|"
+    rb"Incapsula incident ID|_Incapsula_Resource|"
+    rb"captcha-delivery\.com|"  # DataDome
+    rb"id=\"px-captcha\"|/px/client/main\.min\.js|"  # PerimeterX / HUMAN
+    rb"aws-waf-token|awswaf\.com/|"
+    rb"Enable JavaScript and cookies to continue",
+    re.I,
+)
+
+
+def looks_like_challenge(resp: Response) -> bool:
+    """True if a response is a bot-challenge / block interstitial rather than content."""
+    if resp.headers.get("cf-mitigated", "").lower() == "challenge":
+        return True
+    body = resp.content
+    if len(body) > 200_000:
+        return False
+    head = body[:4000].lstrip().lower()
+    if not (head.startswith((b"<!doctype html", b"<html")) or b"<title" in head):
+        return False
+    if b"JobPosting" in body or b"<urlset" in body or b"<sitemapindex" in body:
+        return False  # real content that merely embeds a challenge script
+    return bool(_CHALLENGE_MARKERS.search(body[:60_000]))
 
 
 class HttpError(Exception):
@@ -123,8 +162,9 @@ class RequestsTransport:
         import requests
 
         try:
+            # redirects are followed by PoliteClient (robots + rate limit per hop), never here
             r = self._session.request(
-                method, url, headers=dict(headers), json=json, timeout=timeout, allow_redirects=True
+                method, url, headers=dict(headers), json=json, timeout=timeout, allow_redirects=False
             )
         except requests.RequestException as exc:  # normalise to OSError for the client
             raise OSError(str(exc)) from exc
@@ -143,6 +183,7 @@ class ClientStats:
     http_errors: int = 0
     robots_blocked: int = 0
     blocked: int = 0
+    redirects: int = 0
     by_status: dict[int, int] = field(default_factory=dict)
 
 
@@ -158,7 +199,10 @@ class ClientConfig:
     timeout_s: float = 30.0
     request_budget: int = 2500  # hard cap on requests per client (= per company run)
     breaker_threshold: int = 6  # consecutive failed requests before the circuit opens
-    respect_robots: bool = True
+    # A robots.txt Crawl-delay is honoured in full. A host that asks for more than this many
+    # seconds between requests is not crawled at all (RobotsDisallowed): crawling it faster
+    # than it asked would break the politeness promise.
+    max_crawl_delay_s: float = 60.0
 
 
 class PoliteClient:
@@ -182,7 +226,8 @@ class PoliteClient:
         self._last_request_at: dict[str, float] = {}
         self._robots: dict[str, RobotsRules | None] = {}
         self._consecutive_failures = 0
-        self._crawl_delay: dict[str, float] = {}
+        self._crawl_delay: dict[str, float] = {}  # per host, as applied
+        self._crawl_delay_asked: dict[str, float] = {}  # per host, as robots.txt asked
 
     # ------------------------------------------------------------------ public API
     def get(self, url: str, *, headers: Mapping[str, str] | None = None) -> Response:
@@ -233,9 +278,7 @@ class PoliteClient:
             raise CircuitOpen(
                 f"circuit open after {self._consecutive_failures} consecutive failures", url=url
             )
-        if self.config.respect_robots and not self.allowed_by_robots(url):
-            self.stats.robots_blocked += 1
-            raise RobotsDisallowed(f"robots.txt disallows {url}", url=url)
+        self._check_robots(url)
 
         hdrs = {"User-Agent": self.config.user_agent, "Accept-Language": "en-US,en;q=0.8"}
         if json is not None:
@@ -254,7 +297,17 @@ class PoliteClient:
                 raise
             except OSError as exc:
                 last_error, last_status = f"network error: {exc}", None
+            if resp is not None and resp.status in REDIRECT_STATUS:
+                resp = self._follow_redirects(method, url, hdrs, resp)
             if resp is not None:
+                if looks_like_challenge(resp) and resp.status != 429:
+                    self.stats.blocked += 1
+                    self.stats.http_errors += 1
+                    self._consecutive_failures += 1
+                    raise Blocked(
+                        f"bot-challenge page (HTTP {resp.status}) from {resp.url}: host is refusing us",
+                        resp.status, resp.url,
+                    )
                 if resp.ok:
                     self._consecutive_failures = 0
                     return resp
@@ -276,6 +329,44 @@ class PoliteClient:
         self.stats.http_errors += 1
         self._consecutive_failures += 1
         raise HttpError(f"{last_error} for {url} after retries", last_status, url)
+
+    def _check_robots(self, url: str) -> None:
+        if not self.allowed_by_robots(url):
+            self.stats.robots_blocked += 1
+            raise RobotsDisallowed(f"robots.txt disallows {url}", url=url)
+        netloc = urlsplit(url).netloc
+        asked = self._crawl_delay_asked.get(netloc, 0.0)
+        if asked > self.config.max_crawl_delay_s:
+            self.stats.robots_blocked += 1
+            raise RobotsDisallowed(
+                f"robots.txt of {netloc} asks for a crawl delay of {asked:g} s, above the "
+                f"{self.config.max_crawl_delay_s:g} s this crawler is configured to wait: not crawling",
+                url=url,
+            )
+
+    def _follow_redirects(
+        self, method: str, url: str, headers: Mapping[str, str], resp: Response
+    ) -> Response:
+        """Follow up to ``MAX_REDIRECTS`` hops by hand: every target is robots-checked,
+        rate-limited per host and counted against the budget. Only GET is redirected; a
+        redirected POST (never expected from a job API) is an error."""
+        if method != "GET":
+            raise HttpError(f"unexpected HTTP {resp.status} redirect for {method} {url}", resp.status, url)
+        current = url
+        for _ in range(MAX_REDIRECTS):
+            location = resp.headers.get("location")
+            if not location:
+                return resp
+            target = urljoin(current, location)
+            if urlsplit(target).scheme not in ("http", "https"):
+                raise HttpError(f"redirect from {current} to unsupported URL {target!r}", resp.status, current)
+            self._check_robots(target)
+            self.stats.redirects += 1
+            current = target
+            resp = self._send_once("GET", current, headers, None)
+            if resp.status not in REDIRECT_STATUS:
+                return resp
+        raise HttpError(f"more than {MAX_REDIRECTS} redirects starting at {url}", resp.status, url)
 
     # ------------------------------------------------------------------ robots.txt
     def allowed_by_robots(self, url: str) -> bool:
@@ -304,17 +395,27 @@ class PoliteClient:
         """
         robots_url = f"{host}/robots.txt"
         deny_all = RobotsRules("User-agent: *\nDisallow: /")
+        ua = {"User-Agent": self.config.user_agent}
         try:
-            resp = self._send_once("GET", robots_url, {"User-Agent": self.config.user_agent}, None)
+            resp = self._send_once("GET", robots_url, ua, None)
+            hops = 0
+            while resp.status in REDIRECT_STATUS and resp.headers.get("location") and hops < MAX_REDIRECTS:
+                # robots.txt itself may always be fetched, also from the host it redirects to
+                robots_url = urljoin(robots_url, resp.headers["location"])
+                resp = self._send_once("GET", robots_url, ua, None)
+                hops += 1
         except BudgetExceeded:
             raise
         except OSError as exc:
             log.warning("robots.txt unreachable for %s (%s): treating as disallow", host, exc)
             return deny_all
-        if resp.status in (403, 429):
+        if resp.status in (403, 429) or looks_like_challenge(resp):
             self.stats.blocked += 1
             raise Blocked(f"HTTP {resp.status} for {robots_url}: host is refusing us",
                           resp.status, robots_url)
+        if resp.status in REDIRECT_STATUS:
+            log.warning("robots.txt of %s redirects more than %d times: treating as disallow", host, MAX_REDIRECTS)
+            return deny_all
         if 400 <= resp.status < 500:
             return None
         if not resp.ok:
@@ -323,7 +424,9 @@ class PoliteClient:
         rules = RobotsRules(resp.text)
         delay = rules.crawl_delay(self.config.user_agent)
         if delay:
-            self._crawl_delay[urlsplit(host).netloc] = min(float(delay), 30.0)
+            netloc = urlsplit(host).netloc
+            self._crawl_delay_asked[netloc] = float(delay)
+            self._crawl_delay[netloc] = float(delay)
         return rules
 
     # ------------------------------------------------------------------ internals
@@ -357,9 +460,24 @@ class PoliteClient:
             retry_after = resp.headers.get("retry-after", "")
             if resp.status == 429:
                 delay += self.config.throttle_wait_s
-            if retry_after.isdigit():
-                delay = max(delay, min(float(retry_after), 4 * self.config.backoff_cap_s))
+            wait = _retry_after_seconds(retry_after)
+            if wait is not None:
+                delay = max(delay, min(wait, 4 * self.config.backoff_cap_s))
         return delay
+
+
+def _retry_after_seconds(value: str) -> float | None:
+    """``Retry-After`` is either delta-seconds or an HTTP-date (RFC 9110 section 10.2.3)."""
+    value = value.strip()
+    if not value:
+        return None
+    if value.isdigit():
+        return float(value)
+    try:
+        when = email.utils.parsedate_to_datetime(value)
+    except (TypeError, ValueError):
+        return None
+    return max(0.0, when.timestamp() - time.time())
 
 
 # ---------------------------------------------------------------------- test transports

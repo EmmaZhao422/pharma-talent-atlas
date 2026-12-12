@@ -1,0 +1,28 @@
+User-agent: *
+Disallow: */phenomtrack.min.js
+Disallow: */socialAut
+Disallow: */iauth  
+Disallow: */chatbot
+Disallow: */jobcart
+Disallow: */apply
+Disallow: */applythankyou
+Disallow: */px-widgets
+Disallow: */lifeatphenom
+Disallow: */workingatphenom
+
+Disallow: */lifeatphenom
+Disallow: */workingatphenom
+Disallow: */chatbot
+Disallow: */pxhomelead
+Disallow: */pxhomeapplicant
+Disallow: */pxhomequalifiedlead
+Disallow: */pxhomevisitor
+Disallow: */pxhomestranger
+Disallow: */glassdoor
+
+Sitemap: https://careers.roche.com/global/en/sitemap_index.xml
+Sitemap: https://careers.roche.com/cn/zh/sitemap_index.xml
+Sitemap: https://careers.roche.com/es/es/sitemap_index.xml
+Sitemap: https://careers.roche.com/fr/fr/sitemap_index.xml
+Sitemap: https://careers.roche.com/de/de/sitemap_index.xml
+Sitemap: https://careers.roche.com/pt/pt/sitemap_index.xml

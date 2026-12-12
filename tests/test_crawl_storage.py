@@ -227,3 +227,184 @@ def test_description_and_feature_stores_are_content_addressed(tmp_path):
     assert fs.add("c", D, {"h1": row}) == 1 and fs.add("c", D, {"h1": row}) == 0
     assert fs.add("c", D + dt.timedelta(days=1), {"h1": {**row, "extractor_version": "2"}}) == 1
     assert fs.load("c")["h1"]["extractor_version"] == "2"
+
+
+# ================================================================== review round 1 additions
+def _sitemap_company(extra_config=None):
+    cfg = {"sitemaps": ["https://careers.synthetic.example/sitemap.xml"], **(extra_config or {})}
+    return Company(slug="sitemap-co", name="Sitemap Co", routes=[Route(ats="jsonld", config=cfg, status="ok")])
+
+
+class SyntheticSitemapSite:
+    """SYNTHETIC career site: a sitemap plus JSON-LD job pages, with switchable failure modes."""
+
+    HOST = "https://careers.synthetic.example"
+
+    def __init__(self, ids):
+        self.ids = list(ids)
+        self.mode = "ok"  # ok / empty_sitemap / html_200 / challenge_200 / detail_challenge / no_markup
+        self.detail_calls = []
+
+    def url(self, i):
+        return f"{self.HOST}/jobs/{i}"
+
+    def __call__(self, method, url, body):
+        if url.endswith("/robots.txt"):
+            return Response(404, url)
+        if url.endswith("/sitemap.xml"):
+            if self.mode == "html_200":
+                return Response(200, url, {}, b"<html><body><h1>We'll be back soon</h1></body></html>")
+            if self.mode == "challenge_200":
+                return Response(200, url, {}, b"<html><head><title>Just a moment...</title></head></html>")
+            ids = [] if self.mode == "empty_sitemap" else self.ids
+            body_xml = "".join(f"<url><loc>{self.url(i)}</loc></url>" for i in ids)
+            return Response(200, url, {}, f"<?xml version='1.0'?><urlset>{body_xml}</urlset>".encode())
+        self.detail_calls.append(url)
+        if self.mode == "detail_challenge":
+            return Response(200, url, {}, b"<html><head><title>Pardon Our Interruption</title></head></html>")
+        if self.mode == "no_markup":
+            return Response(200, url, {}, b"<html><body>This page has no structured data.</body></html>")
+        node = {"@type": "JobPosting", "title": f"Scientist {url.rsplit('/', 1)[-1]}", "description": "<p>Assays.</p>"}
+        return Response(200, url, {}, f'<script type="application/ld+json">{json.dumps(node)}</script>'.encode())
+
+
+def crawl_site(store, site, date, company=None, **settings):
+    transport = FakeTransport()
+    transport.add_handler(site)
+    cfg = CrawlSettings(runner="test", **settings)
+    return crawl_company(company or _sitemap_company(), store, date, transport, cfg, client=instant_client(transport))
+
+
+def _statuses(store):
+    return {p["source_id"]: p["status"] for p in build_lifecycle(load_crawl_days(store)).postings}
+
+
+def test_empty_enumeration_is_never_complete_even_on_the_first_crawl(tmp_path):
+    """The first version recorded an empty sitemap as 'complete, 0 postings' whenever fewer
+    than 20 postings were known (and always on a first crawl)."""
+    store = SnapshotStore(tmp_path)
+    site = SyntheticSitemapSite([])
+    health = crawl_site(store, site, D)
+    assert health.status is CrawlStatus.PARTIAL and health.fetched == 0
+    assert any("empty enumeration" in n for n in health.notes)
+
+
+def test_small_company_whose_sitemap_goes_empty_closes_nothing(tmp_path):
+    store = SnapshotStore(tmp_path)
+    site = SyntheticSitemapSite(range(8))  # below the drop guard's minimum of 20
+    crawl_site(store, site, D)
+    site.mode = "empty_sitemap"
+    for i in (1, 2, 3, 4):
+        h = crawl_site(store, site, D + dt.timedelta(days=i))
+        assert h.status is CrawlStatus.PARTIAL
+    assert set(_statuses(store).values()) == {"open"}
+
+
+def test_html_error_page_with_http_200_instead_of_a_sitemap_is_partial_not_empty(tmp_path):
+    store = SnapshotStore(tmp_path)
+    site = SyntheticSitemapSite(range(8))
+    crawl_site(store, site, D)
+    site.mode = "html_200"
+    for i in (1, 2, 3):
+        h = crawl_site(store, site, D + dt.timedelta(days=i))
+        assert h.status is CrawlStatus.PARTIAL
+        assert any("not a sitemap document" in n for n in h.notes)
+    assert set(_statuses(store).values()) == {"open"}
+
+
+def test_challenge_page_with_http_200_instead_of_a_sitemap_is_gated(tmp_path):
+    store = SnapshotStore(tmp_path)
+    site = SyntheticSitemapSite(range(8))
+    crawl_site(store, site, D)
+    site.mode = "challenge_200"
+    for i in (1, 2, 3):
+        h = crawl_site(store, site, D + dt.timedelta(days=i))
+        assert h.status is CrawlStatus.GATED and h.gated
+        assert not store.snapshot_path(D + dt.timedelta(days=i), "sitemap-co").exists()
+    assert set(_statuses(store).values()) == {"open"}
+
+
+def test_challenge_on_a_detail_page_stops_the_detail_phase_at_once(tmp_path):
+    store = SnapshotStore(tmp_path)
+    site = SyntheticSitemapSite(range(30))
+    site.mode = "detail_challenge"
+    h = crawl_site(store, site, D)
+    assert len(site.detail_calls) == 1 and h.gated
+    assert any("detail phase stopped (Blocked)" in n for n in h.notes)
+    assert h.details_pending == 30
+
+
+def test_detail_phase_stops_after_consecutive_unparseable_pages(tmp_path):
+    """A site that changed its markup (or soft-blocks without a recognisable challenge) used
+    to receive one request per posting, up to 2,000, every day."""
+    store = SnapshotStore(tmp_path)
+    site = SyntheticSitemapSite(range(60))
+    site.mode = "no_markup"
+    h = crawl_site(store, site, D, max_detail_failures=5)
+    assert len(site.detail_calls) == 5
+    assert any("5 consecutive detail pages failed" in n for n in h.notes)
+    assert h.status is CrawlStatus.COMPLETE  # the listing itself was read in full
+
+
+def test_second_run_on_the_same_day_does_not_refetch_details(tmp_path):
+    """The push-triggered Actions crawl of 2026-12-12 re-requested every detail page that
+    the local crawl had fetched hours earlier, because only earlier *days* counted as known."""
+    store = SnapshotStore(tmp_path)
+    site = SyntheticSitemapSite(range(12))
+    h1 = crawl_site(store, site, D, max_details=8)
+    assert h1.details_fetched == 8 and h1.details_pending == 4
+    site.detail_calls.clear()
+    h2 = crawl_site(store, site, D)
+    assert h2.details_fetched == 4 and len(site.detail_calls) == 4  # the backlog only
+    site.detail_calls.clear()
+    h3 = crawl_site(store, site, D)
+    assert site.detail_calls == [] and h3.details_pending == 0
+    assert len(store.read_rows(D, "sitemap-co")) == 12
+
+
+def test_identifier_discontinuity_is_partial(tmp_path):
+    store = SnapshotStore(tmp_path)
+    site = SyntheticSitemapSite(range(40))
+    crawl_site(store, site, D)
+    site.ids = [f"new-{i}" for i in range(40)]  # same size, all ids replaced
+    h = crawl_site(store, site, D + dt.timedelta(days=1))
+    assert h.status is CrawlStatus.PARTIAL
+    assert any("identifier discontinuity" in n for n in h.notes)
+
+
+def test_capped_listing_is_partial_and_never_closes(tmp_path):
+    """AstraZeneca's sitemap lists exactly 500 URLs: a posting that rotates out of a capped
+    list has not closed."""
+    store = SnapshotStore(tmp_path)
+    company = _sitemap_company({"listing_cap": 25})
+    site = SyntheticSitemapSite(range(25))
+    for i in range(4):
+        site.ids = list(range(i, i + 25))  # the window slides: one id drops out per day
+        h = crawl_site(store, site, D + dt.timedelta(days=i), company=company)
+        assert h.status is CrawlStatus.PARTIAL
+        assert any("capped listing" in n for n in h.notes)
+    assert "closed" not in _statuses(store).values()
+    site.ids = list(range(10))  # clearly below the cap: this day is informative again
+    h = crawl_site(store, site, D + dt.timedelta(days=5), company=company, drop_guard_ratio=0.1)
+    assert h.status is CrawlStatus.COMPLETE
+
+
+def test_time_budget_stops_the_detail_phase(tmp_path):
+    store = SnapshotStore(tmp_path)
+    site = SyntheticSitemapSite(range(10))
+    h = crawl_site(store, site, D, max_seconds=0.0)
+    assert h.details_fetched == 0 and h.details_pending == 10
+    assert any("time budget" in n for n in h.notes)
+    assert h.status is CrawlStatus.COMPLETE
+
+
+def test_request_budget_is_per_company_and_recorded(tmp_path):
+    store = SnapshotStore(tmp_path)
+    site = SyntheticSitemapSite(range(50))
+    transport = FakeTransport()
+    transport.add_handler(site)
+    health = crawl_company(_sitemap_company(), store, D, transport, CrawlSettings(runner="test"),
+                           client=instant_client(transport, request_budget=12))
+    assert health.requests == 12  # robots.txt + sitemap + 10 detail pages, then a hard stop
+    assert any("request budget exhausted" in n for n in health.notes)
+    assert health.details_fetched == 10 and health.details_pending == 40

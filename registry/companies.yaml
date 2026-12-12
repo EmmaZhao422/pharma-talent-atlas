@@ -135,6 +135,7 @@ companies:
       - https://careers.astrazeneca.com/sitemap.xml
       url_pattern: /job/[^/]+/[^/]+/\d+/\d+/?$
       id_pattern: /(\d+)/?$
+      listing_cap: 500
     status: ok
     checked_on: '2026-12-12'
     evidence: 'research probe: sitemap(s) 200, 500 job URLs; job page: HTTP 200; schema.org JobPosting JSON-LD:

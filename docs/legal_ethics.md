@@ -12,10 +12,12 @@ under Duke, ask the IRB / data-protection contact whether it needs review.
 |---|---|
 | Public pages and public posting APIs only. No login, no account creation, no "apply" or talent-community endpoints. | adapters only call list/detail/sitemap/job-page URLs |
 | One honest identity: `PharmaTalentAtlasBot/0.1 (+https://github.com/EmmaZhao422/pharma-talent-atlas; ...)`. No browser impersonation. | `http.DEFAULT_USER_AGENT` |
-| robots.txt is fetched per host and every URL is checked (RFC 9309: longest match, wildcards, `Allow` beats `Disallow` on ties). `Crawl-delay` is honoured. | `robots.py`, `http.PoliteClient` |
+| robots.txt is fetched per host and every URL is checked, **including every redirect target** (redirects are followed one hop at a time by the client, never by the HTTP library). RFC 9309: groups for the same agent are merged, longest match, wildcards, `Allow` beats `Disallow` on ties; a sloppy `User-agent: bot` group can add restrictions but never grant access. | `robots.py`, `http.PoliteClient` |
+| `Crawl-delay` / `Request-rate` are honoured in full. A host that asks for more than 60 s between requests is not crawled at all, rather than crawled faster than it asked. | `http.ClientConfig.max_crawl_delay_s` |
 | At most one request every 2 seconds per host (6 s for Workday), bounded retries with backoff, `Retry-After` honoured, a hard request budget per company per run, a circuit breaker. | `http.ClientConfig`, `crawl.CrawlSettings` |
-| **A block is a stop sign.** HTTP 403, repeated 429, a bot-challenge page, or robots.txt answering 403/429 mark the crawl `gated`. The crawler backs off and records it. | `http.Blocked`, `crawl.py` |
-| No recruiter or hiring-manager data. Structured fields that carry names are never read; e-mail addresses, phone numbers and "contact: Name" patterns are scrubbed from description text before anything is written. | adapters, `textutil.scrub_pii` |
+| **A block is a stop sign.** HTTP 403, repeated 429, a bot-challenge page under any status code (also when served as robots.txt, a sitemap or a job page), or robots.txt answering 403/429 mark the crawl `gated`. The crawler backs off and records it. A gated, failed or empty response is never stored as "zero postings" and can never close a posting. | `http.Blocked`, `http.looks_like_challenge`, `crawl.py` |
+| One crawl per company per day. A code push never starts a crawl; a second run on the same day fetches only what the first one did not. 15 consecutive unreadable detail pages or 45 minutes per company end the detail phase. | `.github/workflows/crawl.yml`, `crawl.CrawlSettings` |
+| No recruiter or hiring-manager data. Structured fields that carry names are never read; e-mail addresses, phone numbers and "contact: Name" patterns are scrubbed from description text before anything is written. Everything committed and everything published is scanned in CI, and a hit fails the build. | adapters, `textutil.scrub_pii`, `scripts/audit_personal_data.py` |
 | Description text is not republished. The dashboard and downloads carry derived fields and a link to the original posting. | `site/build.py`; `.gitignore` |
 | Takedown: a company can be switched off with `enabled: false` in `registry/companies.yaml`. | `registry.py` |
 
@@ -81,10 +83,41 @@ e-mail address or phone number in any committed file, treat it as a bug: remove 
 `scrub_pii`, and add a test. Never build person-level tables and never join this data to
 LinkedIn or similar sources.
 
+What the 2026-12-12 review found, so that nobody over-trusts the scrubber:
+
+- **Committed files did contain personal data.** The reachability probe had committed raw
+  third-party responses: a recruiter's name in a SmartRecruiters `creator` field, and
+  study-contact e-mail addresses and phone numbers from ClinicalTrials.gov. One recorded
+  career page in `tests/fixtures/` named a contact person with a phone number. They were
+  removed from the current tree, but **they are still in the git history** (commits
+  `4e1dd09`, `a1d082f`, `f7cd908`). Removing them from history needs a history rewrite and a
+  force-push by the repository owner; until then the repository still publishes them.
+- **The first scrubber was too narrow.** Its phone pattern matched North American numbers
+  only and its name patterns English phrases only. On the 16,808 descriptions stored locally
+  from the first crawl it had left 304 phone numbers and 54 names of contact persons in 378
+  descriptions (2.2%). That text was never committed or published. The scrubber now covers
+  international, trunk-prefix and label-led phone formats, obfuscated e-mail addresses,
+  personal profile URLs, contact labels and verbs in several languages, and names standing
+  next to a contact line; on the same text no pattern of the audit matches any more.
+- **Still best effort.** A name in running prose ("Jane leads the team") is not recognised
+  by any regex. That is the reason description text is neither committed nor shown.
+- Because the scrubbed text changes, descriptions re-fetched after 2026-12-12 that used to
+  contain a phone number or name get a new hash once; the lifecycle engine records that as
+  one spurious `edit` version for those postings (about 2% of them).
+
+`scripts/audit_personal_data.py` (e-mail addresses, phone numbers, person fields such as
+`recruiter` / `hiringManager` / `creator`, contact-name phrases, employee ids, API keys and
+tokens) runs in CI over `data/`, `registry/`, `tests/fixtures/`, `probe/out/`, `docs/` and
+over the built site before it is published. Its report masks what it finds.
+
 ## Terms of service
 
-No site's terms of use were read for the first version. That is an open task; record the
-outcome per company in the registry `notes`.
+**No site's terms of use have been read**, neither for the first version nor in the
+2026-12-12 review. Nothing in this repository should be taken as a statement that any
+site's terms permit this crawl. robots.txt compliance is not terms-of-use compliance. This
+is an open task for a person: read the terms of each covered career site (and of the ATS
+vendors behind them), record the outcome per company in the registry `notes`, and switch
+off (`enabled: false`) any company whose terms forbid automated access.
 
 ## Contact / takedown
 

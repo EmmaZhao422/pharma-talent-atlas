@@ -28,6 +28,27 @@ from talent_atlas.adapters.sitemap import SitemapEntry, fetch_sitemap_entries
 from talent_atlas.adapters.structured import extract_job_fields
 from talent_atlas.models import DatePrecision, ListResult, Posting
 
+_NON_ENGLISH_LANGS = frozenset(
+    "fr de es pt it ja zh ko nl da sv no fi pl ru tr cs hu el he ar th vi id ro bg uk sk sl hr".split()
+)
+_LOCALE_RE = re.compile(r"/([a-z]{2})[/_-]([a-z]{2})(?=/)|/([a-z]{2})(?=/)", re.I)
+
+
+def locale_rank(url: str) -> int:
+    """Lower is better. When a sitemap lists the same posting id under several locales
+    (``/us/en/job/R1/..``, ``/ca/fr/job/R1/..``), the English page is kept: on several
+    Phenom sites the non-English variants carry no JobPosting markup, and one canonical
+    page per id keeps titles and descriptions in one language."""
+    m = _LOCALE_RE.search(urlsplit(url).path[:24])
+    if not m:
+        return 1
+    parts = {p.lower() for p in m.groups() if p}
+    if "en" in parts:
+        return 0 if len(parts) == 1 or parts & {"us", "global", "gb", "uk"} else 1
+    if len(parts) == 1 and not parts & _NON_ENGLISH_LANGS:
+        return 1  # a lone country segment such as /us/ says nothing about the language
+    return 2
+
 
 def title_from_slug(url: str) -> str:
     """Provisional title from a URL slug; replaced by the real title on detail fetch."""
@@ -64,12 +85,15 @@ class JsonLdAdapter(Adapter):
     def list_postings(self) -> ListResult:
         entries, failures = self._job_entries()
         found: dict[str, Posting] = {}
+        n_locale_dupes = 0
         use_lastmod = bool(self.cfg.get("use_lastmod", self.lastmod_is_meaningful))
         for entry in entries:
             e = entry if use_lastmod else SitemapEntry(entry.url, None)
             sid = self.source_id_for(e.url)
             if sid in found:
-                continue
+                if locale_rank(e.url) >= locale_rank(found[sid].apply_url):
+                    continue  # keep the first URL unless this one is a better (English) locale
+                n_locale_dupes += 1
             found[sid] = self.make_posting(
                 raw={"url": e.url},
                 source_id=sid,
@@ -80,6 +104,11 @@ class JsonLdAdapter(Adapter):
                 posted_date_precision=DatePrecision.AT_OR_BEFORE if e.lastmod else DatePrecision.UNKNOWN,
             )
         notes = ["enumerated from sitemap: total is the sitemap URL count, not an ATS total"]
+        if len(entries) > len(found):
+            notes.append(
+                f"{len(entries) - len(found)} sitemap URLs were further locale / location copies of a "
+                f"listed id (English page preferred; {n_locale_dupes} replaced a non-English first hit)"
+            )
         if failures:
             # the orchestrator downgrades the crawl to "partial" on this note
             notes.append("incomplete sitemap: could not read " + "; ".join(failures[:5]))

@@ -359,3 +359,43 @@ def test_successfactors_label_fields_fallback(fixtures_dir, crawl_date):
     assert out.source_id == "61717944" and out.title == "Senior Manager - HRBP"
     assert out.locations[0].city == "Pithampur" and out.locations[0].country == "IN"
     assert out.posted_date == dt.date(2026, 11, 21) and out.posted_date_precision is DatePrecision.EXACT
+
+
+# ================================================================== review round 1 additions
+def test_same_id_under_several_locales_keeps_the_english_page():
+    """jobs.merck.com / jobs.organon.com list one id under /us/en/, /ca/fr/, /br/pt/ ...; the
+    first version kept whichever came first, and the non-English pages have no JobPosting
+    markup (29 'no schema.org JobPosting' errors for Merck on 2026-12-12, all /ca/fr/)."""
+    from talent_atlas.adapters.jsonld import locale_rank
+
+    t = FakeTransport()
+    sm = "https://jobs.synthetic.example/sitemap.xml"
+    urls = [
+        "https://jobs.synthetic.example/ca/fr/job/R1/Scientifique-principal",
+        "https://jobs.synthetic.example/us/en/job/R1/Principal-Scientist",
+        "https://jobs.synthetic.example/br/pt/job/R2/Cientista",
+        "https://jobs.synthetic.example/us/en/job/R3/Engineer",
+        "https://jobs.synthetic.example/de/de/job/R3/Ingenieur",
+    ]
+    body = "".join(f"<url><loc>{u}</loc></url>" for u in urls)
+    t.add("GET", sm, f"<urlset>{body}</urlset>")
+    adapter = get_adapter_class("phenom")(
+        Company(slug="synthetic", name="Synthetic"), Route(ats="phenom", config={"sitemaps": [sm]}),
+        instant_client(t), dt.date(2026, 12, 12),
+    )
+    result = adapter.list_postings()
+    by_id = {p.source_id: p.apply_url for p in result.postings}
+    assert by_id == {"R1": urls[1], "R2": urls[2], "R3": urls[3]}
+    assert result.reported_total == 3
+    assert any("locale / location copies" in n for n in result.notes)
+    assert locale_rank(urls[1]) < locale_rank(urls[0])
+    assert locale_rank("https://careers.novonordisk.com/job/Bagsvaerd-Scientist/1/") == 1
+
+
+def test_non_sitemap_document_is_reported_not_parsed_as_empty():
+    from talent_atlas.adapters.sitemap import fetch_sitemap_entries
+
+    t = FakeTransport()
+    t.add("GET", "https://a.org/sitemap.xml", "<html><body>Scheduled maintenance</body></html>")
+    entries, failures = fetch_sitemap_entries(instant_client(t), ["https://a.org/sitemap.xml"])
+    assert entries == [] and failures == ["https://a.org/sitemap.xml (not a sitemap document)"]

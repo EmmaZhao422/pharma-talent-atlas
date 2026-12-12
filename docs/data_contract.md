@@ -52,7 +52,7 @@ Array, one object per company with data:
 
 ```
 { company, name,
-  stock_flow:    [ { date, stock, inflow, outflow } ],
+  stock_flow:    [ { date, stock, inflow, outflow } ],   // + "dropped" if the builder emits it
   velocity:      [ { week, function, new_postings, closed_postings } ],
   function_mix:  [ { function, postings } ],
   seniority_mix: [ { seniority, postings } ],

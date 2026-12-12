@@ -45,6 +45,9 @@ class CrawlSettings:
     completeness_tolerance: float = 0.98  # fetched/reported_total needed for "complete"
     drop_guard_ratio: float = 0.5  # a sudden drop below this share of yesterday => "partial"
     drop_guard_min: int = 20
+    churn_guard_ratio: float = 0.2  # < this share of yesterday's ids still present => "partial"
+    max_detail_failures: int = 15  # consecutive failed detail pages before the phase stops
+    max_seconds: float = 2700.0  # wall-clock budget per company; details stop when it is spent
     min_interval_s: float | None = None  # override the adapter default (never below it)
     runner: str = ""
     include_gated: bool = False  # re-check gated routes with a normal, polite request
@@ -139,7 +142,7 @@ def crawl_company(
 
     postings: list[Posting] | None = None
     try:
-        postings = _run(adapter, route, store, health, settings)
+        postings = _run(adapter, route, store, health, settings, started)
     except Blocked as exc:
         health.status = CrawlStatus.GATED
         health.gated = True
@@ -185,6 +188,7 @@ def _run(
     store: SnapshotStore,
     health: CrawlHealth,
     settings: CrawlSettings,
+    started: float | None = None,
 ) -> list[Posting]:
     crawl_date = health.crawl_date
     result = adapter.list_postings()
@@ -196,6 +200,8 @@ def _run(
     previous = {r["source_id"]: Posting.from_snapshot_row(r) for r in prev_rows}
 
     # ---- completeness -------------------------------------------------------------
+    # "complete" is a strong claim: it lets the lifecycle engine treat absence as evidence.
+    # Everything below can only take that claim away.
     status = CrawlStatus.COMPLETE
     if result.reported_total:
         health.completeness = round(health.fetched / result.reported_total, 4)
@@ -204,6 +210,14 @@ def _run(
             health.notes.append(
                 f"incomplete enumeration: fetched {health.fetched} of {result.reported_total}"
             )
+    if health.fetched == 0:
+        # Zero postings is never recorded as "complete, nothing open": an empty sitemap, an
+        # error page with HTTP 200 or a changed URL scheme all look exactly like this.
+        status = CrawlStatus.PARTIAL
+        health.notes.append(
+            "empty enumeration: recorded as partial, never as 'zero postings' "
+            "(absence on this day is not evidence of closure)"
+        )
     if (
         len(previous) >= settings.drop_guard_min
         and health.fetched < settings.drop_guard_ratio * len(previous)
@@ -212,6 +226,21 @@ def _run(
         health.notes.append(
             f"drop guard: {health.fetched} postings vs {len(previous)} on {prev_date}; "
             "treated as partial (a real drop is confirmed by the next crawl)"
+        )
+    if len(previous) >= settings.drop_guard_min and result.postings:
+        still = sum(1 for p in result.postings if p.source_id in previous)
+        if still < settings.churn_guard_ratio * len(previous):
+            status = CrawlStatus.PARTIAL
+            health.notes.append(
+                f"identifier discontinuity: only {still} of {len(previous)} ids from {prev_date} "
+                "are present; the site probably changed its URL / id scheme. Treated as partial."
+            )
+    cap = route.config.get("listing_cap")
+    if cap and health.fetched >= int(cap):
+        status = CrawlStatus.PARTIAL
+        health.notes.append(
+            f"capped listing: the source lists at most {cap} postings, so a posting that drops "
+            "out of the list has not necessarily closed. Recorded as partial on purpose."
         )
     if any("budget exhausted" in n for n in result.notes):
         status = CrawlStatus.PARTIAL
@@ -226,15 +255,29 @@ def _run(
     stubs = [p.model_copy(update={"list_hash": p.compute_list_hash()}) for p in result.postings]
     if adapter.list_has_description:
         return stubs
-    records, queue = plan_details(stubs, previous, crawl_date, settings.refresh_days)
+    # A second run on the same day (manual re-run, retry after a failure) must not fetch every
+    # detail page again: what today's snapshot already holds counts as known.
+    known = dict(previous)
+    for row in store.read_rows(crawl_date, adapter.company.slug):
+        if row.get("ats") == route.ats and row.get("description_hash"):
+            known[row["source_id"]] = Posting.from_snapshot_row(row)
+    records, queue = plan_details(stubs, known, crawl_date, settings.refresh_days)
     stub_by_id = {p.source_id: p for p in stubs}
     if health.gated:  # back off completely: no detail requests after a block
         queue = []
+    failures_in_a_row = 0
+    deadline = started + settings.max_seconds if started is not None else None
     for sid in queue[: settings.max_details]:
+        if deadline is not None and time.monotonic() > deadline:
+            health.notes.append(
+                f"detail phase stopped: time budget of {settings.max_seconds:g} s per company spent"
+            )
+            break
         stub = stub_by_id[sid]
         try:
             records[sid] = adapter.fetch_detail(stub)
             health.details_fetched += 1
+            failures_in_a_row = 0
         except (Blocked, CircuitOpen) as exc:
             health.gated = health.gated or isinstance(exc, Blocked)
             health.notes.append(f"detail phase stopped ({type(exc).__name__}): {exc}")
@@ -247,8 +290,15 @@ def _run(
             break
         except (HttpError, ValueError, KeyError, TypeError) as exc:
             log.debug("detail failed for %s: %s", sid, exc)
+            failures_in_a_row += 1
             if sum(1 for n in health.notes if n.startswith("detail error")) < 5:
                 health.notes.append(f"detail error for {sid}: {type(exc).__name__}: {exc}"[:300])
+            if failures_in_a_row >= settings.max_detail_failures:
+                # the markup changed or the site is soft-blocking: stop asking
+                health.notes.append(
+                    f"detail phase stopped: {failures_in_a_row} consecutive detail pages failed"
+                )
+                break
     out = list(records.values())
     health.details_pending = sum(1 for p in out if p.description_hash is None)
     return out

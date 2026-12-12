@@ -30,14 +30,33 @@ One observation is: on crawl date `d`, company `c` listed posting `k` with conte
 | `failed` | errors (5xx, malformed payload) | no |
 | `skipped` | no permitted route, or robots.txt disallows it | no |
 
-A crawl is also downgraded to `partial` when the number of postings falls below half of the
-previous snapshot (drop guard): a real collapse is confirmed by the next day's crawl, a
-silent pagination failure is not mistaken for 500 closures.
+"Complete" is a strong claim, because it lets absence count as evidence. A crawl is
+downgraded to `partial` whenever that claim is not safe:
+
+- **drop guard:** the number of postings falls below half of the previous snapshot (a real
+  collapse is confirmed by the next day's crawl; a silent pagination failure is not mistaken
+  for 500 closures);
+- **empty enumeration:** zero postings is never recorded as "complete, nothing open". An
+  empty sitemap, an error page served with HTTP 200 and a changed URL scheme all look like
+  that;
+- **identifier discontinuity:** fewer than 20% of the previous snapshot's ids are present
+  (the site changed its id or URL scheme);
+- **capped listing:** the source lists at most N postings (`listing_cap` in the registry;
+  AstraZeneca's sitemap lists exactly 500 URLs). A posting that rotates out of a capped list
+  has not closed, so such a crawl is `partial` by construction and that company never
+  produces closures or durations;
+- a sitemap document that could not be read, or is not a sitemap, and an exhausted request
+  budget during enumeration.
+
+A bot-challenge page is recognised by its own markers (Cloudflare, Akamai, Imperva,
+PerimeterX, DataDome, AWS WAF, Workday's "Security Check") whatever the HTTP status, also
+when it is served as `robots.txt`, as a sitemap or as a job page, and makes the crawl
+`gated`. The tests in `tests/test_crawl_storage.py` and `tests/test_http_robots.py` drive
+each of these cases and assert that nothing is closed.
 
 For sitemap routes the "reported total" is the number of job URLs in the sitemap, so
-`complete` means "we read the whole sitemap". Some sitemaps are capped (AstraZeneca's lists
-exactly 500 URLs); such caps are recorded in the registry notes and are a known source of
-under-coverage.
+`complete` means "we read the whole sitemap", which is weaker than an ATS-reported total.
+When a sitemap lists one posting id under several locales, the English page is kept.
 
 **Detail fetching.** List endpoints rarely carry the description. A detail page is fetched
 when a posting is new, when its list-level fields changed, when it has no description yet,
@@ -54,15 +73,30 @@ statuses as above.
   crawls. Partial, gated and failed days in between neither count nor reset the counter;
   any reappearance resets it. `closed_at` is the date of the first of those complete
   crawls. The true closing time lies in the interval `(last_seen, closed_at]`; its width is
-  stored as `close_uncertainty_days` (1 day with uninterrupted daily crawls).
+  stored as `close_uncertainty_days` (1 day with uninterrupted daily crawls). Durations use
+  the mean of the candidate days, `last_seen + (width + 1) / 2`, which equals `closed_at`
+  when the width is 1. In the review's simulation with weekend gaps and random outages the
+  upper end is late by 0.6 days on average and the mean-of-interval rule by less than 0.1.
 - **Re-opening.** If a closed `k` reappears, a new *spell* starts; the posting row reports
-  the first spell's `first_seen` and the last spell's end.
-- **Left truncation.** A posting first seen before any complete crawl of its stream exists
-  was already open when observation began: `left_truncated = true`. Its opening date is
-  unknown unless the ATS reports a trustworthy posting date.
+  the first spell's `first_seen` and the last spell's end, so the gap counts as open time
+  (`n_spells` > 1 marks these; `spells` has the detail).
+- **Left truncation.** `left_truncated = true` means the opening day cannot be dated:
+  the posting was first seen before any complete crawl of its stream existed, or more than
+  3 days after the previous complete crawl (a crawl outage: it opened on some day of the
+  gap), or on the day of an identifier discontinuity. Such postings are not counted as
+  inflow. Their opening date is unknown unless the ATS reports a trustworthy posting date.
 - **Right censoring.** A posting still open at the last crawl is censored at `last_seen`.
   If a company switches route, postings of the old route are censored
   (`censored_route_change`), not closed.
+- **Identifier discontinuity.** If on one informative day fewer than 20% of a stream's
+  open postings (at least 20) are present while at least half as many unseen ids appear,
+  the site changed its id scheme inside the same adapter. The vanished ids are censored
+  (`censored_id_change`), the new ones are left-truncated; a migration is neither a mass
+  closure nor a hiring wave.
+- **Stale.** An open posting that has not been observed for 14 days (measured against the
+  end of all data) and was never confirmed closed, because its stream became gated, is only
+  partially crawled or is capped, has status `stale`. It is censored at `last_seen` and is
+  not counted as open.
 - **Time origin.** `start_date = posted_date` when the ATS-reported date is `exact` or
   `relative` (e.g. Workday "Posted 3 Days Ago") and not after `first_seen`; otherwise
   `first_seen`. A date that is only an upper bound ("Posted 30+ Days Ago", sitemap
@@ -185,8 +219,12 @@ Per company and day `t`: `stock_t` = postings with `first_seen <= t` and not clo
 postings with `closed_at = t`. Identity (unit-tested):
 
 ```
-stock_t = stock_{t−1} + inflow_t + truncated_arrivals_t − outflow_t
+stock_t = stock_{t−1} + inflow_t + truncated_arrivals_t − outflow_t − dropped_t
 ```
+
+`dropped_t` = postings that leave our view without an observed closure (censored by a route
+or id change, or stale), on the day after `last_seen`. Without it a company that switches
+route is counted twice from the switch on.
 
 Weekly velocity = new postings per ISO week by company and function, excluding
 left-truncated postings and detected reposts. Turnover uses Little's law as a cross-check:
@@ -211,7 +249,8 @@ log-rank test, recomputing risk sets at every event time so that delayed entry i
 A small Cox proportional-hazards fitter (Breslow ties, delayed entry) is available in
 `analytics/survival.py` for covariate-adjusted comparisons; it is not used on the dashboard.
 
-Caveats specific to durations: closing dates are interval-censored (we use the upper end);
+Caveats specific to durations: closing dates are interval-censored (we use the mean of the
+interval, see section 2);
 a closure is not a hire; evergreen requisitions never close; with delayed entry the curve
 is conditional on surviving to the smallest entry age, and early risk sets can be tiny.
 

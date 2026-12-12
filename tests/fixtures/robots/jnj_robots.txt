@@ -1,0 +1,6 @@
+﻿# Production
+
+User-agent: *
+Allow: /
+
+Sitemap: https://www.careers.jnj.com/sitemap.xml

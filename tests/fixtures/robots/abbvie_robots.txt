@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Disallow: /jobs?*
+Disallow: /admin*
+Disallow: /workflow*
+Disallow: /snippettest*
+Disallow: /register*
+Disallow: /recruitersearch*
+Disallow: /newprofile*
+Disallow: /login*
+Disallow: /editprofile*
+Disallow: /candidateupdatecredentials*
+Disallow: /candidateresetpassword*
+Disallow: /candidatehome*

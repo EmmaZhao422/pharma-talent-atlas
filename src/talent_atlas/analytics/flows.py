@@ -6,10 +6,14 @@ Definitions (per company, per day ``t``):
   (``closed_at`` is null or ``> t``);
 * ``inflow_t``  postings first seen on day t, **excluding left-truncated ones** (their
   appearance on our first crawl is an artefact of when we started, not of hiring);
-* ``outflow_t`` postings with ``closed_at == t``.
+* ``outflow_t`` postings with ``closed_at == t``;
+* ``dropped_t`` postings that left our view without an observed closure: censored by a
+  route or identifier change, or stale. They leave the stock on the day after ``last_seen``.
+  Without this term a company that switches route is counted twice from the switch on (the
+  old stream's postings never close) and a gated company keeps its last stock forever.
 
-Accounting identity (tested): ``stock_t = stock_{t-1} + arrivals_t - outflow_t`` where
-``arrivals`` additionally includes the left-truncated initial stock on its first day.
+Accounting identity (tested): ``stock_t = stock_{t-1} + arrivals_t - outflow_t - dropped_t``
+where ``arrivals`` additionally includes the left-truncated initial stock on its first day.
 
 Derived: ``turnover = outflow / mean stock`` per period and the steady-state implied mean
 duration ``mean stock / mean daily outflow`` (Little's law), a cross-check on the
@@ -31,15 +35,23 @@ def _to_dates(s: pd.Series) -> pd.Series:
 def daily_stock_flow(postings: pd.DataFrame, end_date: dt.date | None = None) -> pd.DataFrame:
     """Daily stock / inflow / outflow per company.
 
-    ``postings`` needs: company, first_seen, closed_at, left_truncated.
-    Returns columns: company, date, stock, inflow, outflow, arrivals_truncated.
+    ``postings`` needs: company, first_seen, closed_at, left_truncated; optionally status and
+    last_seen (for ``dropped``).
+    Returns columns: company, date, stock, inflow, outflow, arrivals_truncated, dropped.
     """
-    cols = ["company", "date", "stock", "inflow", "outflow", "arrivals_truncated"]
+    cols = ["company", "date", "stock", "inflow", "outflow", "arrivals_truncated", "dropped"]
     if postings.empty:
         return pd.DataFrame(columns=cols)
-    df = postings[["company", "first_seen", "closed_at", "left_truncated"]].copy()
+    have_status = {"status", "last_seen"} <= set(postings.columns)
+    keep = ["company", "first_seen", "closed_at", "left_truncated"] + (["status", "last_seen"] if have_status else [])
+    df = postings[keep].copy()
     df["first_seen"] = _to_dates(df["first_seen"])
     df["closed_at"] = _to_dates(df["closed_at"])
+    df["dropped_at"] = pd.NaT
+    if have_status:
+        gone = df["status"].isin(["censored_route_change", "censored_id_change", "stale"])
+        df.loc[gone, "dropped_at"] = _to_dates(df.loc[gone, "last_seen"]) + pd.Timedelta(days=1)
+    df["dropped_at"] = pd.to_datetime(df["dropped_at"])
     last = pd.Timestamp(end_date) if end_date else max(
         df["first_seen"].max(), df["closed_at"].max() if df["closed_at"].notna().any() else df["first_seen"].max()
     )
@@ -50,7 +62,8 @@ def daily_stock_flow(postings: pd.DataFrame, end_date: dt.date | None = None) ->
         inflow = grp.loc[~lt, "first_seen"].value_counts().reindex(days, fill_value=0)
         trunc = grp.loc[lt, "first_seen"].value_counts().reindex(days, fill_value=0)
         outflow = grp["closed_at"].dropna().value_counts().reindex(days, fill_value=0)
-        stock = (inflow + trunc - outflow).cumsum()
+        dropped = grp["dropped_at"].dropna().value_counts().reindex(days, fill_value=0)
+        stock = (inflow + trunc - outflow - dropped).cumsum()
         frames.append(
             pd.DataFrame(
                 {
@@ -60,6 +73,7 @@ def daily_stock_flow(postings: pd.DataFrame, end_date: dt.date | None = None) ->
                     "inflow": inflow.to_numpy(dtype=int),
                     "outflow": outflow.to_numpy(dtype=int),
                     "arrivals_truncated": trunc.to_numpy(dtype=int),
+                    "dropped": dropped.to_numpy(dtype=int),
                 }
             )
         )

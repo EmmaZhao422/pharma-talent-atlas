@@ -17,11 +17,28 @@ Rules
   ``closed_at`` is the date of the first of those complete crawls, so the true closing
   time lies in the interval ``(last_seen, closed_at]`` (``close_uncertainty_days``).
 * A key that re-appears after closure starts a new *spell* (re-opened posting).
-* ``left_truncated``: the posting was first seen before any complete crawl of its stream
-  existed as a baseline, so its true opening predates our observation window.
+* ``left_truncated``: we cannot date the opening. Either the posting was first seen before
+  any complete crawl of its stream existed as a baseline, or it was first seen more than
+  ``max_open_gap_days`` after the previous complete crawl (a crawl outage: it may have opened
+  on any day of the gap), or it first appeared on the day of an identifier discontinuity.
+  Such postings are not counted as inflow and enter duration analysis only through an
+  ATS-reported posting date (delayed entry).
 * Postings still open at the end of the data are **right-censored** at ``last_seen``.
   Postings of a stream that is no longer crawled (the company switched route) are censored
   with status ``censored_route_change`` instead of being closed.
+* **Identifier discontinuity.** If, on one informative day, fewer than 20% of a stream's
+  open postings (at least 20 of them) are present *and* at least half as many unseen ids
+  appear, the site has changed its id / URL scheme (a re-platforming inside the same adapter,
+  typically the generic ``jsonld`` one). The vanished ids are censored
+  (``censored_id_change``), never closed, and the new ids are left-truncated: otherwise one
+  migration would look like a mass closure followed by a hiring wave.
+* **Stale.** An open posting that has not been observed for ``stale_after_days`` (measured
+  against the end of all data) and was never confirmed closed, because its stream is gated,
+  only partially crawled or capped, gets status ``stale``: it is right-censored at
+  ``last_seen`` and is not counted as open.
+* Closure dates are interval-censored: the first absent day is one of ``last_seen + 1 ..
+  closed_at``. Durations use the mean of those candidate days (``last_seen + (width + 1) / 2``);
+  with daily complete crawls the interval has width one and that is ``closed_at`` itself.
 * Content changes create a new *version*. The first arrival of a description is a
   ``backfill``, not an ``edit``.
 """
@@ -45,6 +62,11 @@ _VERSION_FIELDS = (
 class LifecycleConfig:
     close_after: int = 2  # consecutive complete crawls without the posting => closed
     date_bump_days: int = 7  # an exact posted_date moving forward by >= this is a "bump"
+    max_open_gap_days: int = 3  # first seen after a longer gap without a complete crawl => truncated
+    stale_after_days: int = 14  # open but unobserved this long (vs. end of data) => "stale"
+    discontinuity_min_open: int = 20  # id-scheme change detection needs this many open postings
+    discontinuity_overlap: float = 0.2  # ... of which fewer than this share are still present
+    discontinuity_new_ratio: float = 0.5  # ... while at least this many unseen ids appear
 
 
 @dataclass
@@ -92,6 +114,7 @@ class PostingState:
     posted_date_precision: str = "unknown"
     posted_date_last: str | None = None
     n_date_bumps: int = 0
+    censored_on: dt.date | None = None  # id discontinuity: stopped being trackable on this day
 
     @property
     def latest(self) -> dict[str, Any]:
@@ -135,6 +158,7 @@ class _Stream:
         self.last_informative: dt.date | None = None
         self.last_complete: dt.date | None = None
         self.n_days = dict.fromkeys(CrawlStatus, 0)
+        self.discontinuities: list[dt.date] = []
 
     def feed(self, day: CrawlDay) -> None:
         self.n_days[day.status] += 1
@@ -142,14 +166,13 @@ class _Stream:
             return
         if self.first_informative is None:
             self.first_informative = day.date
-        present: set[str] = set()
+        present = {row["posting_key"] for row in day.rows}
+        truncate_new = self._detect_discontinuity(present, day.date)
         for row in day.rows:
-            key = row["posting_key"]
-            present.add(key)
-            self._observe(key, row, day.date)
+            self._observe(row["posting_key"], row, day.date, truncate_new)
         if day.status is CrawlStatus.COMPLETE:
             for key, st in self.postings.items():
-                if key in present or not st.is_open:
+                if key in present or not st.is_open or st.censored_on is not None:
                     continue
                 st.miss_count += 1
                 if st.miss_count == 1:
@@ -159,7 +182,30 @@ class _Stream:
             self.last_complete = day.date
         self.last_informative = day.date
 
-    def _observe(self, key: str, row: dict[str, Any], date: dt.date) -> None:
+    def _detect_discontinuity(self, present: set[str], date: dt.date) -> bool:
+        """True if today's ids are (almost) disjoint from the open postings while a similar
+        number of unseen ids shows up: an id / URL scheme change, not closures + new hiring."""
+        cfg = self.cfg
+        open_keys = [k for k, st in self.postings.items() if st.is_open and st.censored_on is None]
+        if len(open_keys) < cfg.discontinuity_min_open:
+            return False
+        still = sum(1 for k in open_keys if k in present)
+        unseen = sum(1 for k in present if k not in self.postings)
+        if still >= cfg.discontinuity_overlap * len(open_keys):
+            return False
+        if unseen < cfg.discontinuity_new_ratio * len(open_keys):
+            return False
+        for k in open_keys:
+            if k not in present:
+                st = self.postings[k]
+                st.censored_on = date
+                st.miss_count, st.first_miss = 0, None
+        self.discontinuities.append(date)
+        return True
+
+    def _observe(
+        self, key: str, row: dict[str, Any], date: dt.date, truncate_new: bool = False
+    ) -> None:
         st = self.postings.get(key)
         if st is None:
             gap = (date - self.last_complete).days if self.last_complete else 0
@@ -169,15 +215,19 @@ class _Stream:
                 ats=self.ats,
                 spells=[Spell(1, date, date)],
                 versions=[Version(1, date, row["content_hash"], "initial", [], row, date)],
-                # no complete crawl before today => we cannot know it opened today
-                left_truncated=self.last_complete is None,
+                # no complete crawl before today, a long gap since the last one, or an id
+                # discontinuity today => we cannot know that it opened today
+                left_truncated=(
+                    self.last_complete is None or gap > self.cfg.max_open_gap_days or truncate_new
+                ),
                 open_uncertainty_days=gap,
             )
             self.postings[key] = st
             self._track_posted_date(st, row)
             return
-        # presence resets any pending closure
+        # presence resets any pending closure (and un-censors an id that came back)
         st.miss_count, st.first_miss = 0, None
+        st.censored_on = None
         if st.is_open:
             st.spells[-1].last_seen = date
         else:
@@ -235,6 +285,8 @@ def build_lifecycle(days: list[CrawlDay], config: LifecycleConfig | None = None)
     versions: list[dict[str, Any]] = []
     spells: list[dict[str, Any]] = []
     stream_rows: list[dict[str, Any]] = []
+    informative = [s.last_informative for s in streams.values() if s.last_informative]
+    data_end = max(informative) if informative else None
     for (company, ats), stream in sorted(streams.items()):
         active = latest_ats.get(company, (None, ats))[1] == ats
         stream_rows.append(
@@ -246,11 +298,13 @@ def build_lifecycle(days: list[CrawlDay], config: LifecycleConfig | None = None)
                 "last_crawl": stream.last_informative,
                 "last_complete_crawl": stream.last_complete,
                 **{f"days_{s.value}": n for s, n in stream.n_days.items()},
+                "n_discontinuities": len(stream.discontinuities),
+                "last_discontinuity": stream.discontinuities[-1] if stream.discontinuities else None,
             }
         )
         for key in sorted(stream.postings):
             st = stream.postings[key]
-            postings.append(_posting_row(st, active))
+            postings.append(_posting_row(st, active, data_end, cfg))
             for v in st.versions:
                 versions.append(
                     {
@@ -278,14 +332,24 @@ def build_lifecycle(days: list[CrawlDay], config: LifecycleConfig | None = None)
     return LifecycleResult(postings, versions, spells, stream_rows)
 
 
-def _posting_row(st: PostingState, active_route: bool) -> dict[str, Any]:
+def _posting_row(
+    st: PostingState,
+    active_route: bool,
+    data_end: dt.date | None = None,
+    cfg: LifecycleConfig | None = None,
+) -> dict[str, Any]:
+    cfg = cfg or LifecycleConfig()
     row = st.latest
     first, last = st.spells[0], st.spells[-1]
     closed_at = last.closed_at
     if closed_at is not None:
         status = "closed"
+    elif st.censored_on is not None:
+        status = "censored_id_change"
     elif not active_route:
         status = "censored_route_change"
+    elif data_end is not None and (data_end - last.last_seen).days >= cfg.stale_after_days:
+        status = "stale"
     else:
         status = "open"
     locs = [
@@ -304,7 +368,18 @@ def _posting_row(st: PostingState, active_route: bool) -> dict[str, Any]:
         posted_d = dt.date.fromisoformat(posted)
         if posted_d <= first_seen:
             start_date, origin_known = posted_d, True
-    end_date = closed_at or last.last_seen
+    # Exit age. A closure is known only up to the interval (last_seen, closed_at]; with daily
+    # complete crawls that is one day. After a crawl gap it is wider and the midpoint is used
+    # (taking the upper end would lengthen every duration that ends in an outage).
+    exit_days: float | None = None
+    if start_date is not None:
+        if closed_at is not None:
+            # the first absent day is one of last_seen+1 .. closed_at (width values): mean of
+            # those is last_seen + (width + 1) / 2, which is closed_at itself when width == 1
+            width = (closed_at - last.last_seen).days
+            exit_days = (last.last_seen - start_date).days + (width + 1) / 2.0
+        else:
+            exit_days = float((last.last_seen - start_date).days)
     return {
         "posting_key": st.posting_key,
         "company": st.company,
@@ -339,7 +414,7 @@ def _posting_row(st: PostingState, active_route: bool) -> dict[str, Any]:
         "start_date": start_date,
         "origin_known": origin_known,
         # survival triple (days): delayed entry, exit, event indicator
-        "entry_days": (first_seen - start_date).days if start_date else None,
-        "exit_days": (end_date - start_date).days if start_date else None,
+        "entry_days": float((first_seen - start_date).days) if start_date else None,
+        "exit_days": exit_days,
         "event": closed_at is not None,
     }

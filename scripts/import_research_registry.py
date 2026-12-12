@@ -33,7 +33,10 @@ SITEMAP_ROUTES: dict[str, dict[str, Any]] = {
                "url_pattern": "/en/job/", "id_pattern": r"-jid-(\d+)$"},
     "jnj": {"ats": "jsonld", "sitemaps": ["https://www.careers.jnj.com/sitemap.xml"],
             "url_pattern": r"/en/jobs/r-\d+", "id_pattern": r"/jobs/(r-\d+)/"},
-    "astrazeneca": {"ats": "jsonld", "sitemaps": ["https://careers.astrazeneca.com/sitemap.xml"], **RADANCY},
+    # listing_cap: the sitemap lists exactly 500 URLs; at or above the cap a crawl is recorded
+    # as "partial" so that rotating out of the list is never read as a closure.
+    "astrazeneca": {"ats": "jsonld", "sitemaps": ["https://careers.astrazeneca.com/sitemap.xml"], **RADANCY,
+                    "listing_cap": 500},
     "roche": {"ats": "phenom", "sitemaps": ["https://careers.roche.com/global/en/sitemap_index.xml"]},
     "novartis": {"ats": "jsonld", "sitemaps": ["https://www.novartis.com/sitemap.xml"],
                  "url_pattern": "/careers/career-search/job/details/",
