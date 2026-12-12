@@ -1,0 +1,45 @@
+name: site
+# Rebuild the dashboard from the data already committed in this repository and publish it
+# to gh-pages. This workflow NEVER crawls: it runs only the file-reading stages
+# (normalize -> lifecycle -> extract -> analyze -> build-site). The `crawl` workflow, on its
+# schedule, is the only place where an employer's site is contacted.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/talent_atlas/site/**"
+      - "docs/methodology.md"
+      - ".github/workflows/site.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: site-publish
+  cancel-in-progress: true
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -e .
+      - name: Rebuild derived tables and the site from the committed data (no crawl)
+        run: |
+          atlas run-all
+          test -f site/dist/index.html && test -f site/dist/assets/atlas.css && test -f site/dist/data/meta.json
+          python - <<'PY'
+          import json
+          m = json.load(open("site/dist/data/meta.json"))
+          assert not m["simulated"], "refusing to publish a simulated build"
+          print("publishing", m["generated_at"], m["counts"])
+          PY
+      - name: Publish site to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: site/dist
+          publish_branch: gh-pages
+          force_orphan: true
+          commit_message: "site (rebuilt from committed data): ${{ github.sha }}"
