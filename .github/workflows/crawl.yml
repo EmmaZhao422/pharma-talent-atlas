@@ -14,12 +14,8 @@ on:
         description: "Single company slug (empty = all)"
         required: false
         default: ""
-  push:
-    branches: [main]
-    paths:
-      - "src/**"
-      - "registry/**"
-      - ".github/workflows/crawl.yml"
+  # No push trigger on purpose: a code push must never cause an extra crawl. Each company is
+  # crawled at most once a day (docs/operations.md). Use workflow_dispatch for a manual run.
 permissions:
   contents: write
 concurrency:
