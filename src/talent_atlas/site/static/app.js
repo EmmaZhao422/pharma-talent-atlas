@@ -51,6 +51,7 @@
             cell.setAttribute("aria-label", `${r.name}, registry rank ${r.rank}: ${what}`);
             const show = (evt) => A.showTip(evt, (t) => { h("div", "t", r.name, t); h("div", null, `Registry rank ${r.rank}. ${titleCase(what)}.`, t); if (has) h("div", "k", `${n(has.open_postings)} open postings`, t); (r.routes || []).forEach((x) => h("div", "k", `${route(x.ats)}: ${x.status}`, t)); if (!(r.routes || []).length) h("div", "k", "No route found", t); });
             cell.addEventListener("pointermove", show); cell.addEventListener("pointerleave", A.hideTip);
+            if (has) { cell.addEventListener("focus", () => { const b = cell.getBoundingClientRect(); show({ clientX: b.right, clientY: b.bottom }); }); cell.addEventListener("blur", A.hideTip); }
           });
         });
         host.classList.add("play");
