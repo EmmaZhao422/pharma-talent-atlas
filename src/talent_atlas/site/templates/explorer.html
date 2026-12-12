@@ -1,18 +1,33 @@
 {% extends "base.html" %}
 {% block content %}
-<h2>Function and modality explorer</h2>
-<p class="lede">Weekly time series of new postings. For modalities, skills and therapeutic areas the measure is the share of that week's new postings that mention the concept, so a company-wide hiring surge does not read as a shift.</p>
-<div class="filters">
-  <label>Measure<select id="ex-facet">
-    <option value="function">New postings by function (count)</option>
-    <option value="modality">Modality share of new postings</option>
-    <option value="skill">Skill share of new postings</option>
-    <option value="therapeutic_area">Therapeutic-area share of new postings</option>
-  </select></label>
-  <label>Company<select id="ex-company"></select></label>
-</div>
-<div class="card"><h3 id="ex-title"></h3><p class="sub" id="ex-sub"></p><div id="ex-chart"></div></div>
-<div class="card"><h3>Latest week, all concepts</h3><p class="sub">Every concept for the selected measure and company in the most recent week with data.</p><div id="ex-bars"></div></div>
-<div class="card"><h3>Shift tests</h3><p class="sub">All tested (company, concept) pairs, most significant first. An alert requires q ≤ 0.10 and a rate ratio of at least 1.5× in either direction.</p><div id="ex-alerts"></div></div>
+<header class="page-head">
+  <h1>Explorer</h1>
+  <p class="standfirst">Weekly series of new postings. For modalities, skills and therapeutic areas the measure is the share of that week's new postings that mention the concept, so a company-wide hiring surge does not read as a shift.</p>
+  <div class="filters">
+    <label>Measure<select id="ex-facet">
+      <option value="function">New postings by function (count)</option>
+      <option value="modality">Modality share of new postings</option>
+      <option value="skill">Skill share of new postings</option>
+      <option value="therapeutic_area">Therapeutic-area share of new postings</option>
+    </select></label>
+    <label>Company<select id="ex-company"></select></label>
+  </div>
+</header>
+<section class="band" aria-labelledby="ex-title"><div class="row">
+  <h2 class="label">By week</h2>
+  <figure class="fig"><h3 id="ex-title">New postings per week</h3><p class="cap" id="ex-sub"></p><div id="ex-chart"></div></figure>
+  <aside class="note"><ul><li><strong>New means first seen after the first crawl.</strong> Postings already open when crawling began have no known start and are left out; reposts are not counted as new.</li><li>Weeks with few new postings are noisy. Read shares together with the counts in the table view.</li></ul></aside>
+</div></section>
+<section class="band" aria-labelledby="h-latest"><div class="row">
+  <h2 class="label" id="h-latest">Latest week<small>every concept for this measure</small></h2>
+  <figure class="fig"><div id="ex-bars"></div></figure>
+</div></section>
+<section class="band" aria-labelledby="h-tests"><div class="row flat">
+  <h2 class="label" id="h-tests">Shift tests<small>every tested company and concept, most significant first</small></h2>
+  <div>
+    <p class="cap" style="margin-bottom:.6rem">An alert needs a Benjamini–Hochberg q of 0.10 or less and a rate ratio of at least 1.5 in either direction. Alerts are leads for a person to read postings, not findings.</p>
+    <div id="ex-alerts"></div>
+  </div>
+</div></section>
 {% endblock %}
 {% block script %}<script>AtlasPages.explorer();</script>{% endblock %}

@@ -1,7 +1,17 @@
 {% extends "base.html" %}
 {% block content %}
-<h2>Downloads</h2>
-<p class="lede">Extracts of the derived tables as CSV and Parquet. Column definitions are in the data dictionary (docs/data_dictionary.md in the repository). Code: MIT. Derived data: CC BY 4.0. Job-description text is not redistributed.</p>
-<div class="card"><div id="dl-table"></div></div>
+<header class="page-head">
+  <h1>Downloads</h1>
+  <p class="standfirst">Extracts of the derived tables as CSV and Parquet. Column definitions are in the data dictionary (docs/data_dictionary.md in the repository).</p>
+</header>
+<section class="band" aria-labelledby="h-files"><div class="row">
+  <h2 class="label" id="h-files">Files</h2>
+  <div id="dl-table"></div>
+  <aside class="note"><ul>
+    <li><strong>Code: MIT. Derived data: CC BY 4.0.</strong> Job-description text is not redistributed.</li>
+    <li>A table with zero rows is not broken. It needs more crawl days than the record has; the overview lists what each analysis needs.</li>
+    <li>Coverage gaps and the caveats in the <a href="methodology.html">methodology</a> travel with the data. Please cite them with any figure.</li>
+  </ul></aside>
+</div></section>
 {% endblock %}
 {% block script %}<script>AtlasPages.downloads();</script>{% endblock %}

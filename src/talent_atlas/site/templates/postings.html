@@ -1,13 +1,17 @@
 {% extends "base.html" %}
 {% block content %}
-<h2>Postings</h2>
-<p class="lede">Every tracked posting with a link to the original page. Only derived fields are shown; description text stays with the employer's site.</p>
-<div class="filters">
-  <label>Search title<input type="search" id="ps-q" placeholder="e.g. scientist, CAR-T, biostatistics"></label>
-  <label>Company<select id="ps-company"></select></label>
-  <label>Function<select id="ps-function"></select></label>
-  <label>Status<select id="ps-status"><option value="">All</option><option value="open" selected>Open</option><option value="closed">Closed</option></select></label>
-</div>
-<div class="card"><div id="ps-table"></div></div>
+<header class="page-head">
+  <h1>Postings</h1>
+  <p class="standfirst">Every tracked posting with a link to the original page. Only derived fields are shown; description text stays with the employer's site.</p>
+  <div class="filters" role="search" aria-label="Filter postings">
+    <label class="grow">Search title or modality<input type="search" id="ps-q" placeholder="For example scientist, CAR-T, biostatistics" autocomplete="off"></label>
+    <label>Company<select id="ps-company"></select></label>
+    <label>Function<select id="ps-function"></select></label>
+    <label>Status<select id="ps-status"><option value="">All</option><option value="open" selected>Open</option><option value="closed">Closed</option></select></label>
+  </div>
+</header>
+<section class="band" aria-label="Postings table"><div class="row flat">
+  <div><p class="count" id="ps-count" aria-live="polite" style="margin:0 0 .6rem">Loading postings…</p><div id="ps-table"></div></div>
+</div></section>
 {% endblock %}
 {% block script %}<script>AtlasPages.postings();</script>{% endblock %}

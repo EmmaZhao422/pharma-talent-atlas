@@ -1,0 +1,5 @@
+{# Small formatting helpers shared by the page templates. #}
+{% macro longdate(d) -%}
+{%- if d -%}{%- set p = (d|string).split('-') -%}{{ p[2]|int }} {{ ['January','February','March','April','May','June','July','August','September','October','November','December'][p[1]|int - 1] }} {{ p[0] }}{%- else -%}an unknown date{%- endif -%}
+{%- endmacro %}
+{% macro n(v) -%}{{ "{:,}".format(v or 0) }}{%- endmacro %}

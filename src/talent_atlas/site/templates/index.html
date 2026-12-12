@@ -1,11 +1,104 @@
 {% extends "base.html" %}
+{% import "_macros.html" as fmt %}
 {% block content %}
-<h2>Overview</h2>
-<p class="lede">Daily snapshots of public job postings from the largest pharma companies, turned into posting lifecycles (when a job opens, changes and closes) and structured tags (function, seniority, modality, skills, therapeutic area).</p>
-<div class="tiles" id="tiles"></div>
-<div class="card"><h3>Coverage</h3><p class="sub" id="coverage-text"></p><div id="coverage"></div></div>
-<div class="card"><h3>Companies</h3><p class="sub">Open postings are those present on the latest complete crawl. Median duration is a Kaplan–Meier estimate and needs closures to exist. Click a company for detail.</p><div id="companies"></div></div>
-<div class="card"><h3>Crawl health (latest crawl per company)</h3><p class="sub">A crawl only counts as evidence that a posting closed when it is <em>complete</em>. Gated means the site answered with a bot challenge or HTTP 429; we stop and do not work around it.</p><div id="health"></div></div>
-<div class="card"><h3>Shift alerts</h3><p class="sub">Concepts whose share of new postings changed between the baseline and recent window (exact Poisson rate test, Benjamini–Hochberg q ≤ 0.10, rate ratio ≥ 1.5×). Exploratory; read the caveats.</p><div id="alerts"></div></div>
+{% set c = meta.counts %}{% set cov = meta.coverage or {} %}{% set by = cov.by_coverage or {} %}{% set d = c.crawl_days %}
+<section class="lead" aria-labelledby="h-lead">
+  <p class="dateline"><strong>Overview.</strong> Data through {{ fmt.longdate(meta.data_through) }}, from {{ d }} crawl day{{ '' if d == 1 else 's' }}.</p>
+  <div class="row">
+    <div class="lead-story">
+      <h1 id="h-lead">{{ fmt.n(c.postings_open) }} open postings at {{ c.companies_with_data }}{% if meta.simulated %} simulated companies{% elif cov.companies %} of the {{ cov.companies }} largest pharma companies{% else %} companies{% endif %}, as read on {{ fmt.longdate(meta.data_through) }}.</h1>
+      <p class="summary">Daily snapshots of public job postings, turned into posting lifecycles (when a job opens, changes and closes) and structured tags: function, seniority, modality, skills and therapeutic area.</p>
+    </div>
+    <aside class="note" aria-label="How to read this site"><ul>
+      <li><strong>{% if d == 1 %}This is day one of the record.{% else %}{{ d }} crawl days so far.{% endif %}</strong>{% if d < 56 %} A single day shows what is open, not how long roles stay open or what is changing. Durations need roughly 8 to 12 weeks of daily crawls.{% else %} Durations and trends are estimates and carry the caveats on each page.{% endif %}</li>
+      <li><strong>Postings are not hires.</strong> A posting can be cancelled, filled internally, kept open as a pipeline, or cover several hires.</li>
+      <li>Function, seniority and modality tags are machine-made and lightly validated. The <a href="terms.html">evaluation</a> says how they score and how to read the score.</li>
+    </ul></aside>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="h-cov"><div class="row">
+  <h2 class="label" id="h-cov">Coverage<small>{% if cov.companies %}one square per registry company{% else %}registry unavailable{% endif %}</small></h2>
+  <div>
+    <p class="dateline" id="coverage-text">{% if cov.companies %}<strong>{{ by.ok or 0 }} of {{ cov.companies }} registry companies have a verified, permitted route.</strong> {{ by.no_permitted_route or 0 }} have no permitted route (gated, disallowed or not found){% if by.untested %}; {{ by.untested }} are untested{% endif %}.{% else %}Registry coverage is unavailable for this build.{% endif %}</p>
+    <div class="units" id="coverage-units" style="margin-top:.7rem"></div>
+  </div>
+  <aside class="note"><ul>
+    <li><strong>Coverage is partial and the gaps are not random.</strong> The missing companies are mostly those whose only known route is a gated Workday tenant, plus most hiring in Japan and China. Nothing here describes the largest 50 as a whole.</li>
+    <li>A bot challenge, an HTTP 429 or a 403 is a stop sign. The route is recorded as gated and left alone; the crawler has no workaround.</li>
+  </ul></aside>
+</div></section>
+
+<section class="band" aria-labelledby="h-counts"><div class="row">
+  <h2 class="label" id="h-counts">Headline counts</h2>
+  <div class="wide stats" id="tiles"></div>
+</div></section>
+
+<section class="band" aria-labelledby="h-now"><div class="row">
+  <h2 class="label" id="h-now">Hiring now<small>open postings, all covered companies</small></h2>
+  <div class="two-col">
+    <figure class="fig"><h3>Open postings by function</h3><p class="cap">Function family from the job title, by rule.</p><div id="ov-function"></div></figure>
+    <figure class="fig"><h3>Modalities mentioned</h3><p class="cap">Share of open postings whose title or description mentions the modality. One posting can mention several.</p><div id="ov-modality"></div></figure>
+  </div>
+  <aside class="note"><ul>
+    <li><strong>These are counts of postings, not of people or budgets.</strong>{% if not meta.simulated %} Some sitemaps cover a whole conglomerate (Abbott, Bayer, Merck KGaA) or plasma-collection centres (CSL, Grifols), so their counts include roles outside pharma research and development.{% endif %}</li>
+    <li>"Other" holds titles the rules could not place. It is large, and it is shown rather than hidden.</li>
+  </ul></aside>
+</div></section>
+
+<section class="band" aria-labelledby="h-sm"><div class="row">
+  <h2 class="label" id="h-sm">Company by company<small>function mix of open postings</small></h2>
+  <div class="wide">
+    <p class="cap" style="margin-bottom:.6rem">Each panel is one company; bars are the share of its open postings in each function, in the same order and on the same scale, so shapes can be compared. Select a company for its full profile.</p>
+    <div class="sm" id="ov-sm"></div>
+    <div class="sm-more" id="ov-sm-more"></div>
+  </div>
+</div></section>
+
+<section class="band" aria-labelledby="h-unlock"><div class="row">
+  <h2 class="label" id="h-unlock">What the record can say so far<small>{{ d }} crawl day{{ '' if d == 1 else 's' }}</small></h2>
+  <ol class="unlock">
+    <li class="{{ 'on' if d >= 1 else '' }}"><span class="m" aria-hidden="true"></span><span class="need">1 crawl day</span><span class="what">What is open now, by company, function, seniority, modality and site.</span><span class="state">{{ 'Reached' if d >= 1 else 'Not yet' }}</span></li>
+    <li class="{{ 'on' if d >= 2 else '' }}"><span class="m" aria-hidden="true"></span><span class="need">2 crawl days</span><span class="what">New postings per week. Postings already open on the first day have no known start.</span><span class="state">{{ 'Reached' if d >= 2 else 'Not yet' }}</span></li>
+    <li class="{{ 'on' if d >= 3 else '' }}"><span class="m" aria-hidden="true"></span><span class="need">3 complete crawls</span><span class="what">First closures. A posting counts as closed only after it is absent from two complete crawls in a row.</span><span class="state">{{ 'Reached' if d >= 3 else 'Not yet' }}</span></li>
+    <li class="{{ 'on' if d >= 56 else '' }}"><span class="m" aria-hidden="true"></span><span class="need">About 8 to 12 weeks</span><span class="what">Posting durations: Kaplan–Meier estimates by company, function and seniority.</span><span class="state">{{ 'Reached' if d >= 56 else 'Not yet' }}</span></li>
+    <li class="{{ 'on' if d >= 112 else '' }}"><span class="m" aria-hidden="true"></span><span class="need">16 weeks</span><span class="what">Shift alerts on full windows: the last 28 days against the 84 before. Earlier tests compare thirds of the record.</span><span class="state">{{ 'Reached' if d >= 112 else 'Not yet' }}</span></li>
+  </ol>
+  <aside class="note"><ul><li>Thresholds come from the <a href="methodology.html">methodology</a>. Reaching a day count makes an analysis possible; it does not make its result reliable.</li></ul></aside>
+</div></section>
+
+<section class="band" aria-labelledby="h-ways"><div class="row">
+  <h2 class="label" id="h-ways">Go deeper</h2>
+  <nav class="wide ways" aria-label="Main views">
+    <a href="company.html"><strong>Companies</strong><span>One profile per company: function and seniority mix, modalities, skills, hiring hubs and the most similar companies.</span></a>
+    <a href="explorer.html"><strong>Explorer</strong><span>Weekly series of new postings by function, modality, skill and therapeutic area, with shift tests.</span></a>
+    <a href="postings.html"><strong>Postings</strong><span>Search all {{ fmt.n(c.postings_tracked) }} tracked postings. Every row links to the employer's own page.</span></a>
+    <a href="downloads.html"><strong>Downloads</strong><span>The derived tables as CSV and Parquet, with a data dictionary.</span></a>
+  </nav>
+</div></section>
+
+<section class="band" aria-labelledby="h-companies"><div class="row flat">
+  <h2 class="label" id="h-companies">Companies<small>open postings are those present on the latest complete crawl; select a column heading to sort</small></h2>
+  <div id="companies"></div>
+</div></section>
+
+<section class="band" aria-labelledby="h-reg"><div class="row flat">
+  <h2 class="label" id="h-reg">Registry and routes<small>every company in the registry, covered or not</small></h2>
+  <div id="coverage"></div>
+</div></section>
+
+<section class="band" aria-labelledby="h-health"><div class="row flat">
+  <h2 class="label" id="h-health">Crawl health<small>latest crawl per company</small></h2>
+  <div>
+    <p class="cap" style="margin-bottom:.6rem">A crawl only counts as evidence that a posting closed when it is complete. Gated means the site answered with a bot challenge or HTTP 429; the crawler stops and does not work around it.</p>
+    <div id="health"></div>
+  </div>
+</div></section>
+
+<section class="band" aria-labelledby="h-alerts"><div class="row">
+  <h2 class="label" id="h-alerts">Shift alerts</h2>
+  <div id="alerts"></div>
+  <aside class="note"><ul><li>An alert is a concept whose share of new postings changed between a baseline and a recent window (exact Poisson rate test, Benjamini–Hochberg q of 0.10 or less, rate ratio of at least 1.5). Alerts are leads for a person to read postings, not findings.</li></ul></aside>
+</div></section>
 {% endblock %}
 {% block script %}<script>AtlasPages.overview();</script>{% endblock %}

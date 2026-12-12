@@ -1,27 +1,46 @@
 <!DOCTYPE html>
+{% import "_macros.html" as fmt %}
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ title }} · Pharma Talent Atlas</title>
-<link rel="icon" href="data:,">
+<meta name="description" content="Daily snapshots of public job postings from the largest pharma companies, turned into posting lifecycles and structured tags. Coverage, caveats and downloads included.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314221c'/%3E%3Crect x='6' y='6' width='8' height='8' fill='%235b93f5'/%3E%3Crect x='18' y='6' width='8' height='8' fill='%235b93f5'/%3E%3Crect x='6' y='18' width='8' height='8' fill='%235b93f5'/%3E%3Crect x='19' y='19' width='6' height='6' fill='none' stroke='%23f1f4ee' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/atlas.css">
+<script>try{var t=localStorage.getItem("atlas-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
-{% if meta.simulated %}<div class="banner" role="alert">SIMULATED DEMO DATA — synthetic companies and a simulated timeline. Nothing on this page describes real hiring.</div>{% endif %}
-<header class="site"><div class="inner">
-  <h1><a href="index.html">Pharma Talent Atlas</a></h1>
-  <nav class="site" aria-label="Sections">
-  {% for file, label in pages %}<a href="{{ file }}"{% if file == page %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
-  </nav>
-</div></header>
-<main>
+<a class="skip-link" href="#main">Skip to content</a>
+{% if meta.simulated %}<div class="banner" role="alert">SIMULATED DEMO DATA. Synthetic companies and a simulated timeline: nothing on this page describes real hiring.</div>{% endif %}
+<header class="site-header">
+  <div class="wrap bar">
+    <p class="brand"><a class="wordmark" href="index.html">Pharma Talent Atlas</a> <span class="market">Job postings at the largest pharma companies</span></p>
+    <nav class="site-nav" aria-label="Sections">
+      <ul>
+      {% for file, label in pages %}<li><a href="{{ file }}"{% if file == page %} aria-current="page"{% endif %}>{{ label }}</a></li>
+      {% endfor %}</ul>
+    </nav>
+    <button id="theme-toggle" class="theme" type="button">Dark mode</button>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
 {% block content %}{% endblock %}
 </main>
-<footer class="site">
-  Data through {{ meta.data_through or "n/a" }} · built {{ meta.generated_at }} · {{ meta.generator }} ·
-  Public job postings only; postings are not hires. See <a href="methodology.html">methodology and caveats</a>.
-  Source: <a href="https://github.com/EmmaZhao422/pharma-talent-atlas">github.com/EmmaZhao422/pharma-talent-atlas</a>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div class="foot-notes">
+      <p>Public job postings only. Postings are not hires, coverage is partial, and tags are machine-made. Read the <a href="methodology.html">methodology and caveats</a> before using any number.</p>
+      <p>The first version of the code, the registry, the labels and this design were written by Claude (an AI model) at Emma Zhao's direction in December 2026, and have not yet been checked line by line by a person.</p>
+    </div>
+    <div class="foot-links">
+      <p>Data through {{ fmt.longdate(meta.data_through) }}. Built {{ meta.generated_at }} by {{ meta.generator }}.</p>
+      <p><a href="downloads.html">Downloads</a><span class="sep">/</span><a href="https://github.com/EmmaZhao422/pharma-talent-atlas">Source on GitHub</a><span class="sep">/</span><a href="https://emmazhao422.github.io/">Emma Zhao</a></p>
+      <p>Code: MIT. Derived data: CC BY 4.0. Job-description text is not redistributed.</p>
+    </div>
+  </div>
 </footer>
 <script src="assets/charts.js"></script>
 <script src="assets/app.js"></script>

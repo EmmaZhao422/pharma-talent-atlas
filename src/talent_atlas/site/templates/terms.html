@@ -1,13 +1,33 @@
 {% extends "base.html" %}
 {% block content %}
-<h2>Distinctive terms</h2>
-<p class="lede">Terms that set one group's job descriptions apart from everyone else's: weighted log-odds ratio with an informative Dirichlet prior (Monroe, Colaresi &amp; Quinn 2008). Boilerplate paragraphs are removed first.</p>
-<div class="filters">
-  <label>Group by<select id="tm-type"><option value="company">Company</option><option value="function">Function</option></select></label>
-  <label>Group<select id="tm-group"></select></label>
-</div>
-<div class="card"><h3 id="tm-title">Top terms</h3><p class="sub">z-score of the log-odds ratio; hover a bar for counts.</p><div id="tm-chart"></div></div>
-<div class="card"><h3>Topics (NMF, exploratory)</h3><p class="sub">Non-negative matrix factorisation of TF-IDF vectors; average topic weight across descriptions.</p><div id="tm-topics"></div></div>
-<div class="card"><h3>Classifier evaluation</h3><p class="sub">Function-family rules scored against the hand-labelled gold titles, and the text model scored by company-grouped cross-validation against rule ("silver") labels.</p><div id="tm-eval"></div></div>
+<header class="page-head">
+  <h1>Distinctive terms</h1>
+  <p class="standfirst">Terms that set one group's job descriptions apart from everyone else's: a weighted log-odds ratio with an informative Dirichlet prior (Monroe, Colaresi and Quinn 2008). Boilerplate paragraphs are removed first.</p>
+  <div class="filters">
+    <label>Group by<select id="tm-type"><option value="company">Company</option><option value="function">Function</option></select></label>
+    <label>Group<select id="tm-group"></select></label>
+  </div>
+</header>
+<section class="band" aria-labelledby="tm-title"><div class="row">
+  <h2 class="label">Terms</h2>
+  <figure class="fig"><h3 id="tm-title">Top terms</h3><p class="cap">z-score of the log-odds ratio. Hover a bar, or open the table view, for counts.</p><div id="tm-chart"></div></figure>
+  <aside class="note"><ul><li>Description text is read at crawl time and is not stored in the repository or shown here. A build made without it has no term statistics.</li></ul></aside>
+</div></section>
+<section class="band" aria-labelledby="h-topics"><div class="row">
+  <h2 class="label" id="h-topics">Topics<small>exploratory</small></h2>
+  <figure class="fig"><p class="cap" style="margin-top:0">Non-negative matrix factorisation of TF-IDF vectors; average topic weight across descriptions.</p><div id="tm-topics" style="margin-top:.6rem"></div></figure>
+</div></section>
+<section class="band" aria-labelledby="h-eval"><div class="row">
+  <h2 class="label" id="h-eval">How the tags score</h2>
+  <div>
+    <div class="callout"><h3>These are development-set figures</h3><ul>
+      <li>The gold titles were labelled by an AI model (Claude) without seeing the rule output, and have not been checked by a person.</li>
+      <li>The rules were then improved using their errors on these same titles, so the figures below are optimistic. Before that tuning the rules scored 70.4% on function and 87.2% on seniority.</li>
+      <li>A gold set of this size gives a 95% interval of roughly 7 points either way. Treat function family as approximately right for large groups and unreliable for small ones.</li>
+    </ul></div>
+    <div id="tm-eval" style="margin-top:1rem"></div>
+  </div>
+  <aside class="note"><ul><li>The text-model row measures agreement with the rules on an unseen employer (company-grouped cross-validation against rule labels). It is not accuracy against truth.</li><li>The ontology behind modality, skill and therapeutic-area tags has no measured precision or recall yet, and extraction is English only.</li></ul></aside>
+</div></section>
 {% endblock %}
 {% block script %}<script>AtlasPages.terms();</script>{% endblock %}

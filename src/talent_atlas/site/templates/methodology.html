@@ -1,4 +1,8 @@
 {% extends "base.html" %}
 {% block content %}
-<div class="card prose">{{ methodology_html | safe }}</div>
+<section class="lead"><div class="row">
+  <nav class="label toc" id="toc" aria-label="On this page"></nav>
+  <article class="prose">{{ methodology_html | safe }}</article>
+</div></section>
 {% endblock %}
+{% block script %}<script>AtlasPages.methodology();</script>{% endblock %}
