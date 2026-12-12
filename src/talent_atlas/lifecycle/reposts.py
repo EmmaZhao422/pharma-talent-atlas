@@ -15,10 +15,20 @@ Two phenomena inflate naive posting counts:
 
 MinHash follows Broder (1997): the probability that two sets share a min-wise hash equals
 their Jaccard similarity; signatures are banded for locality-sensitive hashing.
+
+**Sketches.** Description text is not committed, so a build from the repository alone could
+only link reposts by title + location. Each description therefore gets a 64-byte *sketch*
+(the low 8 bits of 64 min-wise hashes, "b-bit minwise hashing", Li & König 2010) that is
+stored with the other derived features. Two sketches agree in a position with probability
+``J + (1 - J) / 256``, so ``J`` is estimated as ``(agreement - 1/256) / (1 - 1/256)`` with a
+standard error of about 0.05 at J = 0.8 and 0.03 at J = 0.95. A sketch reveals nothing about
+the words of a text. When both postings have a sketch it is used, also where the text is
+available, so that the same committed data always yields the same links.
 """
 
 from __future__ import annotations
 
+import base64
 import datetime as dt
 import hashlib
 import re
@@ -78,6 +88,31 @@ class MinHasher:
         return float(np.mean(sig_a == sig_b))
 
 
+SKETCH_PERMS = 64
+_SKETCH_HASHER: MinHasher | None = None
+
+
+def sketch_text(text: str, k: int = 5) -> str:
+    """64-byte b-bit MinHash sketch of a description, base64-encoded (88 characters)."""
+    global _SKETCH_HASHER
+    if _SKETCH_HASHER is None:
+        _SKETCH_HASHER = MinHasher(SKETCH_PERMS)
+    sig = _SKETCH_HASHER.signature(shingles(text, k))
+    return base64.b64encode((sig & np.uint64(0xFF)).astype(np.uint8).tobytes()).decode("ascii")
+
+
+def sketch_array(sketch: str) -> np.ndarray:
+    return np.frombuffer(base64.b64decode(sketch), dtype=np.uint8)
+
+
+def sketch_similarity(a: np.ndarray, b: np.ndarray) -> float:
+    """Jaccard estimate from two sketches, corrected for chance agreement of 8-bit values."""
+    if len(a) != len(b) or len(a) == 0:
+        return 0.0
+    agree = float(np.mean(a == b))
+    return max(0.0, (agree - 1 / 256) / (1 - 1 / 256))
+
+
 def lsh_candidate_pairs(
     signatures: dict[str, np.ndarray], bands: int = 16
 ) -> set[tuple[str, str]]:
@@ -129,32 +164,41 @@ def detect_reposts(
     postings: list[dict[str, Any]],
     descriptions: dict[str, str],
     config: RepostConfig | None = None,
+    sketches: dict[str, str] | None = None,
 ) -> list[dict[str, Any]]:
     """Return repost links ``{posting_key, repost_of, similarity, method}``.
 
-    ``postings`` are lifecycle posting rows; ``descriptions`` maps description_hash → text.
+    ``postings`` are lifecycle posting rows; ``descriptions`` maps description_hash → text
+    (may be empty); ``sketches`` maps description_hash → stored sketch. A hash without a
+    stored sketch gets one computed from its text if the text is available.
     Each posting is linked to at most one predecessor (the most similar, then most recent).
     """
     cfg = config or RepostConfig()
+    sketches = sketches or {}
+    sketch_cache: dict[str, np.ndarray | None] = {}
+
+    def sk(p: dict[str, Any]) -> np.ndarray | None:
+        h = p.get("description_hash")
+        if not h:
+            return None
+        if h not in sketch_cache:
+            stored = sketches.get(h)
+            if stored:
+                sketch_cache[h] = sketch_array(stored)
+            elif h in descriptions:
+                sketch_cache[h] = sketch_array(sketch_text(descriptions[h], cfg.shingle_k))
+            else:
+                sketch_cache[h] = None
+        return sketch_cache[h]
+
     by_company: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for p in postings:
         by_company[p["company"]].append(p)
-    hasher = MinHasher(cfg.num_perm)
     links: list[dict[str, Any]] = []
 
     for company in sorted(by_company):
         plist = by_company[company]
         by_key = {p["posting_key"]: p for p in plist}
-        shingle_cache: dict[str, set[int]] = {}
-
-        def sh(p: dict[str, Any], cache: dict[str, set[int]] = shingle_cache) -> set[int] | None:
-            h = p.get("description_hash")
-            if not h or h not in descriptions:
-                return None
-            if h not in cache:
-                cache[h] = shingles(descriptions[h], cfg.shingle_k)
-            return cache[h]
-
         # candidate generation 1: identical normalised title
         candidates: set[tuple[str, str]] = set()
         by_title: dict[str, list[str]] = defaultdict(list)
@@ -166,12 +210,12 @@ def detect_reposts(
                 for i, a in enumerate(keys):
                     for b in keys[i + 1 :]:
                         candidates.add((a, b))
-        # candidate generation 2: MinHash LSH over closed + new postings
+        # candidate generation 2: LSH over the sketches (catches reposts with a tweaked title)
         sigs = {}
         for p in plist:
-            s = sh(p)
-            if s:
-                sigs[p["posting_key"]] = hasher.signature(s)
+            s = sk(p)
+            if s is not None:
+                sigs[p["posting_key"]] = s
         candidates |= lsh_candidate_pairs(sigs, cfg.bands)
 
         best: dict[str, tuple[float, dt.date, str, str]] = {}
@@ -193,12 +237,12 @@ def detect_reposts(
                 la, lb = _loc_set(old), _loc_set(new)
                 if la and lb and not (la & lb):
                     continue
-                sa, sb = sh(old), sh(new)
+                sa, sb = sk(old), sk(new)
                 same_title = normalize_title(old.get("title") or "") == normalize_title(
                     new.get("title") or ""
                 )
                 if sa is not None and sb is not None:
-                    sim = jaccard(sa, sb)
+                    sim = sketch_similarity(sa, sb)
                     needed = cfg.min_similarity if same_title else cfg.min_similarity_retitled
                     if sim < needed:
                         continue

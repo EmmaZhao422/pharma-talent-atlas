@@ -11,7 +11,7 @@
 <section class="band" aria-labelledby="tm-title"><div class="row">
   <h2 class="label">Terms</h2>
   <figure class="fig"><h3 id="tm-title">Top terms</h3><p class="cap">z-score of the log-odds ratio. Hover a bar, or open the table view, for counts.</p><div id="tm-chart"></div></figure>
-  <aside class="note"><ul><li>Description text is read at crawl time and is not stored in the repository or shown here. A build made without it has no term statistics.</li></ul></aside>
+  <aside class="note"><ul><li>Description text is read at crawl time and is not stored in the repository or shown here. What is stored for each description is which of 4,000 common terms it contains (terms seen at three or more companies); these statistics are computed from that.</li><li>The z-score assumes postings are independent. They are not: one template is advertised in many territories. The download adds a bootstrap interval (<code>delta_lo</code>, <code>delta_hi</code>) that resamples kinds of job rather than postings, and marks terms whose interval includes zero as not stable.</li><li>Company lists still mostly show template wording (how a company writes its adverts), not what it hires for. The function lists are the more informative ones.</li></ul></aside>
 </div></section>
 <section class="band" aria-labelledby="h-topics"><div class="row">
   <h2 class="label" id="h-topics">Topics<small>exploratory</small></h2>
@@ -20,14 +20,19 @@
 <section class="band" aria-labelledby="h-eval"><div class="row">
   <h2 class="label" id="h-eval">How the tags score</h2>
   <div>
-    <div class="callout"><h3>These are development-set figures</h3><ul>
+    <div class="callout"><h3>Checked against real postings (AI-judged, not by a person)</h3><ul>
+      <li>An AI reviewer (Claude) read a stratified random sample of 60 real postings from the 12 December 2026 crawl and judged each tag. Share of assigned tags that were right, with 95% Wilson intervals: function 76% (64 to 86), seniority 88% (76 to 94), lowest degree 79% (65 to 89), modality 64% of tags (45 to 80).</li>
+      <li>The errors were systematic and were fixed (plasma-centre staff counted as manufacturing, "medical device" in lists of industries read as a modality, "physician" read as an MD requirement, and others). A second, fresh sample of 40 postings under the fixed rules scored: function 92% (79 to 97), seniority 97% (87 to 99), lowest degree 97% (84 to 99), modality 81% of tags (57 to 93).</li>
+      <li>These are precision figures on small samples, judged by an AI and not by a person. Recall (the roles a tag misses) was not measured. Per-posting judgements are in <code>docs/reviews/validation_2026-12-12.csv</code>.</li>
+    </ul></div>
+    <div class="callout" style="margin-top:1rem"><h3>The table below shows development-set figures</h3><ul>
       <li>The gold titles were labelled by an AI model (Claude) without seeing the rule output, and have not been checked by a person.</li>
       <li>The rules were then improved using their errors on these same titles, so the figures below are optimistic. Before that tuning the rules scored 70.4% on function and 87.2% on seniority.</li>
       <li>A gold set of this size gives a 95% interval of roughly 7 points either way. Treat function family as approximately right for large groups and unreliable for small ones.</li>
     </ul></div>
     <div id="tm-eval" style="margin-top:1rem"></div>
   </div>
-  <aside class="note"><ul><li>The text-model row measures agreement with the rules on an unseen employer (company-grouped cross-validation against rule labels). It is not accuracy against truth.</li><li>The ontology behind modality, skill and therapeutic-area tags has no measured precision or recall yet, and extraction is English only.</li></ul></aside>
+  <aside class="note"><ul><li>The text-model row measures agreement with the rules on an unseen employer (company-grouped cross-validation against rule labels). It is not accuracy against truth.</li><li>Skill and therapeutic-area tags have no measured precision or recall. Modality precision is the figure above; its recall is unknown. Tags count mentions, not requirements.</li><li>About one description in five is not in English. Titles, degree words and a few modality words are recognised in the most common other languages; skills are not.</li></ul></aside>
 </div></section>
 {% endblock %}
 {% block script %}<script>AtlasPages.terms();</script>{% endblock %}

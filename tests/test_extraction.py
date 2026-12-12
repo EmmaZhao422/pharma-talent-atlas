@@ -40,7 +40,7 @@ from talent_atlas.extract.salary import parse_salary
         ("Senior Biostatistician", "data_computational", "senior"),
         ("Territory Sales Representative, Dermatology", "commercial", "mid"),
         ("Vice President, Commercial Strategy", "commercial", "executive"),
-        ("Software Engineer, Lab Automation Platforms", "cmc_manufacturing", "mid"),
+        ("Software Engineer, Lab Automation Platforms", "engineering_it", "mid"),  # was cmc_manufacturing before review round 1
         ("Senior Financial Analyst", "corporate", "senior"),
         ("Summer Intern - Process Development", "cmc_manufacturing", "intern"),
     ],

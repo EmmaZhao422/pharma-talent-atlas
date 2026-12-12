@@ -299,6 +299,9 @@ def build_downloads(paths: Paths, out: Path) -> list[dict[str, Any]]:
         "distinctive_terms": _read(paths, "distinctive_terms"),
         "hubs_summary": _read(paths, "hubs_summary"),
     }
+    for optional in ("coverage_strata", "coverage_bias"):  # who is missing, and what it could change
+        if (paths.derived / f"{optional}.parquet").exists():
+            extracts[optional] = _read(paths, optional)
     for name, df in extracts.items():
         df.to_csv(dl / f"{name}.csv", index=False)
         df.to_parquet(dl / f"{name}.parquet", index=False)

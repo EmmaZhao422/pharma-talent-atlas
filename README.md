@@ -14,6 +14,11 @@ is one of the few R&D signals that is public and early.
 > first real crawl is committed under `data/snapshots/2026-12-12/`. Everything that needs
 > history (durations, trends, shift alerts) will stay empty or thin until weeks of daily
 > crawls exist. Read [Honest limitations](#honest-limitations) before using any number.
+>
+> An independent review on the same day found and fixed a number of real problems
+> (personal data in committed files, a robots.txt parsing bug, a site that CI published
+> without half its content, tags that were wrong one time in four). What it found, what was
+> fixed and what is still open: [`docs/reviews/2026-12-12-round1.md`](docs/reviews/2026-12-12-round1.md).
 
 ## Who it is for
 
@@ -66,8 +71,9 @@ flowchart LR
 ```
 
 Storage is "git scraping": every crawl day adds small, byte-deterministic files, and the
-git history is the dataset's history. Derived tables are rebuilt from scratch on every run
-and are never committed.
+git history is the dataset's history. A company-day is stored as a delta against the
+previous day (a full snapshot at least weekly, hash-checked on every read). Derived tables
+are rebuilt from scratch on every run and are never committed.
 
 ## Quickstart
 
@@ -76,8 +82,8 @@ git clone https://github.com/EmmaZhao422/pharma-talent-atlas && cd pharma-talent
 python -m venv .venv && source .venv/bin/activate      # Python 3.11+
 pip install -e ".[dev]"
 
-pytest                       # 194 tests, no network (about 15 s)
-atlas run-all --offline      # SIMULATED 28-day demo -> demo/data and site/dist
+pytest                       # about 400 tests, no network (about 1 min)
+atlas run-all --offline      # SIMULATED 28-day demo -> demo/data and site/dist (about 15 s)
 python -m http.server -d site/dist 8000     # open http://localhost:8000
 ```
 
@@ -89,14 +95,19 @@ Working with the real data:
 
 ```bash
 atlas coverage               # which companies have a permitted route
-atlas run-all                # rebuild data/derived + site/dist from data/snapshots
+atlas run-all                # rebuild data/derived + site/dist from the committed data (about 1 min)
+make audit                   # personal-data / credential audit + snapshot verification
 atlas crawl --company teva   # live crawl of one company (network; be considerate)
 duckdb data/derived/atlas.duckdb "select company, count(*) from open_postings group by 1 order by 2 desc"
 ```
 
-CLI stages (`atlas --help`): `crawl`, `coverage`, `normalize`, `lifecycle`, `extract`,
-`analyze`, `build-site`, `run-all`. Every stage after `crawl` reads and writes files only,
-is idempotent and deterministic.
+CLI stages (`atlas --help`): `crawl`, `coverage`, `verify-snapshots`, `normalize`,
+`lifecycle`, `extract`, `analyze`, `build-site`, `run-all`. Every stage after `crawl` reads
+and writes files only, is idempotent and deterministic.
+
+`atlas run-all` on a fresh clone gives exactly the tables and the site that the crawling
+machine gets, although the description text is not in the repository: everything that needs
+text is derived once, at crawl time, and committed as facts (`data/features/`).
 
 ## The dashboard
 
@@ -112,20 +123,24 @@ without touching the pipeline.
 Full detail, formulas and references: [`docs/methodology.md`](docs/methodology.md).
 
 - **Lifecycle.** A posting is closed only after it is missing from two consecutive
-  *complete* crawls of its company. Partial, failed and gated crawls are never evidence of
-  absence. Postings already open on the first crawl are flagged as left-truncated;
-  postings still open are right-censored.
+  *complete* crawls of its company. Partial, failed, gated, empty and capped crawls are
+  never evidence of absence. Postings already open on the first crawl, or first seen after
+  a crawl outage, are flagged as left-truncated; postings still open are right-censored; an
+  id-scheme change is a discontinuity, not a mass closure. The engine is tested against a
+  ground-truth simulation (`tests/test_lifecycle_adversarial.py`).
 - **Reposts.** A new id whose description is near-identical (Jaccard on 5-word shingles,
   MinHash LSH for candidates) to a recently closed posting at the same site is linked to it
   and not counted as new demand.
 - **Extraction.** Rules plus a TF-IDF logistic model for function family; a regex ontology
-  for modalities, skills and therapeutic areas with boilerplate removal and negation
-  filtering; degree, years-of-experience and pay-range parsers; weighted log-odds with an
-  informative Dirichlet prior (Monroe, Colaresi & Quinn 2008) for distinctive terms.
+  for modalities, skills and therapeutic areas with boilerplate removal, negation filtering
+  and guards against industry lists and company blurbs; degree, years-of-experience and
+  pay-range parsers; weighted log-odds with an informative Dirichlet prior (Monroe,
+  Colaresi & Quinn 2008) for distinctive terms, with cluster-bootstrap intervals.
 - **Analytics.** Weekly velocity, stock/flow accounting, Kaplan-Meier durations with
   delayed entry and log-rank tests, site concentration (HHI), share-based demand index with
   exact Poisson rate tests and Benjamini-Hochberg control, TF-IDF cosine similarity between
-  companies.
+  companies, and a coverage-bias report (post-stratified shares and worst-case bounds for
+  what the missing companies could change: [`docs/coverage_bias.md`](docs/coverage_bias.md)).
 
 ## How to add a company
 
@@ -166,13 +181,19 @@ code: the generic `jsonld` adapter handles any site with a sitemap and JobPostin
   a talent pipeline, or cover several hires. A closure is not a hire.
 - **Coverage is partial and biased.** 16 of 50 companies are missing, mostly those whose
   only route is a gated Workday tenant, plus most hiring in Japan and China. Some covered
-  sitemaps are capped (AstraZeneca lists exactly 500 URLs) or cover a whole conglomerate
-  (Abbott, Bayer, Merck KGaA, plasma centres at CSL and Grifols).
+  sitemaps are capped (AstraZeneca lists exactly 500 URLs, so it is recorded as partial and
+  will never yield closures or durations) or cover a whole conglomerate (Abbott, Bayer,
+  Merck KGaA); 1,300 postings are plasma-centre staff at CSL and Grifols (their own function
+  family). Novartis descriptions are truncated teasers. A share shown as 16% among covered
+  postings could be anywhere from 12% to 37% for all 50 (`docs/coverage_bias.md`).
 - **No history before 2026-12-12.** Duration and trend analyses need months of daily data.
-- **Tags are machine-made and lightly validated.** Function rules scored 70% on 125
-  hand-labelled titles before tuning and 81% after (a development-set figure); the labels
-  were made by an AI and not yet checked by a person. The ontology has no measured
-  precision or recall. English only.
+- **Tags are machine-made and validated only by an AI.** A reviewer model read 60 sampled
+  real postings: 76% of function tags, 88% of seniority tags, 79% of lowest-degree tags and
+  64% of modality tags were right. After the systematic errors were fixed, a fresh sample of
+  40 scored 92%, 97%, 97% and 81% (95% intervals about +/- 10 to 20 points, see
+  `docs/methodology.md` section 3.2). Nobody has measured what the tags miss, skill and
+  therapeutic-area tags are unvalidated, and no person has checked any label. One
+  description in five is not English and is tagged only partially.
 - **Evergreen and duplicate postings** inflate counts; reposts and multi-location copies
   are detected heuristically, not perfectly.
 - **ATS quirks.** Description edits are detected with up to 14 days' delay; some sources
@@ -192,8 +213,13 @@ Short version; the policy and its open questions are in
 - **A bot challenge, 429 or 403 is a stop sign.** The route is recorded as `gated` and
   left alone. There is no proxy, IP-rotation, browser-impersonation or challenge-solving
   code in this repository, and there should never be.
-- No personal data: recruiter and hiring-manager fields are not read, and e-mail addresses,
-  phone numbers and contact names are scrubbed from text at ingest (best effort).
+- No personal data: recruiter and hiring-manager fields are not read, e-mail addresses,
+  phone numbers and contact names are scrubbed from text at ingest (best effort), and CI
+  fails if `scripts/audit_personal_data.py` finds any in committed or published files.
+  The first commit did contain some (a recruiter's name in a probe response, a contact name
+  and phone number in a recorded page). It was removed from the tree but **is still in the
+  git history**; removing it needs a history rewrite by the owner.
+- No site's terms of use have been read. robots.txt compliance is not terms compliance.
 - Description text is not republished: it is neither committed to this repository nor shown
   on the site. Derived tags and a link to the original posting are.
 - Takedown or exclusion requests: open an
@@ -206,16 +232,24 @@ Short version; the policy and its open questions are in
 - **Claude (an AI model by Anthropic)** wrote the initial code, tests, registry conversion
   and documentation at Emma's direction on 2026-12-12, in one session. A separate AI
   research pass produced the company/ATS registry and background notes in `docs/research/`.
+  A third, independent AI pass reviewed the result the same day, judged the validation
+  samples and made the fixes listed in `docs/reviews/2026-12-12-round1.md`. No person has
+  reviewed any of it yet.
 - **What Emma still has to verify** before relying on results:
   1. the registry (`registry/companies.yaml`): endpoints, statuses, and whether each route
      is one she is comfortable using (in particular the SmartRecruiters and `noindex`
      questions in `docs/legal_ethics.md`);
-  2. the gold labels in `src/talent_atlas/resources/gold_titles.jsonl` and the ontology in
+  2. the gold labels in `src/talent_atlas/resources/gold_titles.jsonl`, the AI-judged
+     validation labels in `docs/reviews/validation_2026-12-12.csv` and the ontology in
      `resources/ontology.yaml`, with a domain expert;
   3. the statistical choices in `docs/methodology.md` (closure rule, repost thresholds,
      alert thresholds) and the literature references, which were written from memory;
   4. that the scheduled workflow runs cleanly on GitHub and the Pages site publishes;
-  5. the legal review items, before sharing data beyond the repository.
+  5. the legal review items, before sharing data beyond the repository;
+  6. whether to rewrite the git history to remove the personal data of the first commit,
+     and whether the per-description term sets in `data/features/` (which terms of a public
+     4,000-term vocabulary a description contains) are something she is comfortable
+     publishing. They replace nothing that was private, but they are new.
 
 ## Documentation map
 
@@ -223,6 +257,8 @@ Short version; the policy and its open questions are in
 |---|---|
 | [`docs/methodology.md`](docs/methodology.md) | definitions, formulas, caveats, references |
 | [`docs/coverage.md`](docs/coverage.md) | generated: N of 50 by route, latest crawl per company |
+| [`docs/coverage_bias.md`](docs/coverage_bias.md) | generated: who is missing and what that could change |
+| [`docs/reviews/`](docs/reviews/) | independent review reports and the judged validation samples |
 | [`docs/data_dictionary.md`](docs/data_dictionary.md) | generated: every table and column |
 | [`docs/data_card.md`](docs/data_card.md) | datasheet for the dataset |
 | [`docs/data_contract.md`](docs/data_contract.md) | JSON files the front end reads |

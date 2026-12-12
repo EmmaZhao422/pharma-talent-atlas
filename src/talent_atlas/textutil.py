@@ -220,14 +220,55 @@ _EN_FUNCTION_WORDS = frozenset(
     "the and of to in for with is are you will our we a an on as be or this that by at from".split()
 )
 _WORD_RE = re.compile(r"[A-Za-zÀ-ÿ]+")
+# Characters of scripts that are never English: CJK, kana, hangul, Cyrillic, Greek, Arabic,
+# Hebrew, Thai, Devanagari.
+_NON_LATIN_RE = re.compile(
+    r"[\u0370-\u03ff\u0400-\u04ff\u0590-\u05ff\u0600-\u06ff\u0900-\u097f\u0e00-\u0e7f"
+    r"\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af]"
+)
+_SCRIPT_LANGS = (
+    ("ja", re.compile(r"[\u3040-\u30ff]")),  # kana first: Japanese text also contains kanji
+    ("ko", re.compile(r"[\uac00-\ud7af]")),
+    ("zh", re.compile(r"[\u4e00-\u9fff]")),
+    ("ru", re.compile(r"[\u0400-\u04ff]")),
+    ("el", re.compile(r"[\u0370-\u03ff]")),
+    ("ar", re.compile(r"[\u0600-\u06ff]")),
+    ("he", re.compile(r"[\u0590-\u05ff]")),
+    ("th", re.compile(r"[\u0e00-\u0e7f]")),
+    ("hi", re.compile(r"[\u0900-\u097f]")),
+)
+# The most frequent function words per language (20-30 each): enough to tell the languages
+# of pharma job postings apart; not a general-purpose language identifier.
+_LANG_WORDS: dict[str, frozenset[str]] = {
+    "en": frozenset("the and of to in for with is are you will our we a an on as be or this that by at from your have".split()),
+    "de": frozenset("und der die das zu wir sie mit von für im den des ist sind oder auf als auch sowie bei eine einen einer ein nicht dich du ihre ihr uns zur zum werden wird dass".split()),
+    "fr": frozenset("le la les des et en un une pour dans avec sur nous vous votre vos aux est sont au du de que qui par ou notre nos ce cette".split()),
+    "es": frozenset("el los las del con para por que una como su sus más se es al lo en de y la un o nuestro nuestra son".split()),
+    "pt": frozenset("os do dos das em um uma com não para por que como se ao na no nas nos de e da ou sua seu são nossa nosso".split()),
+    "it": frozenset("il gli dei delle della che per non sono di da nel alla con una un le la e del in si come nostro nostra al dei".split()),
+    "nl": frozenset("het een van voor op met zijn wij je jij aan bij ook de en in is dat die te als om naar onze ons".split()),
+    "da": frozenset("og til af er på med det et som vi din dit har kan vil den en at i for de du vores eller der".split()),
+    "sv": frozenset("och till av är på med det ett som vi din ditt har kan den en att i för de du vår våra eller".split()),
+    "no": frozenset("og til av er på med det et som vi din ditt har kan den en å i for de du vår våre eller".split()),
+    "pl": frozenset("i w z na do się nie jest oraz dla że o od po przez lub jak to a nasz nasze twoje".split()),
+    "hu": frozenset("és a az hogy nem is egy vagy meg kell van valamint illetve számára által során mint mi ön".split()),
+    "tr": frozenset("ve bir bu için ile da de olarak en gibi veya çok daha olan ile".split()),
+}
 
 
 def english_share(text: str) -> float:
-    """Share of tokens that are common English function words (0.0 for empty text)."""
+    """Share of tokens that are common English function words (0.0 for empty text).
+
+    Characters of non-Latin scripts count as non-English tokens: the first version looked at
+    Latin-script words only, so a Chinese posting with an English header ("The Position")
+    scored as English.
+    """
     words = _WORD_RE.findall(text.lower())
-    if not words:
+    other = len(_NON_LATIN_RE.findall(text))
+    total = len(words) + other / 2.0  # roughly two CJK characters per word
+    if not total:
         return 0.0
-    return sum(1 for w in words if w in _EN_FUNCTION_WORDS) / len(words)
+    return sum(1 for w in words if w in _EN_FUNCTION_WORDS) / total
 
 
 def is_english(text: str, threshold: float = 0.12) -> bool:
@@ -235,3 +276,29 @@ def is_english(text: str, threshold: float = 0.12) -> bool:
     Danish, French, Spanish or Japanese text scores below 5%. Mixed bilingual postings
     land in between and count as English only above ``threshold``."""
     return english_share(text) >= threshold
+
+
+def detect_language(text: str) -> str:
+    """ISO 639-1 code of the dominant language, or ``und`` (undetermined).
+
+    Script decides first (a text that is more than 30% CJK / kana / hangul / Cyrillic ...
+    by token weight is that language); for Latin-script text the language whose function
+    words cover the largest share of tokens wins, if that share is at least 5%.
+    """
+    words = _WORD_RE.findall(text.lower())
+    other = _NON_LATIN_RE.findall(text)
+    total = len(words) + len(other) / 2.0
+    if total < 5:
+        return "und"
+    if len(other) / 2.0 > 0.3 * total:
+        joined = "".join(other)
+        for code, rx in _SCRIPT_LANGS:
+            if len(rx.findall(joined)) >= 0.15 * len(other):
+                return code
+        return "und"
+    best, best_share = "und", 0.05
+    for code, vocab in _LANG_WORDS.items():
+        share = sum(1 for w in words if w in vocab) / total
+        if share > best_share + (0.0 if code == "en" else 0.01):  # ties go to English
+            best, best_share = code, share
+    return best

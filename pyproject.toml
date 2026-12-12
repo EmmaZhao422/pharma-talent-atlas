@@ -35,7 +35,7 @@ atlas = "talent_atlas.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-talent_atlas = ["resources/*.yaml", "resources/*.jsonl", "site/templates/*", "site/static/*"]
+talent_atlas = ["resources/*.yaml", "resources/*.jsonl", "resources/*.txt", "site/templates/*", "site/static/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -1,10 +1,12 @@
-# Pharma Talent Atlas ontology (v0.1, 2026-12-12)
+# Pharma Talent Atlas ontology (v0.2, 2026-12-12, after review round 1)
 #
 # Three facets: modality (what kind of medicine), skill (techniques / methods / tools),
 # therapeutic_area. Each concept has a display label and a list of regex patterns.
 #   - patterns are case-insensitive and wrapped in word boundaries automatically
 #   - prefix "cs:" makes a pattern case-sensitive (use for short acronyms: ADC, PK, NMR)
 #   - keep patterns specific: a false positive in boilerplate is worse than a miss
+#   - optional "exclude": phrases in which a match does not count (a "hepatitis vaccine
+#     program" for employees is not vaccine R&D)
 # Written by Claude (AI) from general domain knowledge, with trap notes taken from the
 # research seed in docs/research/p2_ontology_seed.md (e.g. "ASO" also means "administrative
 # services only", "peptide mapping" is an assay, "ADC" is also an analog-to-digital
@@ -19,16 +21,19 @@ modality:
     patterns: ["protein degrad\\w+", "cs:PROTACs?", "molecular glues?", "degraders?"]
   monoclonal_antibody:
     label: Antibodies / biologics
-    patterns: ["monoclonal antibod\\w+", "cs:mAbs?", "antibody (?:discovery|engineering|therapeutics?)", "biologics?", "therapeutic proteins?", "bispecifics?", "bi-?specific antibod\\w+", "multispecific\\w*", "T[- ]cell engagers?", "cs:BiTEs?"]
+    patterns: ["monoclonal antibod\\w+", "cs:mAbs?", "Antikörper\\w*", "anticorps", "anticuerpos?", "抗体", "antibody (?:discovery|engineering|therapeutics?)", "biologics?", "therapeutic proteins?", "bispecifics?", "bi-?specific antibod\\w+", "multispecific\\w*", "T[- ]cell engagers?", "cs:BiTEs?"]
   adc:
     label: Antibody-drug conjugates
     patterns: ["antibody[- ]drug conjugates?", "cs:ADCs?", "bioconjugat\\w+", "linker[- ]payloads?"]
   cell_therapy:
     label: Cell therapy
-    patterns: ["cell therap\\w+", "CAR[- ]?T\\b", "cs:TCR-T", "cs:TILs?", "chimeric antigen receptors?", "cs:iPSCs?", "induced pluripotent", "allogeneic", "autologous", "cs:NK cells?"]
+    patterns: ["cell therap\\w+", "cell (?:&|and|/) gene therap\\w+", "cellular therap\\w+", "Zelltherapie\\w*", "thérapies? cellulaires?", "terapias? celular(?:es)?", "细胞治疗", "細胞治療", "CAR[- ]?T\\b", "cs:TCR-T", "cs:TILs?", "chimeric antigen receptors?", "cs:iPSCs?", "induced pluripotent", "allogeneic", "autologous", "cs:NK cells?"]
+  in_vivo_cell_therapy:
+    label: In vivo cell therapy (in vivo CAR-T)
+    patterns: ["in[- ]vivo CAR(?:[- ]?T)?\\b", "in[- ]vivo (?:cell|cellular) (?:therap\\w+|engineering|reprogramming)", "in[- ]vivo (?:T[- ]cell|immune[- ]cell) (?:engineering|reprogramming|programming|editing)", "in[- ]situ CAR(?:[- ]?T)?\\b", "in[- ]vivo generated CAR"]
   gene_therapy:
     label: Gene therapy
-    patterns: ["gene therap\\w+", "cs:AAV\\d*", "adeno[- ]associated vir\\w+", "lentivir\\w+", "viral vectors?", "capsids?"]
+    patterns: ["gene therap\\w+", "Gentherapie\\w*", "thérapies? géniques?", "terapias? g[eé]nicas?", "基因治疗", "遺伝子治療", "cs:AAV\\d*", "adeno[- ]associated vir\\w+", "lentivir\\w+", "viral vectors?", "capsids?"]
   gene_editing:
     label: Gene editing
     patterns: ["gene edit\\w+", "genome edit\\w+", "CRISPR(?:[-/]Cas\\d*)?", "base edit\\w+", "prime edit\\w+"]
@@ -40,10 +45,11 @@ modality:
     patterns: ["peptide (?:therapeutics?|chemistry|synthesis|drugs?)", "therapeutic peptides?", "macrocycl\\w+", "cs:GLP-1", "incretins?", "amylin", "cs:SPPS"]
   vaccine:
     label: Vaccines
-    patterns: ["vaccines?", "vaccinology", "adjuvants?", "immunogen\\w*"]
+    patterns: ["vaccines?", "vaccinology", "adjuvants?", "immunogen\\w*", "Impfstoff\\w*", "vaccins?", "vacunas?", "vacinas?", "vaccini?", "疫苗", "ワクチン"]
+    exclude: ["(?:employee|staff|hepatitis(?: [ABC])?|flu|influenza|covid(?:-19)?)[ -]+vaccin\\w+(?: (?:program|programme|clinic|requirements?|status|mandates?|polic(?:y|ies)|records?|series))?", "vaccin\\w+ (?:requirements?|status|mandates?|polic(?:y|ies)|exemptions?|records?)", "(?:fully|be) vaccinated", "proof of vaccin\\w+"]
   radiopharmaceutical:
     label: Radiopharmaceuticals
-    patterns: ["radiopharmaceuticals?", "radioligands?", "radio-?conjugates?", "theranostics?", "radiochemi\\w+", "radionuclides?", "lutetium|actinium", "cs:PSMA"]
+    patterns: ["radiopharmaceuticals?", "radioligands?", "\\bRLT\\b", "radio[- ]?isotopes?", "radiolabel\\w+", "radiopharma\\w*", "nuclear medicine", "targeted alpha therap\\w+", "放射性药物", "放射性医薬品", "radio-?conjugates?", "theranostics?", "radiochemi\\w+", "radionuclides?", "lutetium|actinium", "cs:PSMA"]
   plasma_derived:
     label: Plasma-derived / blood products
     patterns: ["plasma[- ]derived", "plasma (?:fractionation|collection|donation)", "immunoglobulins?", "plasma center"]
@@ -52,7 +58,12 @@ modality:
     patterns: ["microbiome", "live biotherapeutic\\w*"]
   drug_device:
     label: Drug-device combination
-    patterns: ["combination products?", "drug[- ]device", "autoinjectors?", "pre-?filled syringes?", "medical devices?", "inhal(?:er|ation) (?:device|product)s?"]
+    # "medical device(s)" alone is NOT a pattern here: in the judged sample every such hit
+    # was "pharma, biotech or medical device experience" or a company blurb.
+    patterns: ["combination products?", "drug[- ]device", "autoinjectors?", "auto-injectors?", "pre-?filled syringes?", "pen injectors?", "on-body (?:injector|device)s?", "inhal(?:er|ation) (?:device|product)s?", "drug delivery devices?"]
+  medical_device:
+    label: Medical devices (medtech)
+    patterns: ["medical devices?", "med-?tech", "class (?:II|III|2|3) devices?", "510\\(k\\)", "ISO 13485", "cs:MDR", "catheters?", "stents?", "pacemakers?", "implantable\\w*", "glucose (?:monitor\\w*|sensor\\w*)", "surgical (?:robot\\w*|instruments?)", "Medizinprodukt\\w*", "dispositifs? médica(?:l|ux)", "医疗器械", "医療機器"]
   generics_biosimilars:
     label: Generics / biosimilars
     patterns: ["biosimilars?", "generic (?:drugs?|medicines?|pharmaceuticals?|products?)", "cs:ANDA"]

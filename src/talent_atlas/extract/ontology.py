@@ -6,7 +6,12 @@ Matching rules (see docs/methodology.md):
   (acronyms such as ``ADC``, ``PK``, ``SAS`` would otherwise match ordinary words);
 * matching runs on the *core* text (boilerplate removed) and, separately, on the title;
 * a hit is discarded if it sits in a negated context in the same sentence
-  ("no prior CAR-T experience required", "not involve", "excluding vaccines").
+  ("no prior CAR-T experience required", "not involve", "excluding vaccines");
+* a *modality* hit is discarded when it is only an item in a list of industries or a
+  company-portfolio phrase: "experience in pharma, biotech or medical device sales",
+  "the pharmaceutical or vaccine industry", "innovative medicines and vaccines". In the
+  2026-12-12 judged sample 9 of 25 modality tags were wrong and every one was of this kind
+  (or company "about us" text that the boilerplate filter had not removed).
 """
 
 from __future__ import annotations
@@ -27,6 +32,24 @@ _NEGATION_RE = re.compile(
     re.I,
 )
 _NEG_WINDOW = 40  # characters before the hit that are searched for a negation cue
+# "... pharmaceutical, biotech or <hit>", "... medicines and <hit>": the hit is one more item
+# in a list that names industries or a whole portfolio, not what the job works on.
+_LIST_LEAD_RE = re.compile(
+    r"(?:pharmaceuticals?|pharma|bio-?tech(?:nology)?|bio-?pharma\w*|life[- ]sciences?|healthcare|health care|"
+    r"medicines?|consumer(?: health\w*| goods)?|cpg|chemicals?|diagnostics?|nutrition\w*|"
+    r"médicaments|Arzneimittel\w*|Medikamente\w*|medicamentos|medicinali|farmaci|geneesmiddelen)"
+    r"(?:\s+(?:industry|industries|sector|products?|companies|company))?"
+    r"(?:\s*(?:,|/|\bor\b|\band\b|&|\bet\b|\bund\b|\by\b|\be\b|\ben\b))+\s*"
+    r"(?:(?:[A-Za-z-]+\s*){1,3}(?:\s*(?:,|/|\bor\b|\band\b|&))+\s*)?"
+    r"(?:[A-Za-zÀ-ÿ-]+\s+){0,2}$",
+    re.I,
+)
+# "<hit> industry", "<hit> sales experience", "<hit> companies": a sector, not a modality
+_SECTOR_TAIL_RE = re.compile(
+    r"\s*(?:,|/|\band/or\b|\bor\b|\band\b|&)?\s*(?:[A-Za-z-]+\s+){0,2}?"
+    r"(?:industr(?:y|ies)|sectors?|compan(?:y|ies)|businesses|sales(?: experience)?|selling|space|arena)\b",
+    re.I,
+)
 _SENT_BREAK_RE = re.compile(r"[.!?;\n]")
 
 
@@ -37,6 +60,7 @@ class Concept:
     label: str
     regex_ci: re.Pattern[str] | None
     regex_cs: re.Pattern[str] | None
+    exclude: re.Pattern[str] | None = None  # a hit inside a match of this is not a hit
 
 
 @dataclass(frozen=True)
@@ -63,8 +87,12 @@ class Ontology:
                 pats = list(spec.get("patterns") or [])
                 cs = [p[3:] for p in pats if p.startswith("cs:")]
                 ci = [p for p in pats if not p.startswith("cs:")]
+                excl = list(spec.get("exclude") or [])
                 self.concepts.append(
-                    Concept(facet, cid, spec.get("label", cid), _compile(ci, re.I), _compile(cs, 0))
+                    Concept(
+                        facet, cid, spec.get("label", cid), _compile(ci, re.I), _compile(cs, 0),
+                        re.compile("|".join(f"(?:{p})" for p in excl), re.I) if excl else None,
+                    )
                 )
 
     @classmethod
@@ -100,16 +128,50 @@ def is_negated(text: str, start: int) -> bool:
     return bool(_NEGATION_RE.search(window))
 
 
+# A sentence that describes the whole company ("Our portfolio spans diagnostics, medical
+# devices, nutritionals and branded generic medicines", "114,000 colleagues in 160 countries")
+_COMPANY_BLURB_RE = re.compile(
+    r"\b(?:our|a|its|the company'?s?) (?:broad |diverse |diversified |global )?portfolio\b|businesses and products|"
+    r"(?:diverse|broad|wide) range of (?:healthcare )?products|is a (?:leading |global |diversified )+(?:healthcare|"
+    r"health care|biopharma\w*|pharmaceutical|science and technology)\b|global healthcare leader|"
+    r"\b(?:in|across) (?:more than|over|approximately|nearly|about) \d{2,3} countries|"
+    r"\b\d{2,3},\d{3}\+? (?:colleagues|employees|people|associates)\b|\b(?:founded|established) in \d{4}\b",
+    re.I,
+)
+
+
+def is_generic_mention(text: str, start: int, end: int) -> bool:
+    """True if a modality term is only named as an industry / portfolio item."""
+    before = text[max(0, start - 90) : start]
+    brk = list(_SENT_BREAK_RE.finditer(before))
+    if brk:
+        before = before[brk[-1].end() :]
+    if _LIST_LEAD_RE.search(before):
+        return True
+    if _SECTOR_TAIL_RE.match(text[end : end + 45]):
+        return True
+    # the sentence around the hit is a company self-description
+    lo = max((m.end() for m in _SENT_BREAK_RE.finditer(text, max(0, start - 300), start)), default=max(0, start - 300))
+    nxt = _SENT_BREAK_RE.search(text, end, end + 300)
+    return bool(_COMPANY_BLURB_RE.search(text[lo : nxt.start() if nxt else end + 300]))
+
+
 def _count(concept: Concept, text: str) -> int:
     if not text:
         return 0
     n = 0
+    excluded = [x.span() for x in concept.exclude.finditer(text)] if concept.exclude else []
     for rx in (concept.regex_ci, concept.regex_cs):
         if rx is None:
             continue
         for m in rx.finditer(text):
-            if not is_negated(text, m.start()):
-                n += 1
+            if is_negated(text, m.start()):
+                continue
+            if any(a <= m.start() and m.end() <= b for a, b in excluded):
+                continue
+            if concept.facet == "modality" and is_generic_mention(text, m.start(), m.end()):
+                continue
+            n += 1
     return n
 
 

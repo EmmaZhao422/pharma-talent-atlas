@@ -2,24 +2,46 @@
 
 ## Scheduled (GitHub Actions)
 
-`.github/workflows/crawl.yml` runs daily at 05:17 UTC, on manual dispatch (optionally for
-one company) and when crawler code or the registry changes on `main`.
+`.github/workflows/crawl.yml` runs daily at 05:17 UTC and on manual dispatch (optionally for
+one company). **It has no push trigger**: a code push never starts a crawl. (The first
+version had one, and the first push re-crawled every host a few hours after the local first
+crawl.) Workflow permissions are declared in the YAML: read-only by default, `contents:
+write` only for the job that commits and the job that publishes.
 
-1. Six matrix shards crawl disjoint sets of companies (`atlas crawl --shard i/6`), so two
-   jobs never talk to the same host. A workflow-level concurrency group prevents
-   overlapping runs.
-2. Each shard extracts derived features from the descriptions it holds, then uploads its
-   snapshot and feature files as an artifact.
-3. One final job merges the artifacts, commits `data/snapshots` and `data/features`,
-   rebuilds every derived table with `atlas run-all`, and publishes `site/dist` to the
-   `gh-pages` branch with the built-in `GITHUB_TOKEN`. No secrets are needed.
+1. `crawl` (6 matrix shards, read-only): each shard crawls a disjoint set of companies
+   (`atlas crawl --shard i/6 --max-seconds 2400`), so two jobs never talk to the same host; a
+   workflow-level concurrency group prevents overlapping runs. The shard derives the
+   features of the descriptions it fetched (facts, term sets, sketches), runs the
+   personal-data audit and `atlas verify-snapshots` on what it is about to hand over, and
+   uploads snapshot + feature files as an artifact. Description text never leaves the runner
+   except into the Actions cache.
+2. `commit` (write): merges the artifacts, runs the audit and the snapshot verification on
+   the whole tree, writes the coverage summary to the run page
+   (`scripts/crawl_summary.py`), commits `data/snapshots` and `data/features` and pushes
+   (rebase and retry). It runs when some shards failed, and does **not** run when the run
+   was cancelled.
+3. `publish`: calls `.github/workflows/site.yml`, which rebuilds every derived table from
+   the committed data with `atlas run-all`, audits `site/dist` and publishes it to the
+   `gh-pages` branch with the built-in `GITHUB_TOKEN`. The same workflow runs on pushes that
+   touch the code, the registry or the data. It never crawls. No secrets are needed.
 
-One-time repository settings: *Settings → Actions → General → Workflow permissions →
-Read and write*; *Settings → Pages → Deploy from branch → gh-pages / root*.
+Because every published number is computed from committed files (section 3 of the
+methodology), the site built by CI and the site built on a machine that holds the description
+text are identical. The description cache only matters when the extractor changes: postings
+whose text is still cached are re-extracted, the others keep the facts of the older
+extractor version (`extractor_version` says which).
 
-A gated or failed company does not fail the workflow. It is written to that company's
-`.meta.json` and shown on the dashboard's crawl-health table. Check that table (or
-`docs/coverage.md`) weekly.
+One-time repository settings: *Settings → Pages → Deploy from branch → gh-pages / root*.
+(*Actions → Workflow permissions* may stay on read-only: the workflows ask for what they
+need.)
+
+**When hosts gate the runner.** A gated or failed company does not fail the workflow. It is
+written to that company's `.meta.json`, counted in the run summary ("complete for N of 50
+companies", with the gated ones named) and shown on the dashboard's crawl-health table. If
+GitHub's address ranges are gated by most hosts on some day, the run is green and says so in
+numbers; nothing is closed, because only complete crawls are evidence of absence, and after
+14 days without an observation a company's postings are shown as `stale`, not open. Check
+the summary or `docs/coverage.md` weekly.
 
 ## Running locally
 
@@ -57,8 +79,9 @@ that runs once a day:
 `10 7 * * * cd /path/to/pharma-talent-atlas && .venv/bin/atlas crawl && ./scripts/push_snapshots.sh`.
 
 Do not run the scheduled workflow and a local crawl for the same company on the same day:
-they would double the load on that host. If both happen, the store keeps the better crawl
-(complete beats partial beats gated/failed) for that company-day.
+they would repeat the enumeration on that host. If both happen, the second run fetches only
+detail pages the first one did not (what the day's snapshot already holds counts as known),
+and the store keeps the better crawl (complete beats partial beats gated/failed).
 
 ## Budgets and pacing
 
@@ -68,6 +91,9 @@ they would double the load on that host. If both happen, the store keeps the bet
 | HTTP requests per company per run | 2,500 | `--request-budget` |
 | Detail pages per company per run | 2,000 | `--max-details` |
 | Description refresh interval | 14 days | `--refresh-days` |
+| Wall-clock time per company | 45 min (40 in CI); the detail phase stops, the backlog waits for tomorrow | `--max-seconds` |
+| Consecutive unreadable detail pages | 15, then the detail phase stops | `CrawlSettings.max_detail_failures` |
+| robots.txt `Crawl-delay` | honoured in full; above 60 s the host is not crawled | `ClientConfig.max_crawl_delay_s` |
 | 429 handling | wait >= 30 s (or `Retry-After`), retry once, then `gated` | — |
 
 A company with more postings than the daily detail budget (J&J has about 1,400 distinct
@@ -89,18 +115,25 @@ shows the backlog.
 
 ## Repository growth
 
-Measured on the first crawl (2026-12-12; current figures are regenerated in
-`docs/coverage.md`): 21,643 postings cost 3.2 MB of gzip-compressed snapshot rows, about
-150 bytes per posting per day. Roughly a third of that is hash values, which do not
-compress. At the current coverage that is about 3.2 MB per day, **about 1.2 GB per year**
-of daily snapshots, and proportionally more if coverage grows. Features cost about 50 bytes
-per *new* description (0.9 MB for 18,929). Description text (about 1.4 KB each compressed,
-26 MB on day one, not committed) grows slowly afterwards because it is stored once per
-content hash.
+The first version stored every row of every company every day: 21,643 postings cost 3.2 MB
+of gzip-compressed rows on the first crawl, about 150 bytes per posting-day, **about 1.2 GB
+per year** at today's coverage.
 
-About 1 GB per year is workable for the first year but is the main operational debt of
-this design. Planned mitigation (roadmap, not built): write only new or changed rows each
-day plus a list of unchanged ids (most postings do not change from one day to the next), or
-roll snapshots older than 90 days into monthly archives attached to GitHub Releases while
-keeping the lifecycle tables, which are a compressed representation of the same
-information. Until then, use `actions/checkout` with the default shallow clone.
+Since the 2026-12-12 review a company-day is stored as a **delta** against the company's
+previous stored day (added rows, removed keys, changed fields), with a full snapshot at
+least every 7 days per company; see the module docstring of `storage/snapshots.py` for the
+format. Reading is transparent (`SnapshotStore.read_rows`), both the base and the result
+are hash-checked on every read, every delta is read back right after it is written, and
+`atlas verify-snapshots` (`make audit`, CI) reconstructs every stored company-day.
+
+What to expect: in the test-suite's simulated history (3% daily arrivals, 3% departures, 7%
+refreshed detail dates) the delta store is more than three times smaller than the full one.
+With one full snapshot a week the yearly figure should be roughly 250 to 350 MB instead of
+1.2 GB; the real ratio will be known after the first weeks and is printed by
+`make coverage`. If that is still too much, raise `FULL_EVERY_DAYS` (longer chains, same
+safety checks) or move full snapshots older than 90 days to release archives.
+
+Features cost about 300 bytes per *new* description (5.0 MB for 16,794 on day one: tags,
+the term set over the 4,000-term vocabulary and a 64-byte sketch), and nothing for a
+description that is already known. Description text (about 1.4 KB each compressed, 26 MB on
+day one, not committed) grows slowly because it is stored once per content hash.

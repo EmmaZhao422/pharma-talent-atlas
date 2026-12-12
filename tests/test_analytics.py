@@ -256,3 +256,52 @@ def test_tfidf_downweights_ubiquitous_concepts():
     raw = m.to_numpy()
     raw_cos = raw[0] @ raw[2] / (np.linalg.norm(raw[0]) * np.linalg.norm(raw[2]))
     assert sim.loc["a", "c"] < raw_cos  # sharing only the ubiquitous concept counts for less
+
+
+# ================================================================== coverage bias (review round 1)
+def _bias_inputs():
+    import pandas as pd
+
+    from talent_atlas.analytics import coverage_bias as cb
+
+    registry = [
+        {"slug": "a", "rank": 1, "hq_country": "USA"}, {"slug": "b", "rank": 2, "hq_country": "USA"},
+        {"slug": "c", "rank": 3, "hq_country": "Japan"}, {"slug": "d", "rank": 30, "hq_country": "Japan"},
+        {"slug": "e", "rank": 31, "hq_country": "Germany"}, {"slug": "f", "rank": 32, "hq_country": "France"},
+    ]
+    # covered: a (100 postings, 40 R&D), c (50, 5), e (50, 25). missing: b, d, f
+    postings = pd.DataFrame(
+        {"company": ["a"] * 100 + ["c"] * 50 + ["e"] * 50,
+         "is_rd": [True] * 40 + [False] * 60 + [True] * 5 + [False] * 45 + [True] * 25 + [False] * 25}
+    )
+    companies = cb.company_frame(registry, postings.groupby("company").size().to_dict())
+    return cb, companies, postings
+
+
+def test_coverage_bias_strata_and_missing_mass_by_hand():
+    cb, companies, _ = _bias_inputs()
+    table = cb.coverage_by_stratum(companies).set_index("stratum")
+    assert table.loc["US, rank 1-10", ["companies", "covered", "weight"]].tolist() == [2, 1, 2.0]
+    assert table.loc["Japan, rank 1-10", "weight"] == 1.0
+    assert table.loc["Japan, rank 26-50", "covered"] == 0 and pd.isna(table.loc["Japan, rank 26-50", "weight"])
+    assert table.loc["Europe / other, rank 26-50", "weight"] == 2.0
+    # imputation: b gets a's 100; d (empty stratum) gets the overall mean 200/3; f gets e's 50
+    m = cb.imputed_missing_share(companies)
+    assert m == pytest.approx((100 + 200 / 3 + 50) / (200 + 100 + 200 / 3 + 50))
+
+
+def test_poststratified_share_and_manski_bounds_by_hand():
+    cb, companies, postings = _bias_inputs()
+    report = cb.bias_report(companies, postings, {"rd": lambda p: p["is_rd"]}).iloc[0]
+    assert report["observed"] == pytest.approx(70 / 200)  # 0.35
+    # weights a=2, c=1, e=2: (2*40 + 5 + 2*25) / (2*100 + 50 + 2*50) = 135 / 350
+    assert report["poststratified"] == pytest.approx(135 / 350, abs=1e-4)
+    assert report["strata_without_data"] == "Japan, rank 26-50"
+    m = report["missing_mass"]
+    assert report["bound_low"] == pytest.approx(0.35 * (1 - m), abs=1e-3)
+    assert report["bound_high"] == pytest.approx(0.35 * (1 - m) + m, abs=1e-3)
+    assert report["bound_low"] < report["observed"] < report["bound_high"]
+    assert report["bound_high_double_m"] > report["bound_high"] > report["bound_high_half_m"]
+    # leave one out: without a 30/100, without c 65/150, without e 45/150
+    assert (report["loo_min"], report["loo_max"]) == (pytest.approx(0.30), pytest.approx(65 / 150, abs=1e-4))
+    assert cb.manski_bounds(0.5, 0.0) == (0.5, 0.5) and cb.manski_bounds(0.5, 1.0) == (0.0, 1.0)

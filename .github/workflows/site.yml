@@ -2,39 +2,63 @@ name: site
 # Rebuild the dashboard from the data already committed in this repository and publish it
 # to gh-pages. This workflow NEVER crawls: it runs only the file-reading stages
 # (normalize -> lifecycle -> extract -> analyze -> build-site). The `crawl` workflow, on its
-# schedule, is the only place where an employer's site is contacted.
+# schedule, is the only place where an employer's site is contacted; it calls this workflow
+# after it has committed the day's data.
+#
+# Everything on the site is computed from committed files (snapshots + derived features:
+# tags, term sets, sketches). No description text is needed, so this build and a build on
+# the machine that crawled give the same pages.
 on:
   push:
     branches: [main]
     paths:
-      - "src/talent_atlas/site/**"
+      - "src/talent_atlas/**"
+      - "data/snapshots/**"
+      - "data/features/**"
+      - "registry/**"
       - "docs/methodology.md"
       - ".github/workflows/site.yml"
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        description: "Git ref to build (the crawl workflow passes main, which then holds the data it just committed)"
+        type: string
+        required: false
+        default: ""
 permissions:
-  contents: write
+  contents: write       # pushes the built site to the gh-pages branch; nothing else
 concurrency:
   group: site-publish
   cancel-in-progress: true
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.ref }}
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip }
       - run: pip install -e .
       - name: Rebuild derived tables and the site from the committed data (no crawl)
         run: |
+          atlas verify-snapshots
           atlas run-all
           test -f site/dist/index.html && test -f site/dist/assets/atlas.css && test -f site/dist/data/meta.json
           python - <<'PY'
           import json
           m = json.load(open("site/dist/data/meta.json"))
           assert not m["simulated"], "refusing to publish a simulated build"
+          t = json.load(open("site/dist/data/terms.json"))
+          assert t.get("groups"), "refusing to publish a site without distinctive terms (a build that lost its inputs)"
           print("publishing", m["generated_at"], m["counts"])
           PY
+      - name: Audit the built site (personal data, credentials) before it is published
+        run: python scripts/audit_personal_data.py site/dist
       - name: Publish site to gh-pages
         uses: peaceiris/actions-gh-pages@v4
         with:

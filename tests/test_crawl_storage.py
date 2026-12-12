@@ -128,7 +128,7 @@ def test_gated_crawl_writes_health_but_no_snapshot_and_closes_nothing(tmp_path):
     for i in (1, 2, 3):
         health = crawl(store, ats, D + dt.timedelta(days=i))
         assert health.status is CrawlStatus.GATED and health.gated
-        assert not store.snapshot_path(D + dt.timedelta(days=i), "synthetic").exists()
+        assert not store.has_snapshot(D + dt.timedelta(days=i), "synthetic")
         assert "not working around it" in " ".join(health.notes)
     postings = build_lifecycle(load_crawl_days(store)).postings
     assert [p["status"] for p in postings] == ["open", "open"]
@@ -320,7 +320,7 @@ def test_challenge_page_with_http_200_instead_of_a_sitemap_is_gated(tmp_path):
     for i in (1, 2, 3):
         h = crawl_site(store, site, D + dt.timedelta(days=i))
         assert h.status is CrawlStatus.GATED and h.gated
-        assert not store.snapshot_path(D + dt.timedelta(days=i), "sitemap-co").exists()
+        assert not store.has_snapshot(D + dt.timedelta(days=i), "sitemap-co")
     assert set(_statuses(store).values()) == {"open"}
 
 

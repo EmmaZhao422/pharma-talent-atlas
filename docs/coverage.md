@@ -8,7 +8,7 @@ Routes in use: eightfold 2, greenhouse 1, jsonld 11, phenom 9, successfactors 11
 
 Crawl data: 1 crawl day(s), 2026-12-12 to 2026-12-12. Latest crawl per company: **34 companies complete, 21,643 postings, 18,929 with description analysed**.
 
-Repository size of `data/snapshots`: 3.2 MB (149 bytes per posting-day); `data/features`: 0.9 MB; local-only `data/descriptions`: 0.0 MB.
+Repository size of `data/snapshots`: 3.2 MB (149 bytes per posting-day); `data/features`: 4.9 MB; local-only `data/descriptions`: 0.0 MB.
 
 | # | Company | Coverage | Route used | Last crawl | Status | Postings | With description | With location | Other routes |
 |---|---|---|---|---|---|---|---|---|---|

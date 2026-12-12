@@ -41,3 +41,30 @@ def fit_topics(
     sums = w.sum(axis=1, keepdims=True)
     doc_topic = np.divide(w, sums, out=np.zeros_like(w), where=sums > 0)
     return TopicModel(topics, doc_topic)
+
+
+def fit_topics_from_presence(
+    presence: object, vocab: list[str] | tuple[str, ...], n_topics: int = 12, top_terms: int = 12, seed: int = 0
+) -> TopicModel | None:
+    """NMF on TF-IDF of a documents x vocabulary presence matrix (see extract/vocab.py):
+    the same exploratory model as :func:`fit_topics`, but computable without description
+    text. Terms present in more than half of the documents are dropped, as before."""
+    import scipy.sparse as sp
+    from sklearn.decomposition import NMF
+    from sklearn.feature_extraction.text import TfidfTransformer
+
+    x = sp.csr_matrix(presence, dtype=np.float64)
+    if x.shape[0] < 5 * n_topics:
+        return None
+    df = np.asarray((x > 0).sum(axis=0)).ravel()
+    keep = np.nonzero((df >= 5) & (df <= 0.5 * x.shape[0]))[0]
+    if len(keep) < n_topics:
+        return None
+    xt = TfidfTransformer(sublinear_tf=True).fit_transform(x[:, keep])
+    nmf = NMF(n_components=n_topics, init="nndsvda", random_state=seed, max_iter=200)
+    w = nmf.fit_transform(xt)
+    names = np.array([vocab[i] for i in keep])
+    topics = [list(names[np.argsort(-comp, kind="stable")[:top_terms]]) for comp in nmf.components_]
+    sums = w.sum(axis=1, keepdims=True)
+    doc_topic = np.divide(w, sums, out=np.zeros_like(w), where=sums > 0)
+    return TopicModel(topics, doc_topic)

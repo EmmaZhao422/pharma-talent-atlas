@@ -19,22 +19,31 @@ Numbers that change daily are in `docs/coverage.md` (generated) and on the dashb
   closure, versions. (c) *Features*: derived tags per posting.
 - **Population.** The 50 largest pharmaceutical companies by FY2025 pharma revenue (Drug
   Discovery & Development "Pharma 50", 2026 edition; `docs/research/p2_top50.md`).
-- **Is it a sample?** Yes, and not a random one. On 2026-12-12, 34 of the 50 companies had
+- **Is it a sample?** Yes, and not a random one (`docs/coverage_bias.md` quantifies what
+  the missing companies could change). On 2026-12-12, 34 of the 50 companies had
   a permitted route that completed a crawl; 16 did not (their only known route was gated,
   disallowed, or not found). Missing companies include Pfizer, Gilead, Regeneron, Biogen,
   Vertex, Viatris and all three China-based firms. Within covered companies some sitemaps are capped or
   locale-specific (see registry notes), and some career sites cover whole conglomerates
   (Abbott, Bayer, Merck KGaA, J&J MedTech, plasma-centre staff at CSL and Grifols).
 - **Fields.** See `docs/data_dictionary.md`.
-- **Labels.** Function, seniority and ontology tags are machine-generated; see
-  `docs/methodology.md` for their measured and unmeasured error.
+- **Labels.** Function, seniority and ontology tags are machine-generated. Measured on
+  AI-judged samples of real postings (precision only, section 3.2 of the methodology):
+  function 92%, seniority 97%, lowest degree 97%, modality 81% of tags, each on a held-out
+  sample of 40 postings with wide intervals. Skill and therapeutic-area tags and all recall
+  figures are unmeasured.
 - **Missing data.** Descriptions are fetched under a daily budget, so new large companies
   take several days to backfill (`details_pending`). Posting dates are absent or only
   bounded on some routes (`posted_date_precision`). Locations are free text parsed
   heuristically.
 - **Confidential or personal data.** None intended. Recruiter names, e-mail addresses and
-  phone numbers are scrubbed at ingest (best effort, regex-based). Description text is not
-  part of the public dataset.
+  phone numbers are scrubbed at ingest (best effort, regex-based), and
+  `scripts/audit_personal_data.py` fails CI if any committed or published file contains
+  one. Description text is not part of the public dataset; each description is represented
+  by derived facts, by the set of terms it shares with a 4,000-term public vocabulary and
+  by a 64-byte similarity sketch. The 2026-12-12 review found and removed personal data in
+  two places of the first commit (raw probe responses, one recorded career page); it is
+  still in the git history until the owner rewrites it (`docs/legal_ethics.md`).
 - **Simulated data.** `atlas run-all --offline` produces a clearly labelled simulated
   timeline for demos and tests (`simulated: true`, company slugs `demo-*` and `fixture-*`).
   It is written to `demo/`, never to `data/`.

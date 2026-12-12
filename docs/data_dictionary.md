@@ -144,7 +144,7 @@ UTC. `posting_key` is the join key everywhere.
 |---|---|
 | `posting_key` | Posting identity. |
 | `company` | Registry slug. |
-| `function` | Function family (see docs/methodology.md for the 12 classes). |
+| `function` | Function family (see docs/methodology.md for the 13 classes). |
 | `function_source` | title_rule / department_rule / model / none. |
 | `function_confidence` | 1.0 for rules, predicted probability for the model. |
 | `seniority` | intern / postdoc / entry / mid / senior / principal / manager / director / executive / unknown. |
@@ -152,7 +152,8 @@ UTC. `posting_key` is the join key everywhere.
 | `text_chars` | Length of the cleaned description. |
 | `core_chars` | Length after boilerplate removal. |
 | `boilerplate_share` | Share of description characters classified as boilerplate. |
-| `is_english` | True if the description reads as English (function-word heuristic); tags are English-only. |
+| `is_english` | True if the description reads as English (function-word heuristic; non-Latin scripts count against). |
+| `lang` | ISO 639-1 code of the description's dominant language (script, then function words), or 'und'. |
 | `min_degree` | Lowest degree level mentioned. |
 | `max_degree` | Highest degree level mentioned. |
 | `phd_mentioned` | True if a doctorate is mentioned. |
@@ -185,11 +186,14 @@ UTC. `posting_key` is the join key everywhere.
 | `group_type` | company / function. |
 | `group` | Group name. |
 | `rank` | 1 = most distinctive. |
-| `term` | Unigram or bigram. |
-| `z` | z-score of the weighted log-odds ratio (group vs. all other groups). |
-| `delta` | Log-odds ratio with informative Dirichlet prior. |
-| `count_group` | Occurrences in the group. |
-| `count_rest` | Occurrences in all other groups. |
+| `term` | Unigram or bigram from the public vocabulary (terms seen at 3+ companies in 25+ descriptions). |
+| `z` | Analytic z-score of the weighted log-odds ratio (group vs. all other groups); assumes independent postings. |
+| `delta` | Log-odds ratio with informative Dirichlet prior, on description-presence counts. |
+| `delta_lo` | 2.5% percentile of delta over 200 cluster-bootstrap replicates (clusters = title stems within the group). |
+| `delta_hi` | 97.5% percentile of delta over the same replicates. |
+| `stable` | True if the bootstrap interval excludes 0: the term is distinctive beyond one or two templates. |
+| `count_group` | Descriptions in the group that contain the term. |
+| `count_rest` | Descriptions in all other groups that contain the term. |
 
 ## `topics`
 
@@ -325,6 +329,37 @@ UTC. `posting_key` is the join key everywhere.
 | `rank` | 1 = most similar. |
 | `other` | The other company. |
 | `similarity` | Cosine similarity of TF-IDF-weighted skill + modality profiles. |
+
+## `coverage_strata`
+
+| Column | Definition |
+|---|---|
+| `stratum` | Headquarters region x rank tier of the registry's companies. |
+| `companies` | Registry companies in the stratum. |
+| `covered` | Of those, companies with open postings in the data. |
+| `missing` | Companies without data (no permitted route, gated, never crawled). |
+| `coverage` | covered / companies. |
+| `open_postings` | Open postings of the covered companies in the stratum. |
+| `weight` | Post-stratification weight companies / covered (null if no company is covered). |
+
+## `coverage_bias`
+
+| Column | Definition |
+|---|---|
+| `statistic` | A headline share over open postings (function family or modality). |
+| `postings` | Open postings counted in the numerator. |
+| `observed` | Share among the covered companies' open postings: what the site shows. |
+| `poststratified` | Share after weighting each covered company by its stratum weight (assumes missing companies resemble covered ones in the same stratum). |
+| `strata_without_data` | Strata with no covered company: they cannot be represented at all. |
+| `missing_mass` | Imputed share of all registry-company postings that sits at missing companies (each gets its stratum's mean count). |
+| `bound_low` | Worst-case lower bound for the whole registry: observed x (1 - missing_mass). |
+| `bound_high` | Worst-case upper bound: observed x (1 - missing_mass) + missing_mass. |
+| `bound_low_half_m` | Lower bound if the missing mass were half as large. |
+| `bound_high_half_m` | Upper bound if the missing mass were half as large. |
+| `bound_low_double_m` | Lower bound if the missing mass were twice as large. |
+| `bound_high_double_m` | Upper bound if the missing mass were twice as large. |
+| `loo_min` | Smallest observed share when one covered company is left out. |
+| `loo_max` | Largest observed share when one covered company is left out. |
 
 ## `concept_prevalence`
 

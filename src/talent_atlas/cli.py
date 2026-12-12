@@ -47,6 +47,7 @@ def cmd_crawl(args: argparse.Namespace) -> int:
         refresh_days=args.refresh_days,
         min_interval_s=args.min_interval,
         include_gated=args.recheck_gated,
+        max_seconds=args.max_seconds,
     )
     store = SnapshotStore(paths.data_dir)
     transport = RequestsTransport()
@@ -64,6 +65,19 @@ def cmd_crawl(args: argparse.Namespace) -> int:
             worst = 1
     # A gated or failed company is data, not a pipeline failure: exit 0 unless --strict.
     return worst if args.strict else 0
+
+
+def cmd_verify_snapshots(args: argparse.Namespace) -> int:
+    from talent_atlas.storage.snapshots import SnapshotStore
+
+    report = SnapshotStore(_paths(args).data_dir).verify()
+    for problem in report["problems"]:
+        print(f"PROBLEM {problem}")
+    print(
+        f"verified {report['full']} full and {report['delta']} delta snapshots "
+        f"({report['rows']} rows); {len(report['problems'])} problem(s)"
+    )
+    return 1 if report["problems"] else 0
 
 
 def cmd_coverage(args: argparse.Namespace) -> int:
@@ -144,6 +158,8 @@ def _add_crawl_options(p: argparse.ArgumentParser) -> None:
     p.add_argument("--refresh-days", type=int, default=14, help="re-fetch details this often")
     p.add_argument("--min-interval", type=float, default=None,
                    help="seconds between requests per host (can only slow down, never speed up)")
+    p.add_argument("--max-seconds", type=float, default=2700.0,
+                   help="wall-clock budget per company; the detail phase stops when it is spent")
     p.add_argument("--recheck-gated", action="store_true",
                    help="also try routes marked 'gated' (one polite attempt; stops on a block)")
     p.add_argument("--strict", action="store_true", help="exit 1 if any company failed")
@@ -163,6 +179,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("coverage", help="print registry coverage: N of 50 covered, by route")
     p.set_defaults(func=cmd_coverage)
+
+    p = sub.add_parser("verify-snapshots", help="reconstruct every stored snapshot (full + delta); exit 1 on a problem")
+    p.set_defaults(func=cmd_verify_snapshots)
 
     p = sub.add_parser("normalize", help="snapshots -> observations/descriptions parquet")
     p.set_defaults(func=cmd_normalize)

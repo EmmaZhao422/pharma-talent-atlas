@@ -6,6 +6,16 @@ AbbVie posting "mention" oncology and immunology. Two complementary filters:
 
 1. **Corpus filter**: a paragraph that recurs (after normalisation) in a large share of a
    company's *distinct* descriptions is boilerplate for that company.
+
+   A second, *strict* set adds paragraphs that recur under many different kinds of job
+   (distinct two-word title stems): benefit lists, "connect with us on Facebook", regional
+   "About Abbott in Ireland" blocks sit in a few percent of a company's postings, far below
+   the 20% bar, but under dozens of unrelated titles, whereas the duties of a job that is
+   advertised in 200 territories recur under one stem only. The strict set is used for the
+   **term statistics** (distinctive terms, topics, function model), where template residue
+   is the main source of noise. It is deliberately *not* used for concept tagging: a site or
+   programme description ("our radioligand therapy plant in ...") also recurs under many
+   titles and is exactly what makes a QA posting there a radioligand posting.
 2. **Pattern filter**: a short list of generic EEO / benefits / legal markers, for
    companies with too few postings for the corpus filter to work.
 
@@ -55,12 +65,15 @@ class BoilerplateModel:
 
     keys: set[str]
     n_docs: int
+    strict_keys: frozenset[str] = frozenset()  # additionally removed by split(strict=True)
 
-    def split(self, text: str) -> tuple[str, str, float]:
+    def split(self, text: str, strict: bool = False) -> tuple[str, str, float]:
         """Return ``(core_text, pay_text, boilerplate_share)`` for one description.
 
         ``boilerplate_share`` is the fraction of characters classified as boilerplate.
+        ``strict`` also removes paragraphs that recur across many kinds of job.
         """
+        keys = self.keys | self.strict_keys if strict else self.keys
         core: list[str] = []
         pay: list[str] = []
         boiler_chars = 0
@@ -70,7 +83,7 @@ class BoilerplateModel:
             is_pay = bool(_PAY_RE.search(para))
             if is_pay:
                 pay.append(para)
-            if paragraph_key(para) in self.keys or (_GENERIC_RE.search(para) and len(para) > 40):
+            if paragraph_key(para) in keys or (_GENERIC_RE.search(para) and len(para) > 40):
                 boiler_chars += len(para)
             elif not is_pay or len(para) > 600:
                 core.append(para)
@@ -78,19 +91,44 @@ class BoilerplateModel:
         return "\n\n".join(core), "\n\n".join(pay), share
 
 
+def title_stem(title: str) -> str:
+    """First two words of a title, lower-cased, letters only: a crude "kind of job" key
+    ("Specialty Representative, Migraine - Fayetteville" -> "specialty representative")."""
+    return " ".join(_NORM_RE.sub(" ", (title or "").lower()).split()[:2])
+
+
 def fit_boilerplate(
-    texts: list[str], min_docs: int = 5, min_share: float = 0.2, min_len: int = 40
+    texts: list[str],
+    min_docs: int = 5,
+    min_share: float = 0.2,
+    min_len: int = 40,
+    *,
+    stems: list[set[str]] | None = None,
+    min_stems: int = 8,
+    min_stem_share: float = 0.04,
 ) -> BoilerplateModel:
     """Learn a company's boilerplate paragraphs from its distinct description texts.
 
     A paragraph is boilerplate if it occurs in at least ``max(min_docs, min_share * N)``
-    of the ``N`` distinct descriptions. Short paragraphs (< ``min_len`` characters, e.g.
-    section headings such as "Qualifications") are never learned as boilerplate.
+    of the ``N`` distinct descriptions. When ``stems`` gives the title stems each text is
+    posted under, paragraphs found under at least ``max(min_stems, min_stem_share * S)`` of
+    the company's ``S`` distinct title stems form the *strict* set. Short paragraphs (< ``min_len`` characters, e.g. section
+    headings such as "Qualifications") are never learned as boilerplate.
     """
     df: Counter[str] = Counter()
-    for text in texts:
+    by_stem: dict[str, set[str]] = {}
+    all_stems: set[str] = set()
+    for i, text in enumerate(texts):
         seen = {paragraph_key(p) for p in paragraphs(text) if len(p) >= min_len}
         df.update(seen)
+        if stems is not None:
+            all_stems |= stems[i]
+            for k in seen:
+                by_stem.setdefault(k, set()).update(stems[i])
     threshold = max(min_docs, min_share * len(texts))
     keys = {k for k, n in df.items() if n >= threshold}
-    return BoilerplateModel(keys=keys, n_docs=len(texts))
+    strict: set[str] = set()
+    if stems is not None and all_stems:
+        stem_threshold = max(min_stems, min_stem_share * len(all_stems))
+        strict = {k for k, st in by_stem.items() if len(st) >= stem_threshold and df[k] >= min_docs} - keys
+    return BoilerplateModel(keys=keys, n_docs=len(texts), strict_keys=frozenset(strict))

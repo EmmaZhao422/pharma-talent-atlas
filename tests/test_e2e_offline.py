@@ -146,17 +146,38 @@ def test_pipeline_is_idempotent_and_deterministic(demo):
 
 
 def test_extraction_survives_without_description_text(demo, tmp_path):
-    """The public repo may not carry description text: stored features must be enough."""
+    """The public repo does not carry description text: the committed features (facts, term
+    sets, sketches) must be enough to rebuild EVERY derived table identically.
+
+    The first version of this test compared five feature columns and the number of ontology
+    hits. It passed while a text-free build silently lost its distinctive terms, its topics,
+    every model-assigned function and its text-based repost links, which is exactly what the
+    first site published from CI looked like."""
     import shutil
 
     clone = tmp_path / "data"
     shutil.copytree(demo / "data", clone, ignore=shutil.ignore_patterns("derived", "descriptions"))
+    assert not (clone / "descriptions").exists()
     rc = main(["--data-dir", str(clone), "--site-dir", str(tmp_path / "site"), "run-all"])
     assert rc == 0
-    with_text = pd.read_parquet(demo / "data/derived/features.parquet").set_index("posting_key")
-    without = pd.read_parquet(clone / "derived/features.parquet").set_index("posting_key")
-    cols = ["min_degree", "min_years", "salary_min", "salary_max", "has_description"]
-    pd.testing.assert_frame_equal(with_text[cols], without.loc[with_text.index, cols])
-    hits_a = pd.read_parquet(demo / "data/derived/ontology_hits.parquet")
-    hits_b = pd.read_parquet(clone / "derived/ontology_hits.parquet")
-    assert len(hits_a) == len(hits_b)
+    tables = sorted(p.name for p in (demo / "data/derived").glob("*.parquet"))
+    assert sorted(p.name for p in (clone / "derived").glob("*.parquet")) == tables
+    for name in tables:
+        with_text = pd.read_parquet(demo / "data/derived" / name)
+        without = pd.read_parquet(clone / "derived" / name)
+        pd.testing.assert_frame_equal(with_text, without, obj=name)
+    terms = pd.read_parquet(clone / "derived/distinctive_terms.parquet")
+    assert len(terms) > 50 and {"company", "function"} == set(terms["group_type"])
+    assert terms["delta_lo"].notna().all() and (terms["delta_lo"] <= terms["delta"]).mean() > 0.9
+    assert len(pd.read_parquet(clone / "derived/topics.parquet")) > 0
+    feats = pd.read_parquet(clone / "derived/features.parquet")
+    assert (feats["function_source"] == "model").sum() == (
+        pd.read_parquet(demo / "data/derived/features.parquet")["function_source"] == "model"
+    ).sum()
+    reposts = pd.read_parquet(clone / "derived/reposts.parquet")
+    assert len(reposts) > 0 and reposts["method"].str.startswith("text").any()
+    # the published JSON is the same too
+    a = json.loads((demo / "site/data/terms.json").read_text())["groups"]
+    b = json.loads((tmp_path / "site/data/terms.json").read_text())["groups"]
+    assert a == b and a
+

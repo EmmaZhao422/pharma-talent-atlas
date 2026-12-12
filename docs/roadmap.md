@@ -10,6 +10,15 @@ down is never seen, and every analysis here depends on the time dimension. Befor
 feature: make the scheduled workflow run for 30 consecutive days and watch the
 crawl-health table.
 
+> **Status after the 2026-12-12 review** (`docs/reviews/2026-12-12-round1.md`). Done:
+> delta-encoded snapshots; a first measured tag precision (AI-judged, two samples) and
+> fixes for the systematic errors; plasma-centre roles as their own function family;
+> language identification and partial multilingual tagging; AstraZeneca's capped sitemap
+> recorded as partial; text-free reproducibility of every derived table; bootstrap
+> intervals for distinctive terms; a coverage-bias report. Still open and unchanged in
+> priority: a human check of labels, the terms of use, section-aware tagging, a pharma-only
+> filter for conglomerate sites, Novartis's teaser descriptions, evergreen postings.
+
 ## 1. Next four weeks: make the measurements trustworthy
 
 1. **Validate what Claude wrote.** Re-label the 125 gold titles blind; label 300 postings
@@ -88,8 +97,11 @@ an academic data partnership, not a subscription feed.
 ## 5. Engineering backlog
 
 - Cox models with company strata and time-varying covariates (or adopt `lifelines`).
-- Interval-censored duration estimates (Turnbull) instead of upper-end closing dates.
-- Language detection and per-language boilerplate/ontology.
+- Interval-censored duration estimates (Turnbull). Since the review, durations use the mean
+  of the closure interval instead of its upper end, which is enough while crawls are daily.
+- Per-language ontology (skills have no translations yet) and per-language boilerplate.
+- Flag evergreen / "talent community" postings (they are not vacancies and never close).
+- Parse the page body where the JSON-LD description is a teaser (Novartis).
 - Geocoding to metro areas (offline gazetteer) for proper hub analysis.
 - mypy in CI (the code is typed; a few `# type: ignore` remain).
 - Registry self-discovery: follow apply links from the career site to detect a tenant move.

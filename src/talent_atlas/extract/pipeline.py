@@ -1,37 +1,55 @@
-"""Extraction pipeline: descriptions + lifecycle postings -> feature tables."""
+"""Extraction pipeline: descriptions + lifecycle postings -> feature tables.
+
+Everything that needs the description *text* happens once, in :func:`describe_text`, at the
+moment the text is available (right after the crawl), and its result is stored in
+``data/features``: ontology hits, degree / experience / pay facts, language, the description's
+**term set** over the public vocabulary (``extract/vocab.py``) and its repost **sketch**
+(``lifecycle/reposts.py``). Every corpus-level output (the function model, distinctive terms
+and their bootstrap intervals, topics) is computed from those stored facts, never from text,
+so a build from a fresh clone of the repository gives the same tables as a build on the
+machine that crawled. (The first version computed them from text and the site published by
+CI lost its distinctive-terms page and every model-assigned function.)
+"""
 
 from __future__ import annotations
 
 import datetime as dt
 import logging
+import warnings
 from dataclasses import asdict
 from typing import Any
 
+import numpy as np
 import pandas as pd
 
-from talent_atlas.extract.boilerplate import fit_boilerplate
+from talent_atlas.extract import vocab as term_vocab
+from talent_atlas.extract.boilerplate import fit_boilerplate, title_stem
 from talent_atlas.extract.classify import (
     classify_rules,
     cross_validate_function_model,
     evaluate_rules_on_gold,
     train_function_model,
 )
-from talent_atlas.extract.fightin_words import distinctive_terms, tokenize
+from talent_atlas.extract.fightin_words import distinctive_from_presence
 from talent_atlas.extract.ontology import Ontology, default_ontology
 from talent_atlas.extract.requirements import parse_requirements
 from talent_atlas.extract.salary import parse_salary
-from talent_atlas.extract.topics import fit_topics
+from talent_atlas.extract.topics import fit_topics_from_presence
+from talent_atlas.lifecycle.reposts import sketch_text
 from talent_atlas.storage.snapshots import DescriptionStore, FeatureStore
-from talent_atlas.textutil import is_english
+from talent_atlas.textutil import detect_language, is_english, scrub_pii
 
 log = logging.getLogger(__name__)
 
-EXTRACTOR_VERSION = "0.1.0"  # bump when ontology / parsers change materially
+# Bump when ontology / parsers / vocabulary change materially. 0.2.0 (review round 1):
+# term sets + sketches + language, modality context guards, degree-parser fixes.
+EXTRACTOR_VERSION = "0.2.0"
 RD_FUNCTIONS = ("research", "clinical_development", "data_computational")
 MODEL_MIN_CONFIDENCE = 0.5
 TRAIN_MAX_DOCS = 6000  # deterministic sample caps keep the daily run to a few minutes
 CV_MAX_DOCS = 3000
-MAX_TERM_CORPUS = 12000  # distinct descriptions used for term statistics
+MAX_TERM_CORPUS = 20000  # distinct descriptions used for term statistics
+BOOTSTRAP_REPLICATES = 200
 
 
 def describe_text(
@@ -39,18 +57,22 @@ def describe_text(
 ) -> tuple[dict[str, Any], str]:
     """Extract everything that depends only on the description text.
 
-    Returns ``(feature_row, core_text)``; the row is what the FeatureStore persists.
+    Returns ``(feature_row, core_text)``; the row is what the FeatureStore persists. It
+    holds derived facts only: no sentence of the description can be recovered from it.
     """
+    text = scrub_pii(text)  # texts stored before the scrubber was hardened pass through it again
     core, pay, share = boiler.split(text)
     req = parse_requirements(core)
     salary = parse_salary(pay) or parse_salary(text)
     hits = ontology.match("", core)
+    english = is_english(core or text)
     row: dict[str, Any] = {
         "extractor_version": EXTRACTOR_VERSION,
         "text_chars": len(text),
         "core_chars": len(core),
         "boilerplate_share": round(share, 4),
-        "is_english": is_english(core or text),
+        "is_english": english,
+        "lang": detect_language(core or text),
         "hits": [[h.facet, h.concept_id, h.count] for h in hits],
         "degrees": req.degrees,
         "min_degree": req.min_degree,
@@ -59,10 +81,19 @@ def describe_text(
         "min_years": req.min_years,
         "max_years": req.max_years,
         "salary": None,
+        # term set over the public vocabulary (English text only; strict boilerplate removal,
+        # see extract/boilerplate.py) and the repost sketch
+        "terms": term_vocab.encode(term_vocab.term_ids(boiler.split(text, strict=True)[0])) if english else [],
+        "sketch": sketch_text(text),
     }
     if salary:
         row["salary"] = {k: v for k, v in asdict(salary).items() if k != "source_text"}
     return row, core
+
+
+def _terms_text(ids: list[int], vocab: tuple[str, ...]) -> str:
+    """The vocabulary terms of a description as a pseudo-document for the function model."""
+    return " . ".join(vocab[i] for i in ids if i < len(vocab))
 
 
 def run_extraction(
@@ -74,43 +105,59 @@ def run_extraction(
     *,
     max_term_docs: int = 2500,
     n_topics: int = 12,
+    n_boot: int = BOOTSTRAP_REPLICATES,
 ) -> dict[str, Any]:
     """Run all extraction steps. Returns a dict of DataFrames / JSON-able objects:
     ``features``, ``ontology_hits``, ``distinctive_terms``, ``topics``, ``classifier_eval``.
     """
     ontology = ontology or default_ontology()
     labels = ontology.labels()
+    vocab = term_vocab.load_vocab()
     # Parquet round-trips missing strings as NaN; normalise to None once.
     postings = postings.astype(object).where(postings.notna(), None)
     feature_rows: list[dict[str, Any]] = []
     hit_rows: list[dict[str, Any]] = []
-    core_by_hash: dict[tuple[str, str], str] = {}
+    terms_by_hash: dict[tuple[str, str], list[int]] = {}
+    n_stale = 0
 
     for company, grp in postings.groupby("company", sort=True):
         texts = descriptions.load(company)
         stored = features.load(company)
         needed = set(grp["description_hash"].dropna().unique())
-        boiler = fit_boilerplate([texts[h] for h in sorted(texts)])
         desc_feats: dict[str, dict[str, Any]] = {}
         fresh: dict[str, dict[str, Any]] = {}
+        todo = sorted(
+            h for h in needed
+            if h in texts and (stored.get(h) or {}).get("extractor_version") != EXTRACTOR_VERSION
+        )
+        boiler = None
+        if todo:
+            stems: dict[str, set[str]] = {}
+            for h, title in zip(grp["description_hash"], grp["title"], strict=True):
+                if h:
+                    stems.setdefault(h, set()).add(title_stem(title or ""))
+            order = sorted(texts)
+            boiler = fit_boilerplate(
+                [scrub_pii(texts[h]) for h in order], stems=[stems.get(h, set()) for h in order]
+            )
         for h in sorted(needed):
-            if h in texts:
-                cached = stored.get(h)
-                if cached is not None and cached.get("extractor_version") == EXTRACTOR_VERSION:
-                    # already extracted with this extractor: reuse the stored facts and only
-                    # recompute the (cheap) core text needed for corpus statistics
-                    desc_feats[h] = cached
-                    core_by_hash[(company, h)] = boiler.split(texts[h])[0]
-                    continue
-                row, core = describe_text(texts[h], boiler, ontology)
+            cached = stored.get(h)
+            if cached is not None and cached.get("extractor_version") == EXTRACTOR_VERSION:
+                desc_feats[h] = cached
+            elif h in texts and boiler is not None:
+                row, _core = describe_text(texts[h], boiler, ontology)
                 row["description_hash"] = h
                 desc_feats[h] = row
-                core_by_hash[(company, h)] = core
                 fresh[h] = row
-            elif h in stored:
-                desc_feats[h] = stored[h]  # text not available here: reuse stored facts
+            elif cached is not None:
+                # text not available here: keep the facts of the older extractor version
+                desc_feats[h] = cached
+                n_stale += 1
         if fresh:
             features.add(company, as_of, fresh)
+        for h, d in desc_feats.items():
+            if d.get("terms"):
+                terms_by_hash[(company, h)] = term_vocab.decode(d["terms"])
         for rec in grp.itertuples(index=False):
             title = rec.title or ""
             rule = classify_rules(title, getattr(rec, "department", None))
@@ -129,6 +176,7 @@ def run_extraction(
                     "core_chars": (d or {}).get("core_chars"),
                     "boilerplate_share": (d or {}).get("boilerplate_share"),
                     "is_english": (d or {}).get("is_english"),
+                    "lang": (d or {}).get("lang"),
                     "min_degree": (d or {}).get("min_degree"),
                     "max_degree": (d or {}).get("max_degree"),
                     "phd_mentioned": bool((d or {}).get("phd_mentioned", False)),
@@ -166,58 +214,72 @@ def run_extraction(
     hits = pd.DataFrame(
         hit_rows, columns=["posting_key", "facet", "concept_id", "label", "count", "in_title"]
     )
+    if n_stale:
+        log.warning(
+            "extract: %d descriptions keep features of an older extractor version "
+            "(their text is not available here)", n_stale,
+        )
     # ---- model layer for postings the rules could not place ------------------------
     log.info("extract: %d feature rows built; training the function model", len(feats))
-    key_to_core = {
-        rec.posting_key: core_by_hash.get((rec.company, rec.description_hash), "")
+    key_to_terms = {
+        rec.posting_key: terms_by_hash.get((rec.company, rec.description_hash), [])
         for rec in postings.itertuples(index=False)
     }
     titles = dict(zip(postings["posting_key"], postings["title"].fillna(""), strict=True))
     classifier_eval: dict[str, Any] = {"gold_rules": evaluate_rules_on_gold()}
     if not feats.empty:
         silver = feats[(feats["function_source"] == "title_rule") & feats["has_description"]]
-        silver = silver[silver["posting_key"].map(lambda k: bool(key_to_core.get(k)))]
+        silver = silver[silver["posting_key"].map(lambda k: bool(key_to_terms.get(k)))]
         train = silver.sample(n=TRAIN_MAX_DOCS, random_state=0) if len(silver) > TRAIN_MAX_DOCS else silver
-        model = train_function_model(
-            [titles[k] for k in train["posting_key"]],
-            [key_to_core[k] for k in train["posting_key"]],
-            train["function"].tolist(),
-        )
-        if model is not None:
-            sample = silver.sample(n=CV_MAX_DOCS, random_state=0) if len(silver) > CV_MAX_DOCS else silver
-            classifier_eval["silver_cv"] = cross_validate_function_model(
-                [titles[k] for k in sample["posting_key"]],
-                [key_to_core[k] for k in sample["posting_key"]],
-                sample["function"].tolist(),
-                sample["company"].tolist(),
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", FutureWarning)  # scikit-learn deprecation chatter
+            model = train_function_model(
+                [titles[k] for k in train["posting_key"]],
+                [_terms_text(key_to_terms[k], vocab) for k in train["posting_key"]],
+                train["function"].tolist(),
             )
-            todo = feats[(feats["function_source"] == "none") & feats["has_description"]]
-            todo = todo[todo["posting_key"].map(lambda k: bool(key_to_core.get(k)))]
-            if not todo.empty:
-                pred, conf = model.predict(
-                    [titles[k] for k in todo["posting_key"]],
-                    [key_to_core[k] for k in todo["posting_key"]],
+            if model is not None:
+                sample = silver.sample(n=CV_MAX_DOCS, random_state=0) if len(silver) > CV_MAX_DOCS else silver
+                classifier_eval["silver_cv"] = cross_validate_function_model(
+                    [titles[k] for k in sample["posting_key"]],
+                    [_terms_text(key_to_terms[k], vocab) for k in sample["posting_key"]],
+                    sample["function"].tolist(),
+                    sample["company"].tolist(),
                 )
-                accept = conf >= MODEL_MIN_CONFIDENCE
-                idx = todo.index[accept]
-                feats.loc[idx, "function"] = [p for p, a in zip(pred, accept, strict=True) if a]
-                feats.loc[idx, "function_source"] = "model"
-                feats.loc[idx, "function_confidence"] = [
-                    round(float(c), 3) for c, a in zip(conf, accept, strict=True) if a
-                ]
-                classifier_eval["model_applied"] = {
-                    "unplaced": len(todo), "accepted": int(accept.sum()),
-                    "min_confidence": MODEL_MIN_CONFIDENCE,
-                }
-        else:
-            classifier_eval["silver_cv"] = {"cv": "skipped (too little labelled text)"}
+                todo_df = feats[(feats["function_source"] == "none") & feats["has_description"]]
+                todo_df = todo_df[todo_df["posting_key"].map(lambda k: bool(key_to_terms.get(k)))]
+                if not todo_df.empty:
+                    pred, conf = model.predict(
+                        [titles[k] for k in todo_df["posting_key"]],
+                        [_terms_text(key_to_terms[k], vocab) for k in todo_df["posting_key"]],
+                    )
+                    accept = conf >= MODEL_MIN_CONFIDENCE
+                    idx = todo_df.index[accept]
+                    feats.loc[idx, "function"] = [p for p, a in zip(pred, accept, strict=True) if a]
+                    feats.loc[idx, "function_source"] = "model"
+                    feats.loc[idx, "function_confidence"] = [
+                        round(float(c), 3) for c, a in zip(conf, accept, strict=True) if a
+                    ]
+                    classifier_eval["model_applied"] = {
+                        "unplaced": len(todo_df), "accepted": int(accept.sum()),
+                        "min_confidence": MODEL_MIN_CONFIDENCE,
+                    }
+            else:
+                classifier_eval["silver_cv"] = {"cv": "skipped (too little labelled text)"}
         feats["is_rd"] = feats["function"].isin(RD_FUNCTIONS)
 
     # ---- distinctive terms (Fightin' Words) and topics ----------------------------
     log.info("extract: features and classification done; computing term statistics")
-    terms = _distinctive(postings, feats, core_by_hash, max_term_docs)
+    docs = _distinct_docs(postings, feats, terms_by_hash)
+    terms = _distinctive(docs, vocab, max_term_docs, n_boot)
     log.info("extract: distinctive terms done; fitting topics")
-    topics = _topics(postings, core_by_hash, n_topics)
+    topics = _topics(docs, vocab, n_topics)
+    classifier_eval["term_corpus"] = {
+        "descriptions_with_term_set": len(docs),
+        "vocabulary_size": len(vocab),
+        "bootstrap_replicates": n_boot,
+        "stale_feature_rows": n_stale,
+    }
     return {
         "features": feats,
         "ontology_hits": hits,
@@ -228,62 +290,63 @@ def run_extraction(
 
 
 def _distinct_docs(
-    postings: pd.DataFrame, core_by_hash: dict[tuple[str, str], str]
+    postings: pd.DataFrame, feats: pd.DataFrame, terms_by_hash: dict[tuple[str, str], list[int]]
 ) -> pd.DataFrame:
-    """One row per distinct (company, description) in English: the unit for corpus
-    statistics. Non-English descriptions are left out, otherwise the most "distinctive"
-    terms of a company are German or Danish function words."""
-    df = postings.dropna(subset=["description_hash"]).drop_duplicates(["company", "description_hash"])
-    df = df[[(c, h) in core_by_hash for c, h in zip(df["company"], df["description_hash"], strict=True)]]
-    df = df.assign(
-        core=[core_by_hash[(c, h)] for c, h in zip(df["company"], df["description_hash"], strict=True)]
-    )
-    return df[[is_english(t) for t in df["core"]]]
-
-
-def _distinctive(
-    postings: pd.DataFrame,
-    feats: pd.DataFrame,
-    core_by_hash: dict[tuple[str, str], str],
-    max_docs: int,
-) -> pd.DataFrame:
-    cols = ["group_type", "group", "rank", "term", "z", "delta", "count_group", "count_rest"]
-    docs = _distinct_docs(postings, core_by_hash)
-    if docs.empty:
+    """One row per distinct (company, description) that has a term set (English text): the
+    unit for corpus statistics. Non-English descriptions are left out, otherwise the most
+    "distinctive" terms of a company are German or Danish function words."""
+    cols = ["posting_key", "company", "description_hash", "title", "function", "ids"]
+    if postings.empty or not terms_by_hash:
         return pd.DataFrame(columns=cols)
-    docs = docs.merge(feats[["posting_key", "function"]], on="posting_key", how="left")
-    # cap the corpus (deterministic sample), then tokenise every document exactly once
-    if len(docs) > MAX_TERM_CORPUS:
-        docs = docs.sample(n=MAX_TERM_CORPUS, random_state=0)
-    docs = docs.assign(tokens=[tokenize(t) for t in docs["core"]])
+    df = postings.dropna(subset=["description_hash"]).sort_values("posting_key")
+    df = df.drop_duplicates(["company", "description_hash"])
+    df = df[[(c, h) in terms_by_hash for c, h in zip(df["company"], df["description_hash"], strict=True)]]
+    df = df.assign(ids=[terms_by_hash[(c, h)] for c, h in zip(df["company"], df["description_hash"], strict=True)])
+    df = df.merge(feats[["posting_key", "function"]], on="posting_key", how="left")
+    if len(df) > MAX_TERM_CORPUS:
+        df = df.sample(n=MAX_TERM_CORPUS, random_state=0).sort_values("posting_key")
+    return df[cols].reset_index(drop=True)
+
+
+def _presence(docs: pd.DataFrame, n_terms: int) -> Any:
+    import scipy.sparse as sp
+
+    rows = np.repeat(np.arange(len(docs)), [len(ids) for ids in docs["ids"]])
+    cols = np.fromiter((i for ids in docs["ids"] for i in ids), dtype=np.int64, count=len(rows))
+    keep = cols < n_terms
+    return sp.csr_matrix((np.ones(int(keep.sum())), (rows[keep], cols[keep])), shape=(len(docs), n_terms))
+
+
+def _distinctive(docs: pd.DataFrame, vocab: tuple[str, ...], max_docs: int, n_boot: int) -> pd.DataFrame:
+    cols = ["group_type", "group", "rank", "term", "z", "delta", "delta_lo", "delta_hi", "stable",
+            "count_group", "count_rest"]
+    if docs.empty or not vocab:
+        return pd.DataFrame(columns=cols)
     rows: list[dict[str, Any]] = []
     for group_type, column in (("company", "company"), ("function", "function")):
-        grouped: dict[str, list[list[str]]] = {}
-        for name, grp in docs.groupby(column, sort=True):
+        parts = []
+        for _name, grp in docs.groupby(column, sort=True):
             if len(grp) < 5:
                 continue
-            sample = grp.sample(n=max_docs, random_state=0) if len(grp) > max_docs else grp
-            grouped[str(name)] = sample["tokens"].tolist()
-        if len(grouped) < 2:
+            parts.append(grp.sample(n=max_docs, random_state=0).sort_values("posting_key") if len(grp) > max_docs else grp)
+        if len(parts) < 2:
             continue
-        for name, scores in distinctive_terms(grouped).items():
-            for rank, s in enumerate(scores, start=1):
-                rows.append(
-                    {"group_type": group_type, "group": name, "rank": rank, "term": s.term,
-                     "z": round(s.z, 3), "delta": round(s.delta, 4),
-                     "count_group": s.count_group, "count_rest": s.count_rest}
-                )
+        sub = pd.concat(parts, ignore_index=True)
+        scored = distinctive_from_presence(
+            _presence(sub, len(vocab)), sub[column].astype(str).tolist(), vocab,
+            clusters=[title_stem(t or "") for t in sub["title"]], n_boot=n_boot, seed=0,
+        )
+        rows.extend({"group_type": group_type, **r} for r in scored)
     return pd.DataFrame(rows, columns=cols)
 
 
-def _topics(
-    postings: pd.DataFrame, core_by_hash: dict[tuple[str, str], str], n_topics: int
-) -> pd.DataFrame:
+def _topics(docs: pd.DataFrame, vocab: tuple[str, ...], n_topics: int) -> pd.DataFrame:
     cols = ["topic", "terms", "company", "share"]
-    docs = _distinct_docs(postings, core_by_hash)
+    if docs.empty or not vocab:
+        return pd.DataFrame(columns=cols)
     if len(docs) > 4000:
-        docs = docs.sample(n=4000, random_state=0)
-    model = fit_topics(docs["core"].tolist(), n_topics=n_topics) if len(docs) else None
+        docs = docs.sample(n=4000, random_state=0).sort_values("posting_key")
+    model = fit_topics_from_presence(_presence(docs, len(vocab)), vocab, n_topics=n_topics)
     if model is None:
         return pd.DataFrame(columns=cols)
     weights = pd.DataFrame(model.doc_topic, index=docs["company"].to_numpy())

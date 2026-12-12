@@ -7,14 +7,16 @@ Owner: Emma Zhao (GitHub `EmmaZhao422`). First version written 2026-12-12.
 
 ```
 pip install -e ".[dev]"      # once
-pytest                        # full suite incl. offline end-to-end (about 20 s)
+pytest                        # full suite incl. offline end-to-end (about 1 min)
 pytest -m "not e2e"           # fast unit tests
 ruff check .                  # lint (CI runs this)
 atlas run-all --offline       # SIMULATED demo -> demo/data + site/dist (no network)
 atlas coverage                # registry: N of 50 covered, by route
 atlas crawl --company vertex  # live crawl of one company (network!)
 atlas run-all                 # rebuild data/derived + site/dist from data/
-make coverage dictionary      # regenerate docs/coverage.md, docs/data_dictionary.md
+make coverage dictionary      # regenerate docs/coverage.md, coverage_bias.md, data_dictionary.md
+make audit                    # personal-data audit of committed data + atlas verify-snapshots
+python scripts/validation_report.py   # tag precision with Wilson intervals from the judged CSV
 ```
 
 ## Layout
@@ -27,10 +29,12 @@ src/talent_atlas/
   registry.py      Company / Route / RouteStatus; registry/companies.yaml loader
   adapters/        one class per route type; structured.py = JSON-LD + microdata parser
   crawl.py         orchestration: list -> completeness -> detail plan -> write
-  storage/         snapshots (git scraping), DescriptionStore, FeatureStore
+  storage/         snapshots (git scraping; delta-encoded, hash-checked), DescriptionStore, FeatureStore
+  privacy_audit.py detectors behind scripts/audit_personal_data.py (CI gate)
   lifecycle/       engine.py (SCD, closure rule, truncation), reposts.py (MinHash)
-  extract/         boilerplate, classify, ontology, requirements, salary, fightin_words, topics
-  analytics/       survival, flows, geography, shifts, similarity (pure functions)
+  extract/         boilerplate, classify, ontology, requirements, salary, fightin_words, topics,
+                   vocab (public term vocabulary; term sets replace text for corpus statistics)
+  analytics/       survival, flows, geography, shifts, similarity, coverage_bias (pure functions)
   pipeline.py      stage_* functions; build_database (DuckDB)
   schema.py        data dictionary = source of truth for table columns
   site/            build.py (JSON contract), templates/, static/ (vanilla JS, no CDN)
@@ -51,13 +55,22 @@ data/derived/, site/dist/, demo/   build outputs, never committed
    "make the blocked sites work", the answer is another permitted route or asking the
    company. This applies to local runs exactly as to CI.
 2. **No personal data.** Do not parse recruiter / hiring-manager fields. Anything new that
-   stores text must go through `textutil.clean_description` (PII scrub).
+   stores text must go through `textutil.clean_description` (PII scrub). Never commit a raw
+   third-party payload without running `scripts/audit_personal_data.py` on it: the first
+   commit did, twice. A new adapter needs an adversarial test in `tests/test_privacy.py`.
 3. **No description text in git or on the site.** Only derived fields and `apply_url`.
+   Whatever needs text must be derived in `extract.pipeline.describe_text` and stored in
+   `data/features`; nothing downstream may read `data/descriptions` (there is a test that a
+   text-free rebuild is identical). CI has no text.
 4. **Never fabricate data.** Real payloads live in `tests/fixtures/` (recorded with
    `scripts/fetch_fixture.py`); anything synthetic is named/labelled synthetic or
    simulated. The demo writes to `demo/`, never to `data/`.
 5. **A non-complete crawl is not evidence of absence.** Any change to `crawl.py` or
-   `lifecycle/engine.py` must keep: closures only after N consecutive *complete* crawls.
+   `lifecycle/engine.py` must keep: closures only after N consecutive *complete* crawls; an
+   empty, capped or id-discontinuous enumeration is never "complete". Run
+   `tests/test_lifecycle_adversarial.py` after touching either.
+8. **A code push never crawls.** `crawl.yml` runs on schedule and manual dispatch only; one
+   crawl per company per day. `site.yml` rebuilds and publishes without crawling.
 6. **Stages are deterministic and idempotent.** Same snapshots -> byte-identical Parquet
    (there is a test). No timestamps or random seeds in derived tables.
 7. **Keep `schema.py`, `docs/data_dictionary.md` and `docs/data_contract.md` in sync** with
@@ -74,7 +87,10 @@ data/derived/, site/dist/, demo/   build outputs, never committed
   `tests/fixtures/<ats>/`, add a `FixtureCase` in `replay.py` and assertions in
   `tests/test_adapters.py`. Sitemap + JSON-LD sites usually need no code, only config.
 - **Change the ontology:** edit `resources/ontology.yaml`, bump
-  `extract.pipeline.EXTRACTOR_VERSION`, add a test for any new trap.
+  `extract.pipeline.EXTRACTOR_VERSION`, add a test for any new trap
+  (`tests/test_extraction_review.py`). Re-extraction needs the local description text; rows
+  whose text is gone keep their old version. After a material change, judge a fresh sample
+  (`scripts/draw_validation_sample.py`) and report it; do not quote old precision figures.
 - **Debug a route:** read `data/snapshots/<date>/<company>.meta.json` notes first.
 
 ## Conventions
@@ -85,6 +101,8 @@ a reason. Commit messages: `feat|fix|docs|test|data|chore: ...`.
 
 ## Known weak spots (start here when improving)
 
-See `docs/build_report_2026-12-12.md` and `docs/roadmap.md`: unvalidated ontology and gold
-labels, English-only extraction, capped/locale-duplicated sitemaps, Workday pacing,
-repository growth of daily snapshots.
+See `docs/reviews/2026-12-12-round1.md` (what an independent review found, fixed and left
+open), `docs/build_report_2026-12-12.md` and `docs/roadmap.md`: labels judged only by an AI,
+unvalidated skill / therapeutic-area tags, partial multilingual extraction, Novartis teaser
+descriptions, conglomerate sites without a pharma-only filter, evergreen postings, personal
+data still in the git history, no terms of use read.

@@ -24,6 +24,9 @@ import math
 import re
 from collections import Counter
 from dataclasses import dataclass
+from typing import Any
+
+import numpy as np
 
 _TOKEN_RE = re.compile(r"[a-z][a-z0-9+/&-]*[a-z0-9+]|[a-z]")
 _ENGLISH_STOPWORDS = (
@@ -149,4 +152,131 @@ def distinctive_terms(
             scored.append(TermScore(w, z, delta, y_i, y_j))
         scored.sort(key=lambda t: (-t.z, t.term))
         out[g] = scored[:top_k]
+    return out
+
+
+# ---------------------------------------------------------------------- matrix form + bootstrap
+def log_odds_matrix(counts: np.ndarray, prior_scale: float = 1000.0) -> tuple[np.ndarray, np.ndarray]:
+    """One-vs-rest ``(delta, z)`` for every (group, term) cell of a ``(G, V)`` count matrix.
+
+    Same formula as :func:`log_odds_dirichlet` (tested to agree), vectorised. Terms that
+    occur nowhere get ``delta = z = 0``.
+    """
+    counts = np.asarray(counts, dtype=float)
+    total = counts.sum(axis=0)
+    n_total = total.sum()
+    if n_total <= 0:
+        return np.zeros_like(counts), np.zeros_like(counts)
+    a = prior_scale * total / n_total
+    n_i = counts.sum(axis=1, keepdims=True)
+    y_j = total[None, :] - counts
+    n_j = n_total - n_i
+    with np.errstate(divide="ignore", invalid="ignore"):
+        delta = np.log((counts + a) / (n_i + prior_scale - counts - a)) - np.log(
+            (y_j + a) / (n_j + prior_scale - y_j - a)
+        )
+        z = delta / np.sqrt(1.0 / (counts + a) + 1.0 / (y_j + a))
+    dead = total <= 0
+    delta[:, dead] = 0.0
+    z[:, dead] = 0.0
+    return np.nan_to_num(delta), np.nan_to_num(z)
+
+
+def distinctive_from_presence(
+    presence: Any,
+    groups: list[str],
+    vocab: list[str] | tuple[str, ...],
+    *,
+    clusters: list[str] | None = None,
+    top_k: int = 30,
+    min_docs: int = 5,
+    prior_scale: float = 1000.0,
+    n_boot: int = 200,
+    seed: int = 0,
+) -> list[dict[str, Any]]:
+    """Distinctive terms per group from a documents x vocabulary presence matrix, with
+    cluster-bootstrap confidence intervals for the log-odds.
+
+    ``presence`` is a scipy sparse (or dense) 0/1 matrix, one row per distinct description;
+    ``groups[d]`` is the row's group (company, function). The count of a term in a group is
+    the number of the group's descriptions that contain it, so a posting counts once however
+    often it repeats a word.
+
+    Uncertainty. The analytic z-score of Monroe et al. treats every count as an independent
+    draw. Postings are not independent: one template is advertised in 200 sales territories.
+    The bootstrap therefore resamples **clusters** (``clusters[d]``, by default the group's
+    two-word title stem; each description its own cluster if ``None``) with replacement
+    inside every group, recomputes the log-odds each time and reports the 2.5% / 97.5%
+    percentiles as ``delta_lo`` / ``delta_hi``. A term whose interval includes 0 is flagged
+    ``stable = False``: its apparent distinctiveness rests on one or two templates.
+    """
+    import scipy.sparse as sp
+
+    x = sp.csr_matrix(presence, dtype=np.float64)
+    n_docs, n_terms = x.shape
+    if n_docs == 0 or n_terms == 0:
+        return []
+    names = sorted(set(groups))
+    if len(names) < 2:
+        return []
+    g_index = np.array([names.index(g) for g in groups])
+    member = sp.csr_matrix(
+        (np.ones(n_docs), (g_index, np.arange(n_docs))), shape=(len(names), n_docs)
+    )
+    counts = np.asarray((member @ x).todense())
+    delta, z = log_odds_matrix(counts, prior_scale)
+    total = counts.sum(axis=0)
+
+    # candidates: the top_k terms per group that pass the document filter
+    chosen: list[np.ndarray] = []
+    for gi in range(len(names)):
+        ok = np.nonzero(counts[gi] >= min_docs)[0]
+        order = ok[np.lexsort((ok, -z[gi, ok]))][:top_k]
+        chosen.append(order)
+
+    # cluster bootstrap inside each group
+    boot = [np.empty((n_boot, len(c))) for c in chosen]
+    if n_boot > 0:
+        rng = np.random.default_rng(seed)
+        cl = clusters if clusters is not None else [str(i) for i in range(n_docs)]
+        cluster_rows: list[list[np.ndarray]] = []
+        for gi in range(len(names)):
+            rows = np.nonzero(g_index == gi)[0]
+            by_cluster: dict[str, list[int]] = {}
+            for r in rows:
+                by_cluster.setdefault(cl[r], []).append(int(r))
+            cluster_rows.append([np.array(v) for _, v in sorted(by_cluster.items())])
+        for b in range(n_boot):
+            weight = np.zeros(n_docs)
+            for parts in cluster_rows:
+                if not parts:
+                    continue
+                draw = rng.integers(0, len(parts), size=len(parts))
+                for k, n in zip(*np.unique(draw, return_counts=True), strict=True):
+                    weight[parts[k]] += n
+            counts_b = np.asarray((member.multiply(weight[None, :]).tocsr() @ x).todense())
+            delta_b, _ = log_odds_matrix(counts_b, prior_scale)
+            for gi, cols in enumerate(chosen):
+                boot[gi][b] = delta_b[gi, cols]
+
+    out: list[dict[str, Any]] = []
+    for gi, name in enumerate(names):
+        cols = chosen[gi]
+        if n_boot > 0 and len(cols):
+            lo = np.percentile(boot[gi], 2.5, axis=0)
+            hi = np.percentile(boot[gi], 97.5, axis=0)
+        else:
+            lo = hi = np.full(len(cols), np.nan)
+        for rank, (col, lo_c, hi_c) in enumerate(zip(cols, lo, hi, strict=True), start=1):
+            out.append(
+                {
+                    "group": name, "rank": rank, "term": vocab[col],
+                    "z": round(float(z[gi, col]), 3), "delta": round(float(delta[gi, col]), 4),
+                    "delta_lo": None if np.isnan(lo_c) else round(float(lo_c), 4),
+                    "delta_hi": None if np.isnan(hi_c) else round(float(hi_c), 4),
+                    "stable": bool(lo_c > 0) if not np.isnan(lo_c) else None,
+                    "count_group": int(counts[gi, col]),
+                    "count_rest": int(total[col] - counts[gi, col]),
+                }
+            )
     return out

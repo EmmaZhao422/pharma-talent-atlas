@@ -15,7 +15,7 @@ from typing import Any
 
 import pandas as pd
 
-from talent_atlas.analytics import flows, geography, shifts, similarity, survival
+from talent_atlas.analytics import coverage_bias, flows, geography, shifts, similarity, survival
 from talent_atlas.config import Paths
 from talent_atlas.lifecycle.engine import CrawlDay, LifecycleConfig, build_lifecycle
 from talent_atlas.lifecycle.reposts import assign_lineages, detect_reposts, duplicate_groups
@@ -97,10 +97,22 @@ def stage_lifecycle(paths: Paths, close_after: int = 2) -> dict[str, pd.DataFram
     """Snapshots -> postings (SCD), versions, spells, streams, reposts."""
     store = SnapshotStore(paths.data_dir)
     result = build_lifecycle(load_crawl_days(store), LifecycleConfig(close_after=close_after))
+    # Reposts are linked through description sketches stored with the features (text is not
+    # in the repository); a description without a stored sketch falls back to its text.
+    features = FeatureStore(paths.data_dir / "features")
+    sketches: dict[str, str] = {}
+    needed = {p["description_hash"] for p in result.postings if p.get("description_hash")}
+    for company in sorted({p["company"] for p in result.postings}):
+        for h, row in features.load(company).items():
+            if row.get("sketch"):
+                sketches[h] = row["sketch"]
     descriptions: dict[str, str] = {}
-    for company in store.descriptions.companies():
-        descriptions.update(store.descriptions.load(company))
-    links = detect_reposts(result.postings, descriptions)
+    if needed - set(sketches):
+        for company in store.descriptions.companies():
+            for h, text in store.descriptions.load(company).items():
+                if h not in sketches:
+                    descriptions[h] = text
+    links = detect_reposts(result.postings, descriptions, sketches=sketches)
     link_by_key = {link["posting_key"]: link for link in links}
     lineage = assign_lineages([p["posting_key"] for p in result.postings], links)
     dupes = duplicate_groups(result.postings)
@@ -220,6 +232,48 @@ def _shift_windows(post: pd.DataFrame) -> dict[str, int]:
     return {"recent_days": recent, "baseline_days": max(7, span - recent)}
 
 
+_BIAS_MODALITIES = ("monoclonal_antibody", "vaccine", "cell_therapy", "adc", "radiopharmaceutical")
+
+
+def _coverage_bias_tables(
+    paths: Paths, post: pd.DataFrame, hits: pd.DataFrame
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Who is missing from the registry's companies, and what that could do to headline
+    shares (see analytics/coverage_bias.py). Empty tables if the registry is unavailable or
+    none of its companies has data (the offline demo)."""
+    strata_cols = ["stratum", "companies", "covered", "missing", "coverage", "open_postings", "weight"]
+    bias_cols = ["statistic", "postings", "observed", "poststratified", "strata_without_data",
+                 "missing_mass", "bound_low", "bound_high", "bound_low_half_m", "bound_high_half_m",
+                 "bound_low_double_m", "bound_high_double_m", "loo_min", "loo_max"]
+    empty = pd.DataFrame(columns=strata_cols), pd.DataFrame(columns=bias_cols)
+    try:
+        from talent_atlas.registry import load_registry
+
+        registry = load_registry(paths.registry)
+    except (FileNotFoundError, ValueError):
+        return empty
+    open_post = post[post["status"] == "open"]
+    slugs = set(registry.slugs())
+    open_post = open_post[open_post["company"].isin(slugs)]
+    if open_post.empty:
+        return empty
+    rows = [{"slug": c.slug, "rank": c.rank, "hq_country": c.hq_country} for c in registry.companies]
+    companies = coverage_bias.company_frame(rows, open_post.groupby("company").size().to_dict())
+    indicators: dict[str, Any] = {
+        "R&D functions (research, clinical development, data/computational)": lambda p: p["is_rd"].fillna(False),
+        "function: research": lambda p: p["function"] == "research",
+        "function: commercial": lambda p: p["function"] == "commercial",
+        "function: manufacturing / CMC": lambda p: p["function"] == "cmc_manufacturing",
+    }
+    mod = hits[hits["facet"] == "modality"]
+    for concept in _BIAS_MODALITIES:
+        keys = set(mod.loc[mod["concept_id"] == concept, "posting_key"])
+        indicators[f"modality: {concept}"] = lambda p, keys=keys: p["posting_key"].isin(keys)
+    strata = coverage_bias.coverage_by_stratum(companies)
+    bias = coverage_bias.bias_report(companies, open_post.reset_index(drop=True), indicators)
+    return strata[strata_cols], bias[bias_cols]
+
+
 def stage_analyze(paths: Paths) -> dict[str, pd.DataFrame]:
     """Lifecycle + features -> analytics tables and the DuckDB database."""
     post = load_postings(paths)
@@ -266,6 +320,7 @@ def stage_analyze(paths: Paths) -> dict[str, pd.DataFrame]:
     prev = prev.merge(n_open, on="company")
     prev["share"] = (prev["postings"] / prev["open_postings"]).round(4)
     tables["concept_prevalence"] = prev.sort_values(["company", "facet", "postings"], ascending=[True, True, False])
+    tables["coverage_strata"], tables["coverage_bias"] = _coverage_bias_tables(paths, post, hits)
     for name, df in tables.items():
         write_table(df, paths.derived / f"{name}.parquet")
     write_json(tests, paths.derived / "survival_tests.json")
