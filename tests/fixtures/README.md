@@ -22,13 +22,17 @@ trimmed/redacted). They exist only so the parsers can be tested offline.
 | `jsonld/abbvie_job.html` | `careers.abbvie.com/en/job/...-jid-25723` | full page |
 | `jsonld/jnj_job_trimmed.html` | `www.careers.jnj.com/en/jobs/r-112060/...` | trimmed to `<title>` + the JSON-LD script (original 308 KB) |
 | `phenom/emd_job.html`, `emd_sitemap_index.xml`, `emd_sitemap1_first40.xml` | `careers.emdgroup.com` | sitemap trimmed to 10 non-job + 30 job URLs; one hiring-manager name inside an embedded page-data blob replaced by `[REDACTED_PERSONAL_DATA]` |
-| `successfactors/novonordisk_job.html`, `novonordisk_sitemap.xml` | `careers.novonordisk.com` | full |
+| `successfactors/novonordisk_job.html`, `novonordisk_sitemap.xml` | `careers.novonordisk.com` | full; contact name, phone number and CSRF token redacted |
 | `successfactors/sunpharma_job.html` | `careers.sunpharma.com/job/Senior-Manager-HRBP/61717944/` | full; tenant with label-based location fields |
 | `robots/*.txt` | robots.txt of `www.careers.teva`, `careers.emdgroup.com`, `api.smartrecruiters.com` | used by the robots matcher tests |
 
-Personal data: recorded pages are checked for names and e-mail addresses of individuals
-before they are committed (`grep -rhoiE "(recruiter|hiring manager)[^<]{0,60}" tests/fixtures`);
-functional mailboxes of employers (accommodation requests etc.) are left in.
+Personal data and tokens: `scripts/audit_personal_data.py` scans this directory in CI and
+fails on any e-mail address, phone number, contact-name phrase, person field or credential.
+The first version relied on a single `grep` for "recruiter|hiring manager" and missed a
+named contact person with a phone number inside the Novo Nordisk job description, two
+anonymous-session CSRF tokens and a corporate switchboard number; the 2026-12-12 review
+replaced those values with `[REDACTED_PERSONAL_DATA]` / `[REDACTED_PHONE]` / `REDACTED`.
+Redaction markers are the only edits made to recorded payloads.
 
 Synthetic inputs are never stored here. Where a test needs a behaviour no recorded payload
 shows (Workday pagination beyond 2,000 results, a mutable ATS over several days), the test

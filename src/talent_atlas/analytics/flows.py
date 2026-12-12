@@ -69,7 +69,7 @@ def daily_stock_flow(postings: pd.DataFrame, end_date: dt.date | None = None) ->
 def week_start(dates: pd.Series) -> pd.Series:
     """ISO week start (Monday) for each date."""
     d = pd.to_datetime(dates, errors="coerce")
-    return (d - pd.to_timedelta(d.dt.weekday, unit="D")).dt.date
+    return (d - pd.to_timedelta(d.dt.day_of_week, unit="D")).dt.date
 
 
 def weekly_velocity(

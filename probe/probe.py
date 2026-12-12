@@ -1,4 +1,13 @@
-"""Reachability probe run on a GitHub-hosted runner. Saves status + trimmed real payloads to probe/out/."""
+"""Reachability probe run on a GitHub-hosted runner. Saves ONLY probe/out/summary.json.
+
+Review 2026-12-12: the first version also wrote the first 30 kB of every response into
+probe/out/ and the workflow committed them. Those raw third-party payloads contained personal
+data (a recruiter's name in a SmartRecruiters "creator" field, study-contact e-mail addresses
+and phone numbers from ClinicalTrials.gov), so response bodies are no longer written at all:
+status, size, content type and (for Workday) the reported total are enough to answer "does
+this endpoint answer an honest client from a GitHub runner?". The SmartRecruiters API was
+removed from the list because api.smartrecruiters.com/robots.txt says "Disallow: /".
+"""
 import json
 import pathlib
 import time
@@ -57,7 +66,6 @@ gets = {
  "yahoo_chart_lly": "https://query1.finance.yahoo.com/v8/finance/chart/LLY?range=1mo&interval=1d",
  "rxnav": "https://rxnav.nlm.nih.gov/REST/rxcui.json?name=semaglutide",
  "greenhouse_vertex": "https://boards-api.greenhouse.io/v1/boards/vertexpharmaceuticals/jobs",
- "smartrecruiters_abbvie": "https://api.smartrecruiters.com/v1/companies/AbbVie/postings?limit=2",
  "eightfold_bms": "https://careers.bms.com/api/apply/v2/jobs?domain=bms.com&start=0&num=2",
  "jnj_sitemap": "https://www.careers.jnj.com/sitemap.xml",
  "novonordisk_sitemap": "https://careers.novonordisk.com/sitemap.xml",
@@ -71,15 +79,11 @@ for name,(host,tenant,site) in workday.items():
         info = {"url": url, "status": r.status_code, "bytes": len(body)}
         try:
             j = r.json(); info["total"] = j.get("total"); info["facets"] = [f.get("facetParameter") for f in j.get("facets",[])]
-            j["jobPostings"] = j.get("jobPostings",[])[:3]
-            for f in j.get("facets",[]): f["values"] = f.get("values",[])[:3]
-            (OUT/f"workday_{name}_list.json").write_text(json.dumps(j, indent=1))
-            if j["jobPostings"]:
+            if j.get("jobPostings"):
                 p = j["jobPostings"][0]["externalPath"]
                 d = requests.get(f"https://{host}/wday/cxs/{tenant}/{site}{p}", headers={**UA,"Accept":"application/json"}, timeout=30)
                 info["detail_status"] = d.status_code
-                if name in ("lilly","pfizer","sanofi") and d.ok: (OUT/f"workday_{name}_detail.json").write_text(d.text[:20000])
-        except Exception as e: info["parse_error"] = str(e)[:200]; info["head"] = body[:200]
+        except Exception as e: info["parse_error"] = str(e)[:200]; info["looks_like_html"] = body.lstrip()[:15].lower().startswith(("<!doctype", "<html"))
     except Exception as e: info = {"url": url, "error": str(e)[:300]}
     res["workday_"+name] = info; time.sleep(1)
 for name,url in gets.items():
@@ -87,8 +91,6 @@ for name,url in gets.items():
         h = dict(UA)
         if "sec.gov" in url: h = {"User-Agent": "pharma-talent-atlas research probe (github.com/EmmaZhao422/pharma-talent-atlas)"}
         r = requests.get(url, headers=h, timeout=40)
-        ext = "json" if "json" in r.headers.get("content-type","") else ("xml" if "xml" in r.headers.get("content-type","") or "rss" in url else "txt")
-        (OUT/f"{name}.{ext}").write_text(r.text[:30000])
         res[name] = {"url": url, "status": r.status_code, "bytes": len(r.text), "content_type": r.headers.get("content-type")}
     except Exception as e: res[name] = {"url": url, "error": str(e)[:300]}
     time.sleep(0.5)

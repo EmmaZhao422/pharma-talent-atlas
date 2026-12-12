@@ -17,30 +17,70 @@ _BLOCK_TAGS = {
 }
 _WS_RE = re.compile(r"[ \t ​‌‍﻿]+")
 _MULTI_NL_RE = re.compile(r"\n{3,}")
-_EMAIL_RE = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
-# Conservative phone pattern: needs 10+ digits with separators so that salary figures,
-# requisition numbers and years are not removed.
-_PHONE_RE = re.compile(
-    r"(?<![\w$€£.,-])(?:\+\d{1,3}[\s.-]?)?(?:\(\d{2,4}\)|\d{3})[\s.-]\d{3,4}[\s.-]\d{4}(?![\w,.]?\d)"
+_EMAIL_RE = re.compile(r"(?<![\w.+-])[A-Za-z0-9][A-Za-z0-9._%+-]*@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}\b")
+# "jane.doe (at) example.com", "jane dot doe at example dot com"
+_EMAIL_OBFUSCATED_RE = re.compile(
+    r"\b[A-Za-z0-9._%+-]{2,}\s*(?:\(at\)|\[at\]|\{at\}|\s+at\s+)\s*[A-Za-z0-9-]{2,}"
+    r"\s*(?:\(dot\)|\[dot\]|\s+dot\s+)\s*[A-Za-z]{2,}\b",
+    re.I,
 )
-# "Recruiter: Jane Doe", "Hiring Manager - J. Doe", "Ansprechpartner: ..." label lines.
+_PROFILE_URL_RE = re.compile(
+    r"(?:https?://)?(?:[a-z]{2,3}\.)?(?:linkedin\.com/(?:in|pub)|xing\.com/profile|twitter\.com|x\.com)/[^\s)>\]\"']+",
+    re.I,
+)
+# Phone numbers. Three shapes, each needing separators or a prefix so that salary figures
+# ("$120,000 - $150,000"), requisition numbers ("2026-10-1234", "R-123456") and years survive:
+#   international  [redacted] / 0049 6151 72-0 / +44 (0)20 7123 4567
+#   North American (617) 555-1234 / 617-555-1234 / 1-800-555-0199
+#   label-led      Tel.: 06151 72-0 / Phone 030 1234567
+_PHONE_INTL_RE = re.compile(
+    r"(?<![\w+])(?:\+|00)[1-9]\d{0,2}[\s().\-/]{0,3}(?:\(0\)[\s.\-]?)?\d(?:[\s().\-/]{0,2}\d){6,13}(?!\d)"
+)
+_PHONE_NANP_RE = re.compile(
+    r"(?<![\w$€£.,\-/])(?:1[\s.\-])?\(?\b[2-9]\d{2}\)?[\s.\-]\d{3}[\s.\-]\d{4}\b(?![\-/.]?\d)"
+)
+# national trunk-prefix form without a label: "01582 692870", "0203 862 2277", "030 1234 5678"
+_PHONE_TRUNK_RE = re.compile(r"(?<![\w$€£.,\-/+])0\d{2,4}[\s\-]\d{3,4}(?:[\s\-]?\d{3,4}){1,2}(?![\-/.,]?\d)")
+_PHONE_LABEL_RE = re.compile(
+    r"(?i)(?P<label>\b(?:tel(?:ephone|efon|\.)?|phone|fon|mobile|mobil|handy|cell|fax|whatsapp)"
+    r"\s*(?:no\.?|number|nr\.?|nummer)?\s*[:.]?\s*)\(?\+?\d[\d\s().\-/]{5,18}\d"
+)
+_ROLE_LABELS = (
+    r"recruiter|sourcer|hiring manager|hiring lead|talent (?:acquisition )?(?:partner|specialist|advisor|"
+    r"manager|lead)|contact person|your contact|point of contact|posted by|job poster|ansprechpartner(?:in)?|"
+    r"ansprechperson|kontakt(?:person)?|personne à contacter|persona de contacto|contactpersoon|"
+    r"kontaktperson|referente|担当者?|联系人|聯絡人"
+)
+# "Recruiter: Jane Doe", "Hiring Manager - J. Doe", "Ansprechpartner: ..." label lines: the rest
+# of the line goes (over-scrubbing a description costs nothing; a surviving name does).
 _CONTACT_LABEL_RE = re.compile(
-    r"(?im)\b(recruiter|hiring manager|talent (?:acquisition )?(?:partner|specialist|advisor)|"
-    r"contact person|your contact|ansprechpartner(?:in)?|kontakt(?:person)?)\s*[:\-–]\s*[^\n]{2,80}"
+    rf"(?im)\b({_ROLE_LABELS}|contact(?=[ \t]*:))[ \t]*[:\-–—][ \t]*[^\n]{{2,80}}"
+)
+_HONORIFIC = r"(?:(?:Mr|Ms|Mrs|Mx|Dr|Prof|Herr|Frau|Mme)\.?\s+)"
+_PERSON = r"[A-ZÀ-ÖØ-Þ][a-zà-öø-ÿ'’]+(?:[ -][A-ZÀ-ÖØ-Þ][a-zà-öø-ÿ'’]+){1,3}"
+_NOT_A_NAME = (
+    r"Human |Talent |Customer |People |Our |The |Your |Us\b|HR\b|IT\b|Global |Local |Corporate |"
+    r"Medical |Clinical |Technical |Occupational |Employee |Recruiting |Recruitment |Support |"
+    r"Service |Health |Safety |Quality |Regulatory |Compliance |Legal |Sales |Marketing |"
+    r"Center |Centre |Lens |Information |Details |Person |Point "
 )
 # "... please contact Jane Doe ..." / "reach out to Dr. John Smith": drop the name only.
 _CONTACT_NAME_RE = re.compile(
-    r"(?P<lead>\b(?:[Cc]ontact|[Rr]each out to|[Cc]all|[Ee]-?mail)\s+(?:our\s+|the\s+)?"
+    r"(?P<lead>\b(?:[Cc]ontact|[Rr]each out to|[Cc]all|[Ee]-?mail|[Ww]rite to|[Aa]sk for|"
+    r"[Gg]et in touch with|[Ss]peak (?:to|with)|wenden Sie sich (?:bitte )?an|kontaktieren Sie|"
+    r"contactez|contacter|contacte a|contactar a|contattare|kontakte?|kontakta|ta kontakt med|"
+    r"neem contact op met)\s+(?:our\s+|the\s+|your\s+)?"
     r"(?:(?:recruiter|hiring manager|colleague|[A-Z][A-Za-z]+ [A-Z][A-Za-z]+ (?:Manager|Partner)),?\s+)?)"
-    r"(?!Human |Talent |Customer |People |Our |The |Your |Us\b|HR\b)"
-    r"(?:(?:Mr|Ms|Mrs|Dr|Prof)\.?\s+)?[A-Z][a-zà-ÿ]+(?:[ -][A-Z][a-zà-ÿ]+){1,2}\b"
+    rf"(?:{_HONORIFIC}[A-ZÀ-ÖØ-Þ][a-zà-öø-ÿ'’]+(?:[ -][A-ZÀ-ÖØ-Þ][a-zà-öø-ÿ'’]+){{0,3}}|(?!{_NOT_A_NAME}){_PERSON})\b"
 )
-
-
 # "Your HR Recruiting Manager for this position is Jane Doe"
 _CONTACT_IS_RE = re.compile(
     r"(?P<lead>\b(?:[Rr]ecruit\w*|[Mm]anager|[Pp]artner|[Cc]ontact(?: person)?)\b[^.\n]{0,40}?\bis:?\s+)"
-    r"(?:(?:Mr|Ms|Mrs|Dr|Prof)\.?\s+)?[A-Z][a-zà-ÿ]+(?:[ -][A-Z][a-zà-ÿ]+){1,2}\b"
+    rf"{_HONORIFIC}?{_PERSON}\b"
+)
+# "Frau Sabine Schmidt", "Mr. Smith" anywhere (but not "Dr." alone: "Dr. Reddy's" is a company)
+_HONORIFIC_NAME_RE = re.compile(
+    r"\b(?:Mr|Ms|Mrs|Mx|Herr|Frau|Mme)\.?\s+[A-ZÀ-ÖØ-Þ][a-zà-öø-ÿ'’]+(?:[ -][A-ZÀ-ÖØ-Þ][a-zà-öø-ÿ'’]+){0,2}\b"
 )
 
 
@@ -103,17 +143,54 @@ def normalize_whitespace(text: str) -> str:
     return _MULTI_NL_RE.sub("\n\n", text).strip()
 
 
-def scrub_pii(text: str) -> str:
-    """Remove recruiter contact details from text: e-mail addresses, phone numbers,
-    "Recruiter: <name>" label lines and names following "please contact".
+_PLACEHOLDER_RE = re.compile(r"\[(?:email|phone|profile) removed\]")
+_NAME_AT_LINE_START_RE = re.compile(
+    r"^(?P<lead>[\s\-•*]*)(?:(?:Dr|Prof|Mr|Ms|Mrs)\.?\s+)?[A-ZÀ-ÖØ-Þ][\w'’\-]+(?:\s+[A-Z]\.)?"
+    r"(?:\s+[A-ZÀ-ÖØ-Þ][\w'’\-]+){1,3}(?=\s*(?:[,;:(|/\[\-–—]|$))"
+)
 
-    Best effort by design (regex, no NER): see docs/legal_ethics.md for the residual risk.
+
+def _scrub_names_next_to_contacts(text: str) -> str:
+    """A name on its own line directly above (or on the line of) an e-mail / phone number:
+
+        Jane Doe                      ->   [name removed]
+        Tel. [phone removed]               Tel. [phone removed]
+    """
+    lines = text.split("\n")
+    # only short "contact card" lines count, not a paragraph that happens to hold a hotline
+    marked = [len(line) <= 100 and bool(_PLACEHOLDER_RE.search(line)) for line in lines]
+    for i, line in enumerate(lines):
+        if not line.strip() or len(line) > 160:
+            continue
+        near = marked[i] or any(
+            marked[j] for j in range(i + 1, min(i + 3, len(lines))) if j == i + 1 or not lines[i + 1].strip()
+        )
+        if near:
+            lines[i] = _NAME_AT_LINE_START_RE.sub(lambda m: f"{m.group('lead')}[name removed]", line)
+    return "\n".join(lines)
+
+
+def scrub_pii(text: str) -> str:
+    """Remove contact details of individuals from text: e-mail addresses (plain and
+    "(at)/(dot)" forms), phone numbers (international, North American, label-led), personal
+    profile URLs, "Recruiter: <name>" label lines and names following "please contact".
+
+    Best effort by design (regex, no NER): a bare name in running prose survives. That
+    residual risk is why description text is neither committed nor published, see
+    docs/legal_ethics.md. ``scripts/audit_personal_data.py`` checks what *is* published.
     """
     text = _EMAIL_RE.sub("[email removed]", text)
-    text = _PHONE_RE.sub("[phone removed]", text)
+    text = _EMAIL_OBFUSCATED_RE.sub("[email removed]", text)
+    text = _PROFILE_URL_RE.sub("[profile removed]", text)
     text = _CONTACT_LABEL_RE.sub(lambda m: f"{m.group(1)}: [name removed]", text)
     text = _CONTACT_IS_RE.sub(lambda m: f"{m.group('lead')}[name removed]", text)
-    return _CONTACT_NAME_RE.sub(lambda m: f"{m.group('lead')}[name removed]", text)
+    text = _CONTACT_NAME_RE.sub(lambda m: f"{m.group('lead')}[name removed]", text)
+    text = _HONORIFIC_NAME_RE.sub("[name removed]", text)
+    text = _PHONE_INTL_RE.sub("[phone removed]", text)
+    text = _PHONE_NANP_RE.sub("[phone removed]", text)
+    text = _PHONE_TRUNK_RE.sub("[phone removed]", text)
+    text = _PHONE_LABEL_RE.sub(lambda m: f"{m.group('label')}[phone removed]", text)
+    return _scrub_names_next_to_contacts(text)
 
 
 def clean_description(html: str | None) -> str:

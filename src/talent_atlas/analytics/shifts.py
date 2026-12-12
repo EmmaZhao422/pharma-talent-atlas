@@ -85,7 +85,7 @@ def demand_index(
         return pd.DataFrame(columns=cols)
     d = pd.to_datetime(df["first_seen"])
     if period == "week":
-        df["period_start"] = (d - pd.to_timedelta(d.dt.weekday, unit="D")).dt.date
+        df["period_start"] = (d - pd.to_timedelta(d.dt.day_of_week, unit="D")).dt.date
     elif period == "month":
         df["period_start"] = d.dt.to_period("M").dt.start_time.dt.date
     else:

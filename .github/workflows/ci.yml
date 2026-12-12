@@ -2,7 +2,7 @@ name: ci
 on:
   push:
     branches: [main]
-    paths-ignore: ["data/**", "probe/out/**"]
+    # data/** is NOT ignored: every data commit is audited for personal data as well
   pull_request:
 permissions:
   contents: read
@@ -20,6 +20,10 @@ jobs:
           cache: pip
       - run: pip install -e ".[dev]"
       - run: ruff check .
+      - name: Personal-data and credential audit of everything committed
+        run: python scripts/audit_personal_data.py
       - run: pytest
       - name: Offline demo builds a site
         run: atlas --site-dir /tmp/demo-site run-all --offline
+      - name: Audit the built demo site too
+        run: python scripts/audit_personal_data.py /tmp/demo-site
