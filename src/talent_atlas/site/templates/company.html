@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 id="co-title">Company</h2>
+<p class="lede" id="co-lede"></p>
+<div class="filters"><label>Company<select id="co-select"></select></label></div>
+<div class="tiles" id="co-tiles"></div>
+<div class="grid">
+  <div class="card"><h3>Open postings (stock)</h3><p class="sub">Postings open at the end of each day.</p><div id="co-stock"></div></div>
+  <div class="card"><h3>New and closed postings per week</h3><p class="sub">New excludes postings already open at the first crawl.</p><div id="co-flow"></div></div>
+  <div class="card"><h3>Function mix of open postings</h3><p class="sub">Rule-based title classification.</p><div id="co-function"></div></div>
+  <div class="card"><h3>Seniority mix of open postings</h3><p class="sub">From title keywords.</p><div id="co-seniority"></div></div>
+  <div class="card"><h3>Modalities mentioned</h3><p class="sub">Share of open postings whose title or description mentions the modality.</p><div id="co-modality"></div></div>
+  <div class="card"><h3>Top skills and techniques</h3><p class="sub">Share of open postings mentioning each skill.</p><div id="co-skill"></div></div>
+  <div class="card"><h3>Therapeutic areas</h3><p class="sub">Share of open postings mentioning each area.</p><div id="co-ta"></div></div>
+  <div class="card"><h3>Hiring hubs</h3><p class="sub" id="co-hub-sub"></p><div id="co-hubs"></div></div>
+  <div class="card"><h3>Posting duration</h3><p class="sub">Kaplan–Meier survival of postings (share still open by age in days).</p><div id="co-survival"></div></div>
+  <div class="card"><h3>Most similar companies</h3><p class="sub">Cosine similarity of TF-IDF-weighted skill and modality profiles.</p><div id="co-similar"></div></div>
+</div>
+<div class="card"><h3>Distinctive terms</h3><p class="sub">Words over-represented in this company's descriptions versus all others (weighted log-odds, z-score).</p><div id="co-terms"></div></div>
+{% endblock %}
+{% block script %}<script>AtlasPages.company();</script>{% endblock %}

@@ -1,0 +1,27 @@
+{
+ "ats": "phenom",
+ "company": "lilly",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-12",
+ "details_fetched": 740,
+ "details_pending": 29,
+ "duration_s": 1544.5,
+ "fetched": 769,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for R-116946: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-116946/CE-Data-Architect",
+  "detail error for R-116889: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-116889/Pharmaceutical-Sales-Associate-Territory-Manager-Cardiometabolic-Health",
+  "detail error for R-117069: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117069/Associate-Director-Technical-Product-Integrator",
+  "detail error for R-117073: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117073/Senior-Director-TSMS-Digital-Strategy",
+  "detail error for R-117054: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117054/Representante-de-Vendas-Pleno-S\u00eanior-Cardiometabolismo-Vit\u00f3ria-Interior-ES-Vaga-Afirmativa-para-pessoas-com-Defici\u00eancia-PCD"
+ ],
+ "reported_total": 769,
+ "requests": 773,
+ "retries": 0,
+ "runner": "local",
+ "simulated": false,
+ "started_at": "2026-12-12T09:49:19Z",
+ "status": "complete"
+}

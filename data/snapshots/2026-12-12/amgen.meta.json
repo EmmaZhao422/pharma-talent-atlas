@@ -1,0 +1,22 @@
+{
+ "ats": "jsonld",
+ "company": "amgen",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-12",
+ "details_fetched": 1000,
+ "details_pending": 458,
+ "duration_s": 2002.4,
+ "fetched": 1458,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total"
+ ],
+ "reported_total": 1458,
+ "requests": 1002,
+ "retries": 0,
+ "runner": "local",
+ "simulated": false,
+ "started_at": "2026-12-12T09:49:19Z",
+ "status": "complete"
+}

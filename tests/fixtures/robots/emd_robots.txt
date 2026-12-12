@@ -1,0 +1,21 @@
+User-agent: *
+Disallow: */phenomtrack.min.js
+Disallow: */socialAut
+Disallow: */iauth  
+Disallow: */chatbot
+Disallow: */jobcart
+Disallow: */apply
+Disallow: */applythankyou
+Disallow: */px-widgets
+Disallow: */lifeatphenom
+Disallow: */workingatphenom
+Disallow: */chatbot
+Disallow: */pxhomelead
+Disallow: */pxhomeapplicant
+Disallow: */pxhomequalifiedlead
+Disallow: */pxhomevisitor
+Disallow: */pxhomestranger
+Disallow: */glassdoor
+
+Sitemap: https://careers.emdgroup.com/ca/fr/sitemap_index.xml
+Sitemap: https://careers.emdgroup.com/us/en/sitemap_index.xml

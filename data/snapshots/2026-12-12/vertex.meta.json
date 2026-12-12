@@ -1,0 +1,23 @@
+{
+ "ats": "workday",
+ "company": "vertex",
+ "completeness": 0.9091,
+ "crawl_date": "2026-12-12",
+ "details_fetched": 0,
+ "details_pending": 220,
+ "duration_s": 104.3,
+ "fetched": 220,
+ "gated": true,
+ "http_errors": 1,
+ "notes": [
+  "gated during enumeration: HTTP 429 for https://vrtx.wd501.myworkdayjobs.com/wday/cxs/vrtx/Vertex_Careers/jobs: host is refusing us",
+  "incomplete enumeration: fetched 220 of 242"
+ ],
+ "reported_total": 242,
+ "requests": 14,
+ "retries": 1,
+ "runner": "local",
+ "simulated": false,
+ "started_at": "2026-12-12T10:16:48Z",
+ "status": "partial"
+}

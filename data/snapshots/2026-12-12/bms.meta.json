@@ -1,0 +1,20 @@
+{
+ "ats": "eightfold",
+ "company": "bms",
+ "completeness": 0.9855,
+ "crawl_date": "2026-12-12",
+ "details_fetched": 678,
+ "details_pending": 0,
+ "duration_s": 1494.4,
+ "fetched": 678,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [],
+ "reported_total": 688,
+ "requests": 748,
+ "retries": 0,
+ "runner": "local",
+ "simulated": false,
+ "started_at": "2026-12-12T09:49:19Z",
+ "status": "complete"
+}

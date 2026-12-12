@@ -1,0 +1,27 @@
+{
+ "ats": "phenom",
+ "company": "abbott",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-12",
+ "details_fetched": 978,
+ "details_pending": 907,
+ "duration_s": 2012.6,
+ "fetched": 1885,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for 31169518: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31169518/Diabetes-Sales-Representative-Memphis-North",
+  "detail error for 31166623: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31166623/Senior-Project-Lead-Quality-Assurance-Columbus-OH",
+  "detail error for 31169697: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31169697/STRATEGIC-ACCESS-MANAGER",
+  "detail error for 31169668: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31169668/Clinical-Specialist-CRM-Jacksonville-FL",
+  "detail error for 31169307: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31169307/Sr-Process-Development-Automation-Engineer"
+ ],
+ "reported_total": 1885,
+ "requests": 1007,
+ "retries": 0,
+ "runner": "local",
+ "simulated": false,
+ "started_at": "2026-12-12T09:49:19Z",
+ "status": "complete"
+}

@@ -1,0 +1,78 @@
+{
+ "jobPostingInfo": {
+  "id": "f118776a2dfe1000da04ea0111f60000",
+  "title": "DMPK Research Scientist",
+  "jobDescription": "<p style=\"text-align:left\"><b>Job Description</b></p><p><b>General Summary:</b></p><br /><p>The DMPK Research Scientist independently performs a variety of comprehensive in vitro DMPK assays and provides data support across Vertex programs. This role also pioneers in lab automation and AI for continued process optimization and quality improvement. In addition, this role works closely with other fu…[TRUNCATED by fixture author]",
+  "location": "Boston, MA",
+  "postedOn": "Posted 26 Days Ago",
+  "startDate": "2026-11-16",
+  "timeType": "Full time",
+  "jobReqId": "REQ-30600",
+  "jobPostingId": "DMPK-Research-Scientist_REQ-30600",
+  "jobPostingSiteId": "Vertex_Careers",
+  "country": {
+   "descriptor": "United States of America",
+   "id": "bc33aa3152ec42d4995f4791a106ed09"
+  },
+  "canApply": true,
+  "posted": true,
+  "includeResumeParsing": true,
+  "jobRequisitionLocation": {
+   "descriptor": "5000 - Vertex US - Fan Pier",
+   "country": {
+    "descriptor": "United States of America",
+    "id": "bc33aa3152ec42d4995f4791a106ed09",
+    "alpha2Code": "US"
+   }
+  },
+  "externalUrl": "https://vrtx.wd501.myworkdayjobs.com/Vertex_Careers/job/Boston-MA/DMPK-Research-Scientist_REQ-30600",
+  "questionnaireId": "b94f2f6b0edd1001f769aa00e9a80000"
+ },
+ "hiringOrganization": {
+  "name": "Vertex Pharmaceuticals Inc (US)",
+  "url": ""
+ },
+ "similarJobs": [
+  {
+   "title": "Scientist, High-Throughput Screening and Analytics",
+   "externalPath": "/job/Boston-MA/Scientist--High-Throughput-Screening-and-Analytics_REQ-30671",
+   "timeType": "Full time",
+   "locationsText": "Boston, MA",
+   "postedOn": "Posted 22 Days Ago",
+   "startDate": "2026-11-20"
+  },
+  {
+   "title": "T1D, Research Fellow",
+   "externalPath": "/job/Boston-MA/T1D--Research-Fellow_REQ-30460",
+   "timeType": "Full time",
+   "locationsText": "Boston, MA",
+   "postedOn": "Posted 30 Days Ago",
+   "startDate": "2026-11-12"
+  },
+  {
+   "title": "Executive Director, Biotherapeutics DMPK",
+   "externalPath": "/job/Boston-MA/Executive-Director--DMPK_REQ-28963",
+   "timeType": "Full time",
+   "locationsText": "Boston, MA",
+   "postedOn": "Posted 10 Days Ago",
+   "startDate": "2026-12-02"
+  },
+  {
+   "title": "Heme, Research Fellow",
+   "externalPath": "/job/Boston-MA/Heme--Research-Fellow_REQ-30298",
+   "timeType": "Full time",
+   "locationsText": "Boston, MA",
+   "postedOn": "Posted 30+ Days Ago",
+   "startDate": "2026-09-30"
+  },
+  {
+   "title": "Executive Director, Computational Sciences & AI for Research",
+   "externalPath": "/job/Boston-MA/Executive-Director--Data---Methods_REQ-29589",
+   "timeType": "Full time",
+   "locationsText": "Boston, MA",
+   "postedOn": "Posted 8 Days Ago",
+   "startDate": "2026-12-04"
+  }
+ ],
+ "userAuthenticated": false
+}

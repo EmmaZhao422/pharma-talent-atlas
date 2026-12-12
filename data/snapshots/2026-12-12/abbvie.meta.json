@@ -1,0 +1,25 @@
+{
+ "ats": "jsonld",
+ "company": "abbvie",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-12",
+ "details_fetched": 1804,
+ "details_pending": 3,
+ "duration_s": 1810.7,
+ "fetched": 1807,
+ "gated": false,
+ "http_errors": 3,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for 35749: HttpError: HTTP 404 for https://careers.abbvie.com/en/job/specialty-representative-psychiatry-minneapolis-mn-in-minneapolis-mn-jid-35749",
+  "detail error for 35792: HttpError: HTTP 404 for https://careers.abbvie.com/en/job/tech-center-engineer-iv-in-heredia-heredia-province-jid-35792",
+  "detail error for 35856: HttpError: HTTP 404 for https://careers.abbvie.com/en/job/senior-engineering-technician-clinical-supply-packaging-in-north-chicago-il-jid-35856"
+ ],
+ "reported_total": 1807,
+ "requests": 1811,
+ "retries": 0,
+ "runner": "local",
+ "simulated": false,
+ "started_at": "2026-12-12T09:35:44Z",
+ "status": "complete"
+}

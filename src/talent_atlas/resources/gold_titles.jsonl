@@ -1,0 +1,138 @@
+# Gold titles for evaluating the function / seniority rules.
+#
+# PROVENANCE (read before trusting any number computed from this file):
+# - 125 real, public job titles sampled on 2026-12-12 from this project's first crawl
+#   (seeded random sample, max 7 distinct ASCII titles per company, 21 companies).
+# - Labels were assigned by Claude (an AI model), reading each title (and the ATS department
+#   where present) WITHOUT seeing the rule output. They have NOT been checked by a human.
+#   Several are judgement calls (e.g. "Director, Commercial Analytics": commercial or
+#   data_computational?). Emma: please re-label blind and record disagreements.
+# - Conventions: field sales titles such as "Territory Business Manager" are individual
+#   contributors -> seniority "mid"; "Associate/Senior/Executive Director" -> "director";
+#   "Head of" -> "executive"; supply chain, EHS and plant engineering -> cmc_manufacturing.
+# - 125 titles give wide confidence intervals (+/- ~8 points at 80% accuracy).
+{"company": "merck-kgaa", "title": "Associate Engineer", "department": "Research & Development", "function": "research", "seniority": "entry"}
+{"company": "servier", "title": "Pharmacovigilance Manager UK and Ireland & UK QPPV", "department": null, "function": "safety_pv", "seniority": "manager"}
+{"company": "chiesi", "title": "Global Demand & Replenishment Specialist", "department": null, "function": "cmc_manufacturing", "seniority": "mid"}
+{"company": "kyowa-kirin", "title": "Research Associate II, Translational Pharmacology", "department": "Research", "function": "research", "seniority": "entry"}
+{"company": "bausch-health", "title": "Senior Account Specialist/Practice Development Manager (Aesthetics Med Device)-(WC County NY/CT)", "department": null, "function": "commercial", "seniority": "senior"}
+{"company": "merck", "title": "Oncology Sales Representative - Oregon", "department": "Ventes", "function": "commercial", "seniority": "mid"}
+{"company": "abbvie", "title": "Specialty Representative, Psychiatry - Dayton West, OH", "department": "Commercial", "function": "commercial", "seniority": "mid"}
+{"company": "teva", "title": "Industrial Hygienist Intern (Summer 2027)", "department": "Administration", "function": "cmc_manufacturing", "seniority": "intern"}
+{"company": "chiesi", "title": "Hospital Sales Specialist - San Francisco", "department": null, "function": "commercial", "seniority": "mid"}
+{"company": "novo-nordisk", "title": "Inventory Analyst", "department": "Supply Chain", "function": "cmc_manufacturing", "seniority": "mid"}
+{"company": "sun-pharma", "title": "Field Medical Associate Director, Dermatology & Immunology - West", "department": null, "function": "medical_affairs", "seniority": "director"}
+{"company": "organon", "title": "Executive Director Global Policy, Women's Health", "department": "Política e Comunicação", "function": "corporate", "seniority": "director"}
+{"company": "astellas", "title": "Key Account Manager", "department": null, "function": "commercial", "seniority": "manager"}
+{"company": "teva", "title": "Director/Sr. Director Generics Corporate, Wholesale and Hospital Account Sales Leader (National)", "department": "Sales", "function": "commercial", "seniority": "director"}
+{"company": "kyowa-kirin", "title": "Director, Commercial Analytics", "department": "Commercial Operations", "function": "commercial", "seniority": "director"}
+{"company": "merck-kgaa", "title": "Head of Formulations & Optronics Quality Europe /all genders / Part-fulltime", "department": "Quality", "function": "quality", "seniority": "executive"}
+{"company": "servier", "title": "Performance & Process Automation Manager (H / F)", "department": null, "function": "engineering_it", "seniority": "manager"}
+{"company": "bausch-health", "title": "Packing Operator", "department": null, "function": "cmc_manufacturing", "seniority": "entry"}
+{"company": "abbvie", "title": "Specialty Representative, Migraine - Murfreesboro, TN", "department": "Commercial", "function": "commercial", "seniority": "mid"}
+{"company": "eisai", "title": "Senior Director, Global Regulatory Strategy, Neurology", "department": "Regulatory", "function": "regulatory", "seniority": "director"}
+{"company": "kyowa-kirin", "title": "Principal I, Global Regulatory Affairs-CMC", "department": "Regulatory Affairs", "function": "regulatory", "seniority": "principal"}
+{"company": "perrigo", "title": "Automation Technician (3rd Shift)", "department": null, "function": "cmc_manufacturing", "seniority": "entry"}
+{"company": "abbvie", "title": "Sr. Publication Manager- Neuroscience", "department": "Research & Development", "function": "medical_affairs", "seniority": "manager"}
+{"company": "ucb", "title": "Content Librarian", "department": "Finance, Digital, IT & Project Management", "function": "corporate", "seniority": "unknown"}
+{"company": "astrazeneca", "title": "LOCAL CASE INTAKE ADVISOR", "department": null, "function": "safety_pv", "seniority": "mid"}
+{"company": "teva", "title": "Quality Analyst - Temporary position", "department": "Quality", "function": "quality", "seniority": "mid"}
+{"company": "bayer", "title": "Molecular Imaging Solutions Specialist", "department": null, "function": "commercial", "seniority": "mid"}
+{"company": "incyte", "title": "Immunology Therapeutic Specialist - Las Vegas, NV", "department": null, "function": "commercial", "seniority": "mid"}
+{"company": "merck-kgaa", "title": "Scientist / Senior Scientist, Antibody Discovery", "department": "Research & Development", "function": "research", "seniority": "mid"}
+{"company": "merck", "title": "US Medical Affairs - Regional Medical Scientific Director (Medical Science Liaison) - Vaccines - Pacific Northwest", "department": "Affaires médicales", "function": "medical_affairs", "seniority": "director"}
+{"company": "bayer", "title": "Senior Solution Architect - Analytics and AI Applications", "department": null, "function": "engineering_it", "seniority": "senior"}
+{"company": "teva", "title": "Senior Director, Supplier Relationship Management", "department": "Project Management", "function": "corporate", "seniority": "director"}
+{"company": "daiichi-sankyo", "title": "Senior Biostatistician", "department": null, "function": "data_computational", "seniority": "senior"}
+{"company": "kyowa-kirin", "title": "HR Operations and Expat Mobility Specialist", "department": "Human Resources", "function": "corporate", "seniority": "mid"}
+{"company": "eisai", "title": "Sr. Manager, Access & Reimbursement - (San Diego, CA) (field based)", "department": "Market Access", "function": "commercial", "seniority": "manager"}
+{"company": "merck", "title": "Scientist, Discovery Chemistry (on-site)", "department": "Recherche et développement", "function": "research", "seniority": "mid"}
+{"company": "novo-nordisk", "title": "P&O Student Assistant", "department": "Education", "function": "corporate", "seniority": "intern"}
+{"company": "abbvie", "title": "Manager, Aesthetics Clinical Development", "department": "Research & Development", "function": "clinical_development", "seniority": "manager"}
+{"company": "astrazeneca", "title": "Medical Representative - CVRM - HN", "department": null, "function": "commercial", "seniority": "mid"}
+{"company": "daiichi-sankyo", "title": "Expert (m/w/d) Quality Control Systems SAP (befristet auf 2 Jahre)", "department": null, "function": "quality", "seniority": "principal"}
+{"company": "sun-pharma", "title": "Associate Director, Biostatistics", "department": null, "function": "data_computational", "seniority": "director"}
+{"company": "jazz", "title": "Associate Director, Oncology Pharmacology", "department": null, "function": "research", "seniority": "director"}
+{"company": "ucb", "title": "Shutdown Specialist", "department": "Talent, Legal, Admin & Communications", "function": "cmc_manufacturing", "seniority": "mid"}
+{"company": "ucb", "title": "Neurology Specialty Sales Representative, Philadelphia, PA", "department": "Sales & Marketing", "function": "commercial", "seniority": "mid"}
+{"company": "astellas", "title": "CMC Lead Established Products", "department": null, "function": "cmc_manufacturing", "seniority": "manager"}
+{"company": "bayer", "title": "Prod Spec II Cell Therapy Cell Culture - Berkeley, CA", "department": null, "function": "cmc_manufacturing", "seniority": "mid"}
+{"company": "perrigo", "title": "Storeroom Clerk", "department": null, "function": "cmc_manufacturing", "seniority": "entry"}
+{"company": "perrigo", "title": "Process Technician", "department": null, "function": "cmc_manufacturing", "seniority": "entry"}
+{"company": "bausch-health", "title": "Clinical Specialist", "department": null, "function": "commercial", "seniority": "mid"}
+{"company": "astellas", "title": "Transformation Principal, Enterprise Delivery Lead", "department": null, "function": "corporate", "seniority": "principal"}
+{"company": "jazz", "title": "Senior Director, Analytics and Insights - Oncology", "department": null, "function": "commercial", "seniority": "director"}
+{"company": "daiichi-sankyo", "title": "Teamlead (m/w/d) GMP Production Bioconjugation BioDS", "department": null, "function": "cmc_manufacturing", "seniority": "manager"}
+{"company": "organon", "title": "Territory Business Manager, Dermatology - San Francisco, CA", "department": "Vendas", "function": "commercial", "seniority": "mid"}
+{"company": "jazz", "title": "Senior Manager, In Vitro Neuropharmacology", "department": null, "function": "research", "seniority": "manager"}
+{"company": "perrigo", "title": "Senior SAP Finance Systems Analyst (S/4HANA)", "department": null, "function": "engineering_it", "seniority": "senior"}
+{"company": "bayer", "title": "Customer Service Seed Business Graduate", "department": null, "function": "commercial", "seniority": "entry"}
+{"company": "abbvie", "title": "Statistical Analyst - Programming (Hybrid)", "department": "Research & Development", "function": "data_computational", "seniority": "mid"}
+{"company": "novo-nordisk", "title": "Lead Data Engineer-MDM Informatica & Databricks", "department": "Data & AI", "function": "data_computational", "seniority": "manager"}
+{"company": "chiesi", "title": "Environmental Specialist", "department": null, "function": "cmc_manufacturing", "seniority": "mid"}
+{"company": "chiesi", "title": "Chiesi Gardens Ecosystem & Stakeholder Manager", "department": null, "function": "corporate", "seniority": "manager"}
+{"company": "astellas", "title": "Field Force Training Expert - Taiwan", "department": null, "function": "commercial", "seniority": "principal"}
+{"company": "eisai", "title": "Medical Science Liaison (MSL) / Senior Medical Science Liaison (Sr. MSL), Oncology - CO, KS and MO", "department": "Medical Affairs", "function": "medical_affairs", "seniority": "mid"}
+{"company": "ucb", "title": "Head of Immunology Canada", "department": "Talent, Legal, Admin & Communications", "function": "commercial", "seniority": "executive"}
+{"company": "astellas", "title": "Manager, Key Account, Mexico", "department": null, "function": "commercial", "seniority": "manager"}
+{"company": "merck", "title": "Principal Scientist (Director) - Outcomes Research - Lung Cancers", "department": "Recherche et développement", "function": "data_computational", "seniority": "principal"}
+{"company": "eisai", "title": "Director, Clinical Quality Assurance", "department": "Clinical", "function": "quality", "seniority": "director"}
+{"company": "daiichi-sankyo", "title": "Pharmazie-Praktikum in der pharmazeutischen Formulierungsentwicklung & Cinical Trial Supply (m/w/d)", "department": null, "function": "cmc_manufacturing", "seniority": "intern"}
+{"company": "organon", "title": "Biosimilar Associate Account Executive - West Region", "department": "Vendas", "function": "commercial", "seniority": "entry"}
+{"company": "merck-kgaa", "title": "Regional Talent Partner APAC", "department": "Human Resources", "function": "corporate", "seniority": "mid"}
+{"company": "kyowa-kirin", "title": "Data Scientist", "department": "Business Analytics", "function": "data_computational", "seniority": "mid"}
+{"company": "incyte", "title": "Immunology Therapeutic Specialist, Waco, TX", "department": null, "function": "commercial", "seniority": "mid"}
+{"company": "teva", "title": "Supply Chain Intern (Summer 2027)", "department": "Administration", "function": "cmc_manufacturing", "seniority": "intern"}
+{"company": "incyte", "title": "Technician Production Fill & Finish", "department": null, "function": "cmc_manufacturing", "seniority": "entry"}
+{"company": "kyowa-kirin", "title": "Senior Oncology Medical Science Liaison- Southwest", "department": "Oncology Medical Affairs", "function": "medical_affairs", "seniority": "senior"}
+{"company": "novo-nordisk", "title": "Sr cLEAN Partner", "department": "Manufacturing", "function": "cmc_manufacturing", "seniority": "senior"}
+{"company": "astrazeneca", "title": "Oncology Account Specialist (Breast) -  Milwaukee, WI", "department": null, "function": "commercial", "seniority": "mid"}
+{"company": "daiichi-sankyo", "title": "Senior Biostatistician (m/f/d)", "department": null, "function": "data_computational", "seniority": "senior"}
+{"company": "astrazeneca", "title": "Senior Director, Head of US Oncology Brand Communications & Cell Therapy", "department": null, "function": "commercial", "seniority": "director"}
+{"company": "perrigo", "title": "Facilities and Custodial Support Tech - Oral Care Days", "department": null, "function": "cmc_manufacturing", "seniority": "entry"}
+{"company": "servier", "title": "Medical Representative - CDO/Bukidnon + Butuan", "department": null, "function": "commercial", "seniority": "mid"}
+{"company": "organon", "title": "Territory Business Manager, Dermatology (Future Opportunities)", "department": "Sales", "function": "commercial", "seniority": "mid"}
+{"company": "jazz", "title": "Senior Manager, KOL & External Engagement Platforms Technical Lead", "department": null, "function": "engineering_it", "seniority": "manager"}
+{"company": "ucb", "title": "Dermatology APP Medical Liaison (Texas)", "department": "Medical & Clinical", "function": "medical_affairs", "seniority": "mid"}
+{"company": "abbvie", "title": "Sr Medical Infocomm Rep - Medical Aesth", "department": "Allergan Aesthetics", "function": "medical_affairs", "seniority": "senior"}
+{"company": "astellas", "title": "Engineering Production Technician Pack", "department": null, "function": "cmc_manufacturing", "seniority": "entry"}
+{"company": "bausch-health", "title": "Brand Marketing Manager- Laser (EMEA) -12 Month Fixed Term Contract", "department": null, "function": "commercial", "seniority": "manager"}
+{"company": "merck", "title": "Filling Set-up Sr. Technician, Operations (Onsite)", "department": "Assurance qualité et fabrication", "function": "cmc_manufacturing", "seniority": "senior"}
+{"company": "eisai", "title": "Medical Science Liaison, (MSL or Sr. MSL) Neurology (Alzheimer's Disease) - Field Based -  Northern CA/Reno NV", "department": "Medical Affairs", "function": "medical_affairs", "seniority": "mid"}
+{"company": "chiesi", "title": "Key Account Manager, Global Rare Diseases - West", "department": null, "function": "commercial", "seniority": "manager"}
+{"company": "bayer", "title": "Quality Specialist", "department": null, "function": "quality", "seniority": "mid"}
+{"company": "abbvie", "title": "Associate Scientist II - Pharmacology", "department": "Research & Development", "function": "research", "seniority": "entry"}
+{"company": "novo-nordisk", "title": "Sr AI Commercial Excellence Mgr", "department": "Business Support & Administration", "function": "commercial", "seniority": "manager"}
+{"company": "incyte", "title": "Technician production USP", "department": null, "function": "cmc_manufacturing", "seniority": "entry"}
+{"company": "ucb", "title": "Field Reimbursement Executive - Dermatology (Greensboro)", "department": "Market Access, Pricing & Regulatory", "function": "commercial", "seniority": "mid"}
+{"company": "ucb", "title": "Business Analytics Lead TW/HK/SEA", "department": "Finance, Digital, IT & Project Management", "function": "data_computational", "seniority": "manager"}
+{"company": "sun-pharma", "title": "Inspector, QA Incoming (Product Release and Logistics) - Raw Material", "department": null, "function": "quality", "seniority": "entry"}
+{"company": "incyte", "title": "Medical Science Liaison Hematology / Oncology (m/f/d) -  Kiel, Hamburg, Bremen, Hannover, Magdeburg, Berlin", "department": null, "function": "medical_affairs", "seniority": "mid"}
+{"company": "sun-pharma", "title": "Group Product Manager", "department": null, "function": "commercial", "seniority": "manager"}
+{"company": "merck-kgaa", "title": "Internship - ADC eMTG investigation + E2E conjugation (m/f/d)", "department": "Other", "function": "research", "seniority": "intern"}
+{"company": "merck", "title": "Continuous Improvement Specialist", "department": "Assurance qualité et fabrication", "function": "cmc_manufacturing", "seniority": "mid"}
+{"company": "astrazeneca", "title": "Senior Scientist, Oncology Clinical Intelligence & RWE", "department": null, "function": "data_computational", "seniority": "senior"}
+{"company": "bayer", "title": "Data Migration Specialist-Manufacturing", "department": null, "function": "engineering_it", "seniority": "mid"}
+{"company": "organon", "title": "Operator (verschillende niveaus) - blijk van belangstelling", "department": "Manufacturing & Quality Assurance", "function": "cmc_manufacturing", "seniority": "entry"}
+{"company": "bausch-health", "title": "Product Manager (CEE_MEA)", "department": null, "function": "commercial", "seniority": "manager"}
+{"company": "merck", "title": "Associate Director D&A Strategy", "department": "Informatique et données numériques", "function": "data_computational", "seniority": "director"}
+{"company": "kyowa-kirin", "title": "Senior Manufacturing Operator", "department": "Manufacturing", "function": "cmc_manufacturing", "seniority": "senior"}
+{"company": "perrigo", "title": "Customer Service Supervisor", "department": null, "function": "commercial", "seniority": "manager"}
+{"company": "incyte", "title": "Senior Executive Assistant", "department": null, "function": "corporate", "seniority": "senior"}
+{"company": "servier", "title": "Team Assistant Affaires Pharmaceutiques (H/F) CDD 18 mois", "department": null, "function": "regulatory", "seniority": "entry"}
+{"company": "teva", "title": "Lead Analyst", "department": "Finance", "function": "corporate", "seniority": "manager"}
+{"company": "servier", "title": "Director, Global Safety Lead", "department": null, "function": "safety_pv", "seniority": "director"}
+{"company": "servier", "title": "Market Access Specialist", "department": null, "function": "commercial", "seniority": "mid"}
+{"company": "organon", "title": "Women's Health Clinical Account Specialist - Charleston, WV", "department": "Vendas", "function": "commercial", "seniority": "mid"}
+{"company": "eisai", "title": "Neurology Account Specialist - (San Antonio, TX) (Field Based)", "department": "Sales", "function": "commercial", "seniority": "mid"}
+{"company": "chiesi", "title": "INTERN - Production Planning", "department": null, "function": "cmc_manufacturing", "seniority": "intern"}
+{"company": "merck-kgaa", "title": "Principal Agentic AI Engineer", "department": "Research & Development", "function": "data_computational", "seniority": "principal"}
+{"company": "astrazeneca", "title": "Associate Director, Alexion External Plant Operations 12 Month FTC", "department": null, "function": "cmc_manufacturing", "seniority": "director"}
+{"company": "organon", "title": "Territory Business Manager, Dermatology  - Upper Manhattan", "department": "Vendas", "function": "commercial", "seniority": "mid"}
+{"company": "astrazeneca", "title": "Field Reimbursement Manager, Respiratory  - Los Angeles", "department": null, "function": "commercial", "seniority": "mid"}
+{"company": "sun-pharma", "title": "Manufacturing Operator II - 12 hr day", "department": null, "function": "cmc_manufacturing", "seniority": "entry"}
+{"company": "sun-pharma", "title": "Deputy General Manager - Production Head  (LCO)", "department": null, "function": "cmc_manufacturing", "seniority": "director"}
+{"company": "teva", "title": "Director, Biosimilar Business Development", "department": "Business Development", "function": "commercial", "seniority": "director"}
+{"company": "incyte", "title": "Senior Principal Investigator, Drug Product Process Development", "department": null, "function": "cmc_manufacturing", "seniority": "principal"}
+{"company": "jazz", "title": "Global Performance Reporting, Global Capability Owner EUR/INT 12 Month FTC (Remote/ Home Based)", "department": null, "function": "corporate", "seniority": "unknown"}
+{"company": "sun-pharma", "title": "Associate Demand Planner", "department": null, "function": "cmc_manufacturing", "seniority": "entry"}

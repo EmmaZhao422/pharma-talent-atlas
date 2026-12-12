@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Overview</h2>
+<p class="lede">Daily snapshots of public job postings from the largest pharma companies, turned into posting lifecycles (when a job opens, changes and closes) and structured tags (function, seniority, modality, skills, therapeutic area).</p>
+<div class="tiles" id="tiles"></div>
+<div class="card"><h3>Coverage</h3><p class="sub" id="coverage-text"></p><div id="coverage"></div></div>
+<div class="card"><h3>Companies</h3><p class="sub">Open postings are those present on the latest complete crawl. Median duration is a Kaplan–Meier estimate and needs closures to exist. Click a company for detail.</p><div id="companies"></div></div>
+<div class="card"><h3>Crawl health (latest crawl per company)</h3><p class="sub">A crawl only counts as evidence that a posting closed when it is <em>complete</em>. Gated means the site answered with a bot challenge or HTTP 429; we stop and do not work around it.</p><div id="health"></div></div>
+<div class="card"><h3>Shift alerts</h3><p class="sub">Concepts whose share of new postings changed between the baseline and recent window (exact Poisson rate test, Benjamini–Hochberg q ≤ 0.10, rate ratio ≥ 1.5×). Exploratory; read the caveats.</p><div id="alerts"></div></div>
+{% endblock %}
+{% block script %}<script>AtlasPages.overview();</script>{% endblock %}

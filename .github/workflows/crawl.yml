@@ -1,0 +1,110 @@
+name: crawl
+# Daily "git scraping": crawl -> commit snapshots -> rebuild derived tables -> publish site.
+# Needs no secrets: commits and the gh-pages publish use the built-in GITHUB_TOKEN.
+#
+# A gated / failed company is DATA, not a workflow failure: it is recorded in
+# data/snapshots/<date>/<company>.meta.json and shown on the dashboard. The crawler never
+# works around a block (see docs/legal_ethics.md).
+on:
+  schedule:
+    - cron: "17 5 * * *"        # 05:17 UTC daily (off the hour on purpose)
+  workflow_dispatch:
+    inputs:
+      company:
+        description: "Single company slug (empty = all)"
+        required: false
+        default: ""
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "registry/**"
+      - ".github/workflows/crawl.yml"
+permissions:
+  contents: write
+concurrency:
+  group: crawl          # never two crawls at once: one polite client per host
+  cancel-in-progress: false
+env:
+  SHARDS: 6
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 6     # shards hold different companies, hence different hosts
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -e .
+      - name: Crawl date (one date for the whole run)
+        run: echo "CRAWL_DATE=$(date -u +%F)" >> "$GITHUB_ENV"
+      # Description text is not committed (docs/legal_ethics.md); keep it between runs.
+      - uses: actions/cache@v4
+        with:
+          path: data/descriptions
+          key: descriptions-${{ matrix.shard }}-${{ github.run_id }}
+          restore-keys: descriptions-${{ matrix.shard }}-
+      - name: Crawl shard ${{ matrix.shard }}/${{ env.SHARDS }}
+        run: |
+          if [ -n "${{ github.event.inputs.company }}" ]; then
+            if [ "${{ matrix.shard }}" = "0" ]; then
+              atlas crawl --date "$CRAWL_DATE" --company "${{ github.event.inputs.company }}"
+            fi
+          else
+            atlas crawl --date "$CRAWL_DATE" --shard "${{ matrix.shard }}/${SHARDS}"
+          fi
+      - name: Extract features for this shard (derived facts, no description text)
+        run: atlas normalize && atlas lifecycle && atlas extract
+      - name: Pack this shard's snapshot + feature files
+        run: |
+          mkdir -p data/features
+          tar czf shard.tgz "data/snapshots/${CRAWL_DATE}" data/features
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.shard }}
+          path: shard.tgz
+          retention-days: 3
+
+  commit-and-publish:
+    needs: crawl
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -e .
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/shards
+      - name: Merge shard outputs into data/
+        run: |
+          shopt -s nullglob
+          for f in /tmp/shards/shard-*/shard.tgz; do tar xzf "$f"; done
+      - name: Commit snapshots and features
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/snapshots data/features
+          if git diff --cached --quiet; then
+            echo "nothing new to commit"
+          else
+            git commit -m "data: crawl $(date -u +%F)"
+            git pull --rebase
+            git push
+          fi
+      - name: Rebuild derived tables and the site from the committed data
+        run: atlas run-all
+      - name: Publish site to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: site/dist
+          publish_branch: gh-pages
+          force_orphan: true
+          commit_message: "site: ${{ github.sha }}"

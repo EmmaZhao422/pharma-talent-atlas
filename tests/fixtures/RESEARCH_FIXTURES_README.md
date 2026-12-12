@@ -1,0 +1,36 @@
+# fixtures/p2 - real ATS responses captured for Pharma Talent Atlas (2026-12-12 UTC)
+
+All files are real responses, trimmed. Trimming rules: arrays cut to 2-3 items; strings longer than 300-400 characters end in `…[TRUNCATED by fixture author]`; very large site-branding blobs replaced by an `[OMITTED by fixture author: …]` marker; **person names and employee ids replaced by `[REDACTED_PERSONAL_DATA]`** (SmartRecruiters returns hiring-manager and recruiter names). Everything else (keys, nesting, values) is as served. Every JSON file parses.
+
+Client for shell captures: python-requests with `User-Agent: pharma-talent-atlas research (github.com/EmmaZhao422/pharma-talent-atlas)`, at least 2.1 s between requests to one host. Browser captures used the cloud browser's default client.
+
+| File | URL | Fetched (UTC) | HTTP | How | Notes |
+|---|---|---|---|---|---|
+| smartrecruiters_list_abbvie.json | https://api.smartrecruiters.com/v1/companies/AbbVie/postings?limit=2 | 2026-12-12 ~09:20 | 200 | cloud browser | totalFound was 2119. Job 1 and 2 complete; hiring-manager name/id and creator name redacted. |
+| smartrecruiters_detail_abbvie.json | https://api.smartrecruiters.com/v1/companies/AbbVie/postings/3743990017412636 | 2026-12-12 ~09:26 | 200 | cloud browser | jobAd section HTML truncated; hiring-manager, creator name and avatar URL redacted. |
+| greenhouse_list_kyowakirinusa90.json | https://boards-api.greenhouse.io/v1/boards/kyowakirinusa90/jobs?content=true | 2026-12-12 09:32:59 | 200 | sandbox shell | Top-50 company (Kyowa Kirin North America). jobs[] trimmed from 20 to 3; strings >300 chars truncated. |
+| lever_list_enveda.json | https://api.lever.co/v0/postings/enveda?mode=json&limit=3 | 2026-12-12 09:33:12 | 200 | sandbox shell | NOT a top-50 company; biotech Lever board 'enveda' used only to capture the Lever response shape. limit=3; strings >300 chars truncated. |
+| eightfold_list_teva.json | https://www.careers.teva/api/apply/v2/jobs?domain=tevapharm.com&start=0&num=2 | 2026-12-12 09:33:13 | 200 | sandbox shell | Top-50 company. positions[] = 2; large branding/config values replaced by a marker; strings >300 chars truncated. |
+| workday_list_vertex_REAL.json | https://vrtx.wd501.myworkdayjobs.com/wday/cxs/vrtx/Vertex_Careers/jobs  [POST body {"limit":3,"offset":0,"searchText":"scientist","appliedFacets":{}}] | 2026-12-12 09:33:13 | 200 | sandbox shell | Top-50 company; real CXS list response from the one Workday tenant that answered the honest-UA shell normally. facet values trimmed to 3 each. |
+| workday_detail_vertex.json | https://vrtx.wd501.myworkdayjobs.com/wday/cxs/vrtx/Vertex_Careers/job/Boston-MA/DMPK-Research-Scientist_REQ-30600 | 2026-12-12 09:33:15 | 200 | sandbox shell | GET detail. jobDescription HTML truncated to 400 chars. |
+| workday_robots_vertex.txt | https://vrtx.wd501.myworkdayjobs.com/robots.txt | 2026-12-12 09:33:17 | 200 | sandbox shell | robots.txt of an open Workday host |
+| workday_lilly_retest_response.txt | https://lilly.wd5.myworkdayjobs.com/wday/cxs/lilly/LLY/jobs [POST] | 2026-12-12 09:33:18 | 422 | sandbox shell | Evidence of what a non-open Workday tenant returned to the honest-UA shell at this time (visible text only). |
+| sitemap_successfactors_rmk_novonordisk.xml | https://careers.novonordisk.com/sitemap.xml | 2026-12-12 09:33:19 | 200 | sandbox shell | SuccessFactors RMK (Career Site Builder) sitemap; first 3 entries. |
+| sitemap_phenom_lilly.xml | https://careers.lilly.com/us/en/sitemap1.xml | 2026-12-12 09:33:19 | 200 | sandbox shell | phenom career-site sitemap; first 3 entries. |
+| sitemap_radancy_amgen.xml | https://careers.amgen.com/sitemap.xml | 2026-12-12 09:33:20 | 200 | sandbox shell | radancy career-site sitemap; first 3 entries. |
+| jsonld_jobposting_phenom_lilly.json | https://careers.lilly.com/us/en/job/R-113407/Sr-Principal-Scientist-Quality-Control | 2026-12-12 09:33:20 | 200 | sandbox shell | schema.org JobPosting JSON-LD; strings >300 chars truncated. Captured in probe run (see probe/results1.json for exact time). |
+| jsonld_jobposting_radancy_amgen.json | https://careers.amgen.com/en/job/san-diego/medical-science-liaison-obesity-and-related-conditions-san-diego/87/103410209024 | 2026-12-12 09:33:20 | 200 | sandbox shell | schema.org JobPosting JSON-LD; strings >300 chars truncated. Captured in probe run (see probe/results1.json for exact time). |
+| jsonld_jobposting_custom_drupal_novartis.json | https://www.novartis.com/careers/career-search/job/details/req-10080994-development-regulatory-affaires-kaifayaoshi-neuroscience-gene-therapy-precision-diagnostics-ja-jp | 2026-12-12 09:33:20 | 200 | sandbox shell | schema.org JobPosting JSON-LD; strings >300 chars truncated. Captured in probe run (see probe/results1.json for exact time). |
+| jsonld_jobposting_paradox_bayer.json | https://jobs.bayer.com/de/senior-scientific-expert-gu-oncology/job/JR10000057 | 2026-12-12 09:33:20 | 200 | sandbox shell | schema.org JobPosting JSON-LD; strings >300 chars truncated. Captured in probe run (see probe/results1.json for exact time). |
+| jsonld_jobposting_attrax_abbvie.json | https://careers.abbvie.com/en/job/senior-principal-research-scientist-engineering-in-north-chicago-il-jid-25723 | 2026-12-12 09:33:20 | 200 | sandbox shell | schema.org JobPosting JSON-LD; strings >300 chars truncated. Captured in probe run (see probe/results1.json for exact time). |
+| successfactors_rmk_jobpage_extract_novonordisk.json | https://careers.novonordisk.com/job/Bagsv%C3%A6rd-Advanced-Pilot-Scientist-Capi/1465652933/ | 2026-12-12 09:33:20 | 200 | sandbox shell | Extract (not full page) from one SuccessFactors RMK job page. |
+| eightfold_pcsx_search_bms.json | https://jobs.bms.com/api/pcsx/search?domain=bms.com&query=&location=&start=0 | 2026-12-12 09:33:52 | 200 | sandbox shell | Top-50 company. Eightfold 'pcsx' search API (the older /api/apply/v2/jobs path returned 403 for this tenant). positions[] trimmed to 2. |
+| workday_list_SCHEMA_ONLY.json | n/a | n/a | n/a | written by hand | **Not a capture.** Request/response schema for the Workday CXS list POST, kept because the brief asked for it; a real list response is in workday_list_vertex_REAL.json. |
+
+## What is not here, and why
+
+- No Workday capture for Lilly or Takeda: both tenants answered the list POST normally once the correct host was used (lilly.wd115: total 769; takeda.wd502: total 1692; see ../../probe/results_corrected_hosts.json), but only the status and total were recorded, not the body.
+- No Phenom JSON API fixture: Phenom sites were reached through robots.txt-listed sitemaps and the JobPosting JSON-LD on each job page (see jsonld_jobposting_phenom_lilly.json); their internal widgets API was not called.
+- `workday_lilly_retest_response.txt` is the visible text of the HTTP 422 answer from the stale host lilly.wd5, kept as evidence of what a wrong data-centre host looks like.
+- The Lever fixture is from a biotech that is **not** in the top 50 (no top-50 company was found on Lever); it documents the response shape only.
+- Raw probe logs for all 50 companies: ../../probe/results1.json, results_retest.json, results_corrected_hosts.json, discover1.json; the lead's earlier probe payloads are in ../actions_probe/.

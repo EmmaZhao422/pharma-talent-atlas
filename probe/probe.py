@@ -1,7 +1,12 @@
 """Reachability probe run on a GitHub-hosted runner. Saves status + trimmed real payloads to probe/out/."""
-import json, os, time, pathlib, requests
+import json
+import pathlib
+import time
+
+import requests
+
 OUT = pathlib.Path("probe/out"); OUT.mkdir(parents=True, exist_ok=True)
-UA = {"User-Agent": "pharma-talent-atlas research probe (github.com/EmmaZhao422/pharma-talent-atlas; [redacted])"}
+UA = {"User-Agent": "pharma-talent-atlas research probe (github.com/EmmaZhao422/pharma-talent-atlas)"}
 WD = {"limit": 20, "offset": 0, "searchText": "", "appliedFacets": {}}
 workday = {
  "lilly": ("lilly.wd5.myworkdayjobs.com","lilly","LLY"),
@@ -80,7 +85,7 @@ for name,(host,tenant,site) in workday.items():
 for name,url in gets.items():
     try:
         h = dict(UA)
-        if "sec.gov" in url: h = {"User-Agent": "Emma Zhao [redacted]"}
+        if "sec.gov" in url: h = {"User-Agent": "pharma-talent-atlas research probe (github.com/EmmaZhao422/pharma-talent-atlas)"}
         r = requests.get(url, headers=h, timeout=40)
         ext = "json" if "json" in r.headers.get("content-type","") else ("xml" if "xml" in r.headers.get("content-type","") or "rss" in url else "txt")
         (OUT/f"{name}.{ext}").write_text(r.text[:30000])

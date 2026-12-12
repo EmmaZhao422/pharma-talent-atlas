@@ -1,0 +1,24 @@
+{
+ "ats": "jsonld",
+ "company": "astrazeneca",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-12",
+ "details_fetched": 498,
+ "details_pending": 2,
+ "duration_s": 1002.2,
+ "fetched": 500,
+ "gated": false,
+ "http_errors": 2,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for 102610428272: HttpError: HTTP 404 for https://careers.astrazeneca.com/job/santa-monica/associate-director-cmc-program-management/7684/102610428272",
+  "detail error for 104120087200: HttpError: HTTP 404 for https://careers.astrazeneca.com/job/macclesfield/strategy-and-performance-finance-director-global-biologics-operations/7684/104120087200"
+ ],
+ "reported_total": 500,
+ "requests": 502,
+ "retries": 0,
+ "runner": "local",
+ "simulated": false,
+ "started_at": "2026-12-12T09:49:19Z",
+ "status": "complete"
+}

@@ -1,0 +1,23 @@
+{
+ "ats": "phenom",
+ "company": "eisai",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-12",
+ "details_fetched": 55,
+ "details_pending": 1,
+ "duration_s": 114.5,
+ "fetched": 56,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for R4325: ValueError: no schema.org JobPosting found at https://careers.eisai.com/us/en/job/R4325/Area-Business-Leader-Oncology-Milwaukee-WI"
+ ],
+ "reported_total": 56,
+ "requests": 58,
+ "retries": 0,
+ "runner": "local",
+ "simulated": false,
+ "started_at": "2026-12-12T09:49:19Z",
+ "status": "complete"
+}

@@ -1,0 +1,78 @@
+/* Pharma Talent Atlas - working front-end (a design pass will restyle this).
+   Colours are role tokens; chart series use a fixed, CVD-validated categorical order. */
+:root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink-2: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,0.10); --link: #1b64be;
+  --series-1: #257de0; --series-2: #f47230; --series-3: #00b894; --series-4: #f2a600;
+  --series-5: #ee7fac; --series-6: #008a17; --series-7: #6a4ce2; --series-8: #ec4647;
+  --good: #0aac23; --warning: #fbb315; --serious: #f18a59; --critical: #dc3c3d;
+  --banner-bg: #fff4d6; --banner-ink: #5c4300;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10); --link: #84b9f3;
+    --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05;
+    --series-5: #e24d8b; --series-6: #0aac23; --series-7: #9887ef; --series-8: #eb6263;
+    --banner-bg: #3a2c00; --banner-ink: #ffe9a8;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--link); }
+header.site { background: var(--surface); border-bottom: 1px solid var(--border); }
+header.site .inner, main, footer.site { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+header.site h1 { font-size: 18px; margin: 0; padding: 14px 0 6px; }
+header.site h1 a { color: inherit; text-decoration: none; }
+nav.site { display: flex; flex-wrap: wrap; gap: 4px 18px; padding-bottom: 10px; }
+nav.site a { text-decoration: none; color: var(--ink-2); padding: 2px 0; border-bottom: 2px solid transparent; }
+nav.site a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--series-1); }
+.banner { background: var(--banner-bg); color: var(--banner-ink); padding: 10px 20px; font-weight: 600; text-align: center; }
+main { padding-top: 22px; padding-bottom: 48px; }
+h2 { font-size: 22px; margin: 0 0 4px; } h3 { font-size: 16px; margin: 0 0 2px; }
+p.lede { color: var(--ink-2); margin: 0 0 18px; max-width: 78ch; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+.card > p.sub { color: var(--ink-2); margin: 0 0 10px; font-size: 13px; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+.tiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-bottom: 16px; }
+.tile { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; }
+.tile .v { font-size: 26px; font-weight: 650; line-height: 1.15; } .tile .k { color: var(--ink-2); font-size: 13px; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; margin-bottom: 16px; }
+.filters label { display: flex; flex-direction: column; font-size: 12px; color: var(--ink-2); gap: 3px; }
+select, input[type="search"], button { font: inherit; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--axis); border-radius: 6px; padding: 6px 8px; }
+button { cursor: pointer; } button.link { border: 0; background: none; color: var(--link); padding: 0; font-size: 13px; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { color: var(--ink-2); font-weight: 600; white-space: nowrap; } th.sortable { cursor: pointer; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.badge i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.badge.complete i, .badge.ok i { background: var(--good); } .badge.partial i, .badge.untested i { background: var(--warning); }
+.badge.gated i, .badge.skipped i, .badge.disallowed i { background: var(--serious); }
+.badge.failed i, .badge.no_permitted_route i, .badge.broken i { background: var(--critical); }
+.pager { display: flex; gap: 10px; align-items: center; margin-top: 10px; color: var(--ink-2); font-size: 13px; }
+.caveat { border-left: 3px solid var(--warning); padding: 6px 12px; color: var(--ink-2); font-size: 13.5px; margin: 10px 0; }
+footer.site { color: var(--ink-2); font-size: 13px; padding-top: 10px; padding-bottom: 30px; }
+/* charts */
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; color: var(--ink-2); margin: 2px 0 6px; }
+.chart .legend span { display: inline-flex; align-items: center; gap: 6px; }
+.chart .legend i { width: 14px; height: 0; border-top: 2px solid; display: inline-block; }
+.chart .legend i.box { height: 10px; width: 10px; border: 0; border-radius: 2px; }
+.chart text { fill: var(--ink-2); font-size: 11px; } .chart .gridline { stroke: var(--grid); stroke-width: 1; }
+.chart .axisline { stroke: var(--axis); stroke-width: 1; } .chart .cross { stroke: var(--axis); stroke-width: 1; }
+.chart .empty { color: var(--ink-2); padding: 24px 0; text-align: center; }
+.chart .barlabel { fill: var(--ink); font-size: 12px; } .chart .barvalue { fill: var(--ink-2); font-size: 12px; }
+.tooltip { position: fixed; pointer-events: none; background: var(--surface); color: var(--ink);
+  border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; font-size: 12.5px;
+  box-shadow: 0 4px 14px rgba(0,0,0,.14); z-index: 10; max-width: 320px; display: none; }
+.tooltip .t { color: var(--ink-2); margin-bottom: 4px; } .tooltip .row { display: flex; gap: 8px; align-items: center; }
+.tooltip .row i { width: 12px; border-top: 2px solid; display: inline-block; } .tooltip .row b { margin-left: auto; padding-left: 12px; }
+.prose { max-width: 82ch; } .prose pre { background: var(--page); border: 1px solid var(--border); padding: 10px 12px; border-radius: 6px; overflow-x: auto; font-size: 13px; }
+.prose code { font-size: 0.92em; } .prose h2 { margin-top: 28px; } .prose h3 { margin-top: 20px; }
+.terms li { margin: 0; } .muted { color: var(--ink-2); }

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} · Pharma Talent Atlas</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/atlas.css">
+</head>
+<body>
+{% if meta.simulated %}<div class="banner" role="alert">SIMULATED DEMO DATA — synthetic companies and a simulated timeline. Nothing on this page describes real hiring.</div>{% endif %}
+<header class="site"><div class="inner">
+  <h1><a href="index.html">Pharma Talent Atlas</a></h1>
+  <nav class="site" aria-label="Sections">
+  {% for file, label in pages %}<a href="{{ file }}"{% if file == page %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+  </nav>
+</div></header>
+<main>
+{% block content %}{% endblock %}
+</main>
+<footer class="site">
+  Data through {{ meta.data_through or "n/a" }} · built {{ meta.generated_at }} · {{ meta.generator }} ·
+  Public job postings only; postings are not hires. See <a href="methodology.html">methodology and caveats</a>.
+  Source: <a href="https://github.com/EmmaZhao422/pharma-talent-atlas">github.com/EmmaZhao422/pharma-talent-atlas</a>
+</footer>
+<script src="assets/charts.js"></script>
+<script src="assets/app.js"></script>
+{% block script %}{% endblock %}
+</body>
+</html>

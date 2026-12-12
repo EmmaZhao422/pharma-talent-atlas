@@ -1,0 +1,19 @@
+Sitemap: https://vrtx.wd501.myworkdayjobs.com/Vertex_Careers/siteMap.xml
+Sitemap: https://vrtx.wd501.myworkdayjobs.com/Vertex_co-op/siteMap.xml
+Sitemap: https://vrtx.wd501.myworkdayjobs.com/vertex_physician_investigator/siteMap.xml
+Sitemap: https://vrtx.wd501.myworkdayjobs.com/vertex_intern/siteMap.xml
+Sitemap: https://vrtx.wd501.myworkdayjobs.com/vertex_industrial_placement_student/siteMap.xml
+Sitemap: https://vrtx.wd501.myworkdayjobs.com/vertex_fellows/siteMap.xml
+Sitemap: https://vrtx.wd501.myworkdayjobs.com/vertex_mba_intern/siteMap.xml
+Sitemap: https://vrtx.wd501.myworkdayjobs.com/vertex_mba_ai/siteMap.xml
+
+User-agent: *
+Allow: /Vertex_Careers/
+Allow: /Vertex_co-op/
+Allow: /vertex_physician_investigator/
+Allow: /vertex_intern/
+Allow: /vertex_industrial_placement_student/
+Allow: /vertex_fellows/
+Allow: /vertex_mba_intern/
+Allow: /vertex_mba_ai/
+Disallow: /refreshFacet/

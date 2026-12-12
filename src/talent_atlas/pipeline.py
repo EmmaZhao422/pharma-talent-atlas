@@ -1,0 +1,320 @@
+"""Pipeline stages: snapshots -> normalised tables -> lifecycle -> extraction -> analytics.
+
+Every stage reads files and writes files under ``data/derived`` (plus the durable
+``data/features`` shards). Stages are idempotent and deterministic: the same snapshots
+always produce byte-identical Parquet tables, so nothing derived needs to be committed.
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import json
+import logging
+from pathlib import Path
+from typing import Any
+
+import pandas as pd
+
+from talent_atlas.analytics import flows, geography, shifts, similarity, survival
+from talent_atlas.config import Paths
+from talent_atlas.lifecycle.engine import CrawlDay, LifecycleConfig, build_lifecycle
+from talent_atlas.lifecycle.reposts import assign_lineages, detect_reposts, duplicate_groups
+from talent_atlas.models import CrawlStatus
+from talent_atlas.storage.snapshots import FeatureStore, SnapshotStore
+
+log = logging.getLogger(__name__)
+
+MIN_GROUP_FOR_SURVIVAL = 20
+
+
+# ---------------------------------------------------------------------- I/O helpers
+def write_table(df: pd.DataFrame, path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    df.to_parquet(path, index=False)
+
+
+def read_table(path: Path) -> pd.DataFrame:
+    return pd.read_parquet(path)
+
+
+def write_json(obj: Any, path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(obj, indent=1, sort_keys=True, default=str) + "\n", encoding="utf-8")
+
+
+def load_postings(paths: Paths) -> pd.DataFrame:
+    """Lifecycle postings with ``locations`` decoded from JSON and features merged if present."""
+    df = read_table(paths.derived / "postings.parquet")
+    df["locations"] = [json.loads(s) if s else [] for s in df["locations_json"]]
+    return df
+
+
+# ---------------------------------------------------------------------- stages
+def stage_normalize(paths: Paths) -> dict[str, pd.DataFrame]:
+    """Snapshots -> ``crawl_health`` and ``observations`` tables."""
+    store = SnapshotStore(paths.data_dir)
+    health_rows = [h.model_dump(mode="json") for h in store.iter_health()]
+    for row in health_rows:
+        row["notes"] = " | ".join(row["notes"])
+    health = pd.DataFrame(health_rows)
+    obs_rows: list[dict[str, Any]] = []
+    for date in store.dates():
+        for company in store.companies_on(date):
+            for r in store.read_rows(date, company):
+                obs_rows.append(
+                    {
+                        "crawl_date": date,
+                        "company": company,
+                        "ats": r["ats"],
+                        "posting_key": r["posting_key"],
+                        "content_hash": r["content_hash"],
+                        "description_hash": r.get("description_hash"),
+                    }
+                )
+    obs = pd.DataFrame(
+        obs_rows,
+        columns=["crawl_date", "company", "ats", "posting_key", "content_hash", "description_hash"],
+    )
+    write_table(health, paths.derived / "crawl_health.parquet")
+    write_table(obs, paths.derived / "observations.parquet")
+    log.info("normalize: %d company-days, %d observations", len(health), len(obs))
+    return {"crawl_health": health, "observations": obs}
+
+
+def load_crawl_days(store: SnapshotStore) -> list[CrawlDay]:
+    days = []
+    for health in store.iter_health():
+        rows = (
+            store.read_rows(health.crawl_date, health.company)
+            if health.status in (CrawlStatus.COMPLETE, CrawlStatus.PARTIAL)
+            else []
+        )
+        days.append(CrawlDay(health.crawl_date, health.company, health.ats, health.status, rows))
+    return days
+
+
+def stage_lifecycle(paths: Paths, close_after: int = 2) -> dict[str, pd.DataFrame]:
+    """Snapshots -> postings (SCD), versions, spells, streams, reposts."""
+    store = SnapshotStore(paths.data_dir)
+    result = build_lifecycle(load_crawl_days(store), LifecycleConfig(close_after=close_after))
+    descriptions: dict[str, str] = {}
+    for company in store.descriptions.companies():
+        descriptions.update(store.descriptions.load(company))
+    links = detect_reposts(result.postings, descriptions)
+    link_by_key = {link["posting_key"]: link for link in links}
+    lineage = assign_lineages([p["posting_key"] for p in result.postings], links)
+    dupes = duplicate_groups(result.postings)
+    for p in result.postings:
+        link = link_by_key.get(p["posting_key"])
+        p["repost_of"] = link["repost_of"] if link else None
+        p["repost_similarity"] = link["similarity"] if link else None
+        p["lineage_id"] = lineage[p["posting_key"]]
+        p["duplicate_group"] = dupes.get(p["posting_key"])
+        p["locations_json"] = json.dumps(p.pop("locations"), ensure_ascii=False, sort_keys=True)
+    tables = {
+        "postings": pd.DataFrame(result.postings),
+        "versions": pd.DataFrame(result.versions),
+        "spells": pd.DataFrame(result.spells),
+        "streams": pd.DataFrame(result.streams),
+        "reposts": pd.DataFrame(links, columns=["posting_key", "repost_of", "similarity", "method"]),
+    }
+    for name, df in tables.items():
+        write_table(df, paths.derived / f"{name}.parquet")
+    log.info(
+        "lifecycle: %d postings, %d versions, %d repost links",
+        len(tables["postings"]), len(tables["versions"]), len(links),
+    )
+    return tables
+
+
+def stage_extract(paths: Paths) -> dict[str, Any]:
+    """Descriptions -> features, ontology hits, distinctive terms, topics."""
+    from talent_atlas.extract.pipeline import run_extraction
+
+    store = SnapshotStore(paths.data_dir)
+    postings = read_table(paths.derived / "postings.parquet")
+    dates = store.dates()
+    as_of = dates[-1] if dates else dt.date.today()
+    out = run_extraction(
+        postings, store.descriptions, FeatureStore(paths.data_dir / "features"), as_of
+    )
+    for name in ("features", "ontology_hits", "distinctive_terms", "topics"):
+        write_table(out[name], paths.derived / f"{name}.parquet")
+    write_json(out["classifier_eval"], paths.derived / "classifier_eval.json")
+    log.info("extract: %d feature rows, %d ontology hits", len(out["features"]), len(out["ontology_hits"]))
+    return out
+
+
+def _survival_tables(post: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, dict[str, Any]]:
+    """Kaplan-Meier curves by company and by function, plus log-rank tests."""
+    usable = post[post["origin_known"] & post["exit_days"].notna() & (post["exit_days"] > post["entry_days"])]
+    curve_rows: list[dict[str, Any]] = []
+    summary_rows: list[dict[str, Any]] = []
+    tests: dict[str, Any] = {
+        "n_postings": len(post),
+        "n_usable": len(usable),
+        "n_excluded_unknown_origin": int((~post["origin_known"]).sum()),
+    }
+
+    def add(group_type: str, name: str, df: pd.DataFrame) -> None:
+        km = survival.kaplan_meier(df["exit_days"], df["event"], df["entry_days"])
+        summary_rows.append(
+            {
+                "group_type": group_type, "group": name, "n": km.n_subjects,
+                "events": km.n_events_total,
+                "left_truncated": int((df["entry_days"] > 0).sum()),
+                "median_days": km.median(), "q25_days": km.quantile(0.25),
+                "s30": round(km.survival_at(30), 4), "s60": round(km.survival_at(60), 4),
+                "s90": round(km.survival_at(90), 4),
+            }
+        )
+        for i, t in enumerate(km.times):
+            curve_rows.append(
+                {
+                    "group_type": group_type, "group": name, "t": float(t),
+                    "n_at_risk": int(km.n_at_risk[i]), "n_events": int(km.n_events[i]),
+                    "survival": round(float(km.survival[i]), 5),
+                    "ci_low": round(float(km.ci_low[i]), 5),
+                    "ci_high": round(float(km.ci_high[i]), 5),
+                }
+            )
+
+    if not usable.empty:
+        add("all", "(all)", usable)
+    for group_type, column in (("company", "company"), ("function", "function"), ("seniority", "seniority")):
+        if column not in usable.columns or usable.empty:
+            continue
+        groups = [g for g, df in usable.groupby(column) if len(df) >= MIN_GROUP_FOR_SURVIVAL and df["event"].any()]
+        for g in sorted(groups):
+            add(group_type, str(g), usable[usable[column] == g])
+        sub = usable[usable[column].isin(groups)]
+        if len(groups) >= 2 and sub["event"].sum() >= 5:
+            lr = survival.logrank_test(sub["exit_days"], sub["event"], sub[column].astype(str), sub["entry_days"])
+            tests[f"logrank_{group_type}"] = {
+                "statistic": round(lr.statistic, 4), "dof": lr.dof, "p_value": lr.p_value,
+                "groups": len(groups),
+            }
+    curves = pd.DataFrame(
+        curve_rows,
+        columns=["group_type", "group", "t", "n_at_risk", "n_events", "survival", "ci_low", "ci_high"],
+    )
+    summary = pd.DataFrame(
+        summary_rows,
+        columns=["group_type", "group", "n", "events", "left_truncated", "median_days", "q25_days",
+                 "s30", "s60", "s90"],
+    )
+    return curves, summary, tests
+
+
+def _shift_windows(post: pd.DataFrame) -> dict[str, int]:
+    """Recent/baseline windows for shift alerts: 28 vs 84 days once 16 weeks of history
+    exist; with a shorter history, the last third vs the first two thirds (min 7 days)."""
+    new = post[~post["left_truncated"].astype(bool)]
+    if new.empty:
+        return {}
+    first = pd.to_datetime(new["first_seen"])
+    span = int((first.max() - first.min()).days) + 1
+    if span >= 112:
+        return {"recent_days": 28, "baseline_days": 84}
+    recent = max(7, span // 3)
+    return {"recent_days": recent, "baseline_days": max(7, span - recent)}
+
+
+def stage_analyze(paths: Paths) -> dict[str, pd.DataFrame]:
+    """Lifecycle + features -> analytics tables and the DuckDB database."""
+    post = load_postings(paths)
+    feats = read_table(paths.derived / "features.parquet")
+    hits = read_table(paths.derived / "ontology_hits.parquet")
+    streams = read_table(paths.derived / "streams.parquet")
+    post = post.merge(feats.drop(columns=["company"]), on="posting_key", how="left")
+    # analytics use the company's currently active route only (no double counting)
+    active = streams[streams["active_route"]][["company", "ats"]]
+    post = post.merge(active.assign(_active=True), on=["company", "ats"], how="left")
+    post = post[post["_active"].fillna(False).astype(bool)].drop(columns="_active")
+
+    last_crawl = pd.to_datetime(streams["last_crawl"]).max() if len(streams) else None
+    end = last_crawl.date() if last_crawl is not None and not pd.isna(last_crawl) else None
+    tables: dict[str, pd.DataFrame] = {}
+    tables["stock_flow_daily"] = flows.daily_stock_flow(post, end)
+    tables["turnover"] = flows.turnover_summary(tables["stock_flow_daily"])
+    vel = flows.weekly_velocity(post, ["company", "function"])
+    clo = flows.weekly_closures(post, ["company", "function"])
+    tables["velocity_weekly"] = vel.merge(clo, on=["week", "company", "function"], how="outer").fillna(
+        {"new_postings": 0, "closed_postings": 0}
+    ).astype({"new_postings": int, "closed_postings": int}).sort_values(
+        ["week", "company", "function"]
+    ).reset_index(drop=True)
+    curves, summary, tests = _survival_tables(post)
+    tables["survival_curves"], tables["survival_summary"] = curves, summary
+    hubs, sites = geography.hub_concentration(post[post["status"] == "open"])
+    tables["hubs_summary"], tables["hub_sites"] = hubs, sites
+    demand = [shifts.demand_index(post, hits, facet).assign(facet=facet) for facet in ("modality", "skill", "therapeutic_area")]
+    tables["demand_index"] = pd.concat(demand, ignore_index=True)
+    tables["shift_alerts"] = shifts.shift_alerts(post, hits, **_shift_windows(post))
+    matrix = similarity.company_concept_matrix(post, hits)
+    sim = similarity.tfidf_cosine(matrix)
+    tables["company_similarity"] = similarity.nearest_companies(sim, k=5) if len(sim) > 1 else pd.DataFrame(
+        columns=["company", "rank", "other", "similarity"]
+    )
+    # concept prevalence among currently open postings (the "what is being asked for" table)
+    open_keys = post[post["status"] == "open"][["posting_key", "company"]]
+    n_open = open_keys.groupby("company").size().rename("open_postings")
+    prev = (
+        hits.merge(open_keys, on="posting_key")
+        .groupby(["company", "facet", "concept_id", "label"]).size().rename("postings").reset_index()
+    )
+    prev = prev.merge(n_open, on="company")
+    prev["share"] = (prev["postings"] / prev["open_postings"]).round(4)
+    tables["concept_prevalence"] = prev.sort_values(["company", "facet", "postings"], ascending=[True, True, False])
+    for name, df in tables.items():
+        write_table(df, paths.derived / f"{name}.parquet")
+    write_json(tests, paths.derived / "survival_tests.json")
+    build_database(paths)
+    log.info("analyze: wrote %d tables + %s", len(tables), paths.database)
+    return tables
+
+
+def build_database(paths: Paths) -> Path:
+    """Load every derived Parquet table into one DuckDB file (rebuilt from scratch)."""
+    import duckdb
+
+    db = paths.database
+    if db.exists():
+        db.unlink()
+    con = duckdb.connect(str(db))
+    try:
+        for parquet in sorted(paths.derived.glob("*.parquet")):
+            con.execute(
+                f'CREATE TABLE "{parquet.stem}" AS SELECT * FROM read_parquet(?)', [str(parquet)]
+            )
+        con.execute(
+            """
+            CREATE VIEW open_postings AS
+            SELECT p.*, f.function, f.seniority, f.is_rd, f.min_degree, f.phd_mentioned
+            FROM postings p LEFT JOIN features f USING (posting_key)
+            WHERE p.status = 'open'
+            """
+        )
+    finally:
+        con.close()
+    return db
+
+
+def stage_build_site(paths: Paths) -> Path:
+    from talent_atlas.site.build import build_site
+
+    return build_site(paths)
+
+
+def run_all(paths: Paths, close_after: int = 2) -> None:
+    stage_normalize(paths)
+    stage_lifecycle(paths, close_after=close_after)
+    stage_extract(paths)
+    stage_analyze(paths)
+    stage_build_site(paths)
+
+
+__all__ = [
+    "build_database", "load_crawl_days", "load_postings", "run_all", "stage_analyze",
+    "stage_build_site", "stage_extract", "stage_lifecycle", "stage_normalize",
+]

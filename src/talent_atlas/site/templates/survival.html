@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Posting durations</h2>
+<p class="lede">How long postings stay open, estimated with the Kaplan–Meier product-limit estimator. Postings already open when crawling began enter the risk set late (left truncation); postings still open are right-censored.</p>
+<div class="filters"><label>Compare by<select id="sv-group">
+  <option value="function">Function</option><option value="company">Company</option><option value="seniority">Seniority</option>
+</select></label></div>
+<div class="card"><h3>Share of postings still open, by age</h3><p class="sub" id="sv-sub"></p><div id="sv-chart"></div></div>
+<div class="card"><h3>Summary</h3><p class="sub" id="sv-test"></p><div id="sv-table"></div></div>
+<div class="caveat">A posting closing is not a hire: roles are cancelled, filled internally, or reposted under a new id. Evergreen "pipeline" requisitions never close and stretch the upper tail. Closing dates are known only to within the gap between complete crawls.</div>
+{% endblock %}
+{% block script %}<script>AtlasPages.survival();</script>{% endblock %}

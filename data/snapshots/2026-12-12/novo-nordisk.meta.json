@@ -1,0 +1,23 @@
+{
+ "ats": "successfactors",
+ "company": "novo-nordisk",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-12",
+ "details_fetched": 481,
+ "details_pending": 1,
+ "duration_s": 483.5,
+ "fetched": 482,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for 1461518333: ValueError: no schema.org JobPosting found at https://careers.novonordisk.com/job/%C3%98restad-Regional-Medical-Advisor-Capi/1461518333/"
+ ],
+ "reported_total": 482,
+ "requests": 484,
+ "retries": 0,
+ "runner": "local",
+ "simulated": false,
+ "started_at": "2026-12-12T09:34:38Z",
+ "status": "complete"
+}

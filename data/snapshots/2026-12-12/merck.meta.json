@@ -1,0 +1,27 @@
+{
+ "ats": "phenom",
+ "company": "merck",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-12",
+ "details_fetched": 281,
+ "details_pending": 29,
+ "duration_s": 624.3,
+ "fetched": 310,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for R430357: ValueError: no schema.org JobPosting found at https://jobs.merck.com/ca/fr/job/R430357/Directeur-rice-Affaires-r\u00e9glementaires-cliniques-Director-Clinical-Regulatory-Affairs",
+  "detail error for R417103: ValueError: no schema.org JobPosting found at https://jobs.merck.com/ca/fr/job/R417103/Director-US-Controller-Organization-Hybrid-NJ-or-PA",
+  "detail error for R431072: ValueError: no schema.org JobPosting found at https://jobs.merck.com/ca/fr/job/R431072/Specialst-Manufacturing-Automation",
+  "detail error for R431387: ValueError: no schema.org JobPosting found at https://jobs.merck.com/ca/fr/job/R431387/Specialist-Engineering-3rd-Shift-On-Site",
+  "detail error for R431392: ValueError: no schema.org JobPosting found at https://jobs.merck.com/ca/fr/job/R431392/Specialist-Engineering-2nd-Shift-On-Site"
+ ],
+ "reported_total": 310,
+ "requests": 313,
+ "retries": 0,
+ "runner": "local",
+ "simulated": false,
+ "started_at": "2026-12-12T09:49:19Z",
+ "status": "complete"
+}

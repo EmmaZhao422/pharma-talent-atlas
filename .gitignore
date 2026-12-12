@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+build/
+dist/
+# derived artefacts are rebuilt deterministically from data/snapshots
+data/derived/
+site/dist/
+demo/
+.DS_Store
+# Full job-description text is NOT committed by default (legal review pending, see
+# docs/legal_ethics.md). Derived per-description facts live in data/features/ instead.
+# Remove the next line only after reading docs/legal_ethics.md#description-text.
+data/descriptions/

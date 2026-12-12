@@ -1,0 +1,90 @@
+# CLAUDE.md - working notes for Claude Code sessions in this repository
+
+Pharma Talent Atlas: polite crawler + longitudinal database of pharma job postings.
+Owner: Emma Zhao (GitHub `EmmaZhao422`). First version written 2026-12-12.
+
+## Commands
+
+```
+pip install -e ".[dev]"      # once
+pytest                        # full suite incl. offline end-to-end (about 20 s)
+pytest -m "not e2e"           # fast unit tests
+ruff check .                  # lint (CI runs this)
+atlas run-all --offline       # SIMULATED demo -> demo/data + site/dist (no network)
+atlas coverage                # registry: N of 50 covered, by route
+atlas crawl --company vertex  # live crawl of one company (network!)
+atlas run-all                 # rebuild data/derived + site/dist from data/
+make coverage dictionary      # regenerate docs/coverage.md, docs/data_dictionary.md
+```
+
+## Layout
+
+```
+src/talent_atlas/
+  models.py        Posting, CrawlHealth, CrawlStatus (the contract between stages)
+  http.py          PoliteClient: robots, rate limit, retries, budget, breaker, Blocked
+  robots.py        RFC 9309 matcher (stdlib robotparser is wrong for real sites)
+  registry.py      Company / Route / RouteStatus; registry/companies.yaml loader
+  adapters/        one class per route type; structured.py = JSON-LD + microdata parser
+  crawl.py         orchestration: list -> completeness -> detail plan -> write
+  storage/         snapshots (git scraping), DescriptionStore, FeatureStore
+  lifecycle/       engine.py (SCD, closure rule, truncation), reposts.py (MinHash)
+  extract/         boilerplate, classify, ontology, requirements, salary, fightin_words, topics
+  analytics/       survival, flows, geography, shifts, similarity (pure functions)
+  pipeline.py      stage_* functions; build_database (DuckDB)
+  schema.py        data dictionary = source of truth for table columns
+  site/            build.py (JSON contract), templates/, static/ (vanilla JS, no CDN)
+  replay.py        runs adapters offline against tests/fixtures (tests + demo)
+  simulate.py      SIMULATED demo timeline (clearly labelled)
+registry/companies.yaml   50 companies, routes with status + evidence
+data/snapshots/DATE/{company}.jsonl.gz + .meta.json   committed
+data/features/            committed (derived facts per description)
+data/descriptions/        NOT committed (see docs/legal_ethics.md)
+data/derived/, site/dist/, demo/   build outputs, never committed
+```
+
+## Rules that must not be broken
+
+1. **Never add evasion.** No proxies, IP rotation, browser-like or spoofed User-Agents,
+   headless browsers, cookie/JS-challenge solving, or a switch to ignore robots.txt. A 403,
+   repeated 429 or challenge page means `gated`: back off, record it, stop. If asked to
+   "make the blocked sites work", the answer is another permitted route or asking the
+   company. This applies to local runs exactly as to CI.
+2. **No personal data.** Do not parse recruiter / hiring-manager fields. Anything new that
+   stores text must go through `textutil.clean_description` (PII scrub).
+3. **No description text in git or on the site.** Only derived fields and `apply_url`.
+4. **Never fabricate data.** Real payloads live in `tests/fixtures/` (recorded with
+   `scripts/fetch_fixture.py`); anything synthetic is named/labelled synthetic or
+   simulated. The demo writes to `demo/`, never to `data/`.
+5. **A non-complete crawl is not evidence of absence.** Any change to `crawl.py` or
+   `lifecycle/engine.py` must keep: closures only after N consecutive *complete* crawls.
+6. **Stages are deterministic and idempotent.** Same snapshots -> byte-identical Parquet
+   (there is a test). No timestamps or random seeds in derived tables.
+7. **Keep `schema.py`, `docs/data_dictionary.md` and `docs/data_contract.md` in sync** with
+   code changes (tests compare the first two with the built tables).
+
+## How to...
+
+- **Add a company:** add an entry to `registry/companies.yaml` with a route (`ats`,
+  `config`), `status: untested` and `evidence`. Check robots.txt first. Run
+  `atlas --data-dir /tmp/try crawl --company SLUG --max-details 3`, inspect the snapshot,
+  then set `status: ok` + `checked_on`. Regenerate `docs/coverage.md`.
+- **Add an ATS adapter:** subclass `adapters.base.Adapter` (`list_postings`,
+  `fetch_detail`), register it in `adapters/__init__.py`, record real payloads under
+  `tests/fixtures/<ats>/`, add a `FixtureCase` in `replay.py` and assertions in
+  `tests/test_adapters.py`. Sitemap + JSON-LD sites usually need no code, only config.
+- **Change the ontology:** edit `resources/ontology.yaml`, bump
+  `extract.pipeline.EXTRACTOR_VERSION`, add a test for any new trap.
+- **Debug a route:** read `data/snapshots/<date>/<company>.meta.json` notes first.
+
+## Conventions
+
+Python 3.11+, type hints everywhere, ruff (line length 100), pydantic v2 models at
+boundaries, pandas inside analytics, no network in tests, no new heavy dependencies without
+a reason. Commit messages: `feat|fix|docs|test|data|chore: ...`.
+
+## Known weak spots (start here when improving)
+
+See `docs/build_report_2026-12-12.md` and `docs/roadmap.md`: unvalidated ontology and gold
+labels, English-only extraction, capped/locale-duplicated sitemaps, Workday pacing,
+repository growth of daily snapshots.

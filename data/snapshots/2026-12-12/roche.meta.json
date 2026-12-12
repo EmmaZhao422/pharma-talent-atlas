@@ -1,0 +1,27 @@
+{
+ "ats": "phenom",
+ "company": "roche",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-12",
+ "details_fetched": 995,
+ "details_pending": 234,
+ "duration_s": 2008.6,
+ "fetched": 1229,
+ "gated": false,
+ "http_errors": 5,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for ROCHGLOBAL202612131471EXTERNALENGLOBAL: HttpError: HTTP 410 for https://careers.roche.com/global/en/job/ROCHGLOBAL202612131471EXTERNALENGLOBAL/Staff-Software-Engineer-Database-Data-Platform",
+  "detail error for ROCHGLOBAL202612131475EXTERNALENGLOBAL: HttpError: HTTP 410 for https://careers.roche.com/global/en/job/ROCHGLOBAL202612131475EXTERNALENGLOBAL/Senior-Software-Engineer-Deployment-Platform",
+  "detail error for ROCHGLOBAL202612131465EXTERNALENGLOBAL: HttpError: HTTP 410 for https://careers.roche.com/global/en/job/ROCHGLOBAL202612131465EXTERNALENGLOBAL/Staff-Site-Reliability-Engineer-On-Prem",
+  "detail error for ROCHGLOBAL202612131439EXTERNALENGLOBAL: HttpError: HTTP 410 for https://careers.roche.com/global/en/job/ROCHGLOBAL202612131439EXTERNALENGLOBAL/Senior-Security-Engineer",
+  "detail error for ROCHGLOBAL202612131432EXTERNALENGLOBAL: HttpError: HTTP 410 for https://careers.roche.com/global/en/job/ROCHGLOBAL202612131432EXTERNALENGLOBAL/Senior-Software-Engineer-DevOps"
+ ],
+ "reported_total": 1229,
+ "requests": 1005,
+ "retries": 0,
+ "runner": "local",
+ "simulated": false,
+ "started_at": "2026-12-12T09:49:19Z",
+ "status": "complete"
+}

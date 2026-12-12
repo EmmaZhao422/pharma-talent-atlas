@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Downloads</h2>
+<p class="lede">Extracts of the derived tables as CSV and Parquet. Column definitions are in the data dictionary (docs/data_dictionary.md in the repository). Code: MIT. Derived data: CC BY 4.0. Job-description text is not redistributed.</p>
+<div class="card"><div id="dl-table"></div></div>
+{% endblock %}
+{% block script %}<script>AtlasPages.downloads();</script>{% endblock %}

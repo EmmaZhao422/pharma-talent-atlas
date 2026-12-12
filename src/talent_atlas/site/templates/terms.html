@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Distinctive terms</h2>
+<p class="lede">Terms that set one group's job descriptions apart from everyone else's: weighted log-odds ratio with an informative Dirichlet prior (Monroe, Colaresi &amp; Quinn 2008). Boilerplate paragraphs are removed first.</p>
+<div class="filters">
+  <label>Group by<select id="tm-type"><option value="company">Company</option><option value="function">Function</option></select></label>
+  <label>Group<select id="tm-group"></select></label>
+</div>
+<div class="card"><h3 id="tm-title">Top terms</h3><p class="sub">z-score of the log-odds ratio; hover a bar for counts.</p><div id="tm-chart"></div></div>
+<div class="card"><h3>Topics (NMF, exploratory)</h3><p class="sub">Non-negative matrix factorisation of TF-IDF vectors; average topic weight across descriptions.</p><div id="tm-topics"></div></div>
+<div class="card"><h3>Classifier evaluation</h3><p class="sub">Function-family rules scored against the hand-labelled gold titles, and the text model scored by company-grouped cross-validation against rule ("silver") labels.</p><div id="tm-eval"></div></div>
+{% endblock %}
+{% block script %}<script>AtlasPages.terms();</script>{% endblock %}

@@ -1,0 +1,67 @@
+{
+ "status": 200,
+ "error": {
+  "message": "",
+  "body": ""
+ },
+ "data": {
+  "positions": [
+   {
+    "id": 137484909829,
+    "displayJobId": "R1609341",
+    "name": "Sr.Account Executive",
+    "locations": [
+     "Zhengzhou - CN"
+    ],
+    "standardizedLocations": [
+     "Zhengzhou, Henan, CN"
+    ],
+    "postedTs": 1797033600,
+    "solrScore": null,
+    "stars": 0,
+    "department": "Hematology",
+    "creationTs": 1796688000,
+    "isHot": 0,
+    "workLocationOption": "onsite",
+    "locationFlexibility": null,
+    "atsJobId": "R1609341",
+    "positionUrl": "/careers/job/137484909829"
+   },
+   {
+    "id": 137483323901,
+    "displayJobId": "R1605914",
+    "name": "Sr. Scientist, Radiopharmaceuticals",
+    "locations": [
+     "Indianapolis - RayzeBio - IN"
+    ],
+    "standardizedLocations": [
+     "Indianapolis, IN, US"
+    ],
+    "postedTs": 1796947200,
+    "solrScore": null,
+    "stars": 0,
+    "department": "Not Applicable",
+    "creationTs": 1788220800,
+    "isHot": 0,
+    "workLocationOption": "onsite",
+    "locationFlexibility": null,
+    "atsJobId": "R1605914",
+    "positionUrl": "/careers/job/137483323901"
+   }
+  ],
+  "filterDef": "[OMITTED by fixture author: 4091 chars]",
+  "count": 688,
+  "sortBy": "timestamp",
+  "appliedFilters": {},
+  "debug": {},
+  "savedSearchMetadata": {
+   "savedSearchParamsHash": null,
+   "isSavedSearchActive": false
+  },
+  "resultsMetaData": {
+   "usedFuzzSearch": false,
+   "mocTitle": null
+  }
+ },
+ "metadata": null
+}

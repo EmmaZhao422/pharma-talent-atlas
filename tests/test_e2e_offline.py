@@ -1,0 +1,162 @@
+"""End-to-end test of ``atlas run-all --offline``: simulated timeline -> every stage -> site."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import duckdb
+import pandas as pd
+import pytest
+
+from talent_atlas.cli import main
+from talent_atlas.schema import TABLES
+
+pytestmark = pytest.mark.e2e
+REPO = Path(__file__).resolve().parents[1]
+
+
+@pytest.fixture(scope="module")
+def demo(tmp_path_factory, monkeypatch_module):
+    root = tmp_path_factory.mktemp("demo")
+    monkeypatch_module.chdir(REPO)  # the demo reads tests/fixtures and docs/ relative to the repo
+    rc = main(["--data-dir", str(root / "data"), "--site-dir", str(root / "site"),
+               "run-all", "--offline", "--days", "28", "--seed", "7"])
+    assert rc == 0
+    return root
+
+
+@pytest.fixture(scope="module")
+def monkeypatch_module():
+    mp = pytest.MonkeyPatch()
+    yield mp
+    mp.undo()
+
+
+def _json(root: Path, name: str):
+    return json.loads((root / "site" / "data" / name).read_text(encoding="utf-8"))
+
+
+def test_everything_is_labelled_simulated(demo):
+    meta = _json(demo, "meta.json")
+    assert meta["simulated"] is True and meta["schema_version"] == "1.0"
+    health = pd.read_parquet(demo / "data/derived/crawl_health.parquet")
+    assert health["simulated"].all() and set(health["runner"]) == {"offline-demo"}
+    assert "SIMULATED DEMO DATA" in (demo / "site/index.html").read_text(encoding="utf-8")
+    sample = json.loads((demo / "data/snapshots/2026-11-02/demo-alpha.meta.json").read_text())
+    assert "SIMULATED_DEMO_DATA" in sample["notes"][0]
+
+
+def test_real_fixture_postings_flow_through_the_real_adapters(demo):
+    post = pd.read_parquet(demo / "data/derived/postings.parquet")
+    fixture = post[post["company"].str.startswith("fixture-")]
+    assert set(fixture["ats"]) >= {"workday", "eightfold", "greenhouse", "lever", "smartrecruiters",
+                                   "jsonld", "phenom", "successfactors"}
+    emd = fixture[fixture["company"] == "fixture-phenom"].iloc[0]
+    assert emd["title"] == "Process Engineer II" and emd["apply_url"].startswith("https://careers.emdgroup.com/")
+    assert fixture["left_truncated"].all()  # present from the first simulated day
+
+
+def test_lifecycle_handles_the_planted_failures(demo):
+    health = pd.read_parquet(demo / "data/derived/crawl_health.parquet")
+    assert {"failed", "partial", "gated", "complete"} <= set(health["status"])
+    post = pd.read_parquet(demo / "data/derived/postings.parquet")
+    alpha = post[post["company"] == "demo-alpha"]
+    failed_day = health[(health["company"] == "demo-alpha") & (health["status"] == "failed")]["crawl_date"].iloc[0]
+    # nothing was "closed" on the failed day or the day of the partial crawl
+    partial_day = health[(health["company"] == "demo-alpha") & (health["status"] == "partial")]["crawl_date"].iloc[0]
+    assert not alpha["closed_at"].isin([failed_day, partial_day]).any()
+    assert (post["status"] == "closed").sum() > 50 and (post["n_edits"] > 0).any()
+    reposts = pd.read_parquet(demo / "data/derived/reposts.parquet")
+    assert len(reposts) > 0 and (reposts["similarity"] >= 0.8).all()
+    assert post["duplicate_group"].notna().sum() >= 2
+
+
+def test_extraction_and_analytics_outputs(demo):
+    feats = pd.read_parquet(demo / "data/derived/features.parquet")
+    assert {"research", "cmc_manufacturing", "commercial"} <= set(feats["function"])
+    assert feats["salary_min"].notna().sum() > 50 and feats["min_years"].notna().sum() > 50
+    hits = pd.read_parquet(demo / "data/derived/ontology_hits.parquet")
+    assert {"modality", "skill", "therapeutic_area"} == set(hits["facet"])
+    alerts = pd.read_parquet(demo / "data/derived/shift_alerts.parquet")
+    planted = alerts[(alerts["company"] == "demo-beta") & (alerts["concept_id"] == "radiopharmaceutical")]
+    assert len(planted) == 1 and planted.iloc[0]["direction"] == "up" and planted.iloc[0]["rate_ratio"] > 3
+    surv = pd.read_parquet(demo / "data/derived/survival_summary.parquet")
+    med = surv[surv["group_type"] == "function"].set_index("group")["median_days"]
+    assert med["commercial"] < med["data_computational"]  # planted: 20 vs 60 day mean durations
+    tests = json.loads((demo / "data/derived/survival_tests.json").read_text())
+    assert tests["logrank_function"]["p_value"] < 0.05
+    sf = pd.read_parquet(demo / "data/derived/stock_flow_daily.parquet")
+    for _, grp in sf.groupby("company"):
+        delta = grp["inflow"] + grp["arrivals_truncated"] - grp["outflow"]
+        assert (grp["stock"].diff().dropna().to_numpy() == delta.iloc[1:].to_numpy()).all()
+
+
+def test_duckdb_contains_documented_tables(demo):
+    con = duckdb.connect(str(demo / "data/derived/atlas.duckdb"), read_only=True)
+    try:
+        tables = {r[0] for r in con.execute("SHOW TABLES").fetchall()}
+        assert set(TABLES) <= tables and "open_postings" in tables
+        n_open = con.execute("SELECT count(*) FROM open_postings").fetchone()[0]
+        assert n_open == con.execute("SELECT count(*) FROM postings WHERE status = 'open'").fetchone()[0]
+        for table, columns in TABLES.items():
+            actual = {r[0] for r in con.execute(f'DESCRIBE "{table}"').fetchall()}
+            assert actual == set(columns), f"{table}: data dictionary out of sync: {actual ^ set(columns)}"
+    finally:
+        con.close()
+
+
+def test_site_pages_and_data_contract(demo):
+    site = demo / "site"
+    for page in ("index", "company", "explorer", "survival", "terms", "postings", "downloads", "methodology"):
+        html = (site / f"{page}.html").read_text(encoding="utf-8")
+        assert "<nav" in html and "assets/app.js" in html
+    assert "Kaplan" in (site / "methodology.html").read_text(encoding="utf-8")
+    companies = _json(demo, "companies.json")
+    assert {"company", "name", "open_postings", "median_days", "hhi", "top_modalities"} <= set(companies[0])
+    one = json.loads((site / "data/company/demo-alpha.json").read_text())
+    assert {"stock_flow", "velocity", "concepts", "hubs", "similar", "terms", "survival"} <= set(one)
+    postings = _json(demo, "postings.json")
+    assert postings["columns"][-1] == "apply_url" and len(postings["rows"][0]) == len(postings["columns"])
+    assert all("description" not in c for c in postings["columns"])
+    explorer = _json(demo, "explorer.json")
+    assert {"demand", "velocity", "alerts", "labels", "companies"} <= set(explorer)
+    survival = _json(demo, "survival.json")
+    assert "function:research" in survival["curves"] and survival["tests"]["n_usable"] > 0
+    health = _json(demo, "crawl_health.json")
+    assert health["coverage"]["companies"] == 50 and len(health["latest"]) >= 3
+    downloads = _json(demo, "downloads.json")
+    for d in downloads:
+        assert (site / "downloads" / f"{d['name']}.csv").exists()
+        assert (site / "downloads" / f"{d['name']}.parquet").exists()
+    csv = pd.read_csv(site / "downloads/postings.csv")
+    assert "description" not in csv.columns and len(csv) == _json(demo, "meta.json")["counts"]["postings_tracked"]
+
+
+def test_pipeline_is_idempotent_and_deterministic(demo):
+    before = {p.name: p.read_bytes() for p in (demo / "data/derived").glob("*.parquet")}
+    features_before = sorted(p.name for p in (demo / "data/features").rglob("*.jsonl.gz"))
+    rc = main(["--data-dir", str(demo / "data"), "--site-dir", str(demo / "site"), "run-all"])
+    assert rc == 0
+    after = {p.name: p.read_bytes() for p in (demo / "data/derived").glob("*.parquet")}
+    assert before.keys() == after.keys()
+    changed = [name for name in before if before[name] != after[name]]
+    assert changed == [], f"non-deterministic tables: {changed}"
+    assert features_before == sorted(p.name for p in (demo / "data/features").rglob("*.jsonl.gz"))
+
+
+def test_extraction_survives_without_description_text(demo, tmp_path):
+    """The public repo may not carry description text: stored features must be enough."""
+    import shutil
+
+    clone = tmp_path / "data"
+    shutil.copytree(demo / "data", clone, ignore=shutil.ignore_patterns("derived", "descriptions"))
+    rc = main(["--data-dir", str(clone), "--site-dir", str(tmp_path / "site"), "run-all"])
+    assert rc == 0
+    with_text = pd.read_parquet(demo / "data/derived/features.parquet").set_index("posting_key")
+    without = pd.read_parquet(clone / "derived/features.parquet").set_index("posting_key")
+    cols = ["min_degree", "min_years", "salary_min", "salary_max", "has_description"]
+    pd.testing.assert_frame_equal(with_text[cols], without.loc[with_text.index, cols])
+    hits_a = pd.read_parquet(demo / "data/derived/ontology_hits.parquet")
+    hits_b = pd.read_parquet(clone / "derived/ontology_hits.parquet")
+    assert len(hits_a) == len(hits_b)

@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pharma-talent-atlas"
+version = "0.1.0"
+description = "Longitudinal database of pharma job postings from public ATS endpoints: crawl, lifecycle, extraction, analytics."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Emma Zhao" }]
+dependencies = [
+  "requests>=2.31",
+  "pydantic>=2.5",
+  "pyyaml>=6.0",
+  "pandas>=2.1",
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "scikit-learn>=1.3",
+  "duckdb>=0.10",
+  "pyarrow>=14",
+  "jinja2>=3.1",
+  "beautifulsoup4>=4.12",
+  "lxml>=5.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5", "mypy>=1.8", "types-requests", "types-PyYAML"]
+
+[project.scripts]
+atlas = "talent_atlas.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+talent_atlas = ["resources/*.yaml", "resources/*.jsonl", "site/templates/*", "site/static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["e2e: end-to-end offline pipeline test (slower)"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+extend-exclude = ["probe"]  # the original feasibility probe is kept verbatim
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "C4", "RUF"]
+ignore = ["E501", "RUF001", "RUF002", "RUF003", "SIM905"]
+
+[tool.mypy]
+ignore_missing_imports = true
+warn_unused_ignores = true

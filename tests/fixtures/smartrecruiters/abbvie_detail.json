@@ -1,0 +1,178 @@
+{
+ "id": "3743990017412636",
+ "name": "Engineering Technician III - Research and Development",
+ "uuid": "30a1b7f5-3553-4420-addc-4e1d6d2fedec",
+ "jobId": "ea8fbd7a-7987-4c24-826c-fe2516fc1fa7",
+ "jobAdId": "f7aabd9b-1739-42a1-84ac-e1d51780481a",
+ "defaultJobAd": true,
+ "refNumber": "R00155402",
+ "company": {
+  "name": "AbbVie",
+  "identifier": "AbbVie"
+ },
+ "location": {
+  "city": "North Chicago",
+  "region": "IL",
+  "country": "us",
+  "remote": false,
+  "hybrid": false,
+  "latitude": "42.325578",
+  "longitude": "-87.8411818",
+  "fullLocation": "North Chicago, IL, United States"
+ },
+ "customField": [
+  {
+   "fieldId": "65806674cbfd1911c2f5d15b",
+   "fieldLabel": "Hiring Manager",
+   "valueId": "[REDACTED_PERSONAL_DATA]",
+   "valueLabel": "[REDACTED_PERSONAL_DATA: person name + employee id]"
+  },
+  {
+   "fieldId": "65807663cbfd1911c2f5d15f",
+   "fieldLabel": "Workday Function",
+   "valueId": "FUNCTION_RDDS",
+   "valueLabel": "RDDS Development Science"
+  },
+  {
+   "fieldId": "657cc8550d0b1f2ef38a3fc9",
+   "fieldLabel": "City",
+   "valueId": "North Chicago",
+   "valueLabel": "North Chicago"
+  },
+  {
+   "fieldId": "657ccbce3fd51d6d84c0bc3a",
+   "fieldLabel": "Workday Global Grade",
+   "valueId": "COMPENSATIONGRADE_07",
+   "valueLabel": "07"
+  },
+  {
+   "fieldId": "657ccabf0d0b1f2ef38a3fce",
+   "fieldLabel": "Segment 5 (Maximum)",
+   "valueId": "43",
+   "valueLabel": "43"
+  },
+  {
+   "fieldId": "6580668ecbfd1911c2f5d15c",
+   "fieldLabel": "Hiring Manager Title",
+   "valueId": "Section Manager Maintenance & Engineering Services",
+   "valueLabel": "Section Manager Maintenance & Engineering Services"
+  },
+  {
+   "fieldId": "6580763744b74c1731e95352",
+   "fieldLabel": "Parent Function",
+   "valueId": "FUNCTION_RDEV",
+   "valueLabel": "RDEV Research & Development"
+  },
+  {
+   "fieldId": "656747e5a29e121ffd619b85",
+   "fieldLabel": "Brands",
+   "valueId": "default",
+   "valueLabel": "AbbVie"
+  },
+  {
+   "fieldId": "657ccad53fd51d6d84c0bc37",
+   "fieldLabel": "Salary Min",
+   "valueId": "23.8",
+   "valueLabel": "23.8"
+  },
+  {
+   "fieldId": "657ccae70d0b1f2ef38a3fcf",
+   "fieldLabel": "Salary Max",
+   "valueId": "43",
+   "valueLabel": "43"
+  },
+  {
+   "fieldId": "COUNTRY",
+   "fieldLabel": "Country/Region",
+   "valueId": "us",
+   "valueLabel": "United States"
+  },
+  {
+   "fieldId": "657ccc330d0b1f2ef38a3fdb",
+   "fieldLabel": "Salary/Hourly Pay Indicator",
+   "valueId": "Hourly",
+   "valueLabel": "Hourly"
+  },
+  {
+   "fieldId": "657cc8220d0b1f2ef38a3fc8",
+   "fieldLabel": "Workday Country",
+   "valueId": "US",
+   "valueLabel": "United States of America"
+  },
+  {
+   "fieldId": "657cca530d0b1f2ef38a3fcc",
+   "fieldLabel": "Segment 1 (Minimum)",
+   "valueId": "23.8",
+   "valueLabel": "23.8"
+  },
+  {
+   "fieldId": "657ccc1c0d0b1f2ef38a3fda",
+   "fieldLabel": "Workday Job Family",
+   "valueId": "Job_Family_Group_Manufacturing_and_Operations_ABBV",
+   "valueLabel": "Manufacturing and Operations_ABBV"
+  },
+  {
+   "fieldId": "657ccc483fd51d6d84c0bc3c",
+   "fieldLabel": "Posting Grade",
+   "valueId": "COMPENSATIONGRADE_07",
+   "valueLabel": "07"
+  }
+ ],
+ "releasedDate": "2026-12-12T01:10:36.104Z",
+ "creator": {
+  "name": "[REDACTED_PERSONAL_DATA]",
+  "avatarUrl": "[REDACTED_PERSONAL_DATA: employee image URL on c.smartrecruiters.com]"
+ },
+ "postingUrl": "https://jobs.smartrecruiters.com/AbbVie/3743990017412636-engineering-technician-iii-research-and-development",
+ "applyUrl": "https://jobs.smartrecruiters.com/AbbVie/3743990017412636-engineering-technician-iii-research-and-development?oga=true",
+ "referralUrl": "https://jobs.smartrecruiters.com/external-referrals/company/AbbVie/publication/30a1b7f5-3553-4420-addc-4e1d6d2fedec?dcr_ci=AbbVie",
+ "jobAd": {
+  "sections": {
+   "companyDescription": {
+    "title": "Company Description",
+    "text": "<p><strong>About AbbVie</strong></p><p>AbbVie's mission is to discover and deliver innovative medicines and solutions that solve serious health issues today and address the medical challenges of tomorrow.…[TRUNCATED by fixture author; original HTML continues]"
+   },
+   "jobDescription": {
+    "title": "Job Description",
+    "text": "<p>Provide support, as training and work experience dictate, to repair, maintain and continually<br>\nimprove process, facility, and utility and/or qualification systems to maximize efficiency, prevent any<br>\ninterruption of production, facilitate new processes and/or enhance operation.…[TRUNCATED by fixture author; original HTML continues]"
+   },
+   "qualifications": {
+    "title": "Qualifications",
+    "text": "<ul><li>High School/GED is required AND at least 3 years prior technical experience in area(s) of specialty</li><li>Technical training completion/certification or associates degree may substitute for up to 2 years of&#xa0;required experience.</li>…[TRUNCATED by fixture author; original HTML continues]"
+   },
+   "additionalInformation": {
+    "title": "Additional Information",
+    "text": "<p>Applicable only to applicants applying to a position in any location with pay disclosure requirements under state or&#xa0;local law:&#xa0;</p>…[TRUNCATED by fixture author; original HTML continues]"
+   }
+  }
+ },
+ "compensation": {
+  "min": 23.8,
+  "max": 43,
+  "currency": "USD",
+  "period": "HOURLY"
+ },
+ "active": true,
+ "visibility": "PUBLIC",
+ "industry": {
+  "id": "pharmaceuticals",
+  "label": "Pharmaceuticals"
+ },
+ "function": {
+  "id": "production",
+  "label": "Production"
+ },
+ "experienceLevel": {
+  "id": "entry_level",
+  "label": "Entry Level"
+ },
+ "typeOfEmployment": {
+  "id": "permanent",
+  "label": "Full-time"
+ },
+ "language": {
+  "code": "en",
+  "label": "English",
+  "labelNative": "English (US)"
+ }
+}

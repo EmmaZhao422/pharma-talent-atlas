@@ -1,0 +1,27 @@
+{
+ "ats": "phenom",
+ "company": "organon",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-12",
+ "details_fetched": 104,
+ "details_pending": 6,
+ "duration_s": 234.3,
+ "fetched": 110,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for R543866: ValueError: no schema.org JobPosting found at https://jobs.organon.com/br/pt/job/R543866/Operations-Lead-USP",
+  "detail error for R543626: ValueError: no schema.org JobPosting found at https://jobs.organon.com/br/pt/job/R543626/First-Line-Manager-Western-Region",
+  "detail error for R543511: ValueError: no schema.org JobPosting found at https://jobs.organon.com/br/pt/job/R543511/Associate-Specialist-Regulatory-Affairs-\uc721\uc544\ud734\uc9c1\uacc4\uc57d\uc9c1",
+  "detail error for R543160: ValueError: no schema.org JobPosting found at https://jobs.organon.com/br/pt/job/R543160/PAT-Specialist",
+  "detail error for R543835: ValueError: no schema.org JobPosting found at https://jobs.organon.com/br/pt/job/R543835/Biosimilar-Associate-Account-Executive-East-Region"
+ ],
+ "reported_total": 110,
+ "requests": 118,
+ "retries": 0,
+ "runner": "local",
+ "simulated": false,
+ "started_at": "2026-12-12T09:49:19Z",
+ "status": "complete"
+}

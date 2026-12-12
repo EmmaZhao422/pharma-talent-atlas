@@ -1,0 +1,132 @@
+# Pharma Talent Atlas ontology (v0.1, 2026-12-12)
+#
+# Three facets: modality (what kind of medicine), skill (techniques / methods / tools),
+# therapeutic_area. Each concept has a display label and a list of regex patterns.
+#   - patterns are case-insensitive and wrapped in word boundaries automatically
+#   - prefix "cs:" makes a pattern case-sensitive (use for short acronyms: ADC, PK, NMR)
+#   - keep patterns specific: a false positive in boilerplate is worse than a miss
+# Written by Claude (AI) from general domain knowledge, with trap notes taken from the
+# research seed in docs/research/p2_ontology_seed.md (e.g. "ASO" also means "administrative
+# services only", "peptide mapping" is an assay, "ADC" is also an analog-to-digital
+# converter). NOT yet validated against labelled data. See docs/methodology.md#ontology-matching for the matching rules and caveats.
+
+modality:
+  small_molecule:
+    label: Small molecules
+    patterns: ["small[- ]molecules?", "medicinal chemi\\w+", "synthetic organic chemi\\w+", "structure[- ]activity relationships?", "cs:SAR", "hit[- ]to[- ]lead", "lead optimi[sz]ation"]
+  protein_degrader:
+    label: Targeted protein degradation
+    patterns: ["protein degrad\\w+", "cs:PROTACs?", "molecular glues?", "degraders?"]
+  monoclonal_antibody:
+    label: Antibodies / biologics
+    patterns: ["monoclonal antibod\\w+", "cs:mAbs?", "antibody (?:discovery|engineering|therapeutics?)", "biologics?", "therapeutic proteins?", "bispecifics?", "bi-?specific antibod\\w+", "multispecific\\w*", "T[- ]cell engagers?", "cs:BiTEs?"]
+  adc:
+    label: Antibody-drug conjugates
+    patterns: ["antibody[- ]drug conjugates?", "cs:ADCs?", "bioconjugat\\w+", "linker[- ]payloads?"]
+  cell_therapy:
+    label: Cell therapy
+    patterns: ["cell therap\\w+", "CAR[- ]?T\\b", "cs:TCR-T", "cs:TILs?", "chimeric antigen receptors?", "cs:iPSCs?", "induced pluripotent", "allogeneic", "autologous", "cs:NK cells?"]
+  gene_therapy:
+    label: Gene therapy
+    patterns: ["gene therap\\w+", "cs:AAV\\d*", "adeno[- ]associated vir\\w+", "lentivir\\w+", "viral vectors?", "capsids?"]
+  gene_editing:
+    label: Gene editing
+    patterns: ["gene edit\\w+", "genome edit\\w+", "CRISPR(?:[-/]Cas\\d*)?", "base edit\\w+", "prime edit\\w+"]
+  rna_therapeutics:
+    label: RNA therapeutics
+    patterns: ["cs:mRNA", "cs:siRNA", "cs:RNAi", "antisense", "oligonucleotides?", "cs:GalNAc", "RNA therapeutics?", "lipid nanoparticles?", "cs:LNPs?"]
+  peptide:
+    label: Peptides
+    patterns: ["peptide (?:therapeutics?|chemistry|synthesis|drugs?)", "therapeutic peptides?", "macrocycl\\w+", "cs:GLP-1", "incretins?", "amylin", "cs:SPPS"]
+  vaccine:
+    label: Vaccines
+    patterns: ["vaccines?", "vaccinology", "adjuvants?", "immunogen\\w*"]
+  radiopharmaceutical:
+    label: Radiopharmaceuticals
+    patterns: ["radiopharmaceuticals?", "radioligands?", "radio-?conjugates?", "theranostics?", "radiochemi\\w+", "radionuclides?", "lutetium|actinium", "cs:PSMA"]
+  plasma_derived:
+    label: Plasma-derived / blood products
+    patterns: ["plasma[- ]derived", "plasma (?:fractionation|collection|donation)", "immunoglobulins?", "plasma center"]
+  microbiome:
+    label: Microbiome
+    patterns: ["microbiome", "live biotherapeutic\\w*"]
+  drug_device:
+    label: Drug-device combination
+    patterns: ["combination products?", "drug[- ]device", "autoinjectors?", "pre-?filled syringes?", "medical devices?", "inhal(?:er|ation) (?:device|product)s?"]
+  generics_biosimilars:
+    label: Generics / biosimilars
+    patterns: ["biosimilars?", "generic (?:drugs?|medicines?|pharmaceuticals?|products?)", "cs:ANDA"]
+  diagnostics:
+    label: Diagnostics
+    patterns: ["companion diagnostics?", "cs:CDx", "in[- ]vitro diagnostics?", "cs:IVD", "diagnostic assays?"]
+
+skill:
+  # --- wet-lab biology ---
+  cell_culture: {label: Cell culture, patterns: ["cell culture", "tissue culture", "mammalian cells?", "primary cells?", "aseptic technique"]}
+  flow_cytometry: {label: Flow cytometry, patterns: ["flow cytometry", "cs:FACS", "cell sorting"]}
+  immunoassay: {label: Immunoassays, patterns: ["cs:ELISA", "immunoassays?", "cs:MSD", "ligand[- ]binding assays?", "western blot\\w*", "cs:Luminex"]}
+  pcr: {label: PCR / qPCR, patterns: ["q?PCR", "RT-?q?PCR", "cs:ddPCR", "digital PCR"]}
+  ngs: {label: NGS / sequencing, patterns: ["next[- ]generation sequencing", "cs:NGS", "RNA-?seq", "single[- ]cell (?:RNA|sequencing|genomics|omics)", "cs:scRNA-?seq", "whole[- ]genome sequencing"]}
+  crispr_screening: {label: Functional genomics, patterns: ["functional genomics", "CRISPR screens?", "genetic screens?", "pooled screens?"]}
+  microscopy: {label: Imaging / microscopy, patterns: ["confocal", "microscopy", "high[- ]content imaging", "immunohistochemistry", "cs:IHC", "immunofluorescence", "histology"]}
+  in_vivo: {label: In vivo pharmacology, patterns: ["in[- ]vivo", "animal models?", "rodents?", "murine models?", "xenografts?", "in[- ]life"]}
+  organoids: {label: Organoids / complex in vitro models, patterns: ["organoids?", "organ[- ]on[- ]a?[- ]?chip", "microphysiological", "3D cell (?:culture|models?)"]}
+  protein_engineering: {label: Protein engineering, patterns: ["protein engineering", "directed evolution", "phage display", "yeast display", "antibody engineering", "protein design"]}
+  protein_purification: {label: Protein expression / purification, patterns: ["protein purification", "protein expression", "cs:AKTA", "cs:FPLC", "affinity chromatography"]}
+  structural_biology: {label: Structural biology, patterns: ["structural biology", "cryo-?EM", "x-?ray crystallography", "crystallograph\\w+", "cs:NMR"]}
+  # --- chemistry / analytical ---
+  organic_synthesis: {label: Organic synthesis, patterns: ["organic synthesis", "synthetic chemi\\w+", "multi-?step synthesis", "process chemistry", "route scouting"]}
+  hplc: {label: HPLC / chromatography, patterns: ["U?HPLC", "cs:UPLC", "chromatograph\\w+", "cs:SEC", "cs:GC(?:-MS)?"]}
+  mass_spec: {label: Mass spectrometry, patterns: ["mass spectrometry", "LC[-/]MS(?:/MS)?", "cs:MS/MS", "proteomics", "metabolomics"]}
+  analytical_dev: {label: Analytical development, patterns: ["analytical development", "method development", "method validation", "analytical methods?", "stability (?:studies|testing|program)", "release testing"]}
+  formulation: {label: Formulation, patterns: ["formulation (?:development|science|scientist)?", "pre-?formulation", "drug product development", "lyophili[sz]ation", "excipients?", "solid dosage"]}
+  # --- DMPK / translational ---
+  dmpk: {label: DMPK / ADME, patterns: ["cs:DMPK", "cs:ADME", "pharmacokinetics?", "cs:PK/PD", "cs:PKPD", "bioanalytical", "bioanalysis", "drug metabolism"]}
+  pharmacometrics: {label: Pharmacometrics / modeling, patterns: ["pharmacometri\\w+", "cs:PBPK", "population PK", "cs:popPK", "cs:QSP", "quantitative systems pharmacology", "model[- ]informed drug development", "cs:MIDD", "cs:NONMEM"]}
+  toxicology: {label: Toxicology / safety assessment, patterns: ["toxicolog\\w+", "nonclinical safety", "safety pharmacology", "cs:GLP", "IND[- ]enabling"]}
+  biomarkers: {label: Biomarkers / translational, patterns: ["biomarkers?", "translational (?:medicine|science|research)", "precision medicine", "pharmacodynamic\\w*"]}
+  # --- computational ---
+  bioinformatics: {label: Bioinformatics / comp bio, patterns: ["bioinformatic\\w*", "computational biolog\\w+", "genomics", "transcriptomics", "multi-?omics", "cs:Bioconductor"]}
+  cheminformatics: {label: Computational chemistry, patterns: ["computational chemi\\w+", "cheminformatic\\w*", "molecular (?:modeling|modelling|dynamics|docking)", "structure[- ]based (?:drug )?design", "cs:FEP", "cs:Schr[oö]dinger"]}
+  machine_learning: {label: Machine learning / AI, patterns: ["machine learning", "deep learning", "artificial intelligence", "cs:AI/ML", "cs:ML", "neural networks?", "large language models?", "cs:LLMs?", "generative AI", "cs:GenAI", "foundation models?", "cs:PyTorch", "cs:TensorFlow"]}
+  programming_python: {label: Python, patterns: ["cs:Python"]}
+  programming_r: {label: R, patterns: ["cs:R(?= programming| language| \\(|,| and| or|/| Shiny| packages?)", "cs:RStudio", "cs:Shiny", "tidyverse"]}
+  sas: {label: SAS, patterns: ["cs:SAS"]}
+  sql: {label: SQL / data engineering, patterns: ["cs:SQL", "cs:Snowflake", "cs:Databricks", "data pipelines?", "data engineering", "cs:Spark", "cs:AWS", "cs:Azure", "cs:GCP"]}
+  biostatistics: {label: Biostatistics, patterns: ["biostatistic\\w*", "statistical analysis plans?", "cs:SAP", "survival analysis", "bayesian", "mixed models?", "statistical programming", "cs:CDISC", "cs:SDTM", "cs:ADaM"]}
+  rwe: {label: RWE / epidemiology / HEOR, patterns: ["real[- ]world (?:evidence|data)", "cs:RWE", "cs:RWD", "epidemiolog\\w+", "cs:HEOR", "health economics", "outcomes research", "claims data"]}
+  # --- clinical ---
+  clinical_trials: {label: Clinical trial operations, patterns: ["clinical trials?", "clinical operations", "clinical stud(?:y|ies)", "cs:GCP", "cs:ICH", "study start-?up", "site monitoring", "cs:CROs?", "clinical data management", "cs:EDC"]}
+  clinical_science: {label: Clinical science / protocol design, patterns: ["clinical scien\\w+", "clinical development plans?", "protocol (?:design|development)", "medical monitor\\w*", "first[- ]in[- ]human", "phase (?:1|2|3|I|II|III)\\b"]}
+  regulatory: {label: Regulatory affairs, patterns: ["regulatory affairs", "regulatory submissions?", "regulatory strateg\\w+", "cs:IND", "cs:NDA", "cs:BLA", "cs:MAA", "cs:CTA", "cs:eCTD", "health authorit\\w+", "cs:FDA", "cs:EMA", "cs:PMDA"]}
+  pharmacovigilance: {label: Pharmacovigilance, patterns: ["pharmacovigilance", "drug safety", "adverse events?", "signal detection", "cs:ICSRs?", "cs:PSUR", "cs:MedDRA", "cs:Argus"]}
+  medical_affairs: {label: Medical affairs, patterns: ["medical affairs", "medical science liaisons?", "cs:MSL", "key opinion leaders?", "cs:KOLs?", "medical information", "scientific communications?"]}
+  # --- CMC / manufacturing / quality ---
+  bioprocess: {label: Bioprocess (upstream/downstream), patterns: ["bioprocess\\w*", "upstream process\\w*", "downstream process\\w*", "bioreactors?", "fermentation", "cell line development", "perfusion", "tangential flow filtration", "cs:TFF", "single[- ]use"]}
+  process_dev: {label: Process development / tech transfer, patterns: ["process development", "tech(?:nology)? transfer", "scale[- ]up", "process validation", "cs:PPQ", "process characteri[sz]ation", "cs:MSAT", "quality by design", "cs:QbD", "design of experiments", "cs:DoE"]}
+  gmp_manufacturing: {label: GMP manufacturing, patterns: ["c?GMP", "manufacturing operations?", "batch records?", "aseptic (?:filling|processing|manufacturing)", "fill[- ]finish", "sterile manufacturing", "clean ?rooms?", "packaging (?:lines?|operations?)"]}
+  quality_assurance: {label: Quality assurance, patterns: ["quality assurance", "cs:QA", "cs:CAPA", "deviations?", "change control", "quality systems?", "cs:QMS", "audits?", "batch release", "qualified person"]}
+  quality_control: {label: Quality control / microbiology, patterns: ["quality control", "cs:QC", "microbiolog\\w+", "environmental monitoring", "endotoxin", "sterility testing", "cs:LIMS"]}
+  validation_csv: {label: Validation / CSV, patterns: ["computer systems? validation", "cs:CSV", "equipment qualification", "cs:IQ/OQ/PQ", "commissioning and qualification", "cs:CQV", "data integrity", "21 CFR Part 11", "cs:GAMP"]}
+  automation_engineering: {label: Automation / process engineering, patterns: ["cs:PLCs?", "cs:SCADA", "cs:DeltaV", "cs:MES", "process engineering", "automation engineer\\w*", "lab(?:oratory)? automation", "liquid handl\\w+", "robotics"]}
+  supply_chain: {label: Supply chain, patterns: ["supply chain", "demand planning", "cs:S&OP", "logistics", "procurement", "cs:SAP (?:ERP|S/4)", "cold chain", "serialization"]}
+  # --- commercial ---
+  market_access: {label: Market access / pricing, patterns: ["market access", "pricing and reimbursement", "reimbursement", "payers?", "cs:HTA", "formulary"]}
+  sales: {label: Sales / account management, patterns: ["sales representatives?", "territory", "key account", "sales targets?", "healthcare professionals?", "cs:HCPs?", "cs:CRM", "cs:Veeva"]}
+  marketing: {label: Marketing / brand, patterns: ["brand (?:strategy|management|plan)", "product launch\\w*", "omnichannel", "marketing campaigns?", "go[- ]to[- ]market"]}
+
+therapeutic_area:
+  oncology: {label: Oncology, patterns: ["oncolog\\w+", "cancers?", "tumou?rs?", "immuno-?oncology", "cs:IO", "solid tumou?rs?", "hematolog\\w+ malignanc\\w+", "leukemia", "lymphoma", "myeloma"]}
+  immunology: {label: Immunology / inflammation, patterns: ["immunolog\\w+", "inflammat\\w+", "autoimmun\\w+", "cs:I&I", "rheumatolog\\w+", "psoriasis", "atopic dermatitis", "lupus", "cs:IBD", "crohn'?s", "ulcerative colitis", "dermatolog\\w+", "gastroenterolog\\w+"]}
+  cardiometabolic: {label: Cardiometabolic / obesity, patterns: ["cardiometabolic", "cardiovascular", "cardiolog\\w+", "obesity", "diabet\\w+", "metabolic diseases?", "cs:GLP-1", "weight management", "endocrinolog\\w+", "heart failure", "hypertension", "lipids?", "cs:MASH|NASH"]}
+  neuroscience: {label: Neuroscience, patterns: ["neuroscience", "neurolog\\w+", "neurodegenerat\\w+", "alzheimer'?s", "parkinson'?s", "psychiatr\\w+", "cs:CNS", "multiple sclerosis", "migraine", "schizophrenia", "depression", "epilepsy", "cs:ALS"]}
+  infectious_disease: {label: Infectious disease, patterns: ["infectious diseases?", "virolog\\w+", "antivirals?", "antibiotics?", "antimicrobial\\w*", "cs:HIV", "hepatitis", "cs:RSV", "influenza", "COVID(?:-19)?", "antibacterial\\w*"]}
+  rare_disease: {label: Rare disease, patterns: ["rare diseases?", "orphan (?:drugs?|diseases?)", "genetic diseases?", "cystic fibrosis", "sickle cell", "hemophilia", "h?aemophilia", "lysosomal", "duchenne", "spinal muscular atrophy"]}
+  respiratory: {label: Respiratory, patterns: ["respiratory", "pulmon\\w+", "asthma", "cs:COPD"]}
+  ophthalmology: {label: Ophthalmology, patterns: ["ophthalmolog\\w+", "retina\\w*", "macular degeneration", "eye care", "glaucoma"]}
+  hematology: {label: Hematology, patterns: ["h?a?ematolog\\w+", "blood disorders?", "thrombosis", "anemia"]}
+  nephrology: {label: Nephrology, patterns: ["nephrolog\\w+", "kidney diseases?", "renal"]}
+  womens_health: {label: Women's health, patterns: ["women'?s health", "contracepti\\w+", "menopause", "endometriosis", "fertility"]}
+  pain: {label: Pain, patterns: ["pain (?:management|therapeutics?|portfolio|franchise)", "analges\\w+", "acute pain", "chronic pain", "neuropathic pain"]}
+  animal_health: {label: Animal health, patterns: ["animal health", "veterinar\\w+", "companion animals?", "livestock"]}
+  consumer_health: {label: Consumer health, patterns: ["consumer health\\w*", "over[- ]the[- ]counter", "cs:OTC"]}
