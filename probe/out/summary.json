@@ -1,0 +1,334 @@
+{
+ "workday_lilly": {
+  "url": "https://lilly.wd5.myworkdayjobs.com/wday/cxs/lilly/LLY/jobs",
+  "status": 429,
+  "bytes": 28684,
+  "parse_error": "Expecting value: line 1 column 1 (char 0)",
+  "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
+ },
+ "workday_pfizer": {
+  "url": "https://pfizer.wd1.myworkdayjobs.com/wday/cxs/pfizer/PfizerCareers/jobs",
+  "status": 429,
+  "bytes": 28728,
+  "parse_error": "Expecting value: line 1 column 1 (char 0)",
+  "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
+ },
+ "workday_merck": {
+  "url": "https://msd.wd5.myworkdayjobs.com/wday/cxs/msd/SearchJobs/jobs",
+  "status": 429,
+  "bytes": 28693,
+  "parse_error": "Expecting value: line 1 column 1 (char 0)",
+  "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
+ },
+ "workday_sanofi": {
+  "url": "https://sanofi.wd3.myworkdayjobs.com/wday/cxs/sanofi/SanofiCareers/jobs",
+  "status": 429,
+  "bytes": 28732,
+  "parse_error": "Expecting value: line 1 column 1 (char 0)",
+  "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
+ },
+ "workday_astrazeneca": {
+  "url": "https://astrazeneca.wd3.myworkdayjobs.com/wday/cxs/astrazeneca/Careers/jobs",
+  "status": 429,
+  "bytes": 28746,
+  "parse_error": "Expecting value: line 1 column 1 (char 0)",
+  "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
+ },
+ "workday_novartis": {
+  "url": "https://novartis.wd3.myworkdayjobs.com/wday/cxs/novartis/Novartis_Careers/jobs",
+  "status": 429,
+  "bytes": 28750,
+  "parse_error": "Expecting value: line 1 column 1 (char 0)",
+  "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
+ },
+ "workday_roche": {
+  "url": "https://roche.wd3.myworkdayjobs.com/wday/cxs/roche/roche-ext/jobs",
+  "status": 429,
+  "bytes": 28703,
+  "parse_error": "Expecting value: line 1 column 1 (char 0)",
+  "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
+ },
+ "workday_gsk": {
+  "url": "https://gsk.wd5.myworkdayjobs.com/wday/cxs/gsk/GSKCareers/jobs",
+  "status": 429,
+  "bytes": 28696,
+  "parse_error": "Expecting value: line 1 column 1 (char 0)",
+  "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
+ },
+ "workday_amgen": {
+  "url": "https://amgen.wd1.myworkdayjobs.com/wday/cxs/amgen/Careers/jobs",
+  "status": 429,
+  "bytes": 28698,
+  "parse_error": "Expecting value: line 1 column 1 (char 0)",
+  "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
+ },
+ "workday_gilead": {
+  "url": "https://gilead.wd1.myworkdayjobs.com/wday/cxs/gilead/gileadcareers/jobs",
+  "status": 200,
+  "bytes": 31495,
+  "parse_error": "Expecting value: line 1 column 1 (char 0)",
+  "head": "<!DOCTYPE html>\n<html lang=\"en\" dir=\"ltr\">\n<head>\n    <meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n    <meta name=\"msapplication-config\" content=\"none\">\n    <meta name=\"MobileOp"
+ },
+ "workday_bms": {
+  "url": "https://bristolmyerssquibb.wd5.myworkdayjobs.com/wday/cxs/bristolmyerssquibb/BMS/jobs",
+  "status": 429,
+  "bytes": 28769,
+  "parse_error": "Expecting value: line 1 column 1 (char 0)",
+  "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
+ },
+ "workday_abbvie": {
+  "url": "https://abbvie.wd1.myworkdayjobs.com/wday/cxs/abbvie/abbvie/jobs",
+  "status": 429,
+  "bytes": 28690,
+  "parse_error": "Expecting value: line 1 column 1 (char 0)",
+  "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
+ },
+ "workday_takeda": {
+  "url": "https://takeda.wd3.myworkdayjobs.com/wday/cxs/takeda/External/jobs",
+  "status": 429,
+  "bytes": 28705,
+  "parse_error": "Expecting value: line 1 column 1 (char 0)",
+  "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
+ },
+ "workday_regeneron": {
+  "url": "https://regeneron.wd1.myworkdayjobs.com/wday/cxs/regeneron/Careers/jobs",
+  "status": 429,
+  "bytes": 28722,
+  "parse_error": "Expecting value: line 1 column 1 (char 0)",
+  "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
+ },
+ "workday_vertex": {
+  "url": "https://vrtx.wd501.myworkdayjobs.com/wday/cxs/vrtx/Vertex_Careers/jobs",
+  "status": 200,
+  "bytes": 10662,
+  "total": 242,
+  "facets": [
+   "jobFamilyGroup",
+   "workerSubType",
+   "timeType",
+   "locationMainGroup"
+  ],
+  "detail_status": 200
+ },
+ "workday_biogen": {
+  "url": "https://biibhr.wd3.myworkdayjobs.com/wday/cxs/biibhr/external/jobs",
+  "status": 429,
+  "bytes": 28707,
+  "parse_error": "Expecting value: line 1 column 1 (char 0)",
+  "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
+ },
+ "workday_jnj": {
+  "url": "https://jj.wd5.myworkdayjobs.com/wday/cxs/jj/JJ/jobs",
+  "status": 429,
+  "bytes": 28659,
+  "parse_error": "Expecting value: line 1 column 1 (char 0)",
+  "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
+ },
+ "workday_bayer": {
+  "url": "https://bayer.wd3.myworkdayjobs.com/wday/cxs/bayer/External/jobs",
+  "status": 429,
+  "bytes": 28703,
+  "parse_error": "Expecting value: line 1 column 1 (char 0)",
+  "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
+ },
+ "workday_novonordisk": {
+  "url": "https://novonordisk.wd3.myworkdayjobs.com/wday/cxs/novonordisk/External/jobs",
+  "status": 429,
+  "bytes": 28749,
+  "parse_error": "Expecting value: line 1 column 1 (char 0)",
+  "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
+ },
+ "workday_boehringer": {
+  "url": "https://boehringer.wd3.myworkdayjobs.com/wday/cxs/boehringer/External/jobs",
+  "status": 429,
+  "bytes": 28741,
+  "parse_error": "Expecting value: line 1 column 1 (char 0)",
+  "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
+ },
+ "workday_daiichi": {
+  "url": "https://daiichisankyo.wd1.myworkdayjobs.com/wday/cxs/daiichisankyo/DSI/jobs",
+  "status": 429,
+  "bytes": 28741,
+  "parse_error": "Expecting value: line 1 column 1 (char 0)",
+  "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
+ },
+ "workday_moderna": {
+  "url": "https://modernatx.wd1.myworkdayjobs.com/wday/cxs/modernatx/M_tx/jobs",
+  "status": 429,
+  "bytes": 28711,
+  "parse_error": "Expecting value: line 1 column 1 (char 0)",
+  "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
+ },
+ "workday_biontech": {
+  "url": "https://biontech.wd3.myworkdayjobs.com/wday/cxs/biontech/BioNTech/jobs",
+  "status": 429,
+  "bytes": 28721,
+  "parse_error": "Expecting value: line 1 column 1 (char 0)",
+  "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
+ },
+ "workday_teva": {
+  "url": "https://teva.wd3.myworkdayjobs.com/wday/cxs/teva/External/jobs",
+  "status": 429,
+  "bytes": 28703,
+  "parse_error": "Expecting value: line 1 column 1 (char 0)",
+  "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
+ },
+ "workday_astellas": {
+  "url": "https://astellas.wd5.myworkdayjobs.com/wday/cxs/astellas/Astellas_Careers/jobs",
+  "status": 429,
+  "bytes": 28751,
+  "parse_error": "Expecting value: line 1 column 1 (char 0)",
+  "head": "<!DOCTYPE html>\n<html>\n\n<head>\n    <style>\n        body {\n            text-align: center;\n            margin: 0;\n            height: 100%;\n            width: 100%;\n            font-family: 'Roboto', s"
+ },
+ "openfda_drugsfda": {
+  "url": "https://api.fda.gov/drug/drugsfda.json?search=openfda.generic_name:%22semaglutide%22&limit=2",
+  "status": 200,
+  "bytes": 18487,
+  "content_type": "application/json; charset=utf-8"
+ },
+ "openfda_faers_count": {
+  "url": "https://api.fda.gov/drug/event.json?search=patient.drug.openfda.generic_name:%22semaglutide%22&count=patient.reaction.reactionmeddrapt.exact&limit=15",
+  "status": 200,
+  "bytes": 1472,
+  "content_type": "application/json; charset=utf-8"
+ },
+ "openfda_enforcement": {
+  "url": "https://api.fda.gov/drug/enforcement.json?search=openfda.generic_name:%22semaglutide%22&limit=2",
+  "status": 200,
+  "bytes": 3948,
+  "content_type": "application/json; charset=utf-8"
+ },
+ "openfda_shortages": {
+  "url": "https://api.fda.gov/drug/shortages.json?limit=2",
+  "status": 200,
+  "bytes": 5729,
+  "content_type": "application/json; charset=utf-8"
+ },
+ "ctgov_v2": {
+  "url": "https://clinicaltrials.gov/api/v2/studies?query.cond=obesity&query.intr=semaglutide&pageSize=2",
+  "status": 200,
+  "bytes": 38068,
+  "content_type": "application/json"
+ },
+ "sec_submissions_lilly": {
+  "url": "https://data.sec.gov/submissions/CIK0000059478.json",
+  "status": 200,
+  "bytes": 159303,
+  "content_type": "application/json"
+ },
+ "sec_fts": {
+  "url": "https://efts.sec.gov/LATEST/search-index?q=%22tirzepatide%22&forms=8-K&dateRange=custom&startdt=2026-10-01&enddt=2026-12-12",
+  "status": 200,
+  "bytes": 10532,
+  "content_type": "application/json"
+ },
+ "fda_press_rss": {
+  "url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml",
+  "status": 200,
+  "bytes": 15564,
+  "content_type": "application/rss+xml; charset=utf-8"
+ },
+ "fda_medwatch_rss": {
+  "url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/medwatch/rss.xml",
+  "status": 200,
+  "bytes": 16820,
+  "content_type": "application/rss+xml; charset=utf-8"
+ },
+ "ema_news_rss": {
+  "url": "https://www.ema.europa.eu/en/news.xml",
+  "status": 200,
+  "bytes": 19097,
+  "content_type": "application/rss+xml; charset=utf-8"
+ },
+ "pubmed_esearch": {
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=tirzepatide&retmax=3&retmode=json&sort=date",
+  "status": 200,
+  "bytes": 542,
+  "content_type": "application/json; charset=UTF-8"
+ },
+ "federal_register": {
+  "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=semaglutide&per_page=2&order=newest",
+  "status": 200,
+  "bytes": 5301,
+  "content_type": "application/json; charset=utf-8"
+ },
+ "gdelt_doc": {
+  "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%22Wegovy%22&mode=artlist&maxrecords=5&format=json&timespan=7d",
+  "status": 429,
+  "bytes": 444,
+  "content_type": null
+ },
+ "google_news_rss": {
+  "url": "https://news.google.com/rss/search?q=Wegovy+OR+Zepbound+when:7d&hl=en-US&gl=US&ceid=US:en",
+  "status": 200,
+  "bytes": 127693,
+  "content_type": "application/xml; charset=utf-8"
+ },
+ "globenewswire_novo": {
+  "url": "https://www.globenewswire.com/RssFeed/organization/hNVHlKJOgBzVUOZ3bXlbrA==",
+  "status": 403,
+  "bytes": 436,
+  "content_type": "text/html"
+ },
+ "stooq_lly": {
+  "url": "https://stooq.com/q/d/l/?s=lly.us&i=d",
+  "status": 200,
+  "bytes": 796,
+  "content_type": "text/html; charset=utf-8"
+ },
+ "stooq_nvo": {
+  "url": "https://stooq.com/q/d/l/?s=nvo.us&i=d",
+  "status": 200,
+  "bytes": 796,
+  "content_type": "text/html; charset=utf-8"
+ },
+ "stooq_spx": {
+  "url": "https://stooq.com/q/d/l/?s=^spx&i=d",
+  "status": 200,
+  "bytes": 796,
+  "content_type": "text/html; charset=utf-8"
+ },
+ "yahoo_chart_lly": {
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/LLY?range=1mo&interval=1d",
+  "status": 200,
+  "bytes": 3288,
+  "content_type": "application/json;charset=utf-8"
+ },
+ "rxnav": {
+  "url": "https://rxnav.nlm.nih.gov/REST/rxcui.json?name=semaglutide",
+  "status": 200,
+  "bytes": 36,
+  "content_type": "application/json;charset=utf-8"
+ },
+ "greenhouse_vertex": {
+  "url": "https://boards-api.greenhouse.io/v1/boards/vertexpharmaceuticals/jobs",
+  "status": 404,
+  "bytes": 38,
+  "content_type": "application/json"
+ },
+ "smartrecruiters_abbvie": {
+  "url": "https://api.smartrecruiters.com/v1/companies/AbbVie/postings?limit=2",
+  "status": 200,
+  "bytes": 6566,
+  "content_type": "application/json; charset=utf-8"
+ },
+ "eightfold_bms": {
+  "url": "https://careers.bms.com/api/apply/v2/jobs?domain=bms.com&start=0&num=2",
+  "status": 404,
+  "bytes": 235787,
+  "content_type": "text/html; charset=UTF-8"
+ },
+ "jnj_sitemap": {
+  "url": "https://www.careers.jnj.com/sitemap.xml",
+  "status": 200,
+  "bytes": 3735437,
+  "content_type": "text/xml"
+ },
+ "novonordisk_sitemap": {
+  "url": "https://careers.novonordisk.com/sitemap.xml",
+  "status": 200,
+  "bytes": 103810,
+  "content_type": "text/xml;charset=UTF-8"
+ },
+ "_run_at_utc": "2026-12-12T09:23:47Z"
+}
