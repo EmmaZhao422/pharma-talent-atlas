@@ -1,0 +1,23 @@
+{
+ "ats": "jsonld",
+ "company": "amgen",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-13",
+ "details_fetched": 1195,
+ "details_pending": 258,
+ "duration_s": 2400.9,
+ "fetched": 1453,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail phase stopped: time budget of 2400 s per company spent"
+ ],
+ "reported_total": 1453,
+ "requests": 1198,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-13T20:08:52Z",
+ "status": "complete"
+}

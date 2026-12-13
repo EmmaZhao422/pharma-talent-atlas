@@ -1,0 +1,26 @@
+{
+ "ats": "phenom",
+ "company": "gsk",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-13",
+ "details_fetched": 58,
+ "details_pending": 3,
+ "duration_s": 242.4,
+ "fetched": 769,
+ "gated": false,
+ "http_errors": 3,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "13790 sitemap URLs were further locale / location copies of a listed id (English page preferred; 1535 replaced a non-English first hit)",
+  "detail error for 442973: HttpError: HTTP 410 for https://jobs.gsk.com/us/en/job/442973/Evidence-Synthesis-Manager-HTA",
+  "detail error for 442464: HttpError: HTTP 410 for https://jobs.gsk.com/us/en/job/442464/Evidence-Synthesis-Manager-HTA",
+  "detail error for 410558: HttpError: HTTP 410 for https://jobs.gsk.com/kr/ko/job/410558/Global-Marketing-Director"
+ ],
+ "reported_total": 769,
+ "requests": 122,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-13T20:15:14Z",
+ "status": "complete"
+}

@@ -1,0 +1,23 @@
+{
+ "ats": "successfactors",
+ "company": "boehringer-ingelheim",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-13",
+ "details_fetched": 0,
+ "details_pending": 1,
+ "duration_s": 4.5,
+ "fetched": 887,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for 1463542533: ValueError: no schema.org JobPosting found at https://jobs.boehringer-ingelheim.com/job/Guadalajara-Representante-de-Ventas-Guadalajara%2C-Jalisco-M%C3%A9xi/1463542533/"
+ ],
+ "reported_total": 887,
+ "requests": 3,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-13T20:05:09Z",
+ "status": "complete"
+}

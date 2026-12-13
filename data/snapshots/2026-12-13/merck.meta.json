@@ -1,0 +1,28 @@
+{
+ "ats": "phenom",
+ "company": "merck",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-13",
+ "details_fetched": 25,
+ "details_pending": 8,
+ "duration_s": 70.2,
+ "fetched": 297,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "257 sitemap URLs were further locale / location copies of a listed id (English page preferred; 257 replaced a non-English first hit)",
+  "detail error for R431387: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R431387/Specialist-Engineering-3rd-Shift-On-Site",
+  "detail error for R431392: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R431392/Specialist-Engineering-2nd-Shift-On-Site",
+  "detail error for R430133: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R430133/Clinical-Director-Oncology-Early-Development",
+  "detail error for R431296: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R431296/Operations-Coach-Manager",
+  "detail error for R431566: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R431566/Dir-Sr-Dir-PCAS-Data-Strategy-Modeling-Data-Product-Enablement"
+ ],
+ "reported_total": 297,
+ "requests": 36,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-13T19:58:26Z",
+ "status": "complete"
+}

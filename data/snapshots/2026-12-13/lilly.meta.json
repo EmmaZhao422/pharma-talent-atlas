@@ -1,0 +1,25 @@
+{
+ "ats": "phenom",
+ "company": "lilly",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-13",
+ "details_fetched": 59,
+ "details_pending": 3,
+ "duration_s": 130.3,
+ "fetched": 768,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for R-116727: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-116727/Associate-Director-AI-Education-Training-Molecule-Discovery",
+  "detail error for R-117064: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117064/Senior-Director-Medical-Development-Obesity",
+  "detail error for R-115859: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-115859/Sr-Principal-Scientist-Early-Stage-RNA-LNP-Drug-Product-Formulation-Development-DDCS"
+ ],
+ "reported_total": 768,
+ "requests": 66,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-13T19:58:31Z",
+ "status": "complete"
+}

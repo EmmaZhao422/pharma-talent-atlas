@@ -1,0 +1,28 @@
+{
+ "ats": "phenom",
+ "company": "abbott",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-13",
+ "details_fetched": 1176,
+ "details_pending": 226,
+ "duration_s": 2400.4,
+ "fetched": 2060,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for 31169255: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31169255/Sr-Regional-Account-Manager-Market-Access-Atlantic-South",
+  "detail error for 31169480: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31169480/Warehouse-Quality-Document-Specialist",
+  "detail error for 31169536: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31169536/Operator-I",
+  "detail error for 31169365: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31169365/Screening-Solutions-Specialist-Hilo-HI",
+  "detail error for 31169518: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31169518/Diabetes-Sales-Representative-Memphis-North",
+  "detail phase stopped: time budget of 2400 s per company spent"
+ ],
+ "reported_total": 2060,
+ "requests": 1201,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-13T20:21:45Z",
+ "status": "complete"
+}

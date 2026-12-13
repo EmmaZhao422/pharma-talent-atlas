@@ -1,0 +1,23 @@
+{
+ "ats": "jsonld",
+ "company": "astrazeneca",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-13",
+ "details_fetched": 500,
+ "details_pending": 0,
+ "duration_s": 1002.3,
+ "fetched": 500,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "capped listing: the source lists at most 500 postings, so a posting that drops out of the list has not necessarily closed. Recorded as partial on purpose."
+ ],
+ "reported_total": 500,
+ "requests": 502,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-13T19:58:32Z",
+ "status": "partial"
+}

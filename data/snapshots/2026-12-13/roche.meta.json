@@ -1,0 +1,23 @@
+{
+ "ats": "phenom",
+ "company": "roche",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-13",
+ "details_fetched": 240,
+ "details_pending": 1,
+ "duration_s": 490.3,
+ "fetched": 1211,
+ "gated": false,
+ "http_errors": 1,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for ROCHGLOBAL202612131007EXTERNALENGLOBAL: HttpError: HTTP 410 for https://careers.roche.com/global/en/job/ROCHGLOBAL202612131007EXTERNALENGLOBAL/Manager-Diagnostics-Solutions-and-Disease-Area"
+ ],
+ "reported_total": 1211,
+ "requests": 246,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-13T20:00:41Z",
+ "status": "complete"
+}
