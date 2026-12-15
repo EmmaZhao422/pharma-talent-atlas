@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% import "_macros.html" as fmt %}
+{% block content %}
+{% set c = meta.counts %}{% set d = c.crawl_days %}
+<header class="page-head">
+  <h1>New and closed</h1>
+  <p class="standfirst">What appeared and what disappeared, day by day, since the first crawl. {{ d }} crawl day{{ '' if d == 1 else 's' }} so far, through {{ fmt.longdate(meta.data_through) }}: enough to list new postings, not enough for a trend.</p>
+</header>
+
+<section class="band" aria-labelledby="h-feed"><div class="row flat">
+  <h2 class="label" id="h-feed">New postings<small>first seen on the latest crawl days, newest first</small></h2>
+  <div>
+    <div class="filters" role="search" aria-label="Filter new postings">
+      <label class="grow">Search title, place or modality<input type="search" id="nf-q" placeholder="For example scientist Boston, radioligand, Massachusetts" autocomplete="off"></label>
+      <label>First seen<select id="nf-window"></select></label>
+      <label>Function<select id="nf-function"></select></label>
+      <label>Modality<select id="nf-modality"></select></label>
+      <label>Company<select id="nf-company"></select></label>
+      <label>Country<select id="nf-country"></select></label>
+      <label class="check"><input type="checkbox" id="nf-clean" checked> Hide standing requisitions, reposts and non-pharma businesses</label>
+    </div>
+    <p class="count" id="nf-count" aria-live="polite" style="margin:.6rem 0">Loading…</p>
+    <div id="nf-table"></div>
+    <p class="cap" style="margin-top:.8rem">"First seen" is the first crawl that listed the posting id, not the day the employer opened the job. Where the employer's own posting date is two or more days older, the row says so: the job was probably open earlier and missing from the listing, or was re-listed. Postings first seen on a company's very first crawl are not "new" and are left out.</p>
+  </div>
+</div></section>
+
+<section class="band" aria-labelledby="h-daily"><div class="row flat">
+  <h2 class="label" id="h-daily">Day by day<small>new and closed postings per crawl day</small></h2>
+  <div>
+    <div class="filters"><label>Company<select id="fl-company"></select></label></div>
+    <div id="fl-table" style="margin-top:.8rem"></div>
+    <div class="caveat" id="fl-caveat"></div>
+  </div>
+</div></section>
+
+<section class="band" aria-labelledby="h-byco"><div class="row flat">
+  <h2 class="label" id="h-byco">By company<small>totals since the first crawl</small></h2>
+  <div><div id="fl-companies"></div></div>
+</div></section>
+
+<section class="band" aria-labelledby="h-audit"><div class="row">
+  <h2 class="label" id="h-audit">How far to trust a closure</h2>
+  <div>
+    <figure class="fig"><h3>Closures under three versions of the rule</h3><p class="cap">A posting is closed after it is absent from N complete crawls in a row. The site uses N = 2 with the mass-disappearance guard. "Reopened" are closures the data later contradicted.</p><div id="fl-sens"></div></figure>
+    <figure class="fig" style="margin-top:2rem"><h3>Does a complete crawl list every open posting?</h3><p class="cap">For each route: postings listed both before and after a complete crawl were alive on that day. The share of them the crawl itself listed is its detection rate. Routes with any miss are shown; the rest missed none.</p><div id="fl-detect"></div></figure>
+  </div>
+  <aside class="note"><ul>
+    <li><strong>A closure is not a hire</strong>, and with {{ d }} crawl days every closure seen so far happened within days of the first crawl.</li>
+    <li id="fl-flags"></li>
+    <li>For most routes "complete" means "the whole sitemap was read". A sitemap can omit live postings; the detection rate measures how often it did.</li>
+  </ul></aside>
+</div></section>
+{% endblock %}
+{% block script %}<script>AtlasPages.flows();</script>{% endblock %}

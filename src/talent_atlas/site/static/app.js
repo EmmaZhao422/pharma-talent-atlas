@@ -17,15 +17,27 @@
   const fn = (f) => FUNCTION[f] || titleCase(f);
   const ROUTE = { jsonld: "Career-site sitemap with JSON-LD", phenom: "Phenom career site", successfactors: "SuccessFactors career site", eightfold: "Eightfold job API", greenhouse: "Greenhouse job-board API", workday: "Workday API", smartrecruiters: "SmartRecruiters API", lever: "Lever API", icims: "iCIMS career site" };
   const route = (r) => ROUTE[r] || titleCase(r);
+  const DEGREE = { high_school: "High school", associate: "Associate", bachelors: "Bachelor's", masters: "Master's", doctorate: "Doctorate", phd: "Doctorate", md: "MD", pharmd: "PharmD" };
+  const degree = (v) => (v ? DEGREE[v] || titleCase(v) : "–");
+  const daysBetween = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+  const setParams = (obj) => { const q = new URLSearchParams(); Object.entries(obj).forEach(([k, v]) => { if (v) q.set(k, v); }); const t = q.toString(); history.replaceState(null, "", location.pathname + (t ? "?" + t : "")); };
+  /* search: every word must occur somewhere (not the phrase as typed), so "scientist boston" and "oral peptide" work */
+  const words = (q) => q.toLowerCase().split(/\s+/).filter(Boolean);
+  const hasAll = (text, ws) => ws.every((w) => text.includes(w));
+  const US_STATES = { AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado", CT: "Connecticut", DE: "Delaware", DC: "District of Columbia", FL: "Florida", GA: "Georgia", HI: "Hawaii", ID: "Idaho", IL: "Illinois", IN: "Indiana", IA: "Iowa", KS: "Kansas", KY: "Kentucky", LA: "Louisiana", ME: "Maine", MD: "Maryland", MA: "Massachusetts", MI: "Michigan", MN: "Minnesota", MS: "Mississippi", MO: "Missouri", MT: "Montana", NE: "Nebraska", NV: "Nevada", NH: "New Hampshire", NJ: "New Jersey", NM: "New Mexico", NY: "New York", NC: "North Carolina", ND: "North Dakota", OH: "Ohio", OK: "Oklahoma", OR: "Oregon", PA: "Pennsylvania", PR: "Puerto Rico", RI: "Rhode Island", SC: "South Carolina", SD: "South Dakota", TN: "Tennessee", TX: "Texas", UT: "Utah", VT: "Vermont", VA: "Virginia", WA: "Washington", WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming" };
+  let regionNames = null; try { regionNames = new Intl.DisplayNames(["en"], { type: "region" }); } catch (e) { regionNames = null; }
+  const countryName = (cc) => { if (!cc || !/^[A-Z]{2}$/.test(cc) || !regionNames) return ""; try { return regionNames.of(cc) || ""; } catch (e) { return ""; } };
+  /* what a person might type for a place: city, state code and name, country code and name */
+  const placeText = (r) => [r.city, r.region, r.country === "US" ? US_STATES[r.region] : "", r.country, countryName(r.country), r.country === "US" ? "USA" : r.country === "GB" ? "UK England Britain" : "", r.remote].filter(Boolean).join(" ").toLowerCase();
   const stat = (parent, value, key, scope) => { const t = h("div", "stat", null, parent); h("div", "v", value, t); h("div", "k", key, t); if (scope) h("div", "s", scope, t); };
   /* what each time-based view needs, in the words of the methodology */
   const NEEDS = {
-    flow: (d) => ({ title: "Nothing to count yet", text: [`The record has ${plural(d, "crawl day")}. New postings can be counted from the second crawl day, and closures from the third complete crawl.`] }),
-    duration: (d) => ({ title: "Not enough history to estimate durations", text: [`The record has ${plural(d, "crawl day")}. A posting counts as closed only after it is absent from two complete crawls in a row, and a group needs at least 20 postings and one observed closure.`, "Durations need roughly 8 to 12 weeks of daily crawls before a median means much."] }),
+    flow: (d) => ({ title: d < 2 ? "Nothing to count yet" : "Too short for a weekly series", text: [d < 2 ? `The record has ${plural(d, "crawl day")}. New postings can be counted from the second crawl day, and closures from the third complete crawl.` : `The record has ${plural(d, "crawl day")}, which is less than two full weeks, so a weekly line would be one point. The day-by-day counts are on the New and closed page.`] }),
+    duration: (d) => ({ title: "Not enough history to estimate durations", text: [`The record has ${plural(d, "crawl day")}. A posting counts as closed only after it is absent from two complete crawls in a row, so every closure seen so far happened within ${plural(Math.max(0, d - 2), "day")} of the first crawl. Those are the shortest-lived postings, not a sample of all of them.`, "Durations need roughly 8 to 12 weeks of daily crawls before a median means much."] }),
   };
 
   function overview() {
-    Promise.all(["meta", "companies", "crawl_health", "explorer"].map((f) => A.getJSON(`data/${f}.json`))).then(([meta, companies, health, explorer]) => {
+    Promise.all(["meta", "companies", "crawl_health", "explorer", "overview"].map((f) => A.getJSON(`data/${f}.json`))).then(([meta, companies, health, explorer, ov]) => {
       const c = meta.counts, d = c.crawl_days, bySlug = Object.fromEntries(companies.map((x) => [x.company, x]));
       const latest = Object.fromEntries((health.latest || []).map((r) => [r.company, r]));
 
@@ -63,16 +75,21 @@
 
       /* headline counts: figure, what it counts, how to read it */
       const tiles = $("tiles"), rd = companies.reduce((a, x) => a + (x.rd_open || 0), 0), share = c.postings_tracked ? c.postings_with_description / c.postings_tracked : null;
-      stat(tiles, n(c.postings_open), "open postings", `Present on the latest crawl of ${plural(c.companies_with_data, "company", "companies")}. ${n(c.postings_closed)} closed since tracking began.`);
+      stat(tiles, n(c.postings_open), "open postings", c.postings_listed_latest != null ? `${n(c.postings_listed_latest)} were listed on the latest crawl of their company. ${n(c.postings_pending_close)} more were missing from it and count as open until a second complete crawl confirms they are gone.` : `Present on the latest crawl of ${plural(c.companies_with_data, "company", "companies")}.`);
+      if (c.new_48h != null && d >= 2) stat(tiles, n(c.new_48h), "first seen in the last 48 hours", "New posting ids on the latest two crawl days. The New and closed page lists them and says which are probably older than they look.");
+      if (d >= 3) stat(tiles, n(c.postings_closed), "confirmed closed", c.postings_closed ? `Absent from two complete crawls in a row. ${n(c.closed_flagged || 0)} of them carry a warning flag. A closure is not a hire.` : "None yet: a closure needs two complete crawls in a row without the posting.");
       stat(tiles, n(c.postings_with_description), "with the description analysed", `${A.pct(share)} of tracked postings. The rest are known by title and location only until their detail page is fetched.`);
       stat(tiles, n(rd), "tagged as R&D roles", "Research, clinical development and related functions, by rule from the job title. The rules are machine-made and lightly validated.");
       stat(tiles, n(d), d === 1 ? "crawl day" : "crawl days", d < 56 ? "Through " + A.niceDate(meta.data_through) + ". Durations and trends stay empty until weeks of daily crawls exist." : "Through " + A.niceDate(meta.data_through) + ".");
+      const sc = (ov.scope || {}).segment || {}, scope = $("ov-scope");
+      if (scope && (sc.non_pharma || ov.scope.evergreen)) scope.textContent = `Of the ${n(ov.open_postings)} open postings, ${n(sc.non_pharma || 0)} are tagged as outside the pharmaceutical business (devices, diagnostics, nutrition, crop science, electronics, plasma-donor centres), ${n(sc.unclear || 0)} at conglomerates could not be placed, and ${n(ov.scope.evergreen || 0)} are standing "talent community" requisitions. They are counted here and can be filtered out on the Postings page. The rules are keyword-based and unvalidated.`;
 
-      /* hiring now: pooled function counts and modality shares need each company's detail file */
-      Promise.all(companies.map((x) => A.getJSON(`data/company/${x.company}.json`).catch(() => null))).then((details) => {
-        const byCo = {}; details.forEach((x) => { if (x) byCo[x.company] = x; });
-        const fTot = {}, mTot = {}, mLab = {}; let open = 0;
-        companies.forEach((x) => { open += x.open_postings; const dd = byCo[x.company]; if (!dd) return; dd.function_mix.forEach((r) => { fTot[r.function] = (fTot[r.function] || 0) + r.postings; }); dd.concepts.filter((r) => r.facet === "modality").forEach((r) => { mTot[r.concept_id] = (mTot[r.concept_id] || 0) + r.postings; mLab[r.concept_id] = r.label; }); });
+      /* hiring now: pooled counts come in one file (data/overview.json), not one per company */
+      {
+        const byCo = {}; Object.entries(ov.function_mix || {}).forEach(([co, mix]) => { byCo[co] = { function_mix: Object.entries(mix).map(([f, v]) => ({ function: f, postings: v })) }; });
+        const fTot = {}, mTot = {}, mLab = {}, open = ov.open_postings;
+        (ov.function_totals || []).forEach((r) => { fTot[r.function] = r.postings; });
+        (ov.modality_totals || []).forEach((r) => { mTot[r.concept_id] = r.postings; mLab[r.concept_id] = r.label; });
         const fOrder = Object.keys(fTot).sort((a, b) => (a === "other") - (b === "other") || fTot[b] - fTot[a]);
         A.barChart($("ov-function"), { labelHeader: "Function", valueHeader: "Open postings", labelWidth: "12rem", items: fOrder.map((f) => ({ label: fn(f), value: fTot[f], note: A.pct(fTot[f] / (open || 1)) + " of open postings" })) });
         A.barChart($("ov-modality"), { labelHeader: "Modality", valueHeader: "Share of open postings", valueFormat: A.pct, labelWidth: "12rem", items: Object.keys(mTot).sort((a, b) => mTot[b] - mTot[a]).slice(0, 12).map((m) => ({ label: mLab[m], value: mTot[m] / (open || 1), note: `${n(mTot[m])} open postings` })) });
@@ -94,13 +111,14 @@
           if (ranked.length > limit) { const b = h("button", "btn", `Show all ${ranked.length} companies`, more); b.type = "button"; b.addEventListener("click", () => draw(ranked.length)); }
         };
         draw(window.innerWidth < 640 ? 6 : 12);
-      }).catch(fail);
+      }
 
       A.dataTable($("companies"), { sortKey: "open_postings", pageSize: 20, noun: "companies", stickyFirst: true, search: { keys: ["name", "top_site"], label: "Find a company", placeholder: "Company or site" }, rows: companies, columns: [
         { key: "name", label: "Company", cls: "name", w: "16rem", render: (td, r) => link(td, r.name, `company.html?c=${encodeURIComponent(r.company)}`) },
         { key: "open_postings", label: "Open", num: true, format: n }, { key: "rd_open", label: "R&D open", num: true, format: n },
         { key: "with_description", label: "Description analysed", num: true, format: n },
-        { key: "new_28d", label: "New, 28 days", num: true, format: n }, { key: "closed_total", label: "Closed", num: true, format: n },
+        { key: "listed_latest", label: "Listed on latest crawl", num: true, format: n },
+        { key: "new_28d", label: d < 28 ? `New since first crawl` : "New, 28 days", num: true, format: n }, { key: "closed_total", label: "Closed", num: true, format: n },
         { key: "median_days", label: "Median days open", num: true, format: A.fmtNum },
         { key: "hhi", label: "Site concentration", num: true, format: (v) => v.toFixed(2) }, { key: "top_site", label: "Largest hub", w: "12rem" },
         { label: "Most mentioned modalities", w: "20rem", render: (td, r) => { td.textContent = (r.top_modalities || []).join(", ") || "–"; } },
@@ -161,8 +179,8 @@
     const tiles = $("co-tiles"); tiles.replaceChildren();
     stat(tiles, n(s.open_postings), "open postings", `${n(s.rd_open)} of them tagged as R&D roles.`);
     stat(tiles, `${n(s.with_description)}`, "description analysed", `${A.pct(s.open_postings ? s.with_description / s.open_postings : null)} of open postings.`);
-    stat(tiles, n(s.new_28d), "new in the last 28 days", days < 2 ? "Countable from the second crawl day." : "First seen after the first crawl; reposts excluded.");
-    stat(tiles, s.median_days == null ? "–" : A.fmtNum(s.median_days), "median days open", s.median_days == null ? "No estimate yet: it needs observed closures." : "Kaplan–Meier estimate; a closure is not a hire.");
+    stat(tiles, n(s.new_28d), days < 28 ? "new since the first crawl" : "new in the last 28 days", days < 2 ? "Countable from the second crawl day." : `First seen after the first crawl, over ${plural(days - 1, "day")}; reposts excluded.`);
+    stat(tiles, s.median_days == null ? "–" : A.fmtNum(s.median_days), "median days open", s.median_days == null ? (s.closed_total ? `No estimate: ${plural(s.closed_total, "closure")} in ${plural(days, "crawl day")} cannot support one.` : "No estimate yet: it needs observed closures.") : days < 56 ? `Not reliable yet: ${plural(days, "crawl day")} only show the postings that close fastest.` : "Kaplan–Meier estimate; a closure is not a hire.");
     const facts = $("co-facts"); facts.replaceChildren();
     const fact = (k, build) => { const row = h("div", null, null, facts); h("dt", null, k, row); build(h("dd", null, null, row)); };
     if (reg) fact("Registry rank", (dd) => { dd.textContent = String(reg.rank); });
@@ -171,6 +189,10 @@
       fact("Latest crawl", (dd) => { A.badge(dd, crawl.status, `${titleCase(crawl.status)}, ${A.niceDate(crawl.crawl_date)}`); });
       fact("Fetched", (dd) => { dd.textContent = `${n(crawl.fetched)} of ${n(crawl.reported_total)} reported; ${n(crawl.details_pending)} descriptions pending`; });
     }
+    if (s.pending_close) fact("Awaiting confirmation", (dd) => { dd.textContent = `${n(s.pending_close)} open postings were missing from the latest crawl; they close if the next complete crawl does not list them either`; });
+    if (s.unstable_listing) fact("Listing reliability", (dd) => { dd.textContent = `Unstable: ${n(s.returns)} postings vanished from a complete crawl and came back. Counts of new and closed postings for this company are not reliable`; });
+    if (s.thin_descriptions) fact("Descriptions", (dd) => { dd.textContent = `Teasers only: the median description this source exposes is ${n(Math.round(s.desc_median_chars))} characters, so modality, skill and degree tags are missing for most of its postings`; });
+    if (s.non_pharma_open || s.unclear_segment_open) fact("Business scope", (dd) => { dd.textContent = `${n(s.non_pharma_open)} open postings tagged as outside pharma${s.unclear_segment_open ? `, ${n(s.unclear_segment_open)} could not be placed` : ""} (keyword rule, unvalidated)`; });
     if (reg && reg.coverage !== "ok") fact("Coverage", (dd) => { dd.textContent = "No permitted route. The data here comes from a crawl that was cut short and is partial."; });
     const total = s.open_postings || 1;
     A.barChart($("co-function"), { labelHeader: "Function", valueHeader: "Open postings", labelWidth: "12rem", items: d.function_mix.map((r) => ({ label: fn(r.function), value: r.postings, note: A.pct(r.postings / total) + " of open postings" })) });
@@ -255,20 +277,20 @@
       const draw = () => {
         const g = sel.value, rows = sv.summary.filter((r) => r.group_type === g).sort((a, b) => b.n - a.n);
         const top = rows.slice(0, A.MAX_SERIES), gname = (r) => (g === "company" ? r.name : g === "function" ? fn(r.group) : titleCase(r.group));
-        $("sv-sub").textContent = rows.length ? `The ${top.length} largest of ${rows.length} groups with at least 20 postings and one closure. Step curves start at 100% on day 0.` : "One step curve per group, starting at 100% on day 0.";
+        $("sv-sub").textContent = rows.length ? `The ${top.length} largest of ${rows.length} groups with at least 20 postings and 10 closures. Step curves start at 100% on day 0 and stop where fewer than 20 postings are at risk.` : "One step curve per group, starting at 100% on day 0.";
         A.lineChart($("sv-chart"), { x: "number", step: true, yMin: 0, yMax: 1, yFormat: A.pct, xLabel: "Days since posting", yLabel: "Still open",
           ghost: { height: 280, yTicks: ["0%", "25%", "50%", "75%", "100%"], xTicks: ["0", "30", "60", "90", "120"], xLabel: "Days since posting", title: nd.title, text: nd.text },
           series: top.map((r) => ({ name: gname(r), points: [[0, 1]].concat((sv.curves[`${g}:${r.group}`] || []).map((p) => [p.t, p.survival])) })) });
         const t = sv.tests[`logrank_${g}`], T = sv.tests;
-        $("sv-test").textContent = (t ? `Log-rank test across ${t.groups} groups: chi-square ${t.statistic.toFixed(1)} on ${t.dof} degrees of freedom, p ${t.p_value < 0.001 ? "below 0.001" : "= " + t.p_value.toFixed(3)}. ` : "No log-rank test yet: it needs at least two groups with observed closures. ") +
+        $("sv-test").textContent = (T.observation_days != null && T.observation_days < 28 ? `No comparison between groups is tested before 28 days of record (now ${T.observation_days}). ` : "") + (t ? `Log-rank test across ${t.groups} groups: chi-square ${t.statistic.toFixed(1)} on ${t.dof} degrees of freedom, p ${t.p_value < 0.001 ? "below 0.001" : "= " + t.p_value.toFixed(3)}. ` : (T.observation_days != null && T.observation_days < 28 ? "" : "No log-rank test yet: it needs at least two groups with observed closures. ")) +
           `${n(T.n_usable)} of ${n(T.n_postings)} postings are usable. ${n(T.n_excluded_unknown_origin)} are excluded because they were already open at the first crawl and their source gives no posting date.`;
         const host = $("sv-table");
         if (rows.length) A.dataTable(host, { rows, sortKey: "n", noun: "groups", stickyFirst: true, columns: [
           { key: "group", label: titleCase(g), cls: "name", render: (td, r) => { td.textContent = gname(r); } },
           { key: "n", label: "Postings", num: true, format: n }, { key: "events", label: "Closures", num: true, format: n }, { key: "left_truncated", label: "Entered late", num: true, format: n },
-          { key: "q25_days", label: "25% closed by day", num: true }, { key: "median_days", label: "Median days", num: true },
+          { key: "trusted_through_days", label: "Estimate trusted through day", num: true }, { key: "q25_days", label: "25% closed by day", num: true }, { key: "median_days", label: "Median days", num: true },
           { key: "s30", label: "Open at 30 days", num: true, format: A.pct }, { key: "s60", label: "Open at 60 days", num: true, format: A.pct }, { key: "s90", label: "Open at 90 days", num: true, format: A.pct }] });
-        else { host.replaceChildren(); A.empty(host, { title: "No group has an estimate yet", text: ["A row appears for each group once it has at least 20 postings and one observed closure."] }); }
+        else { host.replaceChildren(); A.empty(host, { title: "No group has an estimate yet", text: ["A row appears for each group once it has at least 20 postings and 10 observed closures."] }); }
       };
       sel.addEventListener("change", draw); draw();
       A.redraws.push(draw);
@@ -311,29 +333,144 @@
     }).catch(fail);
   }
 
+  const FLAG = { e: "standing requisition", n: "non-pharma business", u: "business unclear", p: "missing from latest crawl", r: "repost", t: "open before first crawl", f: "closure flagged" };
   function postings() {
-    A.getJSON("data/postings.json").then((ps) => {
-      const rows = ps.rows.map((r) => Object.fromEntries(ps.columns.map((c, i) => [c, r[i]])));
-      rows.forEach((r) => { r.company_name = ps.names[r.company] || r.company; r._t = (r.title || "").toLowerCase() + " " + (r.modalities || "").toLowerCase(); r.place = [r.city, r.country].filter(Boolean).join(", "); });
-      const companies = [...new Set(rows.map((r) => r.company))].map((c) => ({ value: c, label: ps.names[c] || c })).sort((a, b) => a.label.localeCompare(b.label));
-      const functions = [...new Set(rows.map((r) => r.function).filter(Boolean))].sort().map((f) => ({ value: f, label: fn(f) }));
+    Promise.all([A.getJSON("data/postings.json"), A.getJSON("data/meta.json")]).then(([ps, meta]) => {
+      const rows = ps.rows.map((r) => Object.fromEntries(ps.columns.map((c, i) => [c, r[i]]))), through = meta.data_through;
+      rows.forEach((r) => { r.company_name = ps.names[r.company] || r.company; r.flags = r.flags || ""; r._t = (r.title || "").toLowerCase() + " " + (r.modalities || "").toLowerCase(); r.place = [r.city, r.region, r.country].filter(Boolean).join(", "); r._p = placeText(r); r._t += " " + r.company_name.toLowerCase() + " " + fn(r.function).toLowerCase(); r._age = through && r.first_seen ? daysBetween(r.first_seen, through) : null; r._mods = (r.modalities || "").split("; ").filter(Boolean); });
+      const opts = (vals, lab) => [...new Set(vals.filter(Boolean))].sort().map((v) => ({ value: v, label: lab ? lab(v) : v }));
+      const companies = opts(rows.map((r) => r.company), (c) => ps.names[c] || c).sort((a, b) => a.label.localeCompare(b.label));
+      const SEN = ["intern", "postdoc", "entry", "mid", "senior", "principal", "manager", "director", "executive"], DEG = ["high_school", "associate", "bachelors", "masters", "doctorate"];
+      const seen = (k) => new Set(rows.map((r) => r[k]).filter(Boolean));
+      const sens = seen("seniority"), degs = seen("min_degree");
       fillSelect($("ps-company"), [{ value: "", label: "All companies" }].concat(companies), param("c") || "");
-      fillSelect($("ps-function"), [{ value: "", label: "All functions" }].concat(functions), "");
+      fillSelect($("ps-function"), [{ value: "", label: "All functions" }].concat(opts(rows.map((r) => r.function), fn)), param("f") || "");
+      fillSelect($("ps-seniority"), [{ value: "", label: "Any" }].concat(SEN.filter((x) => sens.has(x)).map((x) => ({ value: x, label: titleCase(x) }))), param("s") || "");
+      fillSelect($("ps-degree"), [{ value: "", label: "Any" }].concat(DEG.filter((x) => degs.has(x)).concat([...degs].filter((x) => !DEG.includes(x)).sort()).map((x) => ({ value: x, label: degree(x) }))), param("deg") || "");
+      fillSelect($("ps-modality"), [{ value: "", label: "Any" }].concat(opts(rows.flatMap((r) => r._mods))), param("m") || "");
+      if (param("q")) $("ps-q").value = param("q");
+      if (param("loc")) $("ps-place").value = param("loc");
+      if (param("new")) $("ps-new").value = param("new");
+      if (param("status") != null) $("ps-status").value = param("status");
+      $("ps-pharma").checked = param("pharma") === "1"; $("ps-noever").checked = param("noever") === "1";
       const safe = (u) => (/^https?:\/\//i.test(u || "") ? u : null);
       const table = A.dataTable($("ps-table"), { pageSize: 50, sortKey: "first_seen", noun: "postings", stack: "inline", rows: [], empty: "No posting matches these filters.", columns: [
-        { key: "title", label: "Title", w: "28%", cls: "name", render: (td, r) => { const u = safe(r.apply_url); if (u) { const a = link(td, r.title || "Untitled", u); a.rel = "noopener noreferrer"; a.target = "_blank"; } else td.textContent = r.title || "Untitled"; } },
+        { key: "title", label: "Title", w: "26%", cls: "name", render: (td, r) => { const u = safe(r.apply_url); if (u) { const a = link(td, r.title || "Untitled", u); a.rel = "noopener noreferrer"; a.target = "_blank"; } else td.textContent = r.title || "Untitled"; [...r.flags].forEach((f) => { if (FLAG[f] && f !== "t" && f !== "u") { td.appendChild(document.createTextNode(" ")); h("span", "tag", FLAG[f], td); } }); } },
         { key: "company_name", label: "Company" }, { key: "function", label: "Function", format: fn }, { key: "seniority", label: "Seniority", format: titleCase },
-        { key: "place", label: "Location", format: (v) => v || "–" }, { key: "first_seen", label: "First seen", format: A.niceDate, cls: "nowrap" }, { key: "last_seen", label: "Last seen", format: A.niceDate, cls: "nowrap" },
+        { key: "place", label: "Location", format: (v) => v || "–" }, { key: "min_degree", label: "Lowest degree", format: degree },
+        { key: "posted_date", label: "Posted (employer)", format: A.niceDate, cls: "nowrap" }, { key: "first_seen", label: "First seen", cls: "nowrap", render: (td, r) => { td.textContent = A.niceDate(r.first_seen) + (r.flags.includes("t") ? " or earlier" : ""); } },
         { key: "status", label: "Status", format: titleCase }, { key: "modalities", label: "Modalities", format: (v) => v || "–" }] });
       const apply = () => {
-        const q = $("ps-q").value.trim().toLowerCase(), c = $("ps-company").value, f = $("ps-function").value, s = $("ps-status").value;
-        const out = rows.filter((r) => (!q || r._t.includes(q)) && (!c || r.company === c) && (!f || r.function === f) && (!s || r.status === s));
+        const q = $("ps-q").value.trim().toLowerCase(), loc = $("ps-place").value.trim().toLowerCase(), qw = words(q), lw = words(loc), c = $("ps-company").value, f = $("ps-function").value, st = $("ps-status").value, sn = $("ps-seniority").value, dg = $("ps-degree").value, m = $("ps-modality").value, nw = Number($("ps-new").value || 0), ph = $("ps-pharma").checked, ne = $("ps-noever").checked;
+        const out = rows.filter((r) => hasAll(r._t, qw) && hasAll(r._p, lw) && (!c || r.company === c) && (!f || r.function === f) && (!st || r.status === st) && (!sn || r.seniority === sn) && (!dg || r.min_degree === dg) && (!m || r._mods.includes(m))
+          && (!nw || (r._age != null && r._age < nw && !r.flags.includes("t"))) && (!ph || !r.flags.includes("n")) && (!ne || !r.flags.includes("e")));
         table.redraw(out);
-        const pc = $("ps-count"); pc.replaceChildren(); h("b", null, n(out.length), pc); pc.appendChild(document.createTextNode(` of ${n(rows.length)} postings match. Newest first; select a column heading to re-sort.`));
+        setParams({ q, loc, c, f, s: sn, deg: dg, m, new: nw ? String(nw) : "", status: st === "open" ? "" : st || "all", pharma: ph ? "1" : "", noever: ne ? "1" : "" });
+        const pc = $("ps-count"); pc.replaceChildren(); h("b", null, n(out.length), pc); pc.appendChild(document.createTextNode(` of ${n(rows.length)} postings match. Newest first; select a column heading to re-sort.` + (nw ? ` "First seen" counts back from the latest crawl, ${A.niceDate(through)}.` : "")));
       };
-      ["ps-q", "ps-company", "ps-function", "ps-status"].forEach((id) => $(id).addEventListener("input", apply));
+      if (param("status") === "all") $("ps-status").value = "";
+      ["ps-q", "ps-place", "ps-company", "ps-function", "ps-status", "ps-seniority", "ps-degree", "ps-modality", "ps-new", "ps-pharma", "ps-noever"].forEach((id) => { $(id).addEventListener("input", apply); $(id).addEventListener("change", apply); });
       apply();
       if (ps.truncated) h("div", "caveat", `Showing the ${n(ps.rows.length)} most recent of ${n(ps.total)} postings; the full table is on the Downloads page.`, $("ps-table"));
+    }).catch(fail);
+  }
+
+  function flows() {
+    Promise.all([A.getJSON("data/flows.json"), A.getJSON("data/meta.json"), A.getJSON("data/companies.json")]).then(([fl, meta, companies]) => {
+      const through = meta.data_through, days = meta.counts.crawl_days, names = fl.names || {};
+      /* ---- feed of new postings ---- */
+      const feed = fl.feed.rows.map((r) => Object.fromEntries(fl.feed.columns.map((c, i) => [c, r[i]])));
+      feed.forEach((r) => { r.company_name = names[r.company] || r.company; r.place = [r.city, r.region, r.country].filter(Boolean).join(", "); r._mods = (r.modalities || "").split("; ").filter(Boolean); r._t = [r.title, r.modalities, r.company_name, fn(r.function)].join(" ").toLowerCase() + " " + placeText(r); r._age = daysBetween(r.first_seen, through); r._older = r.posted_date && r.posted_date_precision === "exact" && daysBetween(r.posted_date, r.first_seen) >= 2; });
+      const opts = (vals, lab) => [...new Set(vals.filter(Boolean))].sort().map((v) => ({ value: v, label: lab ? lab(v) : v }));
+      fillSelect($("nf-window"), [{ value: "2", label: "Last 48 hours" }, { value: String(fl.feed.days), label: `Last ${fl.feed.days} days` }], param("new") || "2");
+      fillSelect($("nf-function"), [{ value: "", label: "All functions" }].concat(opts(feed.map((r) => r.function), fn)), param("f") || "");
+      fillSelect($("nf-modality"), [{ value: "", label: "Any" }].concat(opts(feed.flatMap((r) => r._mods))), param("m") || "");
+      fillSelect($("nf-company"), [{ value: "", label: "All companies" }].concat(opts(feed.map((r) => r.company), (c) => names[c] || c).sort((a, b) => a.label.localeCompare(b.label))), param("c") || "");
+      fillSelect($("nf-country"), [{ value: "", label: "All countries" }].concat(opts(feed.map((r) => r.country))), param("country") || "");
+      if (param("q")) $("nf-q").value = param("q");
+      if (param("all") === "1") $("nf-clean").checked = false;
+      const safe = (u) => (/^https?:\/\//i.test(u || "") ? u : null);
+      const ft = A.dataTable($("nf-table"), { pageSize: 50, sortKey: "first_seen", noun: "new postings", stack: "inline", rows: [], empty: days < 2 ? "Nothing can be called new on the first crawl day." : "No new posting matches these filters.", columns: [
+        { key: "title", label: "Title", w: "30%", cls: "name", render: (td, r) => { const u = safe(r.apply_url); if (u) { const a = link(td, r.title || "Untitled", u); a.rel = "noopener noreferrer"; a.target = "_blank"; } else td.textContent = r.title || "Untitled"; if (r.is_evergreen) h("span", "tag", FLAG.e, td); if (r.repost) h("span", "tag", FLAG.r, td); if (r.segment === "non_pharma") h("span", "tag", FLAG.n, td); if (!r.listed) h("span", "tag", "gone again", td); } },
+        { key: "company_name", label: "Company" }, { key: "function", label: "Function", format: fn }, { key: "seniority", label: "Seniority", format: titleCase }, { key: "place", label: "Location", format: (v) => v || "–" },
+        { key: "first_seen", label: "First seen", format: A.niceDate, cls: "nowrap" },
+        { key: "posted_date", label: "Posted (employer)", cls: "nowrap", render: (td, r) => { td.textContent = r.posted_date && r.posted_date_precision === "exact" ? A.niceDate(r.posted_date) : "–"; if (r._older) h("span", "tag", "older than first seen", td); } },
+        { key: "modalities", label: "Modalities", format: (v) => v || "–" }] });
+      const applyFeed = () => {
+        const q = $("nf-q").value.trim().toLowerCase(), w = Number($("nf-window").value), f = $("nf-function").value, m = $("nf-modality").value, c = $("nf-company").value, k = $("nf-country").value, clean = $("nf-clean").checked;
+        const qw = words(q), inWin = feed.filter((r) => r._age < w), out = inWin.filter((r) => hasAll(r._t, qw) && (!f || r.function === f) && (!m || r._mods.includes(m)) && (!c || r.company === c) && (!k || r.country === k) && (!clean || (!r.is_evergreen && !r.repost && r.segment !== "non_pharma")));
+        ft.redraw(out);
+        setParams({ q, new: w === 2 ? "" : String(w), f, m, c, country: k, all: clean ? "" : "1" });
+        const older = out.filter((r) => r._older).length, pc = $("nf-count"); pc.replaceChildren(); h("b", null, n(out.length), pc);
+        pc.appendChild(document.createTextNode(` of ${n(inWin.length)} postings first seen in the ${w === 2 ? "last 48 hours" : `last ${w} days`} (through ${A.niceDate(through)}) match.` + (older ? ` ${n(older)} of them carry an employer posting date at least two days older than the day they were first seen.` : "")));
+      };
+      ["nf-q", "nf-window", "nf-function", "nf-modality", "nf-company", "nf-country", "nf-clean"].forEach((id) => { $(id).addEventListener("input", applyFeed); $(id).addEventListener("change", applyFeed); });
+      applyFeed();
+
+      /* ---- day by day ---- */
+      const rows = fl.rows.map((r) => Object.fromEntries(fl.columns.map((c, i) => [c, r[i]])));
+      const sel = $("fl-company");
+      fillSelect(sel, [{ value: "", label: "All companies pooled" }].concat(Object.keys(names).map((c) => ({ value: c, label: names[c] })).sort((a, b) => a.label.localeCompare(b.label))), param("co") || "");
+      const NUM = ["fetched", "stock", "inflow", "inflow_reposts", "inflow_older_posted_date", "outflow", "outflow_flagged", "arrivals_truncated", "dropped"];
+      const drawDaily = () => {
+        const co = sel.value, src = rows.filter((r) => !co || r.company === co), byDate = {};
+        src.forEach((r) => { const d = (byDate[r.date] = byDate[r.date] || { date: r.date, complete: 0, partial: 0, other: 0, none: 0, baseline: 0, runners: new Set(), n: 0 }); NUM.forEach((k) => { d[k] = (d[k] || 0) + (r[k] || 0); }); d.n++; if (r.status === "complete") d.complete++; else if (r.status === "partial") d.partial++; else if (r.status) d.other++; else d.none++; if (r.baseline) d.baseline++; if (r.runner) d.runners.add(r.runner); });
+        const out = Object.values(byDate).sort((a, b) => (a.date < b.date ? -1 : 1));
+        A.dataTable($("fl-table"), { rows: out, sortKey: "date", sortDir: 1, stack: true, columns: [
+          { key: "date", label: "Crawl day", cls: "nowrap name", format: A.niceDate, stackLabel: true },
+          { label: "Crawls", render: (td, r) => { td.textContent = co ? (r.complete ? "Complete" : r.partial ? "Partial" : r.other ? "No data" : "Not crawled") + (r.runners.size ? `, ${[...r.runners].map((x) => (x === "github-actions" ? "GitHub runner" : x === "local" ? "local machine" : x)).join(" and ")}` : "") : `${r.complete} complete, ${r.partial} partial` + (r.other + r.none ? `, ${r.other + r.none} without data` : ""); } },
+          { key: "fetched", label: "Listed that day", num: true, format: n },
+          { label: "New", num: true, render: (td, r) => { td.textContent = r.baseline === r.n ? "first crawl" : n(r.inflow); } },
+          { label: "of which probably older", num: true, render: (td, r) => { td.textContent = r.baseline === r.n ? "–" : n(r.inflow_older_posted_date + r.inflow_reposts); } },
+          { label: "Closed", num: true, render: (td, r) => { td.textContent = r.baseline === r.n ? "first crawl" : n(r.outflow); } },
+          { label: "of which flagged", num: true, render: (td, r) => { td.textContent = r.baseline === r.n ? "–" : n(r.outflow_flagged); } },
+          { key: "arrivals_truncated", label: "Arrived undated", num: true, format: n },
+          { key: "stock", label: "Not confirmed closed", num: true, format: n }] });
+        const last = out[out.length - 1], cv = $("fl-caveat"); cv.replaceChildren();
+        const lines = [
+          `Closures are dated on the first complete crawl that did not list the posting, and are counted only once a second complete crawl confirms them. The latest crawl day therefore always shows 0 closed: its ${n(fl.closure.pending_close)} missing postings wait for the next crawl.`,
+          `The first crawl day cannot show a flow. Its whole stock "arrived undated" (${n(out.length ? out[0].arrivals_truncated : 0)} postings${co ? "" : " pooled"}); how long those had been open is unknown unless the employer reports a posting date.`,
+          `"Probably older" are new ids whose employer posting date is at least two days before we first saw them, plus reposts. On the second crawl day most of them come from one listing that had omitted live postings the day before.`,
+          `The first crawl ran on a local machine and the later ones on GitHub's runners, at different hours (about 20:00 and 22:45 UTC on the second and third day). A "day" here is between 21 and 27 hours long.`,
+        ];
+        if (!co) lines.push("Postings that arrive undated after the first day belong to a listing that is capped at 500 URLs and never yields a complete crawl; they are not counted as new.");
+        void last; const ul = h("ul", null, null, cv); lines.forEach((t) => h("li", null, t, ul)); ul.style.cssText = "margin:0;padding-left:1.1rem";
+      };
+      sel.addEventListener("change", () => { drawDaily(); }); drawDaily();
+
+      /* ---- per company totals ---- */
+      const per = {};
+      rows.forEach((r) => { const d = (per[r.company] = per[r.company] || { company: r.company, name: names[r.company] || r.company, inflow: 0, older: 0, outflow: 0, flagged: 0, days: 0, complete: 0 }); d.inflow += r.inflow || 0; d.older += (r.inflow_older_posted_date || 0) + (r.inflow_reposts || 0); d.outflow += r.outflow || 0; d.flagged += r.outflow_flagged || 0; if (r.status) d.days++; if (r.status === "complete") d.complete++; });
+      const bySlug = Object.fromEntries(companies.map((c) => [c.company, c]));
+      Object.values(per).forEach((d) => { const c = bySlug[d.company] || {}; d.listed = c.listed_latest; d.pending = c.pending_close; d.unstable = c.unstable_listing; });
+      A.dataTable($("fl-companies"), { rows: Object.values(per), sortKey: "inflow", pageSize: 20, noun: "companies", stickyFirst: true, search: { keys: ["name"], label: "Find a company", placeholder: "Company" }, columns: [
+        { key: "name", label: "Company", cls: "name", w: "15rem", render: (td, r) => { link(td, r.name, `company.html?c=${encodeURIComponent(r.company)}`); if (r.unstable) h("span", "tag", "unstable listing", td); } },
+        { key: "complete", label: "Complete crawls", num: true, render: (td, r) => { td.textContent = `${r.complete} of ${r.days}`; } },
+        { key: "listed", label: "Listed on latest crawl", num: true, format: n }, { key: "inflow", label: "New since first crawl", num: true, format: n }, { key: "older", label: "of which probably older", num: true, format: n },
+        { key: "outflow", label: "Closed", num: true, format: n }, { key: "flagged", label: "of which flagged", num: true, format: n }, { key: "pending", label: "Missing, awaiting confirmation", num: true, format: n }] });
+
+      /* ---- closure audit ---- */
+      const cl = fl.closure, bf = cl.by_flag || {};
+      $("fl-flags").textContent = cl.closed ? `Of ${n(cl.closed)} closures: ${n(bf.never_described || 0)} were never read (the page was already gone or still queued, so they may have closed before the first crawl), ${n(bf.relisted || 0)} reappeared under a new id, ${n(bf.unstable_listing || 0)} sit in a listing known to drop live postings, and ${n(bf.none || 0)} have nothing known against them.` : "No closure has been confirmed yet.";
+      const sens = (cl.sensitivity || []).slice().sort((a, b) => a.close_after - b.close_after || (a.vanish_guard ? -1 : 1));
+      if (sens.length) A.dataTable($("fl-sens"), { rows: sens, columns: [
+        { label: "Rule", cls: "name", render: (td, r) => { td.textContent = `Absent from ${r.close_after} complete crawl${r.close_after === 1 ? "" : "s"}` + (r.vanish_guard ? ", with guard" : ", no guard"); if (r.close_after === 2 && r.vanish_guard) h("span", "tag", "used", td); } },
+        { key: "closed", label: "Closed", num: true, format: n }, { key: "reopened", label: "Reopened later", num: true, format: n }, { key: "pending_close", label: "Missing, not yet closed", num: true, format: n },
+        { key: "closures_per_1000_posting_days", label: "Closures per 1,000 posting-days", num: true, format: (v) => v.toFixed(1) }] });
+      else A.empty($("fl-sens"), { title: "No sensitivity table in this build" });
+      const det = (cl.detection || []).filter((r) => r.known_alive > 0), missed = det.filter((r) => r.missed > 0), dh = $("fl-detect");
+      if (!det.length) A.empty(dh, { title: "Needs three crawl days", text: ["A miss can only be seen on a complete crawl that has a crawl before and after it."] });
+      else {
+        A.dataTable(dh, { rows: missed, sortKey: "miss_rate", empty: "No complete crawl missed a posting known to be alive.", columns: [
+          { key: "name", label: "Company", cls: "name", render: (td, r) => { td.textContent = r.name; if (r.unstable_listing) h("span", "tag", "unstable listing", td); } },
+          { key: "known_alive", label: "Known alive", num: true, format: n }, { key: "missed", label: "Not listed", num: true, format: n },
+          { key: "detection_rate", label: "Detection rate", num: true, format: (v) => (100 * v).toFixed(2) + "%" },
+          { label: "95% interval of miss rate", num: true, render: (td, r) => { td.textContent = `${(100 * r.miss_rate_low).toFixed(2)}% to ${(100 * r.miss_rate_high).toFixed(2)}%`; } },
+          { label: "Wrong closures per day, range", num: true, render: (td, r) => { td.textContent = `${r.false_closures_per_day_independent.toFixed(2)} to ${r.false_closures_per_day_persistent.toFixed(1)}`; } }] });
+        const tot = det.reduce((a, r) => ({ k: a.k + r.known_alive, m: a.m + r.missed }), { k: 0, m: 0 });
+        h("p", "cap", `${n(det.length)} routes had a complete crawl with crawls on both sides. Together they listed ${n(tot.k - tot.m)} of ${n(tot.k)} postings known to be alive (${(100 * (1 - tot.m / tot.k)).toFixed(2)}%); ${n(det.length - missed.length)} routes missed none. The range of wrong closures runs from "misses are independent from day to day" to "a miss lasts as long as the rule waits". ${days < 10 ? `With ${plural(days, "crawl day")} there is one such crawl per route, so these rates are first readings.` : ""}`, dh).style.marginTop = "0.7rem";
+      }
+      A.fitTables();
     }).catch(fail);
   }
 
@@ -356,5 +493,5 @@
     heads.forEach((hd) => { const a = link(h("li", null, null, ul), hd.textContent, "#" + hd.id); void a; });
     A.fitTables();
   }
-  window.AtlasPages = { overview, company, explorer, survival, terms, postings, downloads, methodology };
+  window.AtlasPages = { overview, company, explorer, survival, terms, postings, flows, downloads, methodology };
 })();

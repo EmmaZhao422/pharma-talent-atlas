@@ -4,11 +4,19 @@
   <h1>Postings</h1>
   <p class="standfirst">Every tracked posting with a link to the original page. Only derived fields are shown; description text stays with the employer's site.</p>
   <div class="filters" role="search" aria-label="Filter postings">
-    <label class="grow">Search title or modality<input type="search" id="ps-q" placeholder="For example scientist, CAR-T, biostatistics" autocomplete="off"></label>
+    <label class="grow">Search title, modality or company<input type="search" id="ps-q" placeholder="For example scientist II, radioligand, peptide chemist" autocomplete="off"></label>
+    <label class="grow">Location<input type="search" id="ps-place" placeholder="City, state or country: Boston, Massachusetts, Switzerland" autocomplete="off"></label>
     <label>Company<select id="ps-company"></select></label>
     <label>Function<select id="ps-function"></select></label>
+    <label>Seniority<select id="ps-seniority"></select></label>
+    <label>Lowest degree mentioned<select id="ps-degree"></select></label>
+    <label>Modality<select id="ps-modality"></select></label>
+    <label>First seen<select id="ps-new"><option value="">Any time</option><option value="2">Last 48 hours</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></label>
     <label>Status<select id="ps-status"><option value="">All</option><option value="open" selected>Open</option><option value="closed">Closed</option></select></label>
+    <label class="check"><input type="checkbox" id="ps-pharma"> Pharma business only</label>
+    <label class="check"><input type="checkbox" id="ps-noever"> Hide standing requisitions</label>
   </div>
+  <p class="cap" style="margin-top:.7rem">Every word typed must occur, in any order; the search reads titles, modality tags and company names, never description text (which is not published). Location, seniority and degree come from machine-made tags; a posting with no tag does not match a filter on that tag. "First seen" counts from the first crawl that listed the posting, and nothing first seen on a company's first crawl day counts as new. Filters are kept in the page address, so a filtered view can be bookmarked or shared.</p>
 </header>
 <section class="band" aria-label="Postings table"><div class="row flat">
   <div><p class="count" id="ps-count" aria-live="polite" style="margin:0 0 .6rem">Loading postings…</p><div id="ps-table"></div></div>

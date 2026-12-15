@@ -10,7 +10,7 @@
       <p class="summary">Daily snapshots of public job postings, turned into posting lifecycles (when a job opens, changes and closes) and structured tags: function, seniority, modality, skills and therapeutic area.</p>
     </div>
     <aside class="note" aria-label="How to read this site"><ul>
-      <li><strong>{% if d == 1 %}This is day one of the record.{% else %}{{ d }} crawl days so far.{% endif %}</strong>{% if d == 1 %} A single day shows what is open, not how long roles stay open or what is changing. Durations need roughly 8 to 12 weeks of daily crawls.{% elif d < 56 %} Durations need roughly 8 to 12 weeks of daily crawls, so duration and trend figures are thin until then.{% else %} Durations and trends are estimates and carry the caveats on each page.{% endif %}</li>
+      <li><strong>{% if d == 1 %}This is day one of the record.{% else %}{{ d }} crawl days so far.{% endif %}</strong>{% if d == 1 %} A single day shows what is open, not how long roles stay open or what is changing. Durations need roughly 8 to 12 weeks of daily crawls.{% elif d < 14 %} That is enough to list what is open and what appeared since the first crawl. It is not enough for weekly series, durations or shift tests: those pages say so and stay mostly empty.{% elif d < 56 %} Durations need roughly 8 to 12 weeks of daily crawls, so duration and trend figures are thin until then.{% else %} Durations and trends are estimates and carry the caveats on each page.{% endif %}</li>
       <li><strong>Postings are not hires.</strong> A posting can be cancelled, filled internally, kept open as a pipeline, or cover several hires.</li>
       <li>Function, seniority and modality tags are machine-made. In an AI-judged sample of real postings about 9 in 10 function tags and 8 in 10 modality tags were right; nobody has measured what they miss. The <a href="terms.html">evaluation</a> has the figures and their intervals.</li>
     </ul></aside>
@@ -43,6 +43,7 @@
   </div>
   <aside class="note"><ul>
     <li><strong>These are counts of postings, not of people or budgets.</strong>{% if not meta.simulated %} Some sitemaps cover a whole conglomerate (Abbott, Bayer, Merck KGaA) or plasma-collection centres (CSL, Grifols), so their counts include roles outside pharma research and development.{% endif %}</li>
+    <li id="ov-scope"></li>
     <li>"Other" holds titles the rules could not place. It is large, and it is shown rather than hidden.</li>
   </ul></aside>
 </div></section>
@@ -60,8 +61,8 @@
   <h2 class="label" id="h-unlock">What the record can say so far<small>{{ d }} crawl day{{ '' if d == 1 else 's' }}</small></h2>
   <ol class="unlock">
     <li class="{{ 'on' if d >= 1 else '' }}"><span class="m" aria-hidden="true"></span><span class="need">1 crawl day</span><span class="what">What is open now, by company, function, seniority, modality and site.</span><span class="state">{{ 'Reached' if d >= 1 else 'Not yet' }}</span></li>
-    <li class="{{ 'on' if d >= 2 else '' }}"><span class="m" aria-hidden="true"></span><span class="need">2 crawl days</span><span class="what">New postings per week. Postings already open on the first day have no known start.</span><span class="state">{{ 'Reached' if d >= 2 else 'Not yet' }}</span></li>
-    <li class="{{ 'on' if d >= 3 else '' }}"><span class="m" aria-hidden="true"></span><span class="need">3 complete crawls</span><span class="what">First closures. A posting counts as closed only after it is absent from two complete crawls in a row.</span><span class="state">{{ 'Reached' if d >= 3 else 'Not yet' }}</span></li>
+    <li class="{{ 'on' if d >= 2 else '' }}"><span class="m" aria-hidden="true"></span><span class="need">2 crawl days</span><span class="what">New postings per day: <a href="new.html">the list of what appeared</a>. Postings already open on the first day have no known start.</span><span class="state">{{ 'Reached' if d >= 2 else 'Not yet' }}</span></li>
+    <li class="{{ 'on' if d >= 3 else '' }}"><span class="m" aria-hidden="true"></span><span class="need">3 complete crawls</span><span class="what">First closures{% if c.postings_closed %}: {{ fmt.n(c.postings_closed) }} so far, all from the first day's stock{% endif %}. A posting counts as closed only after it is absent from two complete crawls in a row. <a href="new.html#h-audit">How far to trust them</a>.</span><span class="state">{{ 'Reached' if d >= 3 else 'Not yet' }}</span></li>
     <li class="{{ 'on' if d >= 56 else '' }}"><span class="m" aria-hidden="true"></span><span class="need">About 8 to 12 weeks</span><span class="what">Posting durations: Kaplan–Meier estimates by company, function and seniority.</span><span class="state">{{ 'Reached' if d >= 56 else 'Not yet' }}</span></li>
     <li class="{{ 'on' if d >= 112 else '' }}"><span class="m" aria-hidden="true"></span><span class="need">16 weeks</span><span class="what">Shift alerts on full windows: the last 28 days against the 84 before. Earlier tests compare thirds of the record.</span><span class="state">{{ 'Reached' if d >= 112 else 'Not yet' }}</span></li>
   </ol>
@@ -72,6 +73,7 @@
   <h2 class="label" id="h-ways">Go deeper</h2>
   <nav class="wide ways" aria-label="Main views">
     <a href="company.html"><strong>Companies</strong><span>One profile per company: function and seniority mix, modalities, skills, hiring hubs and the most similar companies.</span></a>
+    <a href="new.html"><strong>New and closed</strong><span>Postings first seen in the last 48 hours, filterable by function and modality; new and closed per day and company, with what each count can and cannot mean.</span></a>
     <a href="explorer.html"><strong>Explorer</strong><span>Weekly series of new postings by function, modality, skill and therapeutic area, with shift tests.</span></a>
     <a href="postings.html"><strong>Postings</strong><span>Search all {{ fmt.n(c.postings_tracked) }} tracked postings. Every row links to the employer's own page.</span></a>
     <a href="downloads.html"><strong>Downloads</strong><span>The derived tables as CSV and Parquet, with a data dictionary.</span></a>

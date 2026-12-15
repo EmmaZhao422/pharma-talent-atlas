@@ -7,7 +7,8 @@
     <option value="function">Function</option><option value="company">Company</option><option value="seniority">Seniority</option>
   </select></label></div>
 </header>
-<section class="band" aria-labelledby="h-curve"><div class="row">
+{% if meta.counts.crawl_days < 56 and not meta.simulated %}<section class="band" aria-label="Reliability"><div class="row flat"><div class="caveat"><strong>Not reliable yet.</strong> The record has {{ meta.counts.crawl_days }} crawl days. Every closure seen so far happened within days of the first crawl, so these curves describe only the postings that closed fastest during one week in December. An estimate is shown only where at least 20 postings are at risk and a group has at least 10 observed closures; comparisons between groups are not tested before 28 days of record. Read nothing into differences between companies yet.</div></div></section>
+{% endif %}<section class="band" aria-labelledby="h-curve"><div class="row">
   <h2 class="label" id="h-curve">Still open, by age</h2>
   <figure class="fig"><h3>Share of postings still open, by days since posting</h3><p class="cap" id="sv-sub"></p><div id="sv-chart"></div></figure>
   <aside class="note"><ul>

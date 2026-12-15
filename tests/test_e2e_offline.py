@@ -39,7 +39,7 @@ def _json(root: Path, name: str):
 
 def test_everything_is_labelled_simulated(demo):
     meta = _json(demo, "meta.json")
-    assert meta["simulated"] is True and meta["schema_version"] == "1.0"
+    assert meta["simulated"] is True and meta["schema_version"] == "1.1"
     health = pd.read_parquet(demo / "data/derived/crawl_health.parquet")
     assert health["simulated"].all() and set(health["runner"]) == {"offline-demo"}
     assert "SIMULATED DEMO DATA" in (demo / "site/index.html").read_text(encoding="utf-8")
@@ -82,8 +82,13 @@ def test_extraction_and_analytics_outputs(demo):
     planted = alerts[(alerts["company"] == "demo-beta") & (alerts["concept_id"] == "radiopharmaceutical")]
     assert len(planted) == 1 and planted.iloc[0]["direction"] == "up" and planted.iloc[0]["rate_ratio"] > 3
     surv = pd.read_parquet(demo / "data/derived/survival_summary.parquet")
-    med = surv[surv["group_type"] == "function"].set_index("group")["median_days"]
-    assert med["commercial"] < med["data_computational"]  # planted: 20 vs 60 day mean durations
+    # planted: 20 vs 60 day mean durations. With 28 simulated days the medians lie beyond the
+    # trusted region (fewer than 20 postings at risk) and are withheld; the lower quartiles are
+    # inside it.
+    by_fn = surv[surv["group_type"] == "function"].set_index("group")
+    assert by_fn.loc["commercial", "q25_days"] < by_fn.loc["data_computational", "q25_days"]
+    assert by_fn["median_days"].isna().any() and (surv["events"] >= 10).all()
+    assert (by_fn["trusted_through_days"].dropna() > 0).all()
     tests = json.loads((demo / "data/derived/survival_tests.json").read_text())
     assert tests["logrank_function"]["p_value"] < 0.05
     sf = pd.read_parquet(demo / "data/derived/stock_flow_daily.parquet")
@@ -181,3 +186,33 @@ def test_extraction_survives_without_description_text(demo, tmp_path):
     b = json.loads((tmp_path / "site/data/terms.json").read_text())["groups"]
     assert a == b and a
 
+
+
+def test_round2_overview_and_flows_files_follow_the_contract(demo):
+    ov = _json(demo, "overview.json")
+    assert {"open_postings", "function_totals", "modality_totals", "function_mix", "scope"} <= set(ov)
+    companies = _json(demo, "companies.json")
+    assert sum(c["open_postings"] for c in companies) == ov["open_postings"]
+    assert sum(r["postings"] for r in ov["function_totals"]) == ov["open_postings"]
+    assert set(ov["function_mix"]) == {c["company"] for c in companies if c["open_postings"]}
+    assert {"listed_latest", "pending_close", "thin_descriptions", "unstable_listing"} <= set(companies[0])
+    fl = _json(demo, "flows.json")
+    assert fl["columns"][:3] == ["company", "date", "status"] and "baseline" in fl["columns"]
+    rows = [dict(zip(fl["columns"], r, strict=True)) for r in fl["rows"]]
+    first = {}
+    for r in rows:
+        first.setdefault(r["company"], r)
+    assert all(r["baseline"] and r["inflow"] == 0 for r in first.values())
+    assert {"closed", "by_flag", "sensitivity", "detection", "pending_close"} <= set(fl["closure"])
+    assert sum(fl["closure"]["by_flag"].values()) == fl["closure"]["closed"]
+    sens = {(r["close_after"], r["vanish_guard"]): r for r in fl["closure"]["sensitivity"]}
+    assert sens[(1, False)]["closed"] >= sens[(2, False)]["closed"] >= sens[(3, False)]["closed"]
+    feed = [dict(zip(fl["feed"]["columns"], r, strict=True)) for r in fl["feed"]["rows"]]
+    meta = _json(demo, "meta.json")
+    assert feed and all(r["first_seen"] <= meta["data_through"] for r in feed)
+    assert "description" not in fl["feed"]["columns"]
+    ps = _json(demo, "postings.json")
+    assert {"region", "min_degree", "flags"} <= set(ps["columns"])
+    assert (demo / "site/new.html").exists()
+    index = (demo / "site/index.html").read_text(encoding="utf-8")
+    assert "new.html" in index

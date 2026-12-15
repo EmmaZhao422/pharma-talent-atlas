@@ -20,10 +20,11 @@ from talent_atlas.config import Paths
 from talent_atlas.site.minimd import render as render_markdown
 
 log = logging.getLogger(__name__)
-SCHEMA_VERSION = "1.0"
+SCHEMA_VERSION = "1.1"
 PAGES = [
     ("index.html", "Overview"),
     ("company.html", "Companies"),
+    ("new.html", "New and closed"),
     ("explorer.html", "Explorer"),
     ("survival.html", "Durations"),
     ("terms.html", "Distinctive terms"),
@@ -32,6 +33,8 @@ PAGES = [
     ("methodology.html", "Methodology"),
 ]
 MAX_POSTINGS_IN_TABLE = 40000
+NEW_FEED_DAYS = 7  # the feed of new postings goes this many days back from the latest crawl
+THIN_DESCRIPTION_CHARS = 1500  # median description length below this = "teaser" source
 
 
 def _clean(value: Any) -> Any:
@@ -75,6 +78,11 @@ def _read(paths: Paths, name: str) -> pd.DataFrame:
     return pd.read_parquet(paths.derived / f"{name}.parquet")
 
 
+def _read_optional(paths: Paths, name: str) -> pd.DataFrame:
+    path = paths.derived / f"{name}.parquet"
+    return pd.read_parquet(path) if path.exists() else pd.DataFrame()
+
+
 def _registry_names(paths: Paths) -> tuple[dict[str, str], dict[str, Any], list[dict[str, Any]]]:
     """Company display names + coverage summary from the registry (if present)."""
     try:
@@ -110,6 +118,19 @@ def build_data(paths: Paths, out: Path) -> dict[str, Any]:
     active = streams[streams["active_route"]][["company", "ats"]].assign(_a=True)
     post = post.merge(active, on=["company", "ats"], how="left")
     post = post[post["_a"].fillna(False).astype(bool)].drop(columns="_a")
+    for col, default in (("segment", "pharma"), ("is_evergreen", False), ("closure_flag", None),
+                         ("n_returns", 0), ("evergreen_reason", None)):
+        if col not in post.columns:
+            post[col] = default
+    post["is_evergreen"] = post["is_evergreen"].fillna(False).astype(bool)
+    post["segment"] = post["segment"].fillna("pharma")
+    # "listed" = present in the company's latest informative crawl. An open posting that is
+    # not listed is missing from that crawl and waits for confirmation (or sits in a capped
+    # or gated listing): it is still "open" by the closure rule, but nobody saw it today.
+    last_by_company = pd.to_datetime(post["last_seen"]).groupby(post["company"]).transform("max")
+    post["listed"] = (pd.to_datetime(post["last_seen"]) == last_by_company) & (post["status"] == "open")
+    detect = _read_optional(paths, "detection")
+    sens = _read_optional(paths, "closure_sensitivity")
     simulated = bool(health["simulated"].any()) if len(health) else False
     data_through = _clean(pd.to_datetime(health["crawl_date"]).max()) if len(health) else None
     companies = sorted(post["company"].unique())
@@ -168,7 +189,20 @@ def build_data(paths: Paths, out: Path) -> dict[str, Any]:
             prevalence[(prevalence["company"] == c) & (prevalence["facet"] == "modality")]
             .sort_values("postings", ascending=False).head(3)["label"].tolist()
         )
+        described = open_p[open_p["has_description"].fillna(False).astype(bool)]
+        med_chars = _clean(described["text_chars"].median()) if len(described) else None
+        det_c = detect[detect["company"] == c] if len(detect) else detect
         summary_rows.append({
+            "listed_latest": int(open_p["listed"].sum()),
+            "pending_close": int(open_p["pending_close"].fillna(False).astype(bool).sum()),
+            "non_pharma_open": int((open_p["segment"] == "non_pharma").sum()),
+            "unclear_segment_open": int((open_p["segment"] == "unclear").sum()),
+            "evergreen_open": int(open_p["is_evergreen"].sum()),
+            "closed_flagged": int(((p["status"] == "closed") & p["closure_flag"].notna() & (p["closure_flag"] != "none")).sum()),
+            "desc_median_chars": med_chars,
+            "thin_descriptions": bool(med_chars is not None and med_chars < THIN_DESCRIPTION_CHARS),
+            "unstable_listing": bool(len(det_c) and det_c["unstable_listing"].any()),
+            "returns": int(p["n_returns"].fillna(0).sum()),
             "company": c, "name": name_of(c), "open_postings": len(open_p),
             "rd_open": int(open_p["is_rd"].fillna(False).sum()) if "is_rd" in open_p else 0,
             "with_description": int(open_p["has_description"].fillna(False).sum()),
@@ -183,7 +217,9 @@ def build_data(paths: Paths, out: Path) -> dict[str, Any]:
         vel_c = velocity[velocity["company"] == c]
         _write_json(data / "company" / f"{c}.json", {
             "company": c, "name": name_of(c),
-            "stock_flow": records(stock[stock["company"] == c], ["date", "stock", "inflow", "outflow"]),
+            "stock_flow": records(stock[stock["company"] == c], [
+                "date", "stock", "inflow", "outflow", "arrivals_truncated", "inflow_reposts",
+                "inflow_older_posted_date", "outflow_flagged", "baseline"]),
             "velocity": records(vel_c, ["week", "function", "new_postings", "closed_postings"]),
             "function_mix": records(
                 open_p.groupby("function").size().rename("postings").reset_index().sort_values("postings", ascending=False)),
@@ -198,6 +234,79 @@ def build_data(paths: Paths, out: Path) -> dict[str, Any]:
                                 ["t", "survival", "ci_low", "ci_high", "n_at_risk"]),
         })
     _write_json(data / "companies.json", summary_rows)
+
+    # ---- overview: everything the first page needs, in one file -------------------------
+    open_all = post[post["status"] == "open"]
+    fmix = open_all.groupby(["company", "function"]).size().rename("postings").reset_index()
+    mod_open = hits[hits["facet"] == "modality"].merge(open_all[["posting_key"]], on="posting_key")
+    mod_tot = (
+        mod_open.groupby(["concept_id", "label"])["posting_key"].nunique().rename("postings")
+        .reset_index().sort_values(["postings", "concept_id"], ascending=[False, True])
+    )
+    _write_json(data / "overview.json", {
+        "open_postings": len(open_all),
+        "function_totals": records(
+            open_all.groupby("function").size().rename("postings").reset_index()
+            .sort_values(["postings", "function"], ascending=[False, True])),
+        "modality_totals": records(mod_tot),
+        "function_mix": {
+            c: {r["function"]: r["postings"] for r in records(g, ["function", "postings"])}
+            for c, g in fmix.groupby("company")
+        },
+        "scope": {
+            "segment": {k: int(v) for k, v in open_all["segment"].value_counts().items()},
+            "evergreen": int(open_all["is_evergreen"].sum()),
+            "listed": int(open_all["listed"].sum()),
+            "pending_close": int(open_all["pending_close"].fillna(False).astype(bool).sum()),
+        },
+    })
+
+    # ---- flows: daily inflow / outflow, the closure audit and the feed of new postings ----
+    hstat = health[["company", "crawl_date", "status", "fetched", "runner"]].copy()
+    hstat["date"] = pd.to_datetime(hstat["crawl_date"]).dt.date
+    flow = stock.copy()
+    flow["date"] = pd.to_datetime(flow["date"]).dt.date
+    flow = flow.merge(hstat[["company", "date", "status", "fetched", "runner"]], on=["company", "date"], how="left")
+    flow_cols = ["company", "date", "status", "runner", "fetched", "stock", "inflow", "inflow_reposts",
+                 "inflow_older_posted_date", "outflow", "outflow_flagged", "arrivals_truncated",
+                 "dropped", "baseline"]
+    for col in flow_cols:
+        if col not in flow.columns:
+            flow[col] = None
+    closed = post[post["status"] == "closed"]
+    feed_from = (pd.to_datetime(data_through) - pd.Timedelta(days=NEW_FEED_DAYS - 1)) if data_through else None
+    feed = post[~post["left_truncated"].astype(bool) & (post["status"] == "open")]
+    if feed_from is not None:
+        feed = feed[pd.to_datetime(feed["first_seen"]) >= feed_from]
+    feed = feed.sort_values(["first_seen", "company", "title"], ascending=[False, True, True]).copy()
+    mods_by_key = (
+        hits[hits["facet"] == "modality"].groupby("posting_key")["label"].agg(lambda x: "; ".join(sorted(set(x))))
+    )
+    feed["modalities"] = feed["posting_key"].map(mods_by_key).fillna("")
+    feed["repost"] = feed["repost_of"].notna()
+    feed_cols = ["company", "title", "function", "seniority", "city", "region", "country", "first_seen",
+                 "posted_date", "posted_date_precision", "min_degree", "remote", "modalities", "segment",
+                 "is_evergreen", "repost", "listed", "apply_url"]
+    _write_json(data / "flows.json", {
+        "columns": flow_cols,
+        "rows": [[_clean(v) for v in row] for row in flow[flow_cols].itertuples(index=False)],
+        "names": {c: name_of(c) for c in companies},
+        "closure": {
+            "closed": len(closed),
+            "by_flag": {str(k): int(v) for k, v in closed["closure_flag"].fillna("none").value_counts().items()},
+            "pending_close": int(open_all["pending_close"].fillna(False).astype(bool).sum()),
+            "sensitivity": records(sens[sens["company"] == "(all)"]) if len(sens) else [],
+            "detection": [{**r, "name": name_of(r["company"])} for r in records(detect)] if len(detect) else [],
+            "vanish_guards": records(
+                streams[streams["n_vanish_guards"] > 0], ["company", "ats", "n_vanish_guards", "last_vanish_guard"]
+            ) if "n_vanish_guards" in streams.columns else [],
+        },
+        "feed": {
+            "days": NEW_FEED_DAYS,
+            "columns": feed_cols,
+            "rows": [[_clean(v) for v in row] for row in feed[feed_cols].itertuples(index=False)],
+        },
+    })
 
     # ---- explorer: demand index + velocity ------------------------------------------
     labels = hits.drop_duplicates(["facet", "concept_id"]).set_index(["facet", "concept_id"])["label"].to_dict()
@@ -248,8 +357,21 @@ def build_data(paths: Paths, out: Path) -> dict[str, Any]:
     )
     table = post.sort_values(["status", "first_seen"], ascending=[False, False]).head(MAX_POSTINGS_IN_TABLE).copy()
     table["modalities"] = table["posting_key"].map(mods).fillna("")
-    cols = ["company", "title", "function", "seniority", "city", "country", "first_seen", "last_seen",
-            "status", "posted_date", "modalities", "apply_url"]
+    table["flags"] = [
+        "".join(
+            code for code, on in (
+                ("e", ev), ("n", seg == "non_pharma"), ("u", seg == "unclear"),
+                ("p", bool(pend) and st == "open"), ("r", rep is not None and rep == rep),
+                ("t", bool(lt)), ("f", fl is not None and fl == fl and fl != "none"),
+            ) if on
+        )
+        for ev, seg, pend, st, rep, lt, fl in zip(
+            table["is_evergreen"], table["segment"], table["pending_close"], table["status"],
+            table["repost_of"], table["left_truncated"], table["closure_flag"], strict=True,
+        )
+    ]
+    cols = ["company", "title", "function", "seniority", "city", "region", "country", "first_seen",
+            "last_seen", "status", "posted_date", "min_degree", "remote", "modalities", "flags", "apply_url"]
     _write_json(data / "postings.json", {
         "columns": cols,
         "rows": [[_clean(v) for v in row] for row in table[cols].itertuples(index=False)],
@@ -268,6 +390,19 @@ def build_data(paths: Paths, out: Path) -> dict[str, Any]:
             "postings_tracked": len(post),
             "postings_open": int((post["status"] == "open").sum()),
             "postings_closed": int((post["status"] == "closed").sum()),
+            "postings_listed_latest": int(post["listed"].sum()),
+            "postings_pending_close": int(
+                (post["pending_close"].fillna(False).astype(bool) & (post["status"] == "open")).sum()
+            ),
+            "closed_flagged": int(
+                ((post["status"] == "closed") & post["closure_flag"].notna() & (post["closure_flag"] != "none")).sum()
+            ),
+            "evergreen_open": int((post["is_evergreen"] & (post["status"] == "open")).sum()),
+            "non_pharma_open": int(((post["segment"] == "non_pharma") & (post["status"] == "open")).sum()),
+            "new_48h": int(
+                (~post["left_truncated"].astype(bool) & (post["status"] == "open")
+                 & (pd.to_datetime(post["first_seen"]) >= pd.to_datetime(data_through) - pd.Timedelta(days=1))).sum()
+            ) if data_through else 0,
             "postings_with_description": int(post["has_description"].fillna(False).sum()),
             "crawl_days": int(health["crawl_date"].nunique()) if len(health) else 0,
             "repost_links": int(post["repost_of"].notna().sum()),
@@ -299,7 +434,8 @@ def build_downloads(paths: Paths, out: Path) -> list[dict[str, Any]]:
         "distinctive_terms": _read(paths, "distinctive_terms"),
         "hubs_summary": _read(paths, "hubs_summary"),
     }
-    for optional in ("modality_sites", "coverage_strata", "coverage_bias"):
+    for optional in ("modality_sites", "coverage_strata", "coverage_bias", "detection",
+                     "closure_sensitivity", "streams"):
         if (paths.derived / f"{optional}.parquet").exists():
             extracts[optional] = _read(paths, optional)
     for name, df in extracts.items():
