@@ -18,6 +18,16 @@ crawl-health table.
 > intervals for distinctive terms; a coverage-bias report. Still open and unchanged in
 > priority: a human check of labels, the terms of use, section-aware tagging, a pharma-only
 > filter for conglomerate sites, Novartis's teaser descriptions, evergreen postings.
+>
+> **Update after the second review (2026-12-14,
+> [`docs/reviews/2026-12-14-round2.md`](reviews/2026-12-14-round2.md)).** Done: a run-wide
+> request cap; evergreen and non-pharma flags with filters (keyword rules, unvalidated);
+> Novartis flagged as a teaser source; job-seeker filters and a feed of new postings; a
+> detection-rate estimate per route and a sensitivity table for the closure rule; duration
+> estimates withheld until they have a risk set. New on the list: validate the segment and
+> evergreen rules with labels; find a better route for Abbott or mark its listing partial
+> for good; fix the hour of the scheduled crawl (or record crawl time and use it);
+> multi-location copies are still counted once each.
 
 ## 1. Next four weeks: make the measurements trustworthy
 

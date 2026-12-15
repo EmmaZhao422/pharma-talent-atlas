@@ -77,6 +77,20 @@ statuses as above.
   the mean of the candidate days, `last_seen + (width + 1) / 2`, which equals `closed_at`
   when the width is 1. In the review's simulation with weekend gaps and random outages the
   upper end is late by 0.5 days on average and the mean-of-interval rule by less than 0.1.
+- **Mass disappearance.** If more than 10% per elapsed day of the postings listed on the
+  stream's previous informative day (and at least 20 of them) are missing from a complete
+  crawl, that day does not count towards `N`. It is remembered as the first day of
+  absence, so once `N` later complete crawls confirm it, `closed_at` and the interval are
+  what they would have been without the guard: the guard costs one extra day until a mass
+  closure is confirmed, and nothing in dating. Reason: on the third crawl day one listing
+  (Abbott) omitted 465 of 2,060 postings, while 48 postings it had omitted the day before
+  were back. Under the plain rule one more such day closes hundreds of live postings.
+  Guarded days are counted per stream (`streams.n_vanish_guards`). The threshold is a
+  judgement, not an estimate: on the same day the largest ordinary one-day loss at any
+  other company was 9% (6 of 65 postings) and 8% among companies with more than 100.
+- **Returns.** A posting that was missing from a complete crawl and is listed again while
+  still open is a *return* (`n_returns`). It is direct evidence that a complete crawl
+  missed a live posting; section 4.7 turns the counts into a detection rate per route.
 - **Re-opening.** If a closed `k` reappears, a new *spell* starts; the posting row reports
   the first spell's `first_seen` and the last spell's end, so the gap counts as open time
   (`n_spells` > 1 marks these; `spells` has the detail).
@@ -104,7 +118,20 @@ statuses as above.
   origin have `origin_known = false` and are excluded from duration analysis.
 - **Versions.** A change of the content hash (title, locations, employment type, remote
   flag, department, description hash) opens a new version. The first arrival of a
-  description is a `backfill`, not an `edit`.
+  description is a `backfill`, not an `edit`. A description that changes on the same day as
+  the posting's URL is a `page_switch`: the crawler read another page of the same posting
+  (the English page instead of the German one, a canonical URL), which is not evidence of
+  an edit by the employer. Of the 575 description changes between the first three crawl
+  days, 491 were page switches (405 at one company whose sitemap was regenerated). The
+  remaining 84 "edits" still include changes caused by the scrubber fix made between the
+  local first crawl and the first runner crawl; they cannot be told apart from real edits.
+- **Closure flags.** Every closed posting carries `closure_flag`: `never_described` (its
+  detail page was never read, because it answered 404 / 410 or was still queued: it was
+  listed, but may have been dead before the first crawl), `relisted` (the same title at
+  the same place appeared under a new id within 7 days, or the repost detector linked a
+  new posting to it), `unstable_listing` (its route's detection rate is below 99%, section
+  4.7), or `none`. The first that applies is kept. A flag is a reason for doubt, not a
+  verdict; `none` is still not a hire.
 - **Date bumps.** If an exact posting date moves forward by >= 7 days while the id stays
   the same, the ATS "refreshed" the posting; counted in `n_date_bumps`, origin unchanged.
 
@@ -314,6 +341,27 @@ stock_t = stock_{t−1} + inflow_t + truncated_arrivals_t − outflow_t − drop
 or id change, or stale), on the day after `last_seen`. Without it a company that switches
 route is counted twice from the switch on.
 
+The daily table also splits out the parts of each flow that deserve a discount:
+`inflow_reposts` (new ids linked to an earlier posting), `inflow_older_posted_date` (new
+ids whose employer-reported exact posting date is two or more days before `first_seen`:
+the job was open earlier and missing from the listing, or was re-listed) and
+`outflow_flagged` (closures with a flag other than `none`). `baseline` marks a company's
+first crawl day, on which no flow is observable. Three more things to keep in mind when
+reading a day: (1) closures are dated on the first complete crawl without the posting but
+only counted once confirmed, so the latest day always shows 0 and the count of a day can
+still rise by the next crawl; (2) crawls do not happen at a fixed hour (the scheduler
+started them 14 to 17 hours late on the first two days), so a "day" is 21 to 27 hours;
+(3) the first crawl ran on a local machine and the later ones on GitHub's runners. The
+same 33 routes were complete on all three days and no host gated the runners, so there is
+no route difference between day 1 and days 2 and 3; the differences that did matter are
+listed in `docs/reviews/2026-12-14-round2.md`.
+
+**Open versus listed.** `status = open` means "not yet confirmed closed". On any day some
+open postings are missing from the latest crawl and wait for confirmation
+(`pending_close`), and a capped listing rotates postings out without closing them. The
+site therefore reports two numbers: open, and of those the postings actually listed on the
+latest crawl of their company.
+
 Weekly velocity = new postings per ISO week by company and function, excluding
 left-truncated postings and detected reposts. Turnover uses Little's law as a cross-check:
 `implied duration = mean stock / mean daily outflow` (valid only near steady state).
@@ -336,6 +384,17 @@ the test-suite shows a naive median 1.5x too large. Groups are compared with the
 log-rank test, recomputing risk sets at every event time so that delayed entry is handled.
 A small Cox proportional-hazards fitter (Breslow ties, delayed entry) is available in
 `analytics/survival.py` for covariate-adjusted comparisons; it is not used on the dashboard.
+
+**What is published, and from when.** A Kaplan-Meier step computed from a handful of
+postings at risk is noise. With delayed entry the risk set at small ages is tiny in the
+first weeks (only postings that the employer dated a few days before a crawl are "at risk"
+at age 5), and on the third crawl day the first version published "median 8 days" for one
+company from 7 closures. Since the second review: a group is listed only with at least 20
+postings and 10 observed closures; curve points, quartiles, the median and S(30/60/90) are
+published only up to the last event time with at least 20 postings at risk
+(`trusted_through_days`); log-rank tests are not run before 28 days of record; and the
+page carries a "not reliable yet" notice until 56 crawl days exist. Early closures are the
+shortest-lived postings of the first day's stock, not a sample of postings.
 
 Caveats specific to durations: closing dates are interval-censored (we use the mean of the
 interval, see section 2);
@@ -396,6 +455,101 @@ between 12.2% and 36.6% in the worst case, and 15.3% to 16.8% when any one compa
 out. The first two being close says the covered strata look alike, not that the missing
 companies would.
 
+### 4.7 How reliable is "absent from a complete crawl"?
+
+The closure rule assumes that a complete crawl lists every open posting. For 31 of the 33
+covered routes "complete" means "the whole sitemap was read", which says nothing about
+whether the sitemap is complete. `analytics/detection.py` measures it from the capture
+histories in the snapshots, in the manner of capture-recapture models (Cormack 1964; Jolly
+1965; Seber 1965):
+
+- A posting listed on some crawl before day `t` and on some crawl after it was alive on
+  day `t` (the sources do not close and re-open an id within days). On a complete crawl of
+  day `t` it is either listed or missed. Pooled over the interior complete crawls of a
+  stream, `detection_rate = 1 − missed / known_alive` estimates the per-crawl detection
+  probability `p` of that route, with a Wilson 95% interval. Because only postings known
+  to be alive enter, the estimate does not depend on how many postings close.
+- A live posting is wrongly closed under "absent from N complete crawls in a row" with
+  probability `(1 − p)^N` if misses are independent between days and up to `1 − p` if a
+  miss persists (the same sitemap shard stays broken). Both are reported per route, scaled
+  by the listing size (`false_closures_per_day_independent`, `..._persistent`). The truth
+  is between them, and a few days of data cannot say where.
+- A route with `miss_rate > 1%` and at least 5 misses is marked `unstable_listing`; its
+  closures are flagged and the site labels the company.
+
+First reading (three crawl days, one interior complete crawl per route): 19,588 postings
+known alive, 58 missed, pooled detection 99.70%. 48 of the 58 misses are Abbott's (96.8%,
+interval of the miss rate 2.4% to 4.3%); five other routes missed 1 to 4 postings each and
+27 missed none. For Abbott that means between 2 and 54 wrong closures a day under `N = 2`
+if nothing guarded against it. A second, independent sign of the same leak: 164 of
+Abbott's 265 "new" ids carry an employer posting date at least two days older than the day
+they were first seen. Limits: the estimate sees only misses that are followed by a return
+inside the record, so a posting that is dropped from a listing and never comes back is
+indistinguishable from a closure (the estimate is a lower bound on the miss rate); it
+needs three crawl days per route; and a partial crawl never enters.
+
+`closure_sensitivity` reruns the engine with `N = 1, 2, 3`, with and without the
+mass-disappearance guard, and reports closures, postings still pending, closures that the
+data later contradicted (`reopened`) and closures per 1,000 posting-days. With three crawl
+days: `N = 1` without the guard closes 1,468 postings, 58 of which were back the next day;
+`N = 2` closes 201 without the guard and 195 with it, none contradicted yet; `N = 3`
+closes none because the record is too short. The table is the honest answer to "how much
+of the closure count is the rule?": a factor of seven between `N = 1` and `N = 2` on these
+days. It will be more informative once postings have had time to return after two misses.
+
+### 4.8 Scope flags: non-pharma businesses and standing requisitions
+
+`segment` (`pharma`, `non_pharma`, `unclear`) and `is_evergreen` are keyword rules on the
+title and the employer's department label (`extract/scope.py`). Four covered sites list a
+whole conglomerate (Abbott, Bayer, Johnson & Johnson, Merck KGaA); a posting there is
+`non_pharma` only if its title or department names a non-pharma business (medical devices,
+diagnostics, nutrition, crop science, electronics), `pharma` if it names a pharma one, and
+`unclear` otherwise. Plasma-donor-centre staff are `non_pharma`; every other posting is
+`pharma`. `is_evergreen` is set by title phrases ("talent community", "future
+opportunities", "expression of interest", "Initiativbewerbung", a trailing "- Pipeline")
+or by an employer posting date more than 365 days before the posting was last seen. A drug
+"pipeline" in a title does not match. On 2026-12-14: 2,304 open postings non-pharma, 3,507
+unclear, 92 standing requisitions. **Neither rule has been validated against labels.**
+They were written by reading the titles of the four companies; the `unclear` class is 51%
+to 84% of those companies' postings, so the pharma-only filter removes what is surely
+outside and keeps the rest. Counts on the site include all of them unless a filter says
+otherwise.
+
+A separate, measured property: a company whose descriptions have a median length under
+1,500 characters is marked `thin_descriptions` (today only Novartis: median 619
+characters, 82% under 1,000). Its pages expose a teaser, so modality, skill and degree
+tags are missing for most of its postings and its shares are not comparable with other
+companies'. Nothing can be done about that from the page the route reads.
+
+### 4.9 Tracing a number back to its source
+
+Every figure on the site can be followed to the files it came from, without the network.
+Worked example, "195 confirmed closed" on the overview (2026-12-14):
+
+1. **Site to table.** The tile is `meta.json: counts.postings_closed`, which is the number
+   of rows with `status = 'closed'` in the `postings` download (Downloads page,
+   `postings.parquet` or `.csv`; columns in `docs/data_dictionary.md`). Each row has
+   `posting_key`, `first_seen`, `last_seen`, `closed_at`, `closure_flag` and `apply_url`.
+   `duckdb -c "select closure_flag, count(*) from 'postings.parquet' where status='closed' group by 1"`
+   gives the breakdown shown on the New and closed page.
+2. **Table to snapshots.** Pick a key, for example `gsk:phenom:445111`, and run
+   `atlas trace gsk:phenom:445111` in a clone of the repository. It prints every crawl day
+   of the company, the crawl status and runner, whether that day's snapshot lists the
+   posting, the file it is stored in (`data/snapshots/<date>/<company>.jsonl.gz` or
+   `.delta.jsonl.gz`, reconstructed and hash-checked), and what the engine concluded. For
+   this key: listed on 2026-12-12 (complete, local), not listed on 2026-12-13 and
+   2026-12-14 (both complete, GitHub runner), hence closed on 2026-12-13 with a one-day
+   interval. `atlas trace <apply_url>` works too.
+3. **Snapshot to the original posting.** The snapshot row and the table carry `apply_url`,
+   the employer's own page. For a closed posting that page should answer "not found"; for
+   an open one it is the posting. The description text itself is not in the repository.
+4. **Rebuild.** `atlas run-all` on the clone regenerates `postings.parquet` byte for byte
+   from the committed snapshots and features (there is a test), so the published table
+   can be checked against the published code.
+
+What cannot be traced: the description text behind a tag (not redistributed; the tag and
+the term set are), and the first crawl's raw pages (never stored).
+
 ## 5. Caveats that apply to everything
 
 1. **Postings are not hires.** A posting can be filled internally, cancelled, kept open as a
@@ -418,10 +572,14 @@ companies would.
 - Benjamini, Y. & Hochberg, Y. (1995). Controlling the false discovery rate. *JRSS B* 57(1).
 - Broder, A. (1997). On the resemblance and containment of documents. *Compression and
   Complexity of Sequences*.
+- Cormack, R. M. (1964). Estimates of survival from the sighting of marked animals.
+  *Biometrika* 51(3/4).
 - Cox, D. R. (1972). Regression models and life-tables. *JRSS B* 34(2).
 - Gebru, T. et al. (2021). Datasheets for datasets. *Communications of the ACM* 64(12).
 - Greenwood, M. (1926). The natural duration of cancer. *Reports on Public Health and
   Medical Subjects* 33.
+- Jolly, G. M. (1965). Explicit estimates from capture-recapture data with both death and
+  immigration: stochastic model. *Biometrika* 52(1/2).
 - Kaplan, E. L. & Meier, P. (1958). Nonparametric estimation from incomplete observations.
   *JASA* 53(282).
 - Mantel, N. (1966). Evaluation of survival data and two new rank order statistics.
@@ -431,6 +589,9 @@ companies would.
   Analysis* 16(4).
 - Przyborowski, J. & Wilenski, H. (1940). Homogeneity of results in testing samples from
   Poisson series. *Biometrika* 31(3/4).
+- Seber, G. A. F. (1965). A note on the multiple-recapture census. *Biometrika* 52(1/2).
+- Wilson, E. B. (1927). Probable inference, the law of succession, and statistical
+  inference. *JASA* 22(158).
 - Tsai, W.-Y., Jewell, N. P. & Wang, M.-C. (1987). A note on the product-limit estimator
   under right censoring and left truncation. *Biometrika* 74(4).
 - Koster, M. et al. (2022). RFC 9309: Robots Exclusion Protocol.

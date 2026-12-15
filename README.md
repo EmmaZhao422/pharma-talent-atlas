@@ -10,15 +10,21 @@ record tells you how long research roles stay open compared with commercial ones
 company starts asking for radiopharmaceutical chemists, and which sites are growing. Hiring
 is one of the few R&D signals that is public and early.
 
-> **Status (2026-12-12): day one.** The pipeline, tests and dashboard work end to end. The
-> first real crawl is committed under `data/snapshots/2026-12-12/`. Everything that needs
-> history (durations, trends, shift alerts) will stay empty or thin until weeks of daily
-> crawls exist. Read [Honest limitations](#honest-limitations) before using any number.
+> **Status (2026-12-14): three crawl days.** The scheduled crawl ran on GitHub's runners on
+> 2026-12-13 and 2026-12-14; no host gated them, and the same 33 routes were complete on all
+> three days. That is enough to list what is open and what appeared since the first crawl
+> (the dashboard's "New and closed" page). It is not enough for durations, weekly series or
+> shift tests, and the site says so on each of those pages. Read
+> [Honest limitations](#honest-limitations) before using any number.
 >
-> An independent review on the same day found and fixed a number of real problems
-> (personal data in committed files, a robots.txt parsing bug, a site that CI published
-> without half its content, tags that were wrong one time in four). What it found, what was
-> fixed and what is still open: [`docs/reviews/2026-12-12-round1.md`](docs/reviews/2026-12-12-round1.md).
+> Two independent reviews have been done by AI agents, none by a person. The first
+> ([`docs/reviews/2026-12-12-round1.md`](docs/reviews/2026-12-12-round1.md)) found personal
+> data in committed files, a robots.txt parsing bug and tags that were wrong one time in
+> four. The second ([`docs/reviews/2026-12-14-round2.md`](docs/reviews/2026-12-14-round2.md))
+> checked the first real scheduled crawls: about 5,000 needless requests a day to seven
+> sites, one listing that drops live postings, duration "medians" published from a handful
+> of postings, and 491 description "edits" that were only a different page of the same
+> posting. Each report says what was fixed and what is still open.
 
 ## Who it is for
 
@@ -34,8 +40,10 @@ adds the lifecycle (time) dimension and a pharma-specific ontology.
 
 ## What is covered today
 
-**34 of the 50 companies have a permitted route that completed a full crawl on
-2026-12-12** (21,423 postings, 18,929 of them with the description analysed); 16 do not:
+**34 of the 50 companies have a permitted route; 33 of them complete a full crawl every
+day and one (AstraZeneca) has a capped listing** (20,999 postings listed on 2026-12-14;
+22,524 not yet confirmed closed; 21,938 of all tracked postings with the description
+analysed). 16 companies have no route:
 their only known route answers with a bot challenge, is disallowed by robots.txt, or was
 not found. Missing companies include Pfizer, Gilead, Regeneron, Biogen and Vertex, so
 nothing here describes "the top 50" as a whole. The per-company table, with what the latest crawl actually returned, is
@@ -82,7 +90,7 @@ git clone https://github.com/EmmaZhao422/pharma-talent-atlas && cd pharma-talent
 python -m venv .venv && source .venv/bin/activate      # Python 3.11+
 pip install -e ".[dev]"
 
-pytest                       # about 400 tests, no network (about 1 min)
+pytest                       # about 440 tests, no network (about 1 min)
 atlas run-all --offline      # SIMULATED 28-day demo -> demo/data and site/dist (about 15 s)
 python -m http.server -d site/dist 8000     # open http://localhost:8000
 ```
@@ -126,8 +134,11 @@ text is derived once, at crawl time, and committed as facts (`data/features/`).
 ## The dashboard
 
 `site/dist/` is a static site (no server, no CDN): overview with coverage and crawl health,
-a page per company, a function/modality explorer with weekly series, posting-duration
-curves, distinctive terms, a searchable posting table that links to the original postings,
+a page per company, a "New and closed" page (postings first seen in the last 48 hours,
+filterable by function, modality, company and country; new and closed per day; how far a
+closure can be trusted), a function/modality explorer with weekly series, posting-duration
+curves, distinctive terms, a posting table with filters for location, seniority, degree, modality and first-seen
+date that links to the original postings,
 CSV/Parquet downloads and the methodology. The JSON files it reads are specified in
 [`docs/data_contract.md`](docs/data_contract.md), so the front end can be redesigned
 without touching the pipeline.
@@ -137,7 +148,10 @@ without touching the pipeline.
 Full detail, formulas and references: [`docs/methodology.md`](docs/methodology.md).
 
 - **Lifecycle.** A posting is closed only after it is missing from two consecutive
-  *complete* crawls of its company. Partial, failed, gated, empty and capped crawls are
+  *complete* crawls of its company. A complete crawl that has lost more than a tenth of
+  yesterday's postings does not count until later crawls confirm it, and how often a
+  complete crawl misses a live posting is measured per route from capture histories
+  (99.7% detected overall; 96.8% at the one unstable listing). Partial, failed, gated, empty and capped crawls are
   never evidence of absence. Postings already open on the first crawl, or first seen after
   a crawl outage, are flagged as left-truncated; postings still open are right-censored; an
   id-scheme change is a discontinuity, not a mass closure. The engine is tested against a
@@ -201,6 +215,14 @@ code: the generic `jsonld` adapter handles any site with a sitemap and JobPostin
   family). Novartis descriptions are truncated teasers. A share shown as 16% among covered
   postings could be anywhere from 12% to 37% for all 50 (`docs/coverage_bias.md`).
 - **No history before 2026-12-12.** Duration and trend analyses need months of daily data.
+  The 195 closures recorded so far all happened within two days of the first crawl; 28 of
+  them carry a warning flag (page never read, or re-listed under a new id), and the count
+  depends on the rule: 1,468 if one absence closed a posting, 195 under the rule in use.
+- **"Complete" mostly means "the whole sitemap was read".** A sitemap can omit live
+  postings. Abbott's did: 48 postings vanished for a day and came back, and 164 of its 265
+  "new" ids were dated earlier by Abbott itself. Its flows are labelled unreliable.
+- **Crawl days are not 24 hours apart.** GitHub starts the scheduled run 14 to 17 hours
+  late, at a different hour each day.
 - **Tags are machine-made and validated only by an AI.** A reviewer model read 60 sampled
   real postings: 76% of function tags, 88% of seniority tags, 79% of lowest-degree tags and
   64% of modality tags were right. After the systematic errors were fixed, a fresh sample of
@@ -209,7 +231,10 @@ code: the generic `jsonld` adapter handles any site with a sitemap and JobPostin
   therapeutic-area tags are unvalidated, and no person has checked any label. One
   description in five is not English and is tagged only partially.
 - **Evergreen and duplicate postings** inflate counts; reposts and multi-location copies
-  are detected heuristically, not perfectly.
+  are detected heuristically, not perfectly. Standing "talent community" requisitions (92
+  on 2026-12-14) and postings of non-pharma businesses at the four conglomerate sites
+  (2,304, with 3,507 more that could not be placed) are tagged by unvalidated keyword rules
+  and can be filtered out on the Postings page; they are still in every headline count.
 - **ATS quirks.** Description edits are detected with up to 14 days' delay; some sources
   give no posting date; location parsing is heuristic.
 - **Access can change.** A site can start gating or change its markup on any day; the
@@ -247,8 +272,9 @@ Short version; the policy and its open questions are in
   and documentation at Emma's direction on 2026-12-12, in one session. A separate AI
   research pass produced the company/ATS registry and background notes in `docs/research/`.
   A third, independent AI pass reviewed the result the same day, judged the validation
-  samples and made the fixes listed in `docs/reviews/2026-12-12-round1.md`. No person has
-  reviewed any of it yet.
+  samples and made the fixes listed in `docs/reviews/2026-12-12-round1.md`. A fourth AI
+  pass on 2026-12-14 reviewed the first scheduled crawls and made the changes listed in
+  `docs/reviews/2026-12-14-round2.md`. No person has reviewed any of it yet.
 - **What Emma still has to verify** before relying on results:
   1. the registry (`registry/companies.yaml`): endpoints, statuses, and whether each route
      is one she is comfortable using (in particular the SmartRecruiters and `noindex`

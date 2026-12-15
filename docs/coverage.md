@@ -6,62 +6,62 @@ Registry: **34 of 50 companies have a permitted route that answered when last ch
 
 Routes in use: eightfold 2, greenhouse 1, jsonld 11, phenom 9, successfactors 11.
 
-Crawl data: 1 crawl day(s), 2026-12-12 to 2026-12-12. Latest crawl per company: **33 companies complete, 21,643 postings, 18,929 with description analysed**.
+Crawl data: 3 crawl day(s), 2026-12-12 to 2026-12-14. Latest crawl per company: **33 companies complete, 20,999 postings, 20,499 with description analysed**.
 
-Repository size of `data/snapshots`: 3.2 MB (149 bytes per posting-day); `data/features`: 4.9 MB; local-only `data/descriptions`: 0.0 MB.
+Repository size of `data/snapshots`: 5.6 MB (88 bytes per posting-day); `data/features`: 5.9 MB; local-only `data/descriptions`: 0.0 MB.
 
 | # | Company | Coverage | Route used | Last crawl | Status | Postings | With description | With location | Other routes |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Eli Lilly | ok | phenom | 2026-12-12 | complete | 769 | 740 | 740 | workday: untested |
-| 2 | Merck & Co. (MSD) | ok | phenom | 2026-12-12 | complete | 310 | 281 | 281 | workday: gated |
-| 3 | Pfizer | no permitted route | - | - | - | - | - | - | workday: gated |
-| 4 | AbbVie | ok | jsonld | 2026-12-12 | complete | 1,807 | 1,804 | 1,804 | smartrecruiters: disallowed |
-| 5 | Johnson & Johnson (Innovative Medicine) | ok | jsonld | 2026-12-12 | complete | 1,389 | 1,000 | 1,000 | workday: gated |
-| 6 | AstraZeneca | ok | jsonld | 2026-12-12 | partial | 500 | 498 | 495 | workday: gated |
-| 7 | Roche (incl. Genentech) | ok | phenom | 2026-12-12 | complete | 1,229 | 995 | 989 | workday: gated |
-| 8 | Novartis | ok | jsonld | 2026-12-12 | complete | 1,165 | 1,000 | 1,000 | workday: gated |
-| 9 | Sanofi | ok | jsonld | 2026-12-12 | complete | 1,118 | 1,000 | 996 | workday: gated |
-| 10 | Bristol Myers Squibb | ok | eightfold | 2026-12-12 | complete | 678 | 678 | 678 | workday: gated |
-| 11 | Novo Nordisk | ok | successfactors | 2026-12-12 | complete | 482 | 481 | 481 | - |
-| 12 | GSK | ok | phenom | 2026-12-12 | complete | 800 | 797 | 796 | workday: gated |
-| 13 | Amgen | ok | jsonld | 2026-12-12 | complete | 1,458 | 1,000 | 1,000 | workday: gated |
-| 14 | Boehringer Ingelheim | ok | successfactors | 2026-12-12 | complete | 891 | 890 | 0 | - |
-| 15 | Takeda | ok | jsonld | 2026-12-12 | complete | 988 | 988 | 988 | workday: untested |
-| 16 | Gilead Sciences | no permitted route | - | - | - | - | - | - | workday: gated |
-| 17 | Bayer | ok | jsonld | 2026-12-12 | complete | 433 | 433 | 433 | workday: gated |
-| 18 | Teva | ok | eightfold | 2026-12-12 | complete | 540 | 540 | 540 | - |
-| 19 | CSL | ok | jsonld | 2026-12-12 | complete | 1,147 | 999 | 999 | workday: gated |
-| 20 | Regeneron | no permitted route | - | - | - | - | - | - | workday: gated |
-| 21 | Viatris | no permitted route | - | - | - | - | - | - | workday: gated |
-| 22 | Astellas | ok | successfactors | 2026-12-12 | complete | 65 | 65 | 65 | - |
-| 23 | Daiichi Sankyo | ok | successfactors | 2026-12-12 | complete | 309 | 309 | 0 | - |
-| 24 | Vertex Pharmaceuticals | no permitted route | - | 2026-12-12 | partial | 220 | 0 | 208 | workday: gated |
-| 25 | Sandoz | no permitted route | - | - | - | - | - | - | - |
-| 26 | Otsuka Holdings | no permitted route | - | - | - | - | - | - | workday: gated |
-| 27 | Bausch Health | ok | successfactors | 2026-12-12 | complete | 72 | 72 | 54 | - |
-| 28 | Biogen | no permitted route | - | - | - | - | - | - | workday: gated |
-| 29 | Merck KGaA (EMD) | ok | phenom | 2026-12-12 | complete | 904 | 904 | 904 | - |
-| 30 | UCB | ok | phenom | 2026-12-12 | complete | 354 | 354 | 354 | - |
-| 31 | Grifols | ok | successfactors | 2026-12-12 | complete | 885 | 885 | 885 | - |
-| 32 | Chugai Pharmaceutical | no permitted route | - | - | - | - | - | - | - |
-| 33 | Servier | ok | successfactors | 2026-12-12 | complete | 286 | 286 | 286 | - |
-| 34 | Organon | ok | phenom | 2026-12-12 | complete | 110 | 104 | 104 | - |
-| 35 | Sun Pharmaceutical | ok | successfactors | 2026-12-12 | complete | 276 | 276 | 276 | - |
-| 36 | Abbott Laboratories (pharma segment ranked) | ok | phenom | 2026-12-12 | complete | 1,885 | 978 | 978 | workday: gated |
-| 37 | Menarini | no permitted route | - | - | - | - | - | - | workday: gated |
-| 38 | Eisai | ok | phenom | 2026-12-12 | complete | 56 | 55 | 55 | - |
-| 39 | Incyte | ok | jsonld | 2026-12-12 | complete | 78 | 78 | 78 | icims: disallowed |
-| 40 | STADA Arzneimittel | ok | successfactors | 2026-12-12 | complete | 138 | 138 | 69 | - |
-| 41 | Sino Biopharmaceutical | no permitted route | - | - | - | - | - | - | - |
-| 42 | Jiangsu Hengrui Pharmaceuticals | no permitted route | - | - | - | - | - | - | - |
-| 43 | Ipsen | no permitted route | - | - | - | - | - | - | workday: gated |
-| 44 | Jazz Pharmaceuticals | ok | jsonld | 2026-12-12 | complete | 66 | 66 | 66 | - |
-| 45 | Perrigo | ok | successfactors | 2026-12-12 | complete | 91 | 91 | 91 | - |
-| 46 | Chiesi Farmaceutici | ok | successfactors | 2026-12-12 | complete | 124 | 124 | 124 | - |
-| 47 | Dr. Reddy's Laboratories | no permitted route | - | - | - | - | - | - | - |
-| 48 | H. Lundbeck | no permitted route | - | - | - | - | - | - | - |
-| 49 | Shanghai Pharmaceuticals | no permitted route | - | - | - | - | - | - | - |
-| 50 | Kyowa Kirin | ok | greenhouse | 2026-12-12 | complete | 20 | 20 | 20 | - |
+| 1 | Eli Lilly | ok | phenom | 2026-12-14 | complete | 750 | 730 | 730 | workday: untested |
+| 2 | Merck & Co. (MSD) | ok | phenom | 2026-12-14 | complete | 281 | 274 | 274 | workday: gated |
+| 3 | Pfizer | no permitted route | - | 2026-12-14 | skipped | 0 | 0 | 0 | workday: gated |
+| 4 | AbbVie | ok | jsonld | 2026-12-14 | complete | 1,784 | 1,784 | 1,784 | smartrecruiters: disallowed |
+| 5 | Johnson & Johnson (Innovative Medicine) | ok | jsonld | 2026-12-14 | complete | 1,366 | 1,366 | 1,366 | workday: gated |
+| 6 | AstraZeneca | ok | jsonld | 2026-12-14 | partial | 500 | 500 | 499 | workday: gated |
+| 7 | Roche (incl. Genentech) | ok | phenom | 2026-12-14 | complete | 1,211 | 1,211 | 1,205 | workday: gated |
+| 8 | Novartis | ok | jsonld | 2026-12-14 | complete | 1,146 | 1,146 | 1,146 | workday: gated |
+| 9 | Sanofi | ok | jsonld | 2026-12-14 | complete | 1,101 | 1,101 | 1,091 | workday: gated |
+| 10 | Bristol Myers Squibb | ok | eightfold | 2026-12-14 | complete | 669 | 669 | 669 | workday: gated |
+| 11 | Novo Nordisk | ok | successfactors | 2026-12-14 | complete | 498 | 498 | 498 | - |
+| 12 | GSK | ok | phenom | 2026-12-14 | complete | 785 | 781 | 780 | workday: gated |
+| 13 | Amgen | ok | jsonld | 2026-12-14 | complete | 1,439 | 1,196 | 1,196 | workday: gated |
+| 14 | Boehringer Ingelheim | ok | successfactors | 2026-12-14 | complete | 875 | 875 | 2 | - |
+| 15 | Takeda | ok | jsonld | 2026-12-14 | complete | 982 | 982 | 982 | workday: untested |
+| 16 | Gilead Sciences | no permitted route | - | 2026-12-14 | skipped | 0 | 0 | 0 | workday: gated |
+| 17 | Bayer | ok | jsonld | 2026-12-14 | complete | 425 | 425 | 424 | workday: gated |
+| 18 | Teva | ok | eightfold | 2026-12-14 | complete | 534 | 534 | 534 | - |
+| 19 | CSL | ok | jsonld | 2026-12-14 | complete | 1,140 | 1,139 | 1,139 | workday: gated |
+| 20 | Regeneron | no permitted route | - | 2026-12-14 | skipped | 0 | 0 | 0 | workday: gated |
+| 21 | Viatris | no permitted route | - | 2026-12-14 | skipped | 0 | 0 | 0 | workday: gated |
+| 22 | Astellas | ok | successfactors | 2026-12-14 | complete | 65 | 65 | 65 | - |
+| 23 | Daiichi Sankyo | ok | successfactors | 2026-12-14 | complete | 307 | 307 | 0 | - |
+| 24 | Vertex Pharmaceuticals | no permitted route | - | 2026-12-14 | skipped | 0 | 0 | 0 | workday: gated |
+| 25 | Sandoz | no permitted route | - | 2026-12-14 | skipped | 0 | 0 | 0 | - |
+| 26 | Otsuka Holdings | no permitted route | - | 2026-12-14 | skipped | 0 | 0 | 0 | workday: gated |
+| 27 | Bausch Health | ok | successfactors | 2026-12-14 | complete | 78 | 78 | 57 | - |
+| 28 | Biogen | no permitted route | - | 2026-12-14 | skipped | 0 | 0 | 0 | workday: gated |
+| 29 | Merck KGaA (EMD) | ok | phenom | 2026-12-14 | complete | 910 | 910 | 910 | - |
+| 30 | UCB | ok | phenom | 2026-12-14 | complete | 350 | 350 | 350 | - |
+| 31 | Grifols | ok | successfactors | 2026-12-14 | complete | 907 | 907 | 907 | - |
+| 32 | Chugai Pharmaceutical | no permitted route | - | 2026-12-14 | skipped | 0 | 0 | 0 | - |
+| 33 | Servier | ok | successfactors | 2026-12-14 | complete | 287 | 287 | 287 | - |
+| 34 | Organon | ok | phenom | 2026-12-14 | complete | 107 | 107 | 107 | - |
+| 35 | Sun Pharmaceutical | ok | successfactors | 2026-12-14 | complete | 262 | 262 | 262 | - |
+| 36 | Abbott Laboratories (pharma segment ranked) | ok | phenom | 2026-12-14 | complete | 1,679 | 1,455 | 1,455 | workday: gated |
+| 37 | Menarini | no permitted route | - | 2026-12-14 | skipped | 0 | 0 | 0 | workday: gated |
+| 38 | Eisai | ok | phenom | 2026-12-14 | complete | 57 | 56 | 56 | - |
+| 39 | Incyte | ok | jsonld | 2026-12-14 | complete | 78 | 78 | 78 | icims: disallowed |
+| 40 | STADA Arzneimittel | ok | successfactors | 2026-12-14 | complete | 135 | 135 | 67 | - |
+| 41 | Sino Biopharmaceutical | no permitted route | - | 2026-12-14 | skipped | 0 | 0 | 0 | - |
+| 42 | Jiangsu Hengrui Pharmaceuticals | no permitted route | - | 2026-12-14 | skipped | 0 | 0 | 0 | - |
+| 43 | Ipsen | no permitted route | - | 2026-12-14 | skipped | 0 | 0 | 0 | workday: gated |
+| 44 | Jazz Pharmaceuticals | ok | jsonld | 2026-12-14 | complete | 59 | 59 | 59 | - |
+| 45 | Perrigo | ok | successfactors | 2026-12-14 | complete | 89 | 89 | 89 | - |
+| 46 | Chiesi Farmaceutici | ok | successfactors | 2026-12-14 | complete | 124 | 124 | 124 | - |
+| 47 | Dr. Reddy's Laboratories | no permitted route | - | 2026-12-14 | skipped | 0 | 0 | 0 | - |
+| 48 | H. Lundbeck | no permitted route | - | 2026-12-14 | skipped | 0 | 0 | 0 | - |
+| 49 | Shanghai Pharmaceuticals | no permitted route | - | 2026-12-14 | skipped | 0 | 0 | 0 | - |
+| 50 | Kyowa Kirin | ok | greenhouse | 2026-12-14 | complete | 19 | 19 | 19 | - |
 
 ## Companies without a permitted route
 

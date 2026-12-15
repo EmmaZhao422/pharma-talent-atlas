@@ -33,8 +33,10 @@ src/talent_atlas/
   privacy_audit.py detectors behind scripts/audit_personal_data.py (CI gate)
   lifecycle/       engine.py (SCD, closure rule, truncation), reposts.py (MinHash)
   extract/         boilerplate, classify, ontology, requirements, salary, fightin_words, topics,
-                   vocab (public term vocabulary; term sets replace text for corpus statistics)
-  analytics/       survival, flows, geography, shifts, similarity, coverage_bias (pure functions)
+                   vocab (public term vocabulary; term sets replace text for corpus statistics),
+                   scope (segment: pharma / non_pharma / unclear; evergreen requisitions)
+  analytics/       survival, flows, geography, shifts, similarity, coverage_bias, detection
+                   (capture-history detection rate, closure-rule sensitivity, closure flags)
   pipeline.py      stage_* functions; build_database (DuckDB)
   schema.py        data dictionary = source of truth for table columns
   site/            build.py (JSON contract), templates/, static/ (vanilla JS, no CDN)
@@ -67,8 +69,9 @@ data/derived/, site/dist/, demo/   build outputs, never committed
    simulated. The demo writes to `demo/`, never to `data/`.
 5. **A non-complete crawl is not evidence of absence.** Any change to `crawl.py` or
    `lifecycle/engine.py` must keep: closures only after N consecutive *complete* crawls; an
-   empty, capped or id-discontinuous enumeration is never "complete". Run
-   `tests/test_lifecycle_adversarial.py` after touching either.
+   empty, capped or id-discontinuous enumeration is never "complete", and a complete crawl
+   that lost more than 10% of yesterday's postings does not count until confirmed. Run
+   `tests/test_lifecycle_adversarial.py` and `tests/test_round2.py` after touching either.
 8. **A code push never crawls.** `crawl.yml` runs on schedule and manual dispatch only; one
    crawl per company per day. `site.yml` rebuilds and publishes without crawling.
 6. **Stages are deterministic and idempotent.** Same snapshots -> byte-identical Parquet
@@ -99,10 +102,23 @@ Python 3.11+, type hints everywhere, ruff (line length 100), pydantic v2 models 
 boundaries, pandas inside analytics, no network in tests, no new heavy dependencies without
 a reason. Commit messages: `feat|fix|docs|test|data|chore: ...`.
 
+## Things the first scheduled crawls taught (do not unlearn)
+
+- A sitemap `<lastmod>` is often the day the sitemap was generated. Never let a list token
+  alone trigger a refetch of everything (`plan_details`, volatile-token rule).
+- "Complete" for a sitemap route means the sitemap was read, not that it is complete. Look
+  at the `detection` table before trusting a company's closures or inflow.
+- Do not publish an estimate because the code can compute one: survival output is gated on
+  risk-set size, events and days of record (`pipeline.MIN_*`). Empty-state text on the site
+  must match the number of crawl days (`NEEDS` in `app.js`, the notices in the templates).
+- The overview reads `data/overview.json`; do not go back to one fetch per company.
+
 ## Known weak spots (start here when improving)
 
-See `docs/reviews/2026-12-12-round1.md` (what an independent review found, fixed and left
-open), `docs/build_report_2026-12-12.md` and `docs/roadmap.md`: labels judged only by an AI,
-unvalidated skill / therapeutic-area tags, partial multilingual extraction, Novartis teaser
-descriptions, conglomerate sites without a pharma-only filter, evergreen postings, personal
-data still in the git history, no terms of use read.
+See `docs/reviews/2026-12-14-round2.md` and `docs/reviews/2026-12-12-round1.md` (what two
+independent reviews found, fixed and left open), `docs/build_report_2026-12-12.md` and
+`docs/roadmap.md`: labels judged only by an AI, unvalidated skill / therapeutic-area tags,
+unvalidated segment and evergreen rules (`extract/scope.py`), partial multilingual
+extraction, Novartis teaser descriptions (flagged, not fixable from that route), Abbott's
+unstable listing, crawl times that drift by hours, personal data still in the git history,
+no terms of use read.
