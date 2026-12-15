@@ -354,7 +354,7 @@
       if (param("status") != null) $("ps-status").value = param("status");
       $("ps-pharma").checked = param("pharma") === "1"; $("ps-noever").checked = param("noever") === "1";
       const safe = (u) => (/^https?:\/\//i.test(u || "") ? u : null);
-      const table = A.dataTable($("ps-table"), { pageSize: 50, sortKey: "first_seen", noun: "postings", stack: "inline", rows: [], empty: "No posting matches these filters.", columns: [
+      const table = A.dataTable($("ps-table"), { pageSize: 50, sortKey: "first_seen", noun: "postings", stack: "inline", rows: [], empty: "No posting matches these filters. The search reads titles, modality tags and company names only, so a property that is written in the description (oral, remote-friendly, a specific assay) cannot be found here: try fewer words, or pick a modality and a function instead.", columns: [
         { key: "title", label: "Title", w: "26%", cls: "name", render: (td, r) => { const u = safe(r.apply_url); if (u) { const a = link(td, r.title || "Untitled", u); a.rel = "noopener noreferrer"; a.target = "_blank"; } else td.textContent = r.title || "Untitled"; [...r.flags].forEach((f) => { if (FLAG[f] && f !== "t" && f !== "u") { td.appendChild(document.createTextNode(" ")); h("span", "tag", FLAG[f], td); } }); } },
         { key: "company_name", label: "Company" }, { key: "function", label: "Function", format: fn }, { key: "seniority", label: "Seniority", format: titleCase },
         { key: "place", label: "Location", format: (v) => v || "–" }, { key: "min_degree", label: "Lowest degree", format: degree },
