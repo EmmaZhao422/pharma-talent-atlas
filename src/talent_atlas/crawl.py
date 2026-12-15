@@ -28,6 +28,7 @@ from talent_atlas.http import (
     HttpError,
     PoliteClient,
     RobotsDisallowed,
+    RunBudget,
     Transport,
 )
 from talent_atlas.models import CrawlHealth, CrawlStatus, Posting
@@ -48,6 +49,19 @@ class CrawlSettings:
     churn_guard_ratio: float = 0.2  # < this share of yesterday's ids still present => "partial"
     max_detail_failures: int = 15  # consecutive failed detail pages before the phase stops
     max_seconds: float = 2700.0  # wall-clock budget per company; details stop when it is spent
+    # A list token that changes for more than this share of yesterday's described postings on
+    # one day is a site-wide regeneration stamp (a sitemap whose <lastmod> is "today" on every
+    # URL), not evidence that the postings changed: it must not trigger a full re-fetch.
+    volatile_token_share: float = 0.5
+    volatile_token_min: int = 20
+    # Note only: when more than this share of yesterday's postings (and at least
+    # vanish_guard_min of them) is missing from a complete enumeration, the health record says
+    # so. The lifecycle engine applies the same rule to the snapshots themselves and does not
+    # count such a day towards a closure until later crawls confirm it.
+    vanish_guard_ratio: float = 0.10
+    vanish_guard_min: int = 20
+    # One counter for the whole process, across companies (None = no run-wide cap).
+    run_budget: RunBudget | None = None
     min_interval_s: float | None = None  # override the adapter default (never below it)
     runner: str = ""
     include_gated: bool = False  # re-check gated routes with a normal, polite request
@@ -68,18 +82,37 @@ def _carry_forward(stub: Posting, prev: Posting) -> Posting:
 
 
 def plan_details(
-    stubs: list[Posting], previous: dict[str, Posting], crawl_date: dt.date, refresh_days: int
+    stubs: list[Posting],
+    previous: dict[str, Posting],
+    crawl_date: dt.date,
+    refresh_days: int,
+    *,
+    volatile_token_share: float = 0.5,
+    volatile_token_min: int = 20,
+    notes: list[str] | None = None,
 ) -> tuple[dict[str, Posting], list[str]]:
     """Decide which postings need a detail fetch today.
 
     Returns ``(base_records, fetch_queue)`` where ``base_records`` holds the record to store
     if no fetch happens and ``fetch_queue`` is ordered by priority:
     new or list-changed postings, then never-described ones, then stale details (oldest first).
+
+    **Volatile list tokens.** Several career sites regenerate their sitemap every day and
+    stamp every URL with that day's ``<lastmod>``. Read naively, every posting "changed" every
+    day and every detail page is fetched again every day (about 5,000 pointless requests a
+    day on the first two scheduled crawls, see docs/reviews/2026-12-14-round2.md). If the list
+    hash changed for more than ``volatile_token_share`` of the already-described postings
+    (at least ``volatile_token_min``) and the token is the only list field that changed, it is
+    treated as a regeneration stamp: those postings are carried forward and only the normal
+    ``refresh_days`` cycle re-reads them. The number of stale refreshes per day is capped at
+    twice the even share ``n / refresh_days`` (at least 20), so a refresh wave is spread out.
     """
     base: dict[str, Posting] = {}
     new_or_changed: list[str] = []
     backfill: list[str] = []
     stale: list[tuple[dt.date, str]] = []
+    token_only: list[str] = []  # described; the list token is the only list field that changed
+    described = 0
     for stub in stubs:
         sid = stub.source_id
         prev = previous.get(sid)
@@ -91,15 +124,39 @@ def plan_details(
             base[sid] = stub
             backfill.append(sid)
         elif prev.list_hash != stub.list_hash:
+            described += 1
             # list view changed: keep the old enriched record (and its old list_hash, so the
             # refetch stays queued) until the detail is actually refetched
             base[sid] = prev
             new_or_changed.append(sid)
+            same_but_token = stub.model_copy(update={"list_token": prev.list_token})
+            if (
+                stub.list_token != prev.list_token
+                and same_but_token.compute_list_hash() == prev.list_hash
+            ):
+                token_only.append(sid)
         else:
+            described += 1
             base[sid] = _carry_forward(stub, prev)
             if prev.detail_date is None or (crawl_date - prev.detail_date).days >= refresh_days:
                 stale.append((prev.detail_date or dt.date.min, sid))
-    queue = new_or_changed + backfill + [sid for _, sid in sorted(stale)]
+    if len(token_only) >= volatile_token_min and len(token_only) > volatile_token_share * described:
+        volatile = set(token_only)
+        new_or_changed = [sid for sid in new_or_changed if sid not in volatile]
+        stub_by_id = {p.source_id: p for p in stubs}
+        for sid in token_only:
+            prev = previous[sid]
+            base[sid] = _carry_forward(stub_by_id[sid], prev)
+            if prev.detail_date is None or (crawl_date - prev.detail_date).days >= refresh_days:
+                stale.append((prev.detail_date or dt.date.min, sid))
+        if notes is not None:
+            notes.append(
+                f"volatile list token: {len(token_only)} of {described} described postings carry a "
+                "new list token today; treated as a site-wide regeneration stamp, not as edits "
+                f"(details are re-read on the {refresh_days}-day refresh cycle instead)"
+            )
+    refresh_cap = max(20, -(-2 * len(stubs) // max(1, refresh_days)))
+    queue = new_or_changed + backfill + [sid for _, sid in sorted(stale)][:refresh_cap]
     return base, queue
 
 
@@ -127,6 +184,14 @@ def crawl_company(
     )
     if route is None:
         health.notes.append(f"no permitted route (coverage={company.coverage})")
+        store.write(health, None)
+        return health
+    if settings.run_budget is not None and settings.run_budget.exhausted:
+        # Not crawled today: no information, so the lifecycle engine infers nothing from it.
+        health.notes.append(
+            f"not crawled: the run-wide request budget of {settings.run_budget.limit} was "
+            "already spent by the companies before this one"
+        )
         store.write(health, None)
         return health
 
@@ -177,7 +242,9 @@ def _make_client(
         settings.min_interval_s or 0.0,
     )
     cfg = ClientConfig(
-        min_interval_s=interval, request_budget=route.request_budget or settings.request_budget
+        min_interval_s=interval,
+        request_budget=route.request_budget or settings.request_budget,
+        run_budget=settings.run_budget,
     )
     return PoliteClient(transport, cfg)
 
@@ -235,6 +302,19 @@ def _run(
                 f"identifier discontinuity: only {still} of {len(previous)} ids from {prev_date} "
                 "are present; the site probably changed its URL / id scheme. Treated as partial."
             )
+    if previous and result.postings:
+        present = {p.source_id for p in result.postings}
+        vanished = sum(1 for sid in previous if sid not in present)
+        if (
+            vanished >= settings.vanish_guard_min
+            and vanished > settings.vanish_guard_ratio * len(previous)
+        ):
+            health.notes.append(
+                f"vanish guard: {vanished} of {len(previous)} postings listed on {prev_date} are "
+                "missing today. The lifecycle engine does not count today towards their closure "
+                "until later crawls confirm it (a real mass closure is confirmed, an unstable "
+                "listing is not)"
+            )
     cap = route.config.get("listing_cap")
     if cap and health.fetched >= int(cap):
         status = CrawlStatus.PARTIAL
@@ -261,7 +341,12 @@ def _run(
     for row in store.read_rows(crawl_date, adapter.company.slug):
         if row.get("ats") == route.ats and row.get("description_hash"):
             known[row["source_id"]] = Posting.from_snapshot_row(row)
-    records, queue = plan_details(stubs, known, crawl_date, settings.refresh_days)
+    records, queue = plan_details(
+        stubs, known, crawl_date, settings.refresh_days,
+        volatile_token_share=settings.volatile_token_share,
+        volatile_token_min=settings.volatile_token_min,
+        notes=health.notes,
+    )
     stub_by_id = {p.source_id: p for p in stubs}
     if health.gated:  # back off completely: no detail requests after a block
         queue = []
@@ -282,8 +367,9 @@ def _run(
             health.gated = health.gated or isinstance(exc, Blocked)
             health.notes.append(f"detail phase stopped ({type(exc).__name__}): {exc}")
             break
-        except BudgetExceeded:
-            health.notes.append("detail phase stopped: request budget exhausted")
+        except BudgetExceeded as exc:
+            scope = "run-wide " if "run-wide" in str(exc) else ""
+            health.notes.append(f"detail phase stopped: {scope}request budget exhausted")
             break
         except RobotsDisallowed as exc:
             health.notes.append(f"detail phase stopped: robots.txt disallow ({exc.url})")

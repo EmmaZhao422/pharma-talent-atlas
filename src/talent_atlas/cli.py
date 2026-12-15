@@ -24,7 +24,7 @@ def _date(value: str | None) -> dt.date:
 # ---------------------------------------------------------------------- commands
 def cmd_crawl(args: argparse.Namespace) -> int:
     from talent_atlas.crawl import CrawlSettings, crawl_company
-    from talent_atlas.http import RequestsTransport
+    from talent_atlas.http import RequestsTransport, RunBudget
     from talent_atlas.registry import load_registry
     from talent_atlas.storage.snapshots import SnapshotStore
 
@@ -48,6 +48,7 @@ def cmd_crawl(args: argparse.Namespace) -> int:
         min_interval_s=args.min_interval,
         include_gated=args.recheck_gated,
         max_seconds=args.max_seconds,
+        run_budget=RunBudget(limit=args.run_request_budget) if args.run_request_budget else None,
     )
     store = SnapshotStore(paths.data_dir)
     transport = RequestsTransport()
@@ -78,6 +79,59 @@ def cmd_verify_snapshots(args: argparse.Namespace) -> int:
         f"({report['rows']} rows); {len(report['problems'])} problem(s)"
     )
     return 1 if report["problems"] else 0
+
+
+def cmd_trace(args: argparse.Namespace) -> int:
+    """Provenance of one posting: every crawl day of its company, whether the posting was in
+    that day's snapshot, and what the lifecycle engine concluded. No network."""
+    from talent_atlas.lifecycle.engine import LifecycleConfig, build_lifecycle
+    from talent_atlas.pipeline import load_crawl_days
+    from talent_atlas.storage.snapshots import SnapshotStore
+
+    store = SnapshotStore(_paths(args).data_dir)
+    query = args.query
+    days = load_crawl_days(store)
+    found: dict[str, dict] = {}
+    for day in days:
+        for row in day.rows:
+            if query in (row["posting_key"], row.get("apply_url")) or (
+                args.contains and (query in row["posting_key"] or query in str(row.get("apply_url")))
+            ):
+                found.setdefault(row["posting_key"], row)
+    if not found:
+        print(f"no posting matches {query!r} (try --contains for a substring match)")
+        return 1
+    if len(found) > 1:
+        print(f"{len(found)} postings match; be more specific:")
+        for key in sorted(found)[:20]:
+            print(f"  {key}  {found[key].get('title')}")
+        return 1
+    key, first = next(iter(found.items()))
+    company, ats = first["company"], first["ats"]
+    print(f"posting_key  {key}\ntitle        {first.get('title')}\napply_url    {first.get('apply_url')}")
+    print("\ncrawl day    status     runner          listed  file")
+    for day in sorted((d for d in days if d.company == company), key=lambda d: d.date):
+        health = store.read_health(day.date, company)
+        row = next((r for r in day.rows if r["posting_key"] == key), None)
+        kind = store.storage_kind(day.date, company) if hasattr(store, "storage_kind") else ""
+        suffix = {"full": ".jsonl.gz", "delta": ".delta.jsonl.gz"}.get(str(kind), ".meta.json")
+        listed = "yes" if row else ("-" if day.ats != ats or not day.rows else "NO")
+        print(
+            f"{day.date}   {day.status.value:<10} {(health.runner if health else '?'):<15} {listed:<7} "
+            f"data/snapshots/{day.date}/{company}{suffix}"
+            + (f"  content={row['content_hash'][:8]} description={str(row.get('description_hash'))[:8]}" if row else "")
+        )
+    result = build_lifecycle(days, LifecycleConfig(close_after=args.close_after))
+    post = next(p for p in result.postings if p["posting_key"] == key)
+    print("\nlifecycle (same engine as the published tables)")
+    for field in ("status", "first_seen", "last_seen", "closed_at", "close_uncertainty_days",
+                  "pending_close", "left_truncated", "posted_date", "posted_date_precision",
+                  "n_versions", "n_edits", "n_page_switches", "n_returns"):
+        print(f"  {field:<24} {post.get(field)}")
+    for v in result.versions:
+        if v["posting_key"] == key:
+            print(f"  version {v['version_no']}: {v['change_type']:<11} from {v['valid_from']}  {v['changed_fields']}")
+    return 0
 
 
 def cmd_coverage(args: argparse.Namespace) -> int:
@@ -154,6 +208,9 @@ def _add_crawl_options(p: argparse.ArgumentParser) -> None:
     p.add_argument("--shard", help="I/N: crawl only companies whose index %% N == I (CI matrix)")
     p.add_argument("--date", help="crawl date YYYY-MM-DD (default: today, UTC)")
     p.add_argument("--request-budget", type=int, default=2500, help="max HTTP requests per company")
+    p.add_argument("--run-request-budget", type=int, default=12000,
+                   help="max HTTP requests of this whole process, across companies (0 = no cap); "
+                        "companies reached after it is spent are recorded as skipped")
     p.add_argument("--max-details", type=int, default=2000, help="max detail fetches per company")
     p.add_argument("--refresh-days", type=int, default=14, help="re-fetch details this often")
     p.add_argument("--min-interval", type=float, default=None,
@@ -182,6 +239,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("verify-snapshots", help="reconstruct every stored snapshot (full + delta); exit 1 on a problem")
     p.set_defaults(func=cmd_verify_snapshots)
+
+    p = sub.add_parser("trace", help="provenance of one posting: snapshots it is in, crawl status, lifecycle")
+    p.add_argument("query", help="posting_key (company:route:id) or the posting's apply_url")
+    p.add_argument("--contains", action="store_true", help="match a substring of the key or URL")
+    p.add_argument("--close-after", type=int, default=2)
+    p.set_defaults(func=cmd_trace)
 
     p = sub.add_parser("normalize", help="snapshots -> observations/descriptions parquet")
     p.set_defaults(func=cmd_normalize)

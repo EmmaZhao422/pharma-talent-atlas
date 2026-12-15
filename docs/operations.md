@@ -89,12 +89,37 @@ and the store keeps the better crawl (complete beats partial beats gated/failed)
 |---|---|---|
 | Seconds between requests per host | 2 (Workday 6; larger robots.txt `Crawl-delay` wins) | `--min-interval` (can only slow down) |
 | HTTP requests per company per run | 2,500 | `--request-budget` |
+| HTTP requests per process, across companies | 12,000 (5,000 per shard in CI, so 30,000 per scheduled run) | `--run-request-budget` (0 = no cap) |
 | Detail pages per company per run | 2,000 | `--max-details` |
 | Description refresh interval | 14 days | `--refresh-days` |
 | Wall-clock time per company | 45 min (40 in CI); the detail phase stops, the backlog waits for tomorrow | `--max-seconds` |
 | Consecutive unreadable detail pages | 15, then the detail phase stops | `CrawlSettings.max_detail_failures` |
 | robots.txt `Crawl-delay` | honoured in full; above 60 s the host is not crawled | `ClientConfig.max_crawl_delay_s` |
 | 429 handling | wait >= 30 s (or `Retry-After`), retry once, then `gated` | — |
+
+**Run-wide cap.** `RunBudget` is one counter shared by every client of a crawl process.
+When it is spent, the company in progress stops fetching details (its enumeration stays
+valid) and every company after it is recorded as `skipped` with a note: no data for the
+day, and the lifecycle engine infers nothing from it. The first full crawl needed 19,310
+requests; an ordinary day should need about 2,500.
+
+**Volatile list tokens.** Sanofi, Takeda, CSL, Amgen, AstraZeneca, Jazz and (partly)
+Abbott regenerate their sitemap daily and stamp every URL with that day's `<lastmod>`. The
+first two scheduled crawls read this as "every posting changed" and fetched about 5,000
+detail pages a day that had not changed, which also kept Abbott and Amgen from ever
+clearing their backlog inside the time budget. `plan_details` now treats a list token that
+changes for more than half of the already-described postings on one day as a regeneration
+stamp: nothing is refetched because of it, and descriptions are re-read on the 14-day
+refresh cycle (at most twice the even daily share per day). A real edit at such a site is
+therefore seen with up to 14 days' delay, as documented for every site. The health record
+carries a note when the rule applies.
+
+**One crawl date per run.** The date is taken once (job `plan`) and passed to every shard
+and to the commit message. A run that crosses midnight UTC is filed under the day it
+started. The scheduler does not start runs on time (05:17 UTC was 19:57 and 22:43 on the
+first two days), so crawl days are not 24 hours apart; if a run starts after midnight UTC
+a calendar day is skipped and two runs may fall on one date (the second then reuses the
+first's detail pages and replaces its snapshot only if it is at least as good).
 
 A company with more postings than the daily detail budget (J&J has about 1,400 distinct
 English job pages, larger sites more) is backfilled over several days; `details_pending`

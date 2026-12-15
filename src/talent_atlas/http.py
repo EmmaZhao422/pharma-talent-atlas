@@ -188,6 +188,23 @@ class ClientStats:
 
 
 @dataclass
+class RunBudget:
+    """One request counter shared by every client of a crawl process: the cap on what a whole
+    run may send, whatever the per-company budgets add up to. ``limit`` 0 means no cap."""
+
+    limit: int = 0
+    spent: int = 0
+
+    @property
+    def exhausted(self) -> bool:
+        return self.limit > 0 and self.spent >= self.limit
+
+    @property
+    def remaining(self) -> int | None:
+        return max(0, self.limit - self.spent) if self.limit > 0 else None
+
+
+@dataclass
 class ClientConfig:
     user_agent: str = DEFAULT_USER_AGENT
     min_interval_s: float = 2.0  # per host; at most one request every two seconds
@@ -203,6 +220,8 @@ class ClientConfig:
     # seconds between requests is not crawled at all (RobotsDisallowed): crawling it faster
     # than it asked would break the politeness promise.
     max_crawl_delay_s: float = 60.0
+    # Shared across all clients of one process (see RunBudget); None = no run-wide cap.
+    run_budget: RunBudget | None = None
 
 
 class PoliteClient:
@@ -437,6 +456,13 @@ class PoliteClient:
             raise BudgetExceeded(
                 f"request budget of {self.config.request_budget} exhausted", url=url
             )
+        run_budget = self.config.run_budget
+        if run_budget is not None:
+            if run_budget.exhausted:
+                raise BudgetExceeded(
+                    f"run-wide request budget of {run_budget.limit} exhausted", url=url
+                )
+            run_budget.spent += 1
         netloc = urlsplit(url).netloc
         interval = max(self.config.min_interval_s, self._crawl_delay.get(netloc, 0.0))
         last = self._last_request_at.get(netloc)
