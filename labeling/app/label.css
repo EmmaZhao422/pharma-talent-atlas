@@ -112,3 +112,6 @@
 .lfoot { margin-top: 2.5rem; }
 .lfoot .btn.link { font-size: 0.9rem; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .prog i { transition: none; } }
+.flag { flex-wrap: nowrap; align-items: flex-start; }
+.flag input { flex: none; margin-top: 0.2rem; }
+.flag label { flex-wrap: wrap; }
