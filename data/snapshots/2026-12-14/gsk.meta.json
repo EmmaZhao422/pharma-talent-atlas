@@ -1,0 +1,27 @@
+{
+ "ats": "phenom",
+ "company": "gsk",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-14",
+ "details_fetched": 65,
+ "details_pending": 4,
+ "duration_s": 258.3,
+ "fetched": 785,
+ "gated": false,
+ "http_errors": 4,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "13968 sitemap URLs were further locale / location copies of a listed id (English page preferred; 1558 replaced a non-English first hit)",
+  "detail error for 453172: HttpError: HTTP 410 for https://jobs.gsk.com/gb/en/job/453172/Chef-de-Produit-ViiV-H-F",
+  "detail error for 442973: HttpError: HTTP 410 for https://jobs.gsk.com/au/en/job/442973/Evidence-Synthesis-Manager-HTA",
+  "detail error for 442464: HttpError: HTTP 410 for https://jobs.gsk.com/au/en/job/442464/Evidence-Synthesis-Manager-HTA",
+  "detail error for 410558: HttpError: HTTP 410 for https://jobs.gsk.com/ca/en/job/410558/Global-Marketing-Director"
+ ],
+ "reported_total": 785,
+ "requests": 130,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-14T23:00:17Z",
+ "status": "complete"
+}

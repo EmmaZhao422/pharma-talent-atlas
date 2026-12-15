@@ -1,0 +1,28 @@
+{
+ "ats": "phenom",
+ "company": "abbott",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-14",
+ "details_fetched": 1135,
+ "details_pending": 224,
+ "duration_s": 2401.6,
+ "fetched": 1679,
+ "gated": false,
+ "http_errors": 27,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for 31155954: HttpError: HTTP 410 for https://www.jobs.abbott/us/en/job/31155954/Strategic-Sourcing-Lead-Talent-Acquisition",
+  "detail error for 31169508: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31169508/Territory-Business-Manager-Derma-Magna-Tirunelveli",
+  "detail error for 31168167: HttpError: HTTP 410 for https://www.jobs.abbott/us/en/job/31168167/Senior-Clinical-Specialist-Endovascular-in-Minneapolis-St-Paul",
+  "detail error for 31166284: HttpError: HTTP 410 for https://www.jobs.abbott/us/en/job/31166284/Technical-Project-Engineer",
+  "detail error for 31169291: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31169291/Territory-Business-Manager-Derma-Prime-Hyderabad",
+  "detail phase stopped: time budget of 2400 s per company spent"
+ ],
+ "reported_total": 1679,
+ "requests": 1201,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-14T23:09:18Z",
+ "status": "complete"
+}

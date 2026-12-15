@@ -1,0 +1,23 @@
+{
+ "ats": "jsonld",
+ "company": "takeda",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-14",
+ "details_fetched": 981,
+ "details_pending": 0,
+ "duration_s": 2038.2,
+ "fetched": 982,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for 100954761088: ValueError: no schema.org JobPosting found at https://jobs.takeda.com/job/berlin/key-account-manager-w-m-d-im-bereich-immunologie-onkologie-berlin-potsdam-magdeburg-braunschweig-go/1113/100954761088"
+ ],
+ "reported_total": 982,
+ "requests": 985,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-14T23:20:22Z",
+ "status": "complete"
+}

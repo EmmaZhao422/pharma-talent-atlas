@@ -1,0 +1,28 @@
+{
+ "ats": "phenom",
+ "company": "merck",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-14",
+ "details_fetched": 10,
+ "details_pending": 7,
+ "duration_s": 38.3,
+ "fetched": 281,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "238 sitemap URLs were further locale / location copies of a listed id (English page preferred; 0 replaced a non-English first hit)",
+  "detail error for R431525: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R431525/Associate-Director-Global-Scientific-Value-Content-GSVC-Hematologic-Malignancies",
+  "detail error for R424395: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R424395/Artificial-Intelligence-Machine-Learning-AI-ML-Capability-Engineering-Team-Lead",
+  "detail error for R430386: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R430386/Clinical-Data-Management-Specialist",
+  "detail error for R420280: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R420280/Associate-Director-Business-Insights-and-Analytics-Respiratory",
+  "detail error for R429545: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R429545/Specialist-Manufacturing-Automation"
+ ],
+ "reported_total": 281,
+ "requests": 20,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-14T22:43:42Z",
+ "status": "complete"
+}

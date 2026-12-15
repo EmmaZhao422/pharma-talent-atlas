@@ -1,0 +1,22 @@
+{
+ "ats": "jsonld",
+ "company": "sanofi",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-14",
+ "details_fetched": 1101,
+ "details_pending": 0,
+ "duration_s": 2206.8,
+ "fetched": 1101,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total"
+ ],
+ "reported_total": 1101,
+ "requests": 1104,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-14T22:43:35Z",
+ "status": "complete"
+}

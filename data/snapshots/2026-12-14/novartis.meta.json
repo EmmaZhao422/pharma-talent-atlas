@@ -1,0 +1,22 @@
+{
+ "ats": "jsonld",
+ "company": "novartis",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-14",
+ "details_fetched": 19,
+ "details_pending": 0,
+ "duration_s": 40.1,
+ "fetched": 1146,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total"
+ ],
+ "reported_total": 1146,
+ "requests": 21,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-14T22:44:20Z",
+ "status": "complete"
+}

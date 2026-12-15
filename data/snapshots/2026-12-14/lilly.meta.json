@@ -1,0 +1,27 @@
+{
+ "ats": "phenom",
+ "company": "lilly",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-14",
+ "details_fetched": 47,
+ "details_pending": 20,
+ "duration_s": 140.3,
+ "fetched": 750,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for R-117153: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117153/Brand-Manager-CMH-T\u00fcrkiye",
+  "detail error for R-107528: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-107528/Territory-Manager-Neuro",
+  "detail error for R-117160: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117160/Sr-Manager-Unified-Experience",
+  "detail error for R-106887: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-106887/-Sr-Principal-Chemist-QC",
+  "detail error for R-116875: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-116875/Governance-Specialist"
+ ],
+ "reported_total": 750,
+ "requests": 71,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-14T22:43:33Z",
+ "status": "complete"
+}

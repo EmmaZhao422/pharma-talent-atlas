@@ -1,0 +1,22 @@
+{
+ "ats": "successfactors",
+ "company": "daiichi-sankyo",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-14",
+ "details_fetched": 6,
+ "details_pending": 0,
+ "duration_s": 26.7,
+ "fetched": 307,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total"
+ ],
+ "reported_total": 307,
+ "requests": 14,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-14T23:08:49Z",
+ "status": "complete"
+}

@@ -1,0 +1,23 @@
+{
+ "ats": "jsonld",
+ "company": "bayer",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-14",
+ "details_fetched": 425,
+ "details_pending": 0,
+ "duration_s": 883.4,
+ "fetched": 425,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "3400 sitemap URLs were further locale / location copies of a listed id (English page preferred; 425 replaced a non-English first hit)"
+ ],
+ "reported_total": 425,
+ "requests": 438,
+ "retries": 1,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-14T22:54:06Z",
+ "status": "complete"
+}
