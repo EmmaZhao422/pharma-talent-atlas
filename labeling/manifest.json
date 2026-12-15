@@ -1,0 +1,708 @@
+{
+ "sheet_id": "atlas-blind-20261214",
+ "drawn_on": "2026-12-14",
+ "seed": 20261214,
+ "n_items": 100,
+ "rules_commit_at_draw": "ef9c808af7f8ced41f1004cb697238fb15899aa9",
+ "rules_fingerprint_sha256": "fa96860cc26b47eda695fb1cbeceeecb4929394b473735235ec7a605872ed01a",
+ "rules_files": [
+  "src/talent_atlas/extract/classify.py",
+  "src/talent_atlas/extract/ontology.py",
+  "src/talent_atlas/extract/requirements.py",
+  "src/talent_atlas/extract/pipeline.py",
+  "src/talent_atlas/extract/boilerplate.py",
+  "src/talent_atlas/resources/ontology.yaml"
+ ],
+ "extractor_version": [
+  "0.2.1"
+ ],
+ "snapshot_days": [
+  "2026-12-12",
+  "2026-12-13",
+  "2026-12-14"
+ ],
+ "frame_steps": {
+  "postings": 22719,
+  "with description, open, seen on 2026-12-14": 20499,
+  "description in English or Chinese": 17535,
+  "not in the AI-judged samples or the gold titles": 17263,
+  "one per company and title (the frame)": 14442
+ },
+ "languages": [
+  "en",
+  "zh"
+ ],
+ "strata": "company x predicted function; see the docstring of labeling/draw_sheet.py",
+ "frame_by_function": {
+  "clinical_development": 599,
+  "cmc_manufacturing": 2428,
+  "commercial": 3893,
+  "corporate": 1254,
+  "data_computational": 1002,
+  "donor_center": 192,
+  "engineering_it": 1200,
+  "medical_affairs": 1009,
+  "other": 618,
+  "quality": 733,
+  "regulatory": 271,
+  "research": 1157,
+  "safety_pv": 86
+ },
+ "sample_by_function": {
+  "clinical_development": 4,
+  "cmc_manufacturing": 16,
+  "commercial": 27,
+  "corporate": 8,
+  "data_computational": 7,
+  "donor_center": 2,
+  "engineering_it": 8,
+  "medical_affairs": 7,
+  "other": 4,
+  "quality": 5,
+  "regulatory": 2,
+  "research": 8,
+  "safety_pv": 2
+ },
+ "sample_by_company": {
+  "abbott": 3,
+  "abbvie": 2,
+  "amgen": 3,
+  "astellas": 1,
+  "astrazeneca": 6,
+  "bausch-health": 1,
+  "bayer": 3,
+  "bms": 5,
+  "boehringer-ingelheim": 4,
+  "chiesi": 2,
+  "csl": 3,
+  "daiichi-sankyo": 2,
+  "eisai": 4,
+  "grifols": 2,
+  "gsk": 2,
+  "incyte": 3,
+  "jazz": 3,
+  "jnj": 3,
+  "kyowa-kirin": 3,
+  "lilly": 1,
+  "merck": 2,
+  "merck-kgaa": 3,
+  "novartis": 8,
+  "novo-nordisk": 2,
+  "organon": 1,
+  "perrigo": 2,
+  "roche": 4,
+  "sanofi": 4,
+  "servier": 2,
+  "stada": 2,
+  "sun-pharma": 3,
+  "takeda": 7,
+  "teva": 1,
+  "ucb": 3
+ },
+ "cells": [
+  {
+   "company": "abbott",
+   "function": "cmc_manufacturing",
+   "frame": 241,
+   "sample": 1
+  },
+  {
+   "company": "abbott",
+   "function": "commercial",
+   "frame": 404,
+   "sample": 1
+  },
+  {
+   "company": "abbott",
+   "function": "data_computational",
+   "frame": 40,
+   "sample": 1
+  },
+  {
+   "company": "abbvie",
+   "function": "commercial",
+   "frame": 337,
+   "sample": 1
+  },
+  {
+   "company": "abbvie",
+   "function": "medical_affairs",
+   "frame": 78,
+   "sample": 1
+  },
+  {
+   "company": "amgen",
+   "function": "cmc_manufacturing",
+   "frame": 137,
+   "sample": 1
+  },
+  {
+   "company": "amgen",
+   "function": "commercial",
+   "frame": 399,
+   "sample": 1
+  },
+  {
+   "company": "amgen",
+   "function": "corporate",
+   "frame": 81,
+   "sample": 1
+  },
+  {
+   "company": "astellas",
+   "function": "commercial",
+   "frame": 20,
+   "sample": 1
+  },
+  {
+   "company": "astrazeneca",
+   "function": "clinical_development",
+   "frame": 25,
+   "sample": 1
+  },
+  {
+   "company": "astrazeneca",
+   "function": "cmc_manufacturing",
+   "frame": 43,
+   "sample": 1
+  },
+  {
+   "company": "astrazeneca",
+   "function": "commercial",
+   "frame": 108,
+   "sample": 1
+  },
+  {
+   "company": "astrazeneca",
+   "function": "corporate",
+   "frame": 36,
+   "sample": 1
+  },
+  {
+   "company": "astrazeneca",
+   "function": "data_computational",
+   "frame": 53,
+   "sample": 1
+  },
+  {
+   "company": "astrazeneca",
+   "function": "research",
+   "frame": 32,
+   "sample": 1
+  },
+  {
+   "company": "bausch-health",
+   "function": "commercial",
+   "frame": 27,
+   "sample": 1
+  },
+  {
+   "company": "bayer",
+   "function": "commercial",
+   "frame": 88,
+   "sample": 1
+  },
+  {
+   "company": "bayer",
+   "function": "other",
+   "frame": 22,
+   "sample": 1
+  },
+  {
+   "company": "bayer",
+   "function": "research",
+   "frame": 11,
+   "sample": 1
+  },
+  {
+   "company": "bms",
+   "function": "cmc_manufacturing",
+   "frame": 75,
+   "sample": 1
+  },
+  {
+   "company": "bms",
+   "function": "commercial",
+   "frame": 127,
+   "sample": 1
+  },
+  {
+   "company": "bms",
+   "function": "data_computational",
+   "frame": 58,
+   "sample": 1
+  },
+  {
+   "company": "bms",
+   "function": "medical_affairs",
+   "frame": 58,
+   "sample": 1
+  },
+  {
+   "company": "bms",
+   "function": "research",
+   "frame": 75,
+   "sample": 1
+  },
+  {
+   "company": "boehringer-ingelheim",
+   "function": "cmc_manufacturing",
+   "frame": 82,
+   "sample": 1
+  },
+  {
+   "company": "boehringer-ingelheim",
+   "function": "data_computational",
+   "frame": 39,
+   "sample": 1
+  },
+  {
+   "company": "boehringer-ingelheim",
+   "function": "engineering_it",
+   "frame": 43,
+   "sample": 1
+  },
+  {
+   "company": "boehringer-ingelheim",
+   "function": "quality",
+   "frame": 43,
+   "sample": 1
+  },
+  {
+   "company": "chiesi",
+   "function": "commercial",
+   "frame": 22,
+   "sample": 1
+  },
+  {
+   "company": "chiesi",
+   "function": "medical_affairs",
+   "frame": 5,
+   "sample": 1
+  },
+  {
+   "company": "csl",
+   "function": "commercial",
+   "frame": 35,
+   "sample": 1
+  },
+  {
+   "company": "csl",
+   "function": "data_computational",
+   "frame": 12,
+   "sample": 1
+  },
+  {
+   "company": "csl",
+   "function": "donor_center",
+   "frame": 116,
+   "sample": 1
+  },
+  {
+   "company": "daiichi-sankyo",
+   "function": "cmc_manufacturing",
+   "frame": 7,
+   "sample": 1
+  },
+  {
+   "company": "daiichi-sankyo",
+   "function": "commercial",
+   "frame": 16,
+   "sample": 1
+  },
+  {
+   "company": "eisai",
+   "function": "commercial",
+   "frame": 29,
+   "sample": 1
+  },
+  {
+   "company": "eisai",
+   "function": "corporate",
+   "frame": 1,
+   "sample": 1
+  },
+  {
+   "company": "eisai",
+   "function": "medical_affairs",
+   "frame": 8,
+   "sample": 1
+  },
+  {
+   "company": "eisai",
+   "function": "research",
+   "frame": 2,
+   "sample": 1
+  },
+  {
+   "company": "grifols",
+   "function": "commercial",
+   "frame": 25,
+   "sample": 1
+  },
+  {
+   "company": "grifols",
+   "function": "engineering_it",
+   "frame": 8,
+   "sample": 1
+  },
+  {
+   "company": "gsk",
+   "function": "commercial",
+   "frame": 190,
+   "sample": 1
+  },
+  {
+   "company": "gsk",
+   "function": "corporate",
+   "frame": 34,
+   "sample": 1
+  },
+  {
+   "company": "incyte",
+   "function": "cmc_manufacturing",
+   "frame": 3,
+   "sample": 1
+  },
+  {
+   "company": "incyte",
+   "function": "commercial",
+   "frame": 27,
+   "sample": 1
+  },
+  {
+   "company": "incyte",
+   "function": "other",
+   "frame": 2,
+   "sample": 1
+  },
+  {
+   "company": "jazz",
+   "function": "clinical_development",
+   "frame": 2,
+   "sample": 1
+  },
+  {
+   "company": "jazz",
+   "function": "commercial",
+   "frame": 11,
+   "sample": 1
+  },
+  {
+   "company": "jazz",
+   "function": "research",
+   "frame": 13,
+   "sample": 1
+  },
+  {
+   "company": "jnj",
+   "function": "cmc_manufacturing",
+   "frame": 142,
+   "sample": 1
+  },
+  {
+   "company": "jnj",
+   "function": "commercial",
+   "frame": 368,
+   "sample": 1
+  },
+  {
+   "company": "jnj",
+   "function": "medical_affairs",
+   "frame": 82,
+   "sample": 1
+  },
+  {
+   "company": "kyowa-kirin",
+   "function": "cmc_manufacturing",
+   "frame": 3,
+   "sample": 1
+  },
+  {
+   "company": "kyowa-kirin",
+   "function": "engineering_it",
+   "frame": 1,
+   "sample": 1
+  },
+  {
+   "company": "kyowa-kirin",
+   "function": "medical_affairs",
+   "frame": 3,
+   "sample": 1
+  },
+  {
+   "company": "lilly",
+   "function": "commercial",
+   "frame": 50,
+   "sample": 1
+  },
+  {
+   "company": "merck",
+   "function": "data_computational",
+   "frame": 19,
+   "sample": 1
+  },
+  {
+   "company": "merck",
+   "function": "engineering_it",
+   "frame": 16,
+   "sample": 1
+  },
+  {
+   "company": "merck-kgaa",
+   "function": "commercial",
+   "frame": 129,
+   "sample": 1
+  },
+  {
+   "company": "merck-kgaa",
+   "function": "corporate",
+   "frame": 57,
+   "sample": 1
+  },
+  {
+   "company": "merck-kgaa",
+   "function": "quality",
+   "frame": 46,
+   "sample": 1
+  },
+  {
+   "company": "novartis",
+   "function": "clinical_development",
+   "frame": 22,
+   "sample": 1
+  },
+  {
+   "company": "novartis",
+   "function": "cmc_manufacturing",
+   "frame": 101,
+   "sample": 1
+  },
+  {
+   "company": "novartis",
+   "function": "commercial",
+   "frame": 254,
+   "sample": 1
+  },
+  {
+   "company": "novartis",
+   "function": "corporate",
+   "frame": 53,
+   "sample": 1
+  },
+  {
+   "company": "novartis",
+   "function": "engineering_it",
+   "frame": 68,
+   "sample": 1
+  },
+  {
+   "company": "novartis",
+   "function": "quality",
+   "frame": 52,
+   "sample": 1
+  },
+  {
+   "company": "novartis",
+   "function": "regulatory",
+   "frame": 3,
+   "sample": 1
+  },
+  {
+   "company": "novartis",
+   "function": "research",
+   "frame": 78,
+   "sample": 1
+  },
+  {
+   "company": "novo-nordisk",
+   "function": "medical_affairs",
+   "frame": 18,
+   "sample": 1
+  },
+  {
+   "company": "novo-nordisk",
+   "function": "research",
+   "frame": 14,
+   "sample": 1
+  },
+  {
+   "company": "organon",
+   "function": "commercial",
+   "frame": 22,
+   "sample": 1
+  },
+  {
+   "company": "perrigo",
+   "function": "commercial",
+   "frame": 11,
+   "sample": 1
+  },
+  {
+   "company": "perrigo",
+   "function": "quality",
+   "frame": 9,
+   "sample": 1
+  },
+  {
+   "company": "roche",
+   "function": "clinical_development",
+   "frame": 25,
+   "sample": 1
+  },
+  {
+   "company": "roche",
+   "function": "cmc_manufacturing",
+   "frame": 96,
+   "sample": 1
+  },
+  {
+   "company": "roche",
+   "function": "commercial",
+   "frame": 224,
+   "sample": 1
+  },
+  {
+   "company": "roche",
+   "function": "data_computational",
+   "frame": 64,
+   "sample": 1
+  },
+  {
+   "company": "sanofi",
+   "function": "cmc_manufacturing",
+   "frame": 87,
+   "sample": 1
+  },
+  {
+   "company": "sanofi",
+   "function": "commercial",
+   "frame": 195,
+   "sample": 1
+  },
+  {
+   "company": "sanofi",
+   "function": "engineering_it",
+   "frame": 31,
+   "sample": 1
+  },
+  {
+   "company": "sanofi",
+   "function": "other",
+   "frame": 83,
+   "sample": 1
+  },
+  {
+   "company": "servier",
+   "function": "cmc_manufacturing",
+   "frame": 12,
+   "sample": 1
+  },
+  {
+   "company": "servier",
+   "function": "commercial",
+   "frame": 38,
+   "sample": 1
+  },
+  {
+   "company": "stada",
+   "function": "cmc_manufacturing",
+   "frame": 8,
+   "sample": 1
+  },
+  {
+   "company": "stada",
+   "function": "commercial",
+   "frame": 25,
+   "sample": 1
+  },
+  {
+   "company": "sun-pharma",
+   "function": "engineering_it",
+   "frame": 12,
+   "sample": 1
+  },
+  {
+   "company": "sun-pharma",
+   "function": "other",
+   "frame": 20,
+   "sample": 1
+  },
+  {
+   "company": "sun-pharma",
+   "function": "quality",
+   "frame": 24,
+   "sample": 1
+  },
+  {
+   "company": "takeda",
+   "function": "cmc_manufacturing",
+   "frame": 134,
+   "sample": 1
+  },
+  {
+   "company": "takeda",
+   "function": "commercial",
+   "frame": 88,
+   "sample": 1
+  },
+  {
+   "company": "takeda",
+   "function": "donor_center",
+   "frame": 8,
+   "sample": 1
+  },
+  {
+   "company": "takeda",
+   "function": "engineering_it",
+   "frame": 31,
+   "sample": 1
+  },
+  {
+   "company": "takeda",
+   "function": "regulatory",
+   "frame": 35,
+   "sample": 1
+  },
+  {
+   "company": "takeda",
+   "function": "research",
+   "frame": 81,
+   "sample": 1
+  },
+  {
+   "company": "takeda",
+   "function": "safety_pv",
+   "frame": 10,
+   "sample": 1
+  },
+  {
+   "company": "teva",
+   "function": "corporate",
+   "frame": 33,
+   "sample": 1
+  },
+  {
+   "company": "ucb",
+   "function": "cmc_manufacturing",
+   "frame": 20,
+   "sample": 1
+  },
+  {
+   "company": "ucb",
+   "function": "corporate",
+   "frame": 18,
+   "sample": 1
+  },
+  {
+   "company": "ucb",
+   "function": "safety_pv",
+   "frame": 2,
+   "sample": 1
+  }
+ ],
+ "sheet_sha256": "318f919af9b89129ebd0ff967f99333d90f5bb7c0ca58f5e4ed38af4f9170c0c",
+ "machine_labels_sha256": "0e303f25be6e6f9f3113f6956e0b2612b5b16b7b2bb55cf52637fca436f7a3fd",
+ "drawn_by": "Claude (an AI model), at Emma Zhao's direction",
+ "note": "sheet.json has no machine label and is the only item file the labeling page loads. machine_labels.json holds the tagger's labels at draw time and is not published on the site. Pooled agreement on this sheet is unweighted: small companies and families are over-represented."
+}

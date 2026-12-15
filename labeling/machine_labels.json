@@ -1,0 +1,954 @@
+{
+ "extractor_version": [
+  "0.2.1"
+ ],
+ "labels": {
+  "abbott:phenom:31161936": {
+   "company": "abbott",
+   "function": "commercial",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "none_stated",
+   "modality": [
+    "medical_device"
+   ],
+   "seniority": "mid"
+  },
+  "abbott:phenom:31162729": {
+   "company": "abbott",
+   "function": "data_computational",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [],
+   "seniority": "manager"
+  },
+  "abbott:phenom:31168464": {
+   "company": "abbott",
+   "function": "cmc_manufacturing",
+   "function_source": "department_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [],
+   "seniority": "mid"
+  },
+  "abbvie:jsonld:36166": {
+   "company": "abbvie",
+   "function": "medical_affairs",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "doctorate",
+   "modality": [],
+   "seniority": "mid"
+  },
+  "abbvie:jsonld:36496": {
+   "company": "abbvie",
+   "function": "commercial",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [],
+   "seniority": "director"
+  },
+  "amgen:jsonld:102666684688": {
+   "company": "amgen",
+   "function": "commercial",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "high_school",
+   "modality": [],
+   "seniority": "mid"
+  },
+  "amgen:jsonld:103701530576": {
+   "company": "amgen",
+   "function": "cmc_manufacturing",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [],
+   "seniority": "intern"
+  },
+  "amgen:jsonld:104487972720": {
+   "company": "amgen",
+   "function": "corporate",
+   "function_source": "model",
+   "lang": "en",
+   "min_degree": "high_school",
+   "modality": [],
+   "seniority": "manager"
+  },
+  "astellas:successfactors:1455018800": {
+   "company": "astellas",
+   "function": "commercial",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [],
+   "seniority": "mid"
+  },
+  "astrazeneca:jsonld:101618832800": {
+   "company": "astrazeneca",
+   "function": "data_computational",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "masters",
+   "modality": [],
+   "seniority": "director"
+  },
+  "astrazeneca:jsonld:102759811760": {
+   "company": "astrazeneca",
+   "function": "commercial",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [],
+   "seniority": "mid"
+  },
+  "astrazeneca:jsonld:104306590432": {
+   "company": "astrazeneca",
+   "function": "cmc_manufacturing",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [
+    "adc",
+    "rna_therapeutics",
+    "vaccine"
+   ],
+   "seniority": "principal"
+  },
+  "astrazeneca:jsonld:104306595696": {
+   "company": "astrazeneca",
+   "function": "corporate",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "none_stated",
+   "modality": [],
+   "seniority": "entry"
+  },
+  "astrazeneca:jsonld:104405246144": {
+   "company": "astrazeneca",
+   "function": "research",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "none_stated",
+   "modality": [
+    "small_molecule"
+   ],
+   "seniority": "entry"
+  },
+  "astrazeneca:jsonld:104428951296": {
+   "company": "astrazeneca",
+   "function": "clinical_development",
+   "function_source": "model",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [
+    "cell_therapy"
+   ],
+   "seniority": "mid"
+  },
+  "bausch-health:successfactors:1379868257": {
+   "company": "bausch-health",
+   "function": "commercial",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [],
+   "seniority": "senior"
+  },
+  "bayer:jsonld:JR10000024": {
+   "company": "bayer",
+   "function": "other",
+   "function_source": "none",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [],
+   "seniority": "unknown"
+  },
+  "bayer:jsonld:JR10001322": {
+   "company": "bayer",
+   "function": "commercial",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [],
+   "seniority": "mid"
+  },
+  "bayer:jsonld:JR10002396": {
+   "company": "bayer",
+   "function": "research",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [],
+   "seniority": "mid"
+  },
+  "bms:eightfold:137480506396": {
+   "company": "bms",
+   "function": "research",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "doctorate",
+   "modality": [
+    "radiopharmaceutical"
+   ],
+   "seniority": "director"
+  },
+  "bms:eightfold:137484195047": {
+   "company": "bms",
+   "function": "commercial",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [],
+   "seniority": "senior"
+  },
+  "bms:eightfold:137484703449": {
+   "company": "bms",
+   "function": "cmc_manufacturing",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "none_stated",
+   "modality": [
+    "cell_therapy",
+    "monoclonal_antibody"
+   ],
+   "seniority": "senior"
+  },
+  "bms:eightfold:137484764276": {
+   "company": "bms",
+   "function": "medical_affairs",
+   "function_source": "title_rule",
+   "lang": "zh",
+   "min_degree": "none_stated",
+   "modality": [],
+   "seniority": "mid"
+  },
+  "bms:eightfold:137484903787": {
+   "company": "bms",
+   "function": "data_computational",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "masters",
+   "modality": [],
+   "seniority": "intern"
+  },
+  "boehringer-ingelheim:successfactors:1429914733": {
+   "company": "boehringer-ingelheim",
+   "function": "quality",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "none_stated",
+   "modality": [],
+   "seniority": "manager"
+  },
+  "boehringer-ingelheim:successfactors:1431947233": {
+   "company": "boehringer-ingelheim",
+   "function": "data_computational",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [],
+   "seniority": "senior"
+  },
+  "boehringer-ingelheim:successfactors:1441489633": {
+   "company": "boehringer-ingelheim",
+   "function": "cmc_manufacturing",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "doctorate",
+   "modality": [],
+   "seniority": "intern"
+  },
+  "boehringer-ingelheim:successfactors:1461043233": {
+   "company": "boehringer-ingelheim",
+   "function": "engineering_it",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "none_stated",
+   "modality": [],
+   "seniority": "mid"
+  },
+  "chiesi:successfactors:1374745557": {
+   "company": "chiesi",
+   "function": "commercial",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "none_stated",
+   "modality": [],
+   "seniority": "manager"
+  },
+  "chiesi:successfactors:1380076957": {
+   "company": "chiesi",
+   "function": "medical_affairs",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "doctorate",
+   "modality": [],
+   "seniority": "executive"
+  },
+  "csl:jsonld:r-293553": {
+   "company": "csl",
+   "function": "donor_center",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "high_school",
+   "modality": [
+    "plasma_derived"
+   ],
+   "seniority": "entry"
+  },
+  "csl:jsonld:r-293818": {
+   "company": "csl",
+   "function": "data_computational",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [],
+   "seniority": "director"
+  },
+  "csl:jsonld:r-297246": {
+   "company": "csl",
+   "function": "commercial",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [],
+   "seniority": "manager"
+  },
+  "daiichi-sankyo:successfactors:56883244": {
+   "company": "daiichi-sankyo",
+   "function": "cmc_manufacturing",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "masters",
+   "modality": [
+    "adc"
+   ],
+   "seniority": "director"
+  },
+  "daiichi-sankyo:successfactors:61443744": {
+   "company": "daiichi-sankyo",
+   "function": "commercial",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [
+    "diagnostics"
+   ],
+   "seniority": "entry"
+  },
+  "eisai:phenom:R4114": {
+   "company": "eisai",
+   "function": "corporate",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [],
+   "seniority": "director"
+  },
+  "eisai:phenom:R4200": {
+   "company": "eisai",
+   "function": "commercial",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [],
+   "seniority": "senior"
+  },
+  "eisai:phenom:R4220": {
+   "company": "eisai",
+   "function": "research",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [],
+   "seniority": "manager"
+  },
+  "eisai:phenom:R4304": {
+   "company": "eisai",
+   "function": "medical_affairs",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "doctorate",
+   "modality": [],
+   "seniority": "director"
+  },
+  "grifols:successfactors:1454479733": {
+   "company": "grifols",
+   "function": "engineering_it",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "associate",
+   "modality": [],
+   "seniority": "entry"
+  },
+  "grifols:successfactors:1462657633": {
+   "company": "grifols",
+   "function": "commercial",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "associate",
+   "modality": [],
+   "seniority": "director"
+  },
+  "gsk:phenom:448102": {
+   "company": "gsk",
+   "function": "corporate",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "none_stated",
+   "modality": [],
+   "seniority": "senior"
+  },
+  "gsk:phenom:451356": {
+   "company": "gsk",
+   "function": "commercial",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [],
+   "seniority": "manager"
+  },
+  "incyte:jsonld:6565": {
+   "company": "incyte",
+   "function": "commercial",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [],
+   "seniority": "manager"
+  },
+  "incyte:jsonld:6576": {
+   "company": "incyte",
+   "function": "other",
+   "function_source": "none",
+   "lang": "en",
+   "min_degree": "masters",
+   "modality": [],
+   "seniority": "director"
+  },
+  "incyte:jsonld:6838": {
+   "company": "incyte",
+   "function": "cmc_manufacturing",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [],
+   "seniority": "intern"
+  },
+  "jazz:jsonld:102287578080": {
+   "company": "jazz",
+   "function": "clinical_development",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [],
+   "seniority": "manager"
+  },
+  "jazz:jsonld:102333894576": {
+   "company": "jazz",
+   "function": "research",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "masters",
+   "modality": [
+    "gene_editing"
+   ],
+   "seniority": "mid"
+  },
+  "jazz:jsonld:103476231696": {
+   "company": "jazz",
+   "function": "commercial",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [],
+   "seniority": "director"
+  },
+  "jnj:jsonld:r-078643": {
+   "company": "jnj",
+   "function": "medical_affairs",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "doctorate",
+   "modality": [
+    "medical_device"
+   ],
+   "seniority": "director"
+  },
+  "jnj:jsonld:r-103983": {
+   "company": "jnj",
+   "function": "commercial",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [],
+   "seniority": "manager"
+  },
+  "jnj:jsonld:r-107293": {
+   "company": "jnj",
+   "function": "cmc_manufacturing",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [
+    "medical_device"
+   ],
+   "seniority": "principal"
+  },
+  "kyowa-kirin:greenhouse:7660688003": {
+   "company": "kyowa-kirin",
+   "function": "engineering_it",
+   "function_source": "department_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [],
+   "seniority": "director"
+  },
+  "kyowa-kirin:greenhouse:8105765003": {
+   "company": "kyowa-kirin",
+   "function": "cmc_manufacturing",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [],
+   "seniority": "manager"
+  },
+  "kyowa-kirin:greenhouse:8208381003": {
+   "company": "kyowa-kirin",
+   "function": "medical_affairs",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "doctorate",
+   "modality": [],
+   "seniority": "director"
+  },
+  "lilly:phenom:R-116624": {
+   "company": "lilly",
+   "function": "commercial",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [
+    "peptide"
+   ],
+   "seniority": "director"
+  },
+  "merck-kgaa:phenom:305258": {
+   "company": "merck-kgaa",
+   "function": "corporate",
+   "function_source": "department_rule",
+   "lang": "en",
+   "min_degree": "none_stated",
+   "modality": [],
+   "seniority": "mid"
+  },
+  "merck-kgaa:phenom:305580": {
+   "company": "merck-kgaa",
+   "function": "commercial",
+   "function_source": "department_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [],
+   "seniority": "manager"
+  },
+  "merck-kgaa:phenom:306497": {
+   "company": "merck-kgaa",
+   "function": "quality",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "none_stated",
+   "modality": [],
+   "seniority": "intern"
+  },
+  "merck:phenom:R416575": {
+   "company": "merck",
+   "function": "data_computational",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "doctorate",
+   "modality": [],
+   "seniority": "senior"
+  },
+  "merck:phenom:R430364": {
+   "company": "merck",
+   "function": "engineering_it",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [
+    "monoclonal_antibody",
+    "vaccine"
+   ],
+   "seniority": "senior"
+  },
+  "novartis:jsonld:req-10081857": {
+   "company": "novartis",
+   "function": "research",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "none_stated",
+   "modality": [
+    "adc",
+    "monoclonal_antibody"
+   ],
+   "seniority": "principal"
+  },
+  "novartis:jsonld:req-10087252": {
+   "company": "novartis",
+   "function": "quality",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "none_stated",
+   "modality": [],
+   "seniority": "manager"
+  },
+  "novartis:jsonld:req-10087836": {
+   "company": "novartis",
+   "function": "corporate",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "none_stated",
+   "modality": [],
+   "seniority": "senior"
+  },
+  "novartis:jsonld:req-10089453": {
+   "company": "novartis",
+   "function": "cmc_manufacturing",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "none_stated",
+   "modality": [],
+   "seniority": "principal"
+  },
+  "novartis:jsonld:req-10090123": {
+   "company": "novartis",
+   "function": "commercial",
+   "function_source": "department_rule",
+   "lang": "en",
+   "min_degree": "none_stated",
+   "modality": [],
+   "seniority": "director"
+  },
+  "novartis:jsonld:req-10091761": {
+   "company": "novartis",
+   "function": "regulatory",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "none_stated",
+   "modality": [],
+   "seniority": "manager"
+  },
+  "novartis:jsonld:req-10093529": {
+   "company": "novartis",
+   "function": "clinical_development",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "none_stated",
+   "modality": [],
+   "seniority": "entry"
+  },
+  "novartis:jsonld:req-10094024": {
+   "company": "novartis",
+   "function": "engineering_it",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "none_stated",
+   "modality": [],
+   "seniority": "director"
+  },
+  "novo-nordisk:successfactors:1442590833": {
+   "company": "novo-nordisk",
+   "function": "medical_affairs",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "doctorate",
+   "modality": [],
+   "seniority": "mid"
+  },
+  "novo-nordisk:successfactors:1462748533": {
+   "company": "novo-nordisk",
+   "function": "research",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "masters",
+   "modality": [],
+   "seniority": "director"
+  },
+  "organon:phenom:R541928": {
+   "company": "organon",
+   "function": "commercial",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [],
+   "seniority": "senior"
+  },
+  "perrigo:successfactors:1418280300": {
+   "company": "perrigo",
+   "function": "quality",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [],
+   "seniority": "manager"
+  },
+  "perrigo:successfactors:1452438300": {
+   "company": "perrigo",
+   "function": "commercial",
+   "function_source": "model",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [],
+   "seniority": "manager"
+  },
+  "roche:phenom:ROCHGLOBAL202109125765EXTERNALENGLOBAL": {
+   "company": "roche",
+   "function": "cmc_manufacturing",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [],
+   "seniority": "entry"
+  },
+  "roche:phenom:ROCHGLOBAL202607119638EXTERNALENGLOBAL": {
+   "company": "roche",
+   "function": "data_computational",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "none_stated",
+   "modality": [],
+   "seniority": "mid"
+  },
+  "roche:phenom:ROCHGLOBAL202610127695EXTERNALENGLOBAL": {
+   "company": "roche",
+   "function": "commercial",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [],
+   "seniority": "mid"
+  },
+  "roche:phenom:ROCHGLOBAL202612131905EXTERNALENGLOBAL": {
+   "company": "roche",
+   "function": "clinical_development",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [],
+   "seniority": "unknown"
+  },
+  "sanofi:jsonld:45957419264": {
+   "company": "sanofi",
+   "function": "other",
+   "function_source": "none",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [],
+   "seniority": "manager"
+  },
+  "sanofi:jsonld:46474272384": {
+   "company": "sanofi",
+   "function": "engineering_it",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [
+    "monoclonal_antibody",
+    "vaccine"
+   ],
+   "seniority": "mid"
+  },
+  "sanofi:jsonld:47059690240": {
+   "company": "sanofi",
+   "function": "commercial",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [
+    "vaccine"
+   ],
+   "seniority": "mid"
+  },
+  "sanofi:jsonld:47484992640": {
+   "company": "sanofi",
+   "function": "cmc_manufacturing",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [
+    "vaccine"
+   ],
+   "seniority": "mid"
+  },
+  "servier:successfactors:1343525055": {
+   "company": "servier",
+   "function": "cmc_manufacturing",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [],
+   "seniority": "mid"
+  },
+  "servier:successfactors:1380180055": {
+   "company": "servier",
+   "function": "commercial",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [],
+   "seniority": "director"
+  },
+  "stada:successfactors:1460139733": {
+   "company": "stada",
+   "function": "cmc_manufacturing",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [],
+   "seniority": "mid"
+  },
+  "stada:successfactors:1463326033": {
+   "company": "stada",
+   "function": "commercial",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "none_stated",
+   "modality": [],
+   "seniority": "mid"
+  },
+  "sun-pharma:successfactors:54947344": {
+   "company": "sun-pharma",
+   "function": "quality",
+   "function_source": "model",
+   "lang": "en",
+   "min_degree": "none_stated",
+   "modality": [],
+   "seniority": "manager"
+  },
+  "sun-pharma:successfactors:57946244": {
+   "company": "sun-pharma",
+   "function": "other",
+   "function_source": "none",
+   "lang": "en",
+   "min_degree": "masters",
+   "modality": [],
+   "seniority": "executive"
+  },
+  "sun-pharma:successfactors:58354644": {
+   "company": "sun-pharma",
+   "function": "engineering_it",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "masters",
+   "modality": [],
+   "seniority": "manager"
+  },
+  "takeda:jsonld:103233749360": {
+   "company": "takeda",
+   "function": "cmc_manufacturing",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "none_stated",
+   "modality": [],
+   "seniority": "director"
+  },
+  "takeda:jsonld:103439992080": {
+   "company": "takeda",
+   "function": "regulatory",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [],
+   "seniority": "director"
+  },
+  "takeda:jsonld:103541463952": {
+   "company": "takeda",
+   "function": "commercial",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [],
+   "seniority": "mid"
+  },
+  "takeda:jsonld:103584937952": {
+   "company": "takeda",
+   "function": "research",
+   "function_source": "department_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [
+    "drug_device"
+   ],
+   "seniority": "director"
+  },
+  "takeda:jsonld:103995331520": {
+   "company": "takeda",
+   "function": "engineering_it",
+   "function_source": "department_rule",
+   "lang": "en",
+   "min_degree": "none_stated",
+   "modality": [],
+   "seniority": "director"
+  },
+  "takeda:jsonld:104343815952": {
+   "company": "takeda",
+   "function": "safety_pv",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [],
+   "seniority": "manager"
+  },
+  "takeda:jsonld:98759906464": {
+   "company": "takeda",
+   "function": "donor_center",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "none_stated",
+   "modality": [
+    "plasma_derived"
+   ],
+   "seniority": "manager"
+  },
+  "teva:eightfold:563602813416470": {
+   "company": "teva",
+   "function": "corporate",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [],
+   "seniority": "director"
+  },
+  "ucb:phenom:93555": {
+   "company": "ucb",
+   "function": "cmc_manufacturing",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "masters",
+   "modality": [],
+   "seniority": "mid"
+  },
+  "ucb:phenom:93930": {
+   "company": "ucb",
+   "function": "corporate",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "jd",
+   "modality": [],
+   "seniority": "manager"
+  },
+  "ucb:phenom:94104": {
+   "company": "ucb",
+   "function": "safety_pv",
+   "function_source": "title_rule",
+   "lang": "en",
+   "min_degree": "bachelors",
+   "modality": [],
+   "seniority": "manager"
+  }
+ },
+ "sheet_id": "atlas-blind-20261214"
+}

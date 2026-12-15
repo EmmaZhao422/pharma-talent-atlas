@@ -1,0 +1,22 @@
+{
+ "schema": "human-eval-summary/1",
+ "project": "pharma-talent-atlas",
+ "sheet_id": "atlas-blind-20261214",
+ "n_sheet": 100,
+ "status": "none",
+ "display": "No human labels yet",
+ "labelers": [],
+ "primary": null,
+ "fields": {},
+ "inter_annotator": null,
+ "integrity": {
+  "sheet_unchanged": true,
+  "machine_labels_unchanged": true,
+  "rules_unchanged_since_draw": true,
+  "extractor_version_at_draw": [
+   "0.2.1"
+  ],
+  "rules_commit_at_draw": "ef9c808af7f8ced41f1004cb697238fb15899aa9"
+ },
+ "note": "Agreement between a person's blind labels and the tagger's labels frozen at the draw (extractor 0.2.1). Stratified sample, not weighted to the population. Written by scripts/score_human_labels.py; see docs/human_eval/report.md."
+}

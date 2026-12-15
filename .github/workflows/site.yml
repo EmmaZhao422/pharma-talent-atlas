@@ -16,6 +16,8 @@ on:
       - "data/snapshots/**"
       - "data/features/**"
       - "registry/**"
+      - "labeling/app/**"
+      - "labeling/sheet.json"
       - "docs/methodology.md"
       - ".github/workflows/site.yml"
   workflow_dispatch:

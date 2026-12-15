@@ -1,0 +1,59 @@
+name: human-labels
+
+# Scores the human labels whenever a file is added to, changed in or removed from
+# labeling/submissions/ (docs/labeling.md). It reads only files of this repository:
+# no employer site is contacted, nothing is installed (the script is standard-library Python).
+# It commits docs/human_eval/ and then asks the `site` workflow to republish, so the
+# labeling page's status line changes from "No human labels yet" to "Human-verified: ...".
+on:
+  push:
+    branches: [main]
+    paths:
+      - "labeling/submissions/**"
+      - "scripts/score_human_labels.py"
+      - ".github/workflows/human-labels.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write   # commit docs/human_eval/
+  actions: write    # start the site workflow (a push made with GITHUB_TOKEN does not trigger it)
+
+concurrency:
+  group: human-labels
+  cancel-in-progress: false
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Score submissions against the frozen tagger labels (no network, no install)
+        run: |
+          python scripts/score_human_labels.py
+          cat docs/human_eval/summary.json
+      - name: Commit the report if it changed
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/human_eval
+          if git diff --cached --quiet; then
+            echo "report unchanged"; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          git commit -q -m "docs: human-label agreement report (scored from labeling/submissions at ${GITHUB_SHA::7})"
+          for attempt in 1 2 3 4 5; do
+            if git pull -q --rebase origin main && git push -q origin HEAD:main; then
+              echo "changed=true" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+            sleep $((attempt * 5))
+          done
+          echo "could not push the report" >&2; exit 1
+      - name: Republish the site so the status line is current
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run site.yml --ref main

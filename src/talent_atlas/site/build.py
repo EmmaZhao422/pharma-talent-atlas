@@ -314,6 +314,34 @@ def build_downloads(paths: Paths, out: Path) -> list[dict[str, Any]]:
     return listing
 
 
+def publish_labeling(out: Path, root: Path) -> bool:
+    """Copy the blind labeling page to ``<out>/label/`` (docs/labeling.md).
+
+    Published: the page (``labeling/app/``), the served sheet (``labeling/sheet.json``: ids,
+    title, company, location, link) and the aggregate status
+    (``docs/human_eval/summary.json`` as ``label/human_eval.json``). Deliberately NOT
+    published: ``labeling/machine_labels.json``. Returns False, and publishes nothing, when
+    ``root`` has no ``labeling/`` folder.
+    """
+    src = root / "labeling"
+    if not (src / "app" / "index.html").exists() or not (src / "sheet.json").exists():
+        return False
+    dest = out / "label"
+    dest.mkdir(parents=True, exist_ok=True)
+    for f in sorted((src / "app").iterdir()):
+        if f.is_file():
+            shutil.copy(f, dest / f.name)
+    shutil.copy(src / "sheet.json", dest / "sheet.json")
+    summary = root / "docs" / "human_eval" / "summary.json"
+    (dest / "human_eval.json").write_text(
+        summary.read_text(encoding="utf-8")
+        if summary.exists()
+        else '{"status": "none", "display": "No human labels yet"}\n',
+        encoding="utf-8",
+    )
+    return True
+
+
 def build_site(paths: Paths, methodology_md: Path | None = None) -> Path:
     """Render the whole site into ``paths.site_dir`` (wiped first)."""
     out = paths.site_dir
@@ -341,5 +369,7 @@ def build_site(paths: Paths, methodology_md: Path | None = None) -> Path:
         )
         (out / filename).write_text(html, encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")
+    if not meta.get("simulated"):  # the simulated demo has no real postings to label
+        publish_labeling(out, Path.cwd())
     log.info("site: wrote %s (%d pages)", out, len(PAGES))
     return out

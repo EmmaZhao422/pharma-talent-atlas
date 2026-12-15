@@ -1,0 +1,114 @@
+/* Labeling page. Loaded after the site's own stylesheet, so paper, ink, accent, type and
+   the dark theme are the site's tokens; this file only adds the labeling register.
+   Layout: the item on the left (sticky), the questions as ruled rows on the right;
+   one column below 60rem with the action bar pinned to the bottom of the screen. */
+
+.lnav ul { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
+.lnav a { display: inline-block; padding-block: 0.45rem 0.35rem; font-size: 0.98rem; font-weight: 520; text-decoration: none; border-bottom: 3px solid transparent; white-space: nowrap; }
+.lnav a:hover { color: inherit; border-bottom-color: var(--rule); }
+.lnav a[aria-current="page"] { font-weight: 680; border-bottom-color: var(--accent-fill); }
+@media (max-width: 63.99rem) { .lnav { order: 3; width: 100%; } }
+
+.lhead { padding-block: clamp(1.25rem, 3vw, 2.25rem) 1rem; }
+.lhead h1 { font-family: var(--sans); font-stretch: 76%; font-weight: 700; font-size: clamp(1.9rem, 4.4vw, 3rem); line-height: 1.02; letter-spacing: -0.01em; }
+.lhead .standfirst { margin-top: 0.7rem; max-width: var(--measure); text-wrap: pretty; }
+.status-line { margin-top: 0.6rem; font-family: var(--sans); font-stretch: 86%; font-size: 0.95rem; color: var(--muted); }
+.status-line strong { color: var(--ink); font-weight: 660; }
+
+/* 中文说明: the system CJK face, a little more leading than the Latin text */
+.zh { background: var(--mark); padding: 0.9rem 1.2rem 1.05rem; max-width: 62rem; font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", var(--sans); font-size: 0.98rem; line-height: 1.7; }
+.zh summary { font-weight: 700; font-size: 1.08rem; cursor: pointer; }
+.zh ol { list-style: decimal; padding-left: 1.4em; margin-top: 0.5rem; display: grid; gap: 0.3rem; }
+.zh ol ol { list-style: lower-alpha; margin-top: 0.2rem; }
+.zh code, .steps code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.9em; background: var(--sheet); padding: 0.05em 0.3em; border-radius: 2px; overflow-wrap: anywhere; }
+.zh b { font-weight: 700; }
+.zh .keys { margin-top: 0.5rem; }
+
+.loading { font-family: var(--sans); color: var(--muted); padding-block: 2rem; }
+
+/* who + progress */
+.runbar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem 2rem; align-items: end; margin-top: 1.4rem; padding-top: 0.8rem; border-top: 2px solid var(--ink); font-family: var(--sans); font-stretch: 88%; }
+@media (min-width: 60rem) { .runbar { grid-template-columns: 16rem minmax(0, 1fr) auto; } }
+.runbar label { display: block; font-size: 0.86rem; font-weight: 620; color: var(--muted); }
+.runbar input[type="text"] { width: 100%; max-width: 16rem; font: inherit; font-size: 1rem; color: var(--ink); background: var(--sheet); border: 1px solid var(--deemph); border-radius: 3px; padding: 0.35rem 0.55rem; }
+.prog-text { font-size: 0.95rem; font-weight: 560; font-variant-numeric: tabular-nums; }
+.prog { height: 8px; background: var(--rule); border-radius: 4px; overflow: hidden; margin-top: 0.35rem; }
+.prog i { display: block; height: 100%; width: 0; background: var(--accent-fill); border-radius: 4px; transition: width 0.2s; }
+.save-state { font-size: 0.84rem; color: var(--muted); margin-top: 0.3rem; }
+.save-state.warn { color: var(--neg); font-weight: 640; }
+.runbar .acts { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.btn[disabled] { opacity: 0.45; cursor: default; }
+.btn.solid { background: var(--ink); color: var(--paper); border-color: var(--ink); font-weight: 620; }
+.btn.solid:hover { background: var(--accent); border-color: var(--accent); }
+.btn.big { font-size: 1rem; padding: 0.5rem 1rem; }
+
+/* the two working columns */
+.work { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem 2.5rem; margin-top: 1.4rem; padding-bottom: 5.5rem; }
+@media (min-width: 60rem) {
+  .work { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; padding-bottom: 1rem; }
+  .item { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; }
+}
+.item { background: var(--sheet); border-top: 2px solid var(--ink); padding: 0.9rem 1.15rem 1.1rem; }
+.kicker { font-family: var(--sans); font-stretch: 86%; font-size: 0.88rem; font-weight: 620; color: var(--muted); letter-spacing: 0.01em; }
+.item-title { margin-top: 0.3rem; font-family: var(--sans); font-stretch: 80%; font-weight: 700; font-size: clamp(1.3rem, 2.4vw, 1.75rem); line-height: 1.14; text-wrap: balance; overflow-wrap: anywhere; }
+.facts { margin-top: 0.8rem; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.15rem 0.9rem; font-family: var(--sans); font-stretch: 88%; font-size: 0.95rem; }
+.facts dt { color: var(--muted); font-weight: 560; }
+.facts dd { font-weight: 560; overflow-wrap: anywhere; }
+.sum-label { margin-top: 0.9rem; font-family: var(--sans); font-stretch: 86%; font-size: 0.84rem; font-weight: 660; color: var(--muted); }
+.item-summary { margin-top: 0.2rem; max-width: var(--measure); overflow-wrap: anywhere; }
+.item-note { margin-top: 0.8rem; font-family: var(--sans); font-stretch: 88%; font-size: 0.93rem; line-height: 1.42; color: var(--muted); border-left: 3px solid var(--accent-fill); padding-left: 0.7rem; max-width: var(--measure); }
+.item .chips { margin-top: 0.3rem; }
+.item .chip { white-space: normal; }
+.src { margin-top: 1rem; font-family: var(--sans); font-stretch: 88%; font-weight: 640; font-size: 1rem; display: flex; gap: 0.5rem; align-items: center; }
+
+/* questions */
+.field { border-top: 1px solid var(--rule); padding: 0.75rem 0 0.85rem 0.85rem; border-left: 3px solid transparent; }
+.field:first-child { border-top: 2px solid var(--ink); }
+.field.active { border-left-color: var(--accent-fill); }
+.field h3 { font-family: var(--sans); font-stretch: 82%; font-weight: 700; font-size: 1.1rem; line-height: 1.2; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.45rem; }
+.field h3 small { font-weight: 480; font-size: 0.86rem; color: var(--muted); }
+.fnum { font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 560; }
+.field.done .fnum::after { content: " ✓"; color: var(--accent); }
+.fhint { margin-top: 0.2rem; font-family: var(--sans); font-stretch: 88%; font-size: 0.9rem; line-height: 1.4; color: var(--muted); max-width: 44rem; }
+.opts { margin-top: 0.5rem; display: flex; flex-wrap: wrap; gap: 0.35rem 0.4rem; }
+.opts.long { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+.opt { font: inherit; font-family: var(--sans); font-stretch: 88%; font-size: 0.95rem; line-height: 1.3; color: var(--ink); background: none; border: 1px solid var(--rule); border-radius: 3px; padding: 0.34rem 0.6rem 0.34rem 0.4rem; cursor: pointer; text-align: left; display: inline-flex; align-items: baseline; gap: 0.45rem; min-height: 2.1rem; }
+.opts.long .opt { display: grid; grid-template-columns: 1.5rem minmax(0, 12.5rem) minmax(0, 1fr); width: 100%; border-width: 0 0 1px; border-radius: 0; padding: 0.36rem 0.4rem; }
+.opts.long li:first-child .opt { border-top-width: 1px; }
+@media (max-width: 44rem) { .opts.long .opt { grid-template-columns: 1.5rem minmax(0, 1fr); } .opts.long .odef { grid-column: 2; } }
+.opts.long .olabel:last-child { grid-column: 2 / -1; }
+.work { scroll-margin-top: 0.5rem; }
+.opt:hover { background: var(--wash); border-color: var(--muted); }
+.opt.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.olabel { font-weight: 620; overflow-wrap: anywhere; }
+.odef { font-size: 0.88rem; color: var(--muted); font-weight: 440; line-height: 1.35; }
+.opt.on .odef { color: var(--paper); opacity: 0.85; }
+.key { display: inline-block; min-width: 1.35rem; padding: 0 0.25rem; text-align: center; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.76rem; font-weight: 600; line-height: 1.25rem; color: var(--muted); border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 3px; background: var(--sheet); }
+.opt.on .key { color: var(--ink); background: var(--paper); border-color: var(--paper); }
+.field:not(.active):not(.extras) .opt:not(.on) .key { opacity: 0.4; }
+.extras { display: grid; gap: 0.55rem; border-left-color: transparent; }
+.flag, .note-row { font-family: var(--sans); font-stretch: 88%; font-size: 0.95rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.5rem; }
+.flag label, .note-row label { display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 560; }
+.note-row input { flex: 1 1 14rem; min-width: 0; font: inherit; font-size: 0.95rem; color: var(--ink); background: var(--sheet); border: 1px solid var(--deemph); border-radius: 3px; padding: 0.35rem 0.55rem; }
+
+/* action bar: in the flow on wide screens, pinned on narrow ones */
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin-top: 0.9rem; padding: 0.75rem 0 0 0.85rem; border-top: 2px solid var(--ink); font-family: var(--sans); font-stretch: 88%; }
+.actions .open { font-size: 0.9rem; color: var(--muted); margin-right: auto; }
+@media (max-width: 59.99rem) {
+  .actions { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; margin: 0; padding: 0.55rem clamp(1rem, 3.4vw, 3rem) calc(0.55rem + env(safe-area-inset-bottom)); background: var(--paper); }
+  .actions .open { width: 100%; margin: 0; font-size: 0.84rem; }
+  .actions .btn.big { flex: 1 1 auto; }
+}
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: 5.4rem; z-index: 40; max-width: min(40rem, calc(100vw - 2rem)); background: var(--ink); color: var(--paper); font-family: var(--sans); font-stretch: 88%; font-size: 0.95rem; line-height: 1.4; padding: 0.6rem 0.95rem; border-radius: 3px; }
+@media (min-width: 60rem) { .toast { bottom: 1.5rem; } }
+
+.steps { margin-top: 1.4rem; background: var(--mark); padding: 0.9rem 1.2rem 1.05rem; max-width: 62rem; font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", var(--sans); font-size: 0.98rem; line-height: 1.7; }
+.steps h2 { font-size: 1.08rem; font-weight: 700; }
+.steps ol { list-style: decimal; padding-left: 1.4em; margin-top: 0.4rem; display: grid; gap: 0.25rem; }
+.finished { margin-top: 1.5rem; border-top: 2px solid var(--ink); padding-top: 1rem; max-width: 46rem; }
+.finished h2 { font-family: var(--sans); font-stretch: 78%; font-weight: 700; font-size: 1.8rem; line-height: 1.1; }
+.finished p { margin-top: 0.6rem; }
+.finished .acts { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+.lfoot { margin-top: 2.5rem; }
+.lfoot .btn.link { font-size: 0.9rem; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .prog i { transition: none; } }
