@@ -12,7 +12,7 @@
  "integrity": {
   "sheet_unchanged": true,
   "machine_labels_unchanged": true,
-  "rules_unchanged_since_draw": true,
+  "rules_unchanged_since_draw": false,
   "extractor_version_at_draw": [
    "0.2.1"
   ],

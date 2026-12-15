@@ -10,9 +10,98 @@ Sheet `atlas-blind-20261214`: 100 postings, stratified by company x function, dr
 
 - Sheet file unchanged: **yes**
 - Frozen tagger labels unchanged: **yes**
-- Rule files unchanged since the draw: **yes**
+- Rule files unchanged since the draw: **no** (the figures below describe the rules as they were at the draw, not the current ones; a changed tagger needs a new sample)
 
-No submission yet. Open the labeling page, label, export, and upload the file to `labeling/submissions/`.
+## Labeler `test-fake` (TEST FILE, not a human label, not counted)
+
+6 of 100 postings labelled (interim); files: `TEST_FAKE_not_human_labels_talent-atlas_test-fake_2026-12-14.json`; last export 2026-12-15. Posting gone on 1; tagger's labels already seen on 0.
+
+### Function family
+
+- All answered postings: 0/6 agree = 0.00 (Wilson 95% 0.00 to 0.39); Cohen's kappa -0.16 (bootstrap 95% -0.50 to 0.00)
+- Where the tagger committed (not `other`): 0/6 = 0.00 (Wilson 95% 0.00 to 0.39)
+
+| human \ tagger | clinical_development | cmc_manufacturing | commercial | engineering_it | quality | total |
+|---|---:|---:|---:|---:|---:|---:|
+| **clinical_development** |  |  | 1 |  |  | 1 |
+| **cmc_manufacturing** |  |  |  | 1 |  | 1 |
+| **data_computational** |  | 1 |  |  |  | 1 |
+| **engineering_it** | 1 | 1 |  |  |  | 2 |
+| **research** |  |  |  |  | 1 | 1 |
+
+| class | human | tagger | both | precision of the tagger | recall of the tagger |
+|---|---:|---:|---:|---:|---:|
+| clinical_development | 1 | 1 | 0 | 0.00 | 0.00 |
+| cmc_manufacturing | 1 | 2 | 0 | 0.00 | 0.00 |
+| commercial | 0 | 1 | 0 | 0.00 | n/a |
+| data_computational | 1 | 0 | 0 | n/a | 0.00 |
+| engineering_it | 2 | 1 | 0 | 0.00 | 0.00 |
+| quality | 0 | 1 | 0 | 0.00 | n/a |
+| research | 1 | 0 | 0 | n/a | 0.00 |
+
+### Seniority
+
+- All answered postings: 0/5 agree = 0.00 (Wilson 95% 0.00 to 0.43); Cohen's kappa -0.09 (bootstrap 95% -0.32 to 0.00)
+- Where the tagger committed (not `unknown`): 0/5 = 0.00 (Wilson 95% 0.00 to 0.43)
+- Left out: human: can't tell: 1
+
+| human \ tagger | intern | manager | total |
+|---|---:|---:|---:|
+| **director** |  | 2 | 2 |
+| **intern** |  | 2 | 2 |
+| **postdoc** | 1 |  | 1 |
+
+| class | human | tagger | both | precision of the tagger | recall of the tagger |
+|---|---:|---:|---:|---:|---:|
+| director | 2 | 0 | 0 | n/a | 0.00 |
+| intern | 2 | 1 | 0 | 0.00 | 0.00 |
+| manager | 0 | 4 | 0 | 0.00 | n/a |
+| postdoc | 1 | 0 | 0 | n/a | 0.00 |
+
+### Lowest degree
+
+- All answered postings: 0/5 agree = 0.00 (Wilson 95% 0.00 to 0.43); Cohen's kappa 0.00 (bootstrap 95% 0.00 to 0.00)
+- Where the tagger committed (not `none_stated`): 0/4 = 0.00 (Wilson 95% 0.00 to 0.49)
+- Left out: human: can't tell: 1
+
+| human \ tagger | bachelors | none_stated | total |
+|---|---:|---:|---:|
+| **associate** |  | 1 | 1 |
+| **dvm** | 2 |  | 2 |
+| **high_school** | 1 |  | 1 |
+| **md** | 1 |  | 1 |
+
+| class | human | tagger | both | precision of the tagger | recall of the tagger |
+|---|---:|---:|---:|---:|---:|
+| associate | 1 | 0 | 0 | n/a | 0.00 |
+| bachelors | 0 | 4 | 0 | 0.00 | n/a |
+| dvm | 2 | 0 | 0 | n/a | 0.00 |
+| high_school | 1 | 0 | 0 | n/a | 0.00 |
+| md | 1 | 0 | 0 | n/a | 0.00 |
+| none_stated | 0 | 1 | 0 | 0.00 | n/a |
+
+### Modality tags
+
+- Exact tag set: 1/6 postings = 0.17 (Wilson 95% 0.03 to 0.56)
+- Precision of the tagger, per tag: 0/0 = n/a (Wilson 95% n/a)
+- Recall of the tagger, per tag: 0/7 = 0.00 (Wilson 95% 0.00 to 0.35)
+- Cohen's kappa over (posting, tag) decisions: 0.00 (bootstrap 95% 0.00 to 0.00)
+
+| tag | human | tagger | both |
+|---|---:|---:|---:|
+| adc | 1 | 0 | 0 |
+| gene_editing | 1 | 0 | 0 |
+| gene_therapy | 1 | 0 | 0 |
+| microbiome | 1 | 0 | 0 |
+| plasma_derived | 2 | 0 | 0 |
+| small_molecule | 1 | 0 | 0 |
+
+### The two open conventions (review item X5)
+
+Seniority chosen by the labeler and by the tagger for the titles in question. This is the person's ruling on the convention, not an error count.
+
+- sales titles with 'Account/Territory/Business Manager' (rules say mid; the gold titles say manager): 0 labelled. Labeler: none. Tagger: none.
+- 'Head of ...' titles (rules say director; the gold titles say executive): 0 labelled. Labeler: none. Tagger: none.
 
 ## Inter-annotator agreement
 
