@@ -74,7 +74,9 @@ UTC. `posting_key` is the join key everywhere.
 | `close_uncertainty_days` | closed_at - last_seen: width of the interval containing the true closing date. |
 | `n_spells` | Number of open spells (>1 means the same id re-appeared after closing). |
 | `n_versions` | Number of distinct content versions observed. |
-| `n_edits` | Versions that are real edits (excludes the first arrival of a description). |
+| `n_edits` | Versions that are real edits (excludes the first arrival of a description and page switches). |
+| `n_page_switches` | Versions whose description changed together with the posting URL: another page of the same posting was read (locale, canonical URL), not an edit. |
+| `n_returns` | Times the posting was missing from a complete crawl and then listed again while still open. |
 | `n_date_bumps` | Times the ATS moved an exact posting date forward by >= 7 days. |
 | `start_date` | Time origin for durations: posted_date if trustworthy and <= first_seen, else first_seen. |
 | `origin_known` | False when the posting is left-truncated and has no trustworthy posted_date. |
@@ -85,6 +87,7 @@ UTC. `posting_key` is the join key everywhere.
 | `repost_similarity` | Jaccard similarity of 5-word shingles between the two descriptions. |
 | `lineage_id` | Root posting_key of the repost chain (equals posting_key if not a repost). |
 | `duplicate_group` | Group id of simultaneous copies of one job across locations (null if unique). |
+| `closure_flag` | For closed postings: none / never_described (detail page never read, may have been dead before the first crawl) / relisted (same title and place under a new id within 7 days, or a repost link) / unstable_listing (the route's complete crawls miss live postings). Null if not closed. |
 | `locations_json` | All locations as JSON: [{raw, city, region, country}]. |
 
 ## `versions`
@@ -96,7 +99,7 @@ UTC. `posting_key` is the join key everywhere.
 | `valid_from` | First crawl date with this content. |
 | `valid_to` | Last crawl date with this content. |
 | `content_hash` | Content hash of the version. |
-| `change_type` | initial / backfill (description arrived) / edit. |
+| `change_type` | initial / backfill (description arrived) / edit / page_switch (description and URL changed together: another page of the same posting was read). |
 | `changed_fields` | Comma-separated fields that differ from the previous version. |
 | `title` | Title in this version. |
 | `description_hash` | Description hash in this version. |
@@ -126,6 +129,9 @@ UTC. `posting_key` is the join key everywhere.
 | `days_failed` | Number of failed crawl days. |
 | `days_gated` | Number of gated crawl days. |
 | `days_skipped` | Number of skipped crawl days. |
+| `n_vanish_guards` | Complete crawls from which more than 10% per elapsed day of the previous day's postings were missing; such a day does not count towards a closure until later crawls confirm it. |
+| `last_vanish_guard` | Date of the latest such day. |
+| `n_returns` | Postings missed by a complete crawl and listed again while still open (evidence of a leaky listing). |
 | `n_discontinuities` | Days on which the stream's ids were (almost) all replaced: an id / URL scheme change. |
 | `last_discontinuity` | Date of the latest such day (null if none). |
 
@@ -166,7 +172,10 @@ UTC. `posting_key` is the join key everywhere.
 | `salary_annual_min` | Annualised lower end (hourly x 2,080; monthly x 12). |
 | `salary_annual_max` | Annualised upper end. |
 | `extractor_version` | Version of the extraction code that produced the description features. |
+| `segment` | pharma / non_pharma / unclear. Keyword rule on title and department for the conglomerate sites (Abbott, Bayer, J&J, Merck KGaA) and plasma-donor-centre staff; every other posting is pharma. Unvalidated. |
+| `evergreen_reason` | title (talent community, future opportunities, expression of interest ...) / open_over_1y (employer's posting date more than 365 days before last_seen) / null. |
 | `is_rd` | True for research, clinical_development and data_computational functions. |
+| `is_evergreen` | True if evergreen_reason is set: a standing requisition rather than an opening. |
 
 ## `ontology_hits`
 
@@ -215,6 +224,44 @@ UTC. `posting_key` is the join key everywhere.
 | `outflow` | Postings with closed_at on that day. |
 | `arrivals_truncated` | Left-truncated postings entering our view that day (initial stock). |
 | `dropped` | Postings leaving our view without an observed closure (route / id change, stale), the day after last_seen. |
+| `inflow_reposts` | Part of inflow: new ids linked to an earlier posting by the repost detector. |
+| `inflow_older_posted_date` | Part of inflow: new ids whose employer-reported exact posting date is 2+ days before first_seen (open earlier and missing from the listing, or re-listed). |
+| `outflow_flagged` | Part of outflow: closures whose closure_flag is not 'none'. |
+| `baseline` | True on the company's first crawl day: the whole stock arrives as arrivals_truncated; no flow is observable. |
+
+## `detection`
+
+| Column | Definition |
+|---|---|
+| `company` | Registry slug. |
+| `ats` | Route. |
+| `complete_days` | Complete crawls of the stream. |
+| `interior_days` | Complete crawls with an informative crawl before and after (the only days on which a miss can be seen). |
+| `known_alive` | Posting-days known alive: postings listed both before and after an interior complete crawl. |
+| `missed` | Of those, not listed on the day itself. |
+| `detection_rate` | 1 - missed / known_alive: share of live postings a complete crawl lists. |
+| `miss_rate` | missed / known_alive. |
+| `miss_rate_low` | Wilson 95% lower bound. |
+| `miss_rate_high` | Wilson 95% upper bound. |
+| `open_postings` | Postings in the stream's latest snapshot. |
+| `false_closures_per_day_independent` | open_postings x miss_rate^close_after: expected wrong closures per day if misses are independent between days (lower bound). |
+| `false_closures_per_day_persistent` | open_postings x miss_rate: the same if every miss persists for close_after days (upper bound). |
+| `new_postings` | Posting ids first seen after the stream's first crawl. |
+| `new_with_older_posted_date` | Of those, ids whose employer-reported exact posting date is 2+ days before first_seen. |
+| `unstable_listing` | True if miss_rate > 1% with at least 5 misses: closures of this stream are flagged. |
+
+## `closure_sensitivity`
+
+| Column | Definition |
+|---|---|
+| `company` | Registry slug or '(all)'. |
+| `close_after` | N of the closure rule: absent from N consecutive complete crawls. |
+| `vanish_guard` | Whether the mass-disappearance guard was applied. |
+| `posting_days` | Exposure: sum over crawl days of postings listed. |
+| `closed` | Closed spells under this rule. |
+| `pending_close` | Postings missing from the latest complete crawl(s) but not yet closed. |
+| `reopened` | Closed spells followed by another spell of the same posting: closures the data later contradicted. |
+| `closures_per_1000_posting_days` | closed / posting_days x 1000. |
 
 ## `turnover`
 
@@ -260,11 +307,12 @@ UTC. `posting_key` is the join key everywhere.
 | `n` | Postings in the analysis. |
 | `events` | Observed closures. |
 | `left_truncated` | Postings with delayed entry (entry_days > 0). |
-| `median_days` | Smallest t with S(t) <= 0.5 (null if not reached). |
+| `median_days` | Smallest t with S(t) <= 0.5 (null if not reached within trusted_through_days). Groups need 20 postings and 10 observed closures. |
 | `q25_days` | Smallest t with S(t) <= 0.75. |
 | `s30` | S(30 days). |
 | `s60` | S(60 days). |
 | `s90` | S(90 days). |
+| `trusted_through_days` | Last event time with at least 20 postings at risk. Medians, quartiles and S(t) beyond it are null; curve points beyond it are not published. |
 
 ## `hubs_summary`
 

@@ -34,6 +34,7 @@ from talent_atlas.extract.fightin_words import distinctive_from_presence
 from talent_atlas.extract.ontology import Ontology, default_ontology
 from talent_atlas.extract.requirements import parse_requirements
 from talent_atlas.extract.salary import parse_salary
+from talent_atlas.extract.scope import classify_segment, evergreen_reason
 from talent_atlas.extract.topics import fit_topics_from_presence
 from talent_atlas.lifecycle.reposts import sketch_text
 from talent_atlas.storage.snapshots import DescriptionStore, FeatureStore
@@ -189,6 +190,13 @@ def run_extraction(
                     "salary_annual_min": sal.get("annual_min"),
                     "salary_annual_max": sal.get("annual_max"),
                     "extractor_version": (d or {}).get("extractor_version"),
+                    "segment": classify_segment(
+                        company, title, getattr(rec, "department", None), rule.function
+                    ),
+                    "evergreen_reason": evergreen_reason(
+                        title, getattr(rec, "posted_date", None),
+                        getattr(rec, "posted_date_precision", None), _as_date(getattr(rec, "last_seen", None)),
+                    ),
                 }
             )
             merged: dict[tuple[str, str], list[Any]] = {}
@@ -267,6 +275,9 @@ def run_extraction(
             else:
                 classifier_eval["silver_cv"] = {"cv": "skipped (too little labelled text)"}
         feats["is_rd"] = feats["function"].isin(RD_FUNCTIONS)
+        # the model can still move a posting into donor_center; segment follows the final function
+        feats.loc[feats["function"] == "donor_center", "segment"] = "non_pharma"
+        feats["is_evergreen"] = feats["evergreen_reason"].notna()
 
     # ---- distinctive terms (Fightin' Words) and topics ----------------------------
     log.info("extract: features and classification done; computing term statistics")
@@ -287,6 +298,19 @@ def run_extraction(
         "topics": topics,
         "classifier_eval": classifier_eval,
     }
+
+
+def _as_date(value: Any) -> dt.date | None:
+    if value is None or (isinstance(value, float) and np.isnan(value)) or value is pd.NaT:
+        return None
+    if isinstance(value, dt.datetime):
+        return value.date()
+    if isinstance(value, dt.date):
+        return value
+    try:
+        return dt.date.fromisoformat(str(value)[:10])
+    except ValueError:
+        return None
 
 
 def _distinct_docs(

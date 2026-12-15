@@ -15,7 +15,15 @@ from typing import Any
 
 import pandas as pd
 
-from talent_atlas.analytics import coverage_bias, flows, geography, shifts, similarity, survival
+from talent_atlas.analytics import (
+    coverage_bias,
+    detection,
+    flows,
+    geography,
+    shifts,
+    similarity,
+    survival,
+)
 from talent_atlas.config import Paths
 from talent_atlas.lifecycle.engine import CrawlDay, LifecycleConfig, build_lifecycle
 from talent_atlas.lifecycle.reposts import assign_lineages, detect_reposts, duplicate_groups
@@ -25,6 +33,14 @@ from talent_atlas.storage.snapshots import FeatureStore, SnapshotStore
 log = logging.getLogger(__name__)
 
 MIN_GROUP_FOR_SURVIVAL = 20
+# A Kaplan-Meier step computed from a handful of postings at risk is noise with a decimal
+# point. On the third crawl day the first version published "median 8 days" for a company
+# from 7 closures among the 6 postings that happened to be 8 days old (review round 2).
+# Curve points, medians and S(t) are reported only where at least this many postings are at
+# risk, and a group needs this many observed closures to be listed at all.
+MIN_AT_RISK_FOR_SURVIVAL = 20
+MIN_EVENTS_FOR_SURVIVAL = 10
+MIN_DAYS_FOR_LOGRANK = 28  # observation span (days) before group comparisons are tested
 
 
 # ---------------------------------------------------------------------- I/O helpers
@@ -96,7 +112,8 @@ def load_crawl_days(store: SnapshotStore) -> list[CrawlDay]:
 def stage_lifecycle(paths: Paths, close_after: int = 2) -> dict[str, pd.DataFrame]:
     """Snapshots -> postings (SCD), versions, spells, streams, reposts."""
     store = SnapshotStore(paths.data_dir)
-    result = build_lifecycle(load_crawl_days(store), LifecycleConfig(close_after=close_after))
+    crawl_days = load_crawl_days(store)
+    result = build_lifecycle(crawl_days, LifecycleConfig(close_after=close_after))
     # Reposts are linked through description sketches stored with the features (text is not
     # in the repository); a description without a stored sketch falls back to its text.
     features = FeatureStore(paths.data_dir / "features")
@@ -123,7 +140,19 @@ def stage_lifecycle(paths: Paths, close_after: int = 2) -> dict[str, pd.DataFram
         p["lineage_id"] = lineage[p["posting_key"]]
         p["duplicate_group"] = dupes.get(p["posting_key"])
         p["locations_json"] = json.dumps(p.pop("locations"), ensure_ascii=False, sort_keys=True)
+    # How far can "absent from a complete crawl" be trusted, per route? (analytics/detection.py)
+    detect = detection.detection_by_stream(crawl_days, close_after=close_after)
+    unstable = {
+        (r.company, r.ats) for r in detect.itertuples(index=False) if r.unstable_listing
+    }
+    flags = detection.closure_flags(result.postings, {link["repost_of"] for link in links}, unstable)
+    for p in result.postings:
+        p["closure_flag"] = flags.get(p["posting_key"])
     tables = {
+        "detection": detect,
+        "closure_sensitivity": detection.closure_sensitivity(
+            crawl_days, config=LifecycleConfig(close_after=close_after)
+        ),
         "postings": pd.DataFrame(result.postings),
         "versions": pd.DataFrame(result.versions),
         "spells": pd.DataFrame(result.spells),
@@ -167,20 +196,40 @@ def _survival_tables(post: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, di
         "n_usable": len(usable),
         "n_excluded_unknown_origin": int((~post["origin_known"]).sum()),
     }
+    seen = pd.to_datetime(pd.concat([post["first_seen"], post["last_seen"]]), errors="coerce")
+    span_days = int((seen.max() - seen.min()).days) + 1 if len(post) and seen.notna().any() else 0
+    tests["observation_days"] = span_days
+    tests["min_at_risk"] = MIN_AT_RISK_FOR_SURVIVAL
+    tests["min_events"] = MIN_EVENTS_FOR_SURVIVAL
 
     def add(group_type: str, name: str, df: pd.DataFrame) -> None:
         km = survival.kaplan_meier(df["exit_days"], df["event"], df["entry_days"])
+        # trusted region: event times up to the first one with too few postings at risk
+        trusted = 0
+        for i in range(len(km.times)):
+            if int(km.n_at_risk[i]) < MIN_AT_RISK_FOR_SURVIVAL:
+                break
+            trusted = i + 1
+        horizon = float(km.times[trusted - 1]) if trusted else None
+
+        def within(value: float | None) -> float | None:
+            ok = value is not None and horizon is not None and value <= horizon
+            return value if ok else None
+
+        def s_at(t: float) -> float | None:
+            return round(km.survival_at(t), 4) if horizon is not None and t <= horizon else None
+
         summary_rows.append(
             {
                 "group_type": group_type, "group": name, "n": km.n_subjects,
                 "events": km.n_events_total,
                 "left_truncated": int((df["entry_days"] > 0).sum()),
-                "median_days": km.median(), "q25_days": km.quantile(0.25),
-                "s30": round(km.survival_at(30), 4), "s60": round(km.survival_at(60), 4),
-                "s90": round(km.survival_at(90), 4),
+                "median_days": within(km.median()), "q25_days": within(km.quantile(0.25)),
+                "s30": s_at(30), "s60": s_at(60), "s90": s_at(90),
+                "trusted_through_days": horizon,
             }
         )
-        for i, t in enumerate(km.times):
+        for i, t in enumerate(km.times[:trusted]):
             curve_rows.append(
                 {
                     "group_type": group_type, "group": name, "t": float(t),
@@ -196,11 +245,14 @@ def _survival_tables(post: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, di
     for group_type, column in (("company", "company"), ("function", "function"), ("seniority", "seniority")):
         if column not in usable.columns or usable.empty:
             continue
-        groups = [g for g, df in usable.groupby(column) if len(df) >= MIN_GROUP_FOR_SURVIVAL and df["event"].any()]
+        groups = [
+            g for g, df in usable.groupby(column)
+            if len(df) >= MIN_GROUP_FOR_SURVIVAL and int(df["event"].sum()) >= MIN_EVENTS_FOR_SURVIVAL
+        ]
         for g in sorted(groups):
             add(group_type, str(g), usable[usable[column] == g])
         sub = usable[usable[column].isin(groups)]
-        if len(groups) >= 2 and sub["event"].sum() >= 5:
+        if len(groups) >= 2 and sub["event"].sum() >= 5 and span_days >= MIN_DAYS_FOR_LOGRANK:
             lr = survival.logrank_test(sub["exit_days"], sub["event"], sub[column].astype(str), sub["entry_days"])
             tests[f"logrank_{group_type}"] = {
                 "statistic": round(lr.statistic, 4), "dof": lr.dof, "p_value": lr.p_value,
@@ -213,7 +265,7 @@ def _survival_tables(post: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, di
     summary = pd.DataFrame(
         summary_rows,
         columns=["group_type", "group", "n", "events", "left_truncated", "median_days", "q25_days",
-                 "s30", "s60", "s90"],
+                 "s30", "s60", "s90", "trusted_through_days"],
     )
     return curves, summary, tests
 

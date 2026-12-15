@@ -39,8 +39,24 @@ Rules
 * Closure dates are interval-censored: the first absent day is one of ``last_seen + 1 ..
   closed_at``. Durations use the mean of those candidate days (``last_seen + (width + 1) / 2``);
   with daily complete crawls the interval has width one and that is ``closed_at`` itself.
+* **Mass disappearance.** If more than ``vanish_guard_ratio`` per elapsed day of the
+  postings that were present on the stream's previous informative day (and at least
+  ``vanish_guard_min`` of them) are missing from a *complete* crawl, that day does not count
+  towards ``close_after``: a listing that sheds a tenth of its postings in one day is more
+  often a listing problem (a sitemap shard that failed to regenerate, a paging change) than
+  mass closure. The day is remembered as the first day of absence, so when ``close_after``
+  later complete crawls confirm it, ``closed_at`` and the closure interval are exactly what
+  they would have been without the guard. The price of a wrongly applied guard is one more
+  day until a closure is confirmed; without it one bad listing day plus one more closes
+  hundreds of live postings. Guarded days are counted per stream (``n_vanish_guards``).
+* **Returns.** A posting that was missed by at least one complete crawl and then seen again
+  while still open is a *return*: direct evidence that a "complete" crawl missed a live
+  posting (``n_returns`` per posting and per stream; analytics/detection.py turns it into a
+  detection probability).
 * Content changes create a new *version*. The first arrival of a description is a
-  ``backfill``, not an ``edit``.
+  ``backfill``, not an ``edit``. A description that changes on the same day as the posting's
+  URL is a ``page_switch``: the crawler read a different page of the same posting (another
+  locale, a canonical URL), which is not evidence that the employer edited anything.
 """
 
 from __future__ import annotations
@@ -67,6 +83,8 @@ class LifecycleConfig:
     discontinuity_min_open: int = 20  # id-scheme change detection needs this many open postings
     discontinuity_overlap: float = 0.2  # ... of which fewer than this share are still present
     discontinuity_new_ratio: float = 0.5  # ... while at least this many unseen ids appear
+    vanish_guard_ratio: float = 0.10  # share (per elapsed day) of the previous day's postings missing
+    vanish_guard_min: int = 20  # ... and at least this many of them (0 ratio disables)
 
 
 @dataclass
@@ -93,7 +111,7 @@ class Version:
     version_no: int
     valid_from: dt.date
     content_hash: str
-    change_type: str  # initial / backfill / edit
+    change_type: str  # initial / backfill / edit / page_switch
     changed_fields: list[str]
     row: dict[str, Any]
     valid_to: dt.date | None = None  # last day this version was observed
@@ -115,6 +133,7 @@ class PostingState:
     posted_date_last: str | None = None
     n_date_bumps: int = 0
     censored_on: dt.date | None = None  # id discontinuity: stopped being trackable on this day
+    n_returns: int = 0  # times it was missed by a complete crawl and then seen again while open
 
     @property
     def latest(self) -> dict[str, Any]:
@@ -159,6 +178,9 @@ class _Stream:
         self.last_complete: dt.date | None = None
         self.n_days = dict.fromkeys(CrawlStatus, 0)
         self.discontinuities: list[dt.date] = []
+        self.prev_present: set[str] | None = None  # keys on the previous informative day
+        self.vanish_guards: list[dt.date] = []
+        self.n_returns = 0
 
     def feed(self, day: CrawlDay) -> None:
         self.n_days[day.status] += 1
@@ -170,17 +192,37 @@ class _Stream:
         truncate_new = self._detect_discontinuity(present, day.date)
         for row in day.rows:
             self._observe(row["posting_key"], row, day.date, truncate_new)
+        guarded = day.status is CrawlStatus.COMPLETE and self._mass_disappearance(present, day.date)
+        if guarded:
+            self.vanish_guards.append(day.date)
+        self.prev_present = present
         if day.status is CrawlStatus.COMPLETE:
             for key, st in self.postings.items():
                 if key in present or not st.is_open or st.censored_on is not None:
                     continue
-                st.miss_count += 1
-                if st.miss_count == 1:
+                if st.first_miss is None:
                     st.first_miss = day.date
+                if guarded:
+                    continue  # remembered as the first absent day, but not counted yet
+                st.miss_count += 1
                 if st.miss_count >= self.cfg.close_after:
                     st.spells[-1].closed_at = st.first_miss
+        if day.status is CrawlStatus.COMPLETE:
             self.last_complete = day.date
         self.last_informative = day.date
+
+    def _mass_disappearance(self, present: set[str], date: dt.date) -> bool:
+        cfg = self.cfg
+        if not self.prev_present or cfg.vanish_guard_ratio <= 0 or self.last_informative is None:
+            return False
+        vanished = sum(1 for k in self.prev_present if k not in present)
+        # the tolerated share grows with the days since the previous look: after a weekend
+        # or an outage several days of ordinary closures arrive at once
+        gap = max(1, (date - self.last_informative).days)
+        return (
+            vanished >= cfg.vanish_guard_min
+            and vanished > cfg.vanish_guard_ratio * gap * len(self.prev_present)
+        )
 
     def _detect_discontinuity(self, present: set[str], date: dt.date) -> bool:
         """True if today's ids are (almost) disjoint from the open postings while a similar
@@ -226,6 +268,9 @@ class _Stream:
             self._track_posted_date(st, row)
             return
         # presence resets any pending closure (and un-censors an id that came back)
+        if st.is_open and st.first_miss is not None:
+            st.n_returns += 1
+            self.n_returns += 1
         st.miss_count, st.first_miss = 0, None
         st.censored_on = None
         if st.is_open:
@@ -238,11 +283,16 @@ class _Stream:
             backfill = current.row.get("description_hash") is None and bool(
                 row.get("description_hash")
             )
+            # Another page of the same posting was read (locale variant, canonical URL): the
+            # text differs because the page differs, which says nothing about an edit.
+            page_switch = (
+                "description" in changed
+                and bool(current.row.get("apply_url"))
+                and current.row.get("apply_url") != row.get("apply_url")
+            )
+            kind = "backfill" if backfill else "page_switch" if page_switch else "edit"
             st.versions.append(
-                Version(
-                    len(st.versions) + 1, date, row["content_hash"],
-                    "backfill" if backfill else "edit", changed, row, date,
-                )
+                Version(len(st.versions) + 1, date, row["content_hash"], kind, changed, row, date)
             )
         else:
             current.valid_to = date
@@ -298,6 +348,9 @@ def build_lifecycle(days: list[CrawlDay], config: LifecycleConfig | None = None)
                 "last_crawl": stream.last_informative,
                 "last_complete_crawl": stream.last_complete,
                 **{f"days_{s.value}": n for s, n in stream.n_days.items()},
+                "n_vanish_guards": len(stream.vanish_guards),
+                "last_vanish_guard": stream.vanish_guards[-1] if stream.vanish_guards else None,
+                "n_returns": stream.n_returns,
                 "n_discontinuities": len(stream.discontinuities),
                 "last_discontinuity": stream.discontinuities[-1] if stream.discontinuities else None,
             }
@@ -403,13 +456,15 @@ def _posting_row(
         "last_seen": last.last_seen,
         "closed_at": closed_at,
         "status": status,
-        "pending_close": st.miss_count > 0 and closed_at is None,
+        "pending_close": st.first_miss is not None and closed_at is None,
         "left_truncated": st.left_truncated,
         "open_uncertainty_days": st.open_uncertainty_days,
         "close_uncertainty_days": (closed_at - last.last_seen).days if closed_at else None,
         "n_spells": len(st.spells),
         "n_versions": len(st.versions),
         "n_edits": sum(1 for v in st.versions if v.change_type == "edit"),
+        "n_page_switches": sum(1 for v in st.versions if v.change_type == "page_switch"),
+        "n_returns": st.n_returns,
         "n_date_bumps": st.n_date_bumps,
         "start_date": start_date,
         "origin_known": origin_known,

@@ -12,6 +12,14 @@ Definitions (per company, per day ``t``):
   Without this term a company that switches route is counted twice from the switch on (the
   old stream's postings never close) and a gated company keeps its last stock forever.
 
+* ``inflow_reposts_t``, ``inflow_older_posted_date_t``, ``outflow_flagged_t`` are *parts* of
+  inflow and outflow that deserve a discount: new ids that the repost detector linked to an
+  earlier posting; new ids whose employer-reported (exact) posting date is two or more days
+  before the day we first saw them (the job was probably open and missing from the listing,
+  or was re-listed); closures carrying a ``closure_flag`` other than ``none``.
+* ``baseline`` marks the company's first crawl day: its whole stock arrives as
+  ``arrivals_truncated`` and neither flow can be observed on it.
+
 Accounting identity (tested): ``stock_t = stock_{t-1} + arrivals_t - outflow_t - dropped_t``
 where ``arrivals`` additionally includes the left-truncated initial stock on its first day.
 
@@ -39,7 +47,8 @@ def daily_stock_flow(postings: pd.DataFrame, end_date: dt.date | None = None) ->
     last_seen (for ``dropped``).
     Returns columns: company, date, stock, inflow, outflow, arrivals_truncated, dropped.
     """
-    cols = ["company", "date", "stock", "inflow", "outflow", "arrivals_truncated", "dropped"]
+    cols = ["company", "date", "stock", "inflow", "outflow", "arrivals_truncated", "dropped",
+            "inflow_reposts", "inflow_older_posted_date", "outflow_flagged", "baseline"]
     if postings.empty:
         return pd.DataFrame(columns=cols)
     have_status = {"status", "last_seen"} <= set(postings.columns)
@@ -52,6 +61,19 @@ def daily_stock_flow(postings: pd.DataFrame, end_date: dt.date | None = None) ->
         gone = df["status"].isin(["censored_route_change", "censored_id_change", "stale"])
         df.loc[gone, "dropped_at"] = _to_dates(df.loc[gone, "last_seen"]) + pd.Timedelta(days=1)
     df["dropped_at"] = pd.to_datetime(df["dropped_at"])
+    lt_all = df["left_truncated"].astype(bool)
+    df["_repost"] = postings["repost_of"].notna().to_numpy() if "repost_of" in postings else False
+    df["_older"] = False
+    if {"posted_date", "posted_date_precision"} <= set(postings.columns):
+        posted = pd.to_datetime(postings["posted_date"], errors="coerce").dt.normalize()
+        exact = (postings["posted_date_precision"] == "exact").to_numpy()
+        df["_older"] = exact & ((df["first_seen"] - posted.to_numpy()).dt.days >= 2).fillna(False).to_numpy()
+    df["_flagged"] = (
+        (postings["closure_flag"].notna() & (postings["closure_flag"] != "none")).to_numpy()
+        if "closure_flag" in postings else False
+    )
+    df["_repost"] = df["_repost"] & ~lt_all
+    df["_older"] = df["_older"] & ~lt_all
     last = pd.Timestamp(end_date) if end_date else max(
         df["first_seen"].max(), df["closed_at"].max() if df["closed_at"].notna().any() else df["first_seen"].max()
     )
@@ -64,6 +86,9 @@ def daily_stock_flow(postings: pd.DataFrame, end_date: dt.date | None = None) ->
         outflow = grp["closed_at"].dropna().value_counts().reindex(days, fill_value=0)
         dropped = grp["dropped_at"].dropna().value_counts().reindex(days, fill_value=0)
         stock = (inflow + trunc - outflow - dropped).cumsum()
+        reposts = grp.loc[grp["_repost"], "first_seen"].value_counts().reindex(days, fill_value=0)
+        older = grp.loc[grp["_older"], "first_seen"].value_counts().reindex(days, fill_value=0)
+        flagged = grp.loc[grp["_flagged"], "closed_at"].dropna().value_counts().reindex(days, fill_value=0)
         frames.append(
             pd.DataFrame(
                 {
@@ -74,6 +99,10 @@ def daily_stock_flow(postings: pd.DataFrame, end_date: dt.date | None = None) ->
                     "outflow": outflow.to_numpy(dtype=int),
                     "arrivals_truncated": trunc.to_numpy(dtype=int),
                     "dropped": dropped.to_numpy(dtype=int),
+                    "inflow_reposts": reposts.to_numpy(dtype=int),
+                    "inflow_older_posted_date": older.to_numpy(dtype=int),
+                    "outflow_flagged": flagged.to_numpy(dtype=int),
+                    "baseline": days == days[0],
                 }
             )
         )
