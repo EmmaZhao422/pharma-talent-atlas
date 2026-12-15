@@ -3,7 +3,7 @@
  "drawn_on": "2026-12-14",
  "seed": 20261214,
  "n_items": 100,
- "rules_commit_at_draw": "ef9c808af7f8ced41f1004cb697238fb15899aa9",
+ "rules_commit_at_draw": "f4858c4fdabbb06fa477d29488a980a33e19095b",
  "rules_fingerprint_sha256": "fa96860cc26b47eda695fb1cbeceeecb4929394b473735235ec7a605872ed01a",
  "rules_files": [
   "src/talent_atlas/extract/classify.py",

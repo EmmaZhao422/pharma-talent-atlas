@@ -42,8 +42,8 @@ Numbers that change daily are in `docs/coverage.md` (generated) and on the dashb
   one. Description text is not part of the public dataset; each description is represented
   by derived facts, by the set of terms it shares with a 4,000-term public vocabulary and
   by a 64-byte similarity sketch. The 2026-12-12 review found and removed personal data in
-  two places of the first commit (raw probe responses, one recorded career page); it is
-  still in the git history until the owner rewrites it (`docs/legal_ethics.md`).
+  two places of the first commit (raw probe responses, one recorded career page); the git
+  history was rewritten on 2026-12-14/15 to remove it as well (`docs/legal_ethics.md`).
 - **Simulated data.** `atlas run-all --offline` produces a clearly labelled simulated
   timeline for demos and tests (`simulated: true`, company slugs `demo-*` and `fixture-*`).
   It is written to `demo/`, never to `data/`.

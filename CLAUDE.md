@@ -120,5 +120,5 @@ independent reviews found, fixed and left open), `docs/build_report_2026-12-12.m
 `docs/roadmap.md`: labels judged only by an AI, unvalidated skill / therapeutic-area tags,
 unvalidated segment and evergreen rules (`extract/scope.py`), partial multilingual
 extraction, Novartis teaser descriptions (flagged, not fixable from that route), Abbott's
-unstable listing, crawl times that drift by hours, personal data still in the git history,
-no terms of use read.
+unstable listing, crawl times that drift by hours, no terms of use read. (The git history
+was rewritten on 2026-12-14/15 to remove personal data; see `docs/legal_ethics.md`.)

@@ -256,8 +256,9 @@ Short version; the policy and its open questions are in
   phone numbers and contact names are scrubbed from text at ingest (best effort), and CI
   fails if `scripts/audit_personal_data.py` finds any in committed or published files.
   The first commit did contain some (a recruiter's name in a probe response, a contact name
-  and phone number in a recorded page). It was removed from the tree but **is still in the
-  git history**; removing it needs a history rewrite by the owner.
+  and phone number in a recorded page). It was removed from the tree, and on 2026-12-14/15
+  the git history was rewritten at the owner's request to remove it as well (earlier commit
+  hashes were remapped; limits of that are in `docs/legal_ethics.md`).
 - No site's terms of use have been read. robots.txt compliance is not terms compliance.
 - Description text is not republished: it is neither committed to this repository nor shown
   on the site. Derived tags and a link to the original posting are.
@@ -286,8 +287,9 @@ Short version; the policy and its open questions are in
      alert thresholds) and the literature references, which were written from memory;
   4. that the scheduled workflow runs cleanly on GitHub and the Pages site publishes;
   5. the legal review items, before sharing data beyond the repository;
-  6. whether to rewrite the git history to remove the personal data of the first commit,
-     and whether the per-description term sets in `data/features/` (which terms of a public
+  6. (the git history was rewritten on 2026-12-14/15 to remove the personal data of the
+     first commit; asking GitHub Support to purge cached old commits is still open) and
+     whether the per-description term sets in `data/features/` (which terms of a public
      4,000-term vocabulary a description contains) are something she is comfortable
      publishing. They replace nothing that was private, but they are new.
 

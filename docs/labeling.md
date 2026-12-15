@@ -38,7 +38,7 @@ answer. The report has a section that shows what the labeler chose for those tit
 ## The sample
 
 `labeling/draw_sheet.py`, seed 20261214, drawn 2026-12-14 from the committed data at
-commit `ef9c808` (extractor 0.2.1). `labeling/manifest.json` records the seed, every
+commit `f4858c4` (extractor 0.2.1). `labeling/manifest.json` records the seed, every
 filtering step with counts, the allocation, the size of every company × function cell in
 the frame and in the sample, a SHA-256 of the rule files and of both output files.
 

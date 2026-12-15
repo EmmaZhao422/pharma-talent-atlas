@@ -90,8 +90,27 @@ What the 2026-12-12 review found, so that nobody over-trusts the scrubber:
   study-contact e-mail addresses and phone numbers from ClinicalTrials.gov. One recorded
   career page in `tests/fixtures/` named a contact person with a phone number. They were
   removed from the current tree, but **they are still in the git history** (commits
-  `4e1dd09`, `a1d082f`, `f7cd908`). Removing them from history needs a history rewrite and a
+  `32d3db2`, `0f42ff3`, `603465e`). Removing them from history needs a history rewrite and a
   force-push by the repository owner; until then the repository still publishes them.
+
+  **Update, 2026-12-15 (written by an AI agent, Claude, at the owner's request).** The history
+  was rewritten on 2026-12-14/15 at the owner's request to remove (a) a personal e-mail address
+  of the owner from an early probe script's User-Agent string and from one commit's author
+  field, (b) personal data of third parties in the pre-redaction versions of five recorded
+  fixtures and in the raw probe responses, (c) page-embedded keys and tokens in those fixture
+  versions, (d) description text (checked: none was ever committed outside the recorded test
+  fixtures) and (e) all of `probe/out/` except `summary.json`; earlier commit hashes were
+  remapped, and the hashes cited in this repository now name the rewritten commits. The old
+  fixture versions were replaced, in every commit, by the redacted versions that are in the
+  tree today; one phone number that had been copied from a fixture into a code comment in
+  `src/talent_atlas/textutil.py` was replaced by `[redacted]` (the only change to the current
+  tree). No snapshot or feature file was changed. Limits: GitHub can keep serving the old
+  commits to anyone who has their full hash, and in caches, until it collects them (only
+  GitHub Support can force that); Actions logs and artifacts were not touched; clones and
+  forks made before the rewrite still hold the data. Still present and known: one
+  anonymous-session CSRF token of a career page in `tests/fixtures/phenom/emd_job.html`
+  (a `div`, not seen by the audit's patterns); it is not personal data and is left for the
+  owner to decide.
 - **The first scrubber was too narrow.** Its phone pattern matched North American numbers
   only and its name patterns English phrases only. On the 16,808 descriptions stored locally
   from the first crawl it had left 304 phone numbers and 54 names of contact persons in 378
