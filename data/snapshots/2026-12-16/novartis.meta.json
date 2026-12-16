@@ -1,0 +1,23 @@
+{
+ "ats": "jsonld",
+ "company": "novartis",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-16",
+ "details_fetched": 47,
+ "details_pending": 1,
+ "duration_s": 100.6,
+ "fetched": 1143,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for req-10093780: ValueError: no schema.org JobPosting found at https://www.novartis.com/careers/career-search/job/details/req-10093780-research-scientist-iii-translational-research-inflammatory-bowel-disease"
+ ],
+ "reported_total": 1143,
+ "requests": 51,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-16T01:16:29Z",
+ "status": "complete"
+}

@@ -1,0 +1,22 @@
+{
+ "ats": "successfactors",
+ "company": "servier",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-16",
+ "details_fetched": 7,
+ "details_pending": 0,
+ "duration_s": 16.4,
+ "fetched": 282,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total"
+ ],
+ "reported_total": 282,
+ "requests": 9,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-16T01:19:00Z",
+ "status": "complete"
+}

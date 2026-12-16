@@ -1,0 +1,22 @@
+{
+ "ats": "successfactors",
+ "company": "grifols",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-16",
+ "details_fetched": 56,
+ "details_pending": 0,
+ "duration_s": 114.5,
+ "fetched": 921,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total"
+ ],
+ "reported_total": 921,
+ "requests": 58,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-16T01:32:51Z",
+ "status": "complete"
+}

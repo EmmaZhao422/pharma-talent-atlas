@@ -1,0 +1,28 @@
+{
+ "ats": "phenom",
+ "company": "merck",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-16",
+ "details_fetched": 10,
+ "details_pending": 35,
+ "duration_s": 94.3,
+ "fetched": 301,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "256 sitemap URLs were further locale / location copies of a listed id (English page preferred; 256 replaced a non-English first hit)",
+  "detail error for R431539: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R431539/Associate-Principal-Scientist-Translational-In-Vitro-Cell-Models-Team-Lead",
+  "detail error for R431527: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R431527/Associate-Director-Data-Architect-Hybrid",
+  "detail error for R421306: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R421306/Senior-Specialist-Quality-Assurance-COE",
+  "detail error for R432107: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R432107/Senior-Payment-Specialist-Hybrid",
+  "detail error for R430981: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R430981/Associate-Director-Market-Access-Hybrid"
+ ],
+ "reported_total": 301,
+ "requests": 48,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-16T01:14:55Z",
+ "status": "complete"
+}

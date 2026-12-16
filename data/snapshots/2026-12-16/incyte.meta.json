@@ -1,0 +1,23 @@
+{
+ "ats": "jsonld",
+ "company": "incyte",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-16",
+ "details_fetched": 2,
+ "details_pending": 0,
+ "duration_s": 20.3,
+ "fetched": 78,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "5 sitemap URLs were further locale / location copies of a listed id (English page preferred; 0 replaced a non-English first hit)"
+ ],
+ "reported_total": 78,
+ "requests": 5,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-16T01:19:16Z",
+ "status": "complete"
+}

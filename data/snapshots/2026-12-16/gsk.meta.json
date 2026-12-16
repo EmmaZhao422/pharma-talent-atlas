@@ -1,0 +1,28 @@
+{
+ "ats": "phenom",
+ "company": "gsk",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-16",
+ "details_fetched": 124,
+ "details_pending": 12,
+ "duration_s": 400.4,
+ "fetched": 795,
+ "gated": false,
+ "http_errors": 16,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "14147 sitemap URLs were further locale / location copies of a listed id (English page preferred; 1571 replaced a non-English first hit)",
+  "detail error for 450389: HttpError: HTTP 410 for https://jobs.gsk.com/gb/en/job/450389/Regional-Medical-Affairs-Manager-Respiratory-m-f-d",
+  "detail error for 448349: HttpError: HTTP 410 for https://jobs.gsk.com/gb/en/job/448349/Sr-Principal-Engineer-Azure-Cloud-Integrations-Platforms",
+  "detail error for 450784: HttpError: HTTP 410 for https://jobs.gsk.com/gb/en/job/450784/Senior-Principal-Engineer-Azure-Integrations-Micro-Services",
+  "detail error for 450749: HttpError: HTTP 410 for https://jobs.gsk.com/gb/en/job/450749/Engineer-DevSecOps",
+  "detail error for 452731: HttpError: HTTP 410 for https://jobs.gsk.com/gb/en/job/452731/Territory-Account-Manager-Philadelphia"
+ ],
+ "reported_total": 795,
+ "requests": 201,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-16T01:17:24Z",
+ "status": "complete"
+}

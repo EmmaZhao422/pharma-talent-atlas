@@ -1,0 +1,26 @@
+{
+ "ats": "jsonld",
+ "company": "astrazeneca",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-16",
+ "details_fetched": 68,
+ "details_pending": 1,
+ "duration_s": 140.2,
+ "fetched": 500,
+ "gated": false,
+ "http_errors": 1,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "vanish guard: 67 of 500 postings listed on 2026-12-14 are missing today. The lifecycle engine does not count today towards their closure until later crawls confirm it (a real mass closure is confirmed, an unstable listing is not)",
+  "capped listing: the source lists at most 500 postings, so a posting that drops out of the list has not necessarily closed. Recorded as partial on purpose.",
+  "volatile list token: 431 of 433 described postings carry a new list token today; treated as a site-wide regeneration stamp, not as edits (details are re-read on the 14-day refresh cycle instead)",
+  "detail error for 104654110080: HttpError: HTTP 404 for https://careers.astrazeneca.com/job/wilmington/director-supply-chain-excellence/7684/104654110080"
+ ],
+ "reported_total": 500,
+ "requests": 71,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-16T01:15:04Z",
+ "status": "partial"
+}
