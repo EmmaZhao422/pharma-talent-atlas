@@ -3,9 +3,9 @@
  "company": "daiichi-sankyo",
  "completeness": 1.0,
  "crawl_date": "2026-12-16",
- "details_fetched": 9,
+ "details_fetched": 3,
  "details_pending": 0,
- "duration_s": 38.8,
+ "duration_s": 14.7,
  "fetched": 312,
  "gated": false,
  "http_errors": 0,
@@ -13,10 +13,10 @@
   "enumerated from sitemap: total is the sitemap URL count, not an ATS total"
  ],
  "reported_total": 312,
- "requests": 20,
+ "requests": 8,
  "retries": 0,
  "runner": "github-actions",
  "simulated": false,
- "started_at": "2026-12-16T01:22:51Z",
+ "started_at": "2026-12-16T16:05:50Z",
  "status": "complete"
 }

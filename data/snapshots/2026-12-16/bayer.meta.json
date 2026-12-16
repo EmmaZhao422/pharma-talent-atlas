@@ -3,22 +3,21 @@
  "company": "bayer",
  "completeness": 1.0,
  "crawl_date": "2026-12-16",
- "details_fetched": 34,
+ "details_fetched": 27,
  "details_pending": 0,
- "duration_s": 90.3,
- "fetched": 437,
+ "duration_s": 76.2,
+ "fetched": 441,
  "gated": false,
  "http_errors": 0,
  "notes": [
   "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
-  "3496 sitemap URLs were further locale / location copies of a listed id (English page preferred; 437 replaced a non-English first hit)",
-  "volatile list token: 384 of 403 described postings carry a new list token today; treated as a site-wide regeneration stamp, not as edits (details are re-read on the 14-day refresh cycle instead)"
+  "3528 sitemap URLs were further locale / location copies of a listed id (English page preferred; 441 replaced a non-English first hit)"
  ],
- "reported_total": 437,
- "requests": 46,
+ "reported_total": 441,
+ "requests": 39,
  "retries": 0,
  "runner": "github-actions",
  "simulated": false,
- "started_at": "2026-12-16T01:21:21Z",
+ "started_at": "2026-12-16T16:04:34Z",
  "status": "complete"
 }

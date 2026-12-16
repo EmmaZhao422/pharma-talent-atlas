@@ -3,20 +3,20 @@
  "company": "chiesi",
  "completeness": 1.0,
  "crawl_date": "2026-12-16",
- "details_fetched": 4,
+ "details_fetched": 21,
  "details_pending": 0,
- "duration_s": 10.2,
- "fetched": 120,
+ "duration_s": 44.3,
+ "fetched": 141,
  "gated": false,
  "http_errors": 0,
  "notes": [
   "enumerated from sitemap: total is the sitemap URL count, not an ATS total"
  ],
- "reported_total": 120,
- "requests": 6,
+ "reported_total": 141,
+ "requests": 23,
  "retries": 0,
  "runner": "github-actions",
  "simulated": false,
- "started_at": "2026-12-16T01:24:47Z",
+ "started_at": "2026-12-16T16:04:42Z",
  "status": "complete"
 }

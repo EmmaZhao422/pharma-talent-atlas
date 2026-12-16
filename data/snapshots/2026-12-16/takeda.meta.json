@@ -3,21 +3,23 @@
  "company": "takeda",
  "completeness": 1.0,
  "crawl_date": "2026-12-16",
- "details_fetched": 34,
- "details_pending": 0,
- "duration_s": 70.0,
- "fetched": 984,
+ "details_fetched": 18,
+ "details_pending": 1,
+ "duration_s": 42.1,
+ "fetched": 986,
  "gated": false,
- "http_errors": 0,
+ "http_errors": 2,
  "notes": [
   "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
-  "volatile list token: 950 of 950 described postings carry a new list token today; treated as a site-wide regeneration stamp, not as edits (details are re-read on the 14-day refresh cycle instead)"
+  "volatile list token: 966 of 967 described postings carry a new list token today; treated as a site-wide regeneration stamp, not as edits (details are re-read on the 14-day refresh cycle instead)",
+  "detail error for 103746311840: HttpError: HTTP 404 for https://jobs.takeda.com/job/chengdu/mcr-obu-st-chengdu/1113/103746311840",
+  "detail error for 99744572592: HttpError: HTTP 404 for https://jobs.takeda.com/job/delegacion-cuajimalpa-de-morelos/medical-science-liaison-msl-ibd-inflammatory-bowel-disease/1113/99744572592"
  ],
- "reported_total": 984,
- "requests": 36,
+ "reported_total": 986,
+ "requests": 22,
  "retries": 0,
  "runner": "github-actions",
  "simulated": false,
- "started_at": "2026-12-16T01:17:36Z",
+ "started_at": "2026-12-16T16:00:59Z",
  "status": "complete"
 }

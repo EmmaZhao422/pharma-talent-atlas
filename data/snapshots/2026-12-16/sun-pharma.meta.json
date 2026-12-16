@@ -3,20 +3,20 @@
  "company": "sun-pharma",
  "completeness": 1.0,
  "crawl_date": "2026-12-16",
- "details_fetched": 10,
+ "details_fetched": 3,
  "details_pending": 0,
- "duration_s": 22.3,
- "fetched": 269,
+ "duration_s": 8.3,
+ "fetched": 270,
  "gated": false,
  "http_errors": 0,
  "notes": [
   "enumerated from sitemap: total is the sitemap URL count, not an ATS total"
  ],
- "reported_total": 269,
- "requests": 12,
+ "reported_total": 270,
+ "requests": 5,
  "retries": 0,
  "runner": "github-actions",
  "simulated": false,
- "started_at": "2026-12-16T01:25:25Z",
+ "started_at": "2026-12-16T16:06:55Z",
  "status": "complete"
 }

@@ -3,20 +3,20 @@
  "company": "roche",
  "completeness": 1.0,
  "crawl_date": "2026-12-16",
- "details_fetched": 96,
+ "details_fetched": 51,
  "details_pending": 0,
- "duration_s": 200.4,
- "fetched": 1224,
+ "duration_s": 110.3,
+ "fetched": 1219,
  "gated": false,
  "http_errors": 0,
  "notes": [
   "enumerated from sitemap: total is the sitemap URL count, not an ATS total"
  ],
- "reported_total": 1224,
- "requests": 101,
+ "reported_total": 1219,
+ "requests": 56,
  "retries": 0,
  "runner": "github-actions",
  "simulated": false,
- "started_at": "2026-12-16T01:18:29Z",
+ "started_at": "2026-12-16T16:02:08Z",
  "status": "complete"
 }

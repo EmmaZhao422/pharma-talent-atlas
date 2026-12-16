@@ -3,20 +3,20 @@
  "company": "servier",
  "completeness": 1.0,
  "crawl_date": "2026-12-16",
- "details_fetched": 7,
+ "details_fetched": 3,
  "details_pending": 0,
- "duration_s": 16.4,
- "fetched": 282,
+ "duration_s": 8.4,
+ "fetched": 283,
  "gated": false,
  "http_errors": 0,
  "notes": [
   "enumerated from sitemap: total is the sitemap URL count, not an ATS total"
  ],
- "reported_total": 282,
- "requests": 9,
+ "reported_total": 283,
+ "requests": 5,
  "retries": 0,
  "runner": "github-actions",
  "simulated": false,
- "started_at": "2026-12-16T01:19:00Z",
+ "started_at": "2026-12-16T16:01:52Z",
  "status": "complete"
 }

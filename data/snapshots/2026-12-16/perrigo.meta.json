@@ -3,9 +3,9 @@
  "company": "perrigo",
  "completeness": 1.0,
  "crawl_date": "2026-12-16",
- "details_fetched": 2,
+ "details_fetched": 1,
  "details_pending": 0,
- "duration_s": 6.1,
+ "duration_s": 5.3,
  "fetched": 85,
  "gated": false,
  "http_errors": 0,
@@ -13,10 +13,10 @@
   "enumerated from sitemap: total is the sitemap URL count, not an ATS total"
  ],
  "reported_total": 85,
- "requests": 4,
+ "requests": 3,
  "retries": 0,
  "runner": "github-actions",
  "simulated": false,
- "started_at": "2026-12-16T01:19:37Z",
+ "started_at": "2026-12-16T16:02:21Z",
  "status": "complete"
 }

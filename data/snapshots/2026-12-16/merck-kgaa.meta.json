@@ -3,20 +3,20 @@
  "company": "merck-kgaa",
  "completeness": 1.0,
  "crawl_date": "2026-12-16",
- "details_fetched": 54,
+ "details_fetched": 22,
  "details_pending": 0,
- "duration_s": 114.4,
- "fetched": 917,
+ "duration_s": 50.3,
+ "fetched": 915,
  "gated": false,
  "http_errors": 0,
  "notes": [
   "enumerated from sitemap: total is the sitemap URL count, not an ATS total"
  ],
- "reported_total": 917,
- "requests": 58,
+ "reported_total": 915,
+ "requests": 26,
  "retries": 0,
  "runner": "github-actions",
  "simulated": false,
- "started_at": "2026-12-16T01:23:30Z",
+ "started_at": "2026-12-16T16:06:05Z",
  "status": "complete"
 }

@@ -3,20 +3,21 @@
  "company": "jnj",
  "completeness": 1.0,
  "crawl_date": "2026-12-16",
- "details_fetched": 128,
+ "details_fetched": 84,
  "details_pending": 0,
- "duration_s": 258.1,
- "fetched": 1367,
+ "duration_s": 170.1,
+ "fetched": 1358,
  "gated": false,
  "http_errors": 0,
  "notes": [
-  "enumerated from sitemap: total is the sitemap URL count, not an ATS total"
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "vanish guard: 185 of 1366 postings listed on 2026-12-14 are missing today. The lifecycle engine does not count today towards their closure until later crawls confirm it (a real mass closure is confirmed, an unstable listing is not)"
  ],
- "reported_total": 1367,
- "requests": 130,
+ "reported_total": 1358,
+ "requests": 86,
  "retries": 0,
  "runner": "github-actions",
  "simulated": false,
- "started_at": "2026-12-16T01:15:08Z",
+ "started_at": "2026-12-16T16:00:05Z",
  "status": "complete"
 }

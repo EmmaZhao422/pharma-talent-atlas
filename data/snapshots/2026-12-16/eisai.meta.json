@@ -3,9 +3,9 @@
  "company": "eisai",
  "completeness": 1.0,
  "crawl_date": "2026-12-16",
- "details_fetched": 14,
+ "details_fetched": 6,
  "details_pending": 2,
- "duration_s": 34.3,
+ "duration_s": 18.2,
  "fetched": 58,
  "gated": false,
  "http_errors": 0,
@@ -15,10 +15,10 @@
   "detail error for R4326: ValueError: no schema.org JobPosting found at https://careers.eisai.com/us/en/job/R4326/Oncology-Sales-Specialist-S2-King-Of-Prussia-PA-field-based"
  ],
  "reported_total": 58,
- "requests": 18,
+ "requests": 10,
  "retries": 0,
  "runner": "github-actions",
  "simulated": false,
- "started_at": "2026-12-16T01:19:49Z",
+ "started_at": "2026-12-16T16:03:33Z",
  "status": "complete"
 }
