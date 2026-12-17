@@ -1,0 +1,29 @@
+{
+ "ats": "phenom",
+ "company": "merck",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-17",
+ "details_fetched": 11,
+ "details_pending": 55,
+ "duration_s": 98.3,
+ "fetched": 290,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "251 sitemap URLs were further locale / location copies of a listed id (English page preferred; 251 replaced a non-English first hit)",
+  "detail error for R432139: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R432139/Senior-Principal-Scientist-Pharmacokinetics-Dynamics-Metabolism-and-Bioanalytics-PDMB",
+  "detail error for R431895: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R431895/Sales-Force-Effectiveness-Lead",
+  "detail error for R431061: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R431061/Senior-Global-Director-Medical-Affairs-GDMA-Genitourinary-Malignancies",
+  "detail error for R431528: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R431528/2027-Future-Talent-Program-Global-Security-and-Enterprise-Resilience-Intern",
+  "detail error for R432472: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R432472/Sr-Specialist-Data-Science",
+  "detail phase stopped: 15 consecutive detail pages failed"
+ ],
+ "reported_total": 290,
+ "requests": 50,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-17T11:43:20Z",
+ "status": "complete"
+}

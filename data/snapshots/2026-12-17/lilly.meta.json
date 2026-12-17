@@ -1,0 +1,28 @@
+{
+ "ats": "phenom",
+ "company": "lilly",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-17",
+ "details_fetched": 60,
+ "details_pending": 65,
+ "duration_s": 234.3,
+ "fetched": 772,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for R-112837: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-112837/Consumer-Capabilities-Analyst",
+  "detail error for R-114476: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-114476/Senior-Director-GxP-Learning-and-Development-Global-Process-Owner-GPO",
+  "detail error for R-116992: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-116992/In-Vitro-Scientist-Vascular-Biology-Preeclampsia",
+  "detail error for R-117426: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117426/Global-Regulatory-Lead-Early-and-Late-Phase-Neuroscience",
+  "detail error for R-117526: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117526/Sr-Associate-QA",
+  "detail phase stopped: 15 consecutive detail pages failed"
+ ],
+ "reported_total": 772,
+ "requests": 118,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-17T11:43:27Z",
+ "status": "complete"
+}

@@ -1,0 +1,28 @@
+{
+ "ats": "phenom",
+ "company": "abbott",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-17",
+ "details_fetched": 214,
+ "details_pending": 359,
+ "duration_s": 666.3,
+ "fetched": 1991,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for 31170031: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170031/Microbiology-Laboratory-Supervisor-Night-Shift-Nutrition-Casa-Grande-AZ",
+  "detail error for 31170008: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170008/Manufacturing-Machine-Operator-Filling-2nd-shift-Sturgis-MI-Plant",
+  "detail error for 31170106: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170106/Sr-Clinical-Laboratory-Scientist-Weekend-PM",
+  "detail error for 31170109: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170109/Production-Cleaning-Specialist-Night-Shift-Casa-Grande-AZ",
+  "detail error for 31169380: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31169380/Financial-Analyst",
+  "detail phase stopped: 15 consecutive detail pages failed"
+ ],
+ "reported_total": 1991,
+ "requests": 334,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-17T11:55:00Z",
+ "status": "complete"
+}

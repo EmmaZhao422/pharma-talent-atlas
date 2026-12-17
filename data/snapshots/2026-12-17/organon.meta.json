@@ -1,0 +1,27 @@
+{
+ "ats": "phenom",
+ "company": "organon",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-17",
+ "details_fetched": 2,
+ "details_pending": 4,
+ "duration_s": 26.2,
+ "fetched": 105,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "585 sitemap URLs were further locale / location copies of a listed id (English page preferred; 97 replaced a non-English first hit)",
+  "detail error for R543119: ValueError: no schema.org JobPosting found at https://jobs.organon.com/us/en/job/R543119/Sr-Specialist-FP-A-1-Year-Contractor",
+  "detail error for R543881: ValueError: no schema.org JobPosting found at https://jobs.organon.com/us/en/job/R543881/Site-Quality-Head-Cramlington",
+  "detail error for R542423: ValueError: no schema.org JobPosting found at https://jobs.organon.com/us/en/job/R542423/Pharmaceutical-Information-Manager",
+  "detail error for R543843: ValueError: no schema.org JobPosting found at https://jobs.organon.com/us/en/job/R543843/Assoc-Spclst-Payroll-Accounting"
+ ],
+ "reported_total": 105,
+ "requests": 14,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-17T11:48:28Z",
+ "status": "complete"
+}
