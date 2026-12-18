@@ -1,0 +1,23 @@
+{
+ "ats": "jsonld",
+ "company": "sanofi",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-18",
+ "details_fetched": 42,
+ "details_pending": 0,
+ "duration_s": 88.0,
+ "fetched": 1074,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "volatile list token: 1032 of 1034 described postings carry a new list token today; treated as a site-wide regeneration stamp, not as edits (details are re-read on the 14-day refresh cycle instead)"
+ ],
+ "reported_total": 1074,
+ "requests": 45,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-18T11:22:41Z",
+ "status": "complete"
+}

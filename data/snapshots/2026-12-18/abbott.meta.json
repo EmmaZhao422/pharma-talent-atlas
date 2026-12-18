@@ -1,0 +1,29 @@
+{
+ "ats": "phenom",
+ "company": "abbott",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-18",
+ "details_fetched": 72,
+ "details_pending": 375,
+ "duration_s": 278.3,
+ "fetched": 1811,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "vanish guard: 283 of 1991 postings listed on 2026-12-17 are missing today. The lifecycle engine does not count today towards their closure until later crawls confirm it (a real mass closure is confirmed, an unstable listing is not)",
+  "detail error for 31168466: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31168466/Histology-Assistant-II",
+  "detail error for 31169523: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31169523/Compliance-Director",
+  "detail error for 31170173: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170173/Tetra-Operator-Day-Shift-Nutrition-Casa-Grande-AZ",
+  "detail error for 31169600: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31169600/TPM-Operations-Manager-Vascular-Temecula-CA",
+  "detail error for 31169053: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31169053/Territory-Business-Manager",
+  "detail phase stopped: 15 consecutive detail pages failed"
+ ],
+ "reported_total": 1811,
+ "requests": 140,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-18T11:35:08Z",
+ "status": "complete"
+}

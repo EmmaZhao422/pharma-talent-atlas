@@ -1,0 +1,29 @@
+{
+ "ats": "phenom",
+ "company": "merck",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-18",
+ "details_fetched": 10,
+ "details_pending": 75,
+ "duration_s": 92.2,
+ "fetched": 292,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "253 sitemap URLs were further locale / location copies of a listed id (English page preferred; 253 replaced a non-English first hit)",
+  "detail error for R431089: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R431089/Assoc-Principal-Scientist-Stat-Programming-Late-Stage-Oncology-Hybrid",
+  "detail error for R432080: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R432080/Director-Data-Science-Translational-PK-PD",
+  "detail error for R414464: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R414464/Specialist-Technical-Product-Management",
+  "detail error for R432298: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R432298/Associate-Director-Quality-Assurance-GCP",
+  "detail error for R424019: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R424019/Senior-Scientist-DSCS-Digital-Technologies-Laboratory-Automation-Scientific-Data-Integration-Hybrid",
+  "detail phase stopped: 15 consecutive detail pages failed"
+ ],
+ "reported_total": 292,
+ "requests": 47,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-18T11:22:53Z",
+ "status": "complete"
+}

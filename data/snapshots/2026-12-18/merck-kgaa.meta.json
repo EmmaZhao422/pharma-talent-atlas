@@ -1,0 +1,25 @@
+{
+ "ats": "phenom",
+ "company": "merck-kgaa",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-18",
+ "details_fetched": 355,
+ "details_pending": 0,
+ "duration_s": 721.0,
+ "fetched": 858,
+ "gated": false,
+ "http_errors": 2,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "vanish guard: 100 of 912 postings listed on 2026-12-17 are missing today. The lifecycle engine does not count today towards their closure until later crawls confirm it (a real mass closure is confirmed, an unstable listing is not)",
+  "detail error for 303608: HttpError: HTTP 410 for https://careers.emdgroup.com/us/en/job/303608/Product-Manager-5\ub144-\uc774\uc0c1-\ud15c\uba54\ucf54-\ud3d0\uc554",
+  "detail error for 306467: HttpError: HTTP 410 for https://careers.emdgroup.com/us/en/job/306467/Quality-Validation-Sterility-Expert"
+ ],
+ "reported_total": 858,
+ "requests": 361,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-18T11:33:33Z",
+ "status": "complete"
+}

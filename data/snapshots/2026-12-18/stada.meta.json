@@ -1,0 +1,22 @@
+{
+ "ats": "successfactors",
+ "company": "stada",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-18",
+ "details_fetched": 1,
+ "details_pending": 0,
+ "duration_s": 7.2,
+ "fetched": 141,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total"
+ ],
+ "reported_total": 141,
+ "requests": 4,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-18T11:31:10Z",
+ "status": "complete"
+}

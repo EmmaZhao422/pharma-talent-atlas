@@ -1,0 +1,27 @@
+{
+ "ats": "phenom",
+ "company": "gsk",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-18",
+ "details_fetched": 84,
+ "details_pending": 3,
+ "duration_s": 296.6,
+ "fetched": 840,
+ "gated": false,
+ "http_errors": 4,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "14426 sitemap URLs were further locale / location copies of a listed id (English page preferred; 1616 replaced a non-English first hit)",
+  "detail error for 453190: HttpError: HTTP 410 for https://jobs.gsk.com/gb/en/job/453190/Netzwerkmanager-in-H\u00e4matologie-m-w-d-Nord-Ost-Deutschland",
+  "detail error for 442973: HttpError: HTTP 410 for https://jobs.gsk.com/us/en/job/442973/Evidence-Synthesis-Manager-HTA",
+  "detail error for 442464: HttpError: HTTP 410 for https://jobs.gsk.com/us/en/job/442464/Evidence-Synthesis-Manager-HTA",
+  "detail error for 410558: HttpError: HTTP 410 for https://jobs.gsk.com/ca/en/job/410558/Global-Marketing-Director"
+ ],
+ "reported_total": 840,
+ "requests": 149,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-18T11:24:40Z",
+ "status": "complete"
+}

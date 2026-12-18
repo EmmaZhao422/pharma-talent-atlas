@@ -1,0 +1,23 @@
+{
+ "ats": "phenom",
+ "company": "roche",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-18",
+ "details_fetched": 109,
+ "details_pending": 1,
+ "duration_s": 228.3,
+ "fetched": 1228,
+ "gated": false,
+ "http_errors": 1,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for ROCHGLOBAL202612131636EXTERNALENGLOBAL: HttpError: HTTP 410 for https://careers.roche.com/global/en/job/ROCHGLOBAL202612131636EXTERNALENGLOBAL/Postdoctoral-Researcher-Post-Doc-in-Bioorganic-Chemistry-Aptamer-Development-m-f-d"
+ ],
+ "reported_total": 1228,
+ "requests": 115,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-18T11:25:52Z",
+ "status": "complete"
+}

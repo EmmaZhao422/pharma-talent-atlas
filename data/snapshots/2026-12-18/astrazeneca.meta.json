@@ -1,0 +1,25 @@
+{
+ "ats": "jsonld",
+ "company": "astrazeneca",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-18",
+ "details_fetched": 56,
+ "details_pending": 0,
+ "duration_s": 114.2,
+ "fetched": 500,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "vanish guard: 56 of 500 postings listed on 2026-12-17 are missing today. The lifecycle engine does not count today towards their closure until later crawls confirm it (a real mass closure is confirmed, an unstable listing is not)",
+  "capped listing: the source lists at most 500 postings, so a posting that drops out of the list has not necessarily closed. Recorded as partial on purpose.",
+  "volatile list token: 444 of 444 described postings carry a new list token today; treated as a site-wide regeneration stamp, not as edits (details are re-read on the 14-day refresh cycle instead)"
+ ],
+ "reported_total": 500,
+ "requests": 58,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-18T11:22:46Z",
+ "status": "partial"
+}

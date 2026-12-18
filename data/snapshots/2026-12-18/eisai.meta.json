@@ -1,0 +1,24 @@
+{
+ "ats": "phenom",
+ "company": "eisai",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-18",
+ "details_fetched": 11,
+ "details_pending": 2,
+ "duration_s": 28.3,
+ "fetched": 56,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for R4172: ValueError: no schema.org JobPosting found at https://careers.eisai.com/us/en/job/R4172/Medical-Science-Liaison-MSL-or-Sr-MSL-Neurology-Alzheimer-s-Disease-Field-Based-Adirondacks-Connecticut-Western-NY-Bronx",
+  "detail error for R4326: ValueError: no schema.org JobPosting found at https://careers.eisai.com/us/en/job/R4326/Oncology-Sales-Specialist-S2-King-Of-Prussia-PA-field-based"
+ ],
+ "reported_total": 56,
+ "requests": 15,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-18T11:26:02Z",
+ "status": "complete"
+}
