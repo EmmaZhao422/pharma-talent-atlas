@@ -1,0 +1,29 @@
+{
+ "ats": "phenom",
+ "company": "merck",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-19",
+ "details_fetched": 23,
+ "details_pending": 91,
+ "duration_s": 118.3,
+ "fetched": 301,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "262 sitemap URLs were further locale / location copies of a listed id (English page preferred; 262 replaced a non-English first hit)",
+  "detail error for R432272: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R432272/Lab-Technician",
+  "detail error for R432654: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R432654/Senior-Diector-Pharmacometrics-QP2-Oncology",
+  "detail error for R425541: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R425541/Digital-Data-Quality-Director-US",
+  "detail error for R432669: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R432669/Senior-Specialist-Quality-Assurance",
+  "detail error for R432529: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R432529/Senior-Technician-Operations",
+  "detail phase stopped: 15 consecutive detail pages failed"
+ ],
+ "reported_total": 301,
+ "requests": 60,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-19T10:49:11Z",
+ "status": "complete"
+}

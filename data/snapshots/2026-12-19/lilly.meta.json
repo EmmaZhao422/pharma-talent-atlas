@@ -1,0 +1,28 @@
+{
+ "ats": "phenom",
+ "company": "lilly",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-19",
+ "details_fetched": 57,
+ "details_pending": 115,
+ "duration_s": 200.3,
+ "fetched": 795,
+ "gated": false,
+ "http_errors": 1,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for R-117515: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117515/Associate-Payment-Analyst",
+  "detail error for R-117288: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117288/Head-of-Lilly-Data-Factory-LDF",
+  "detail error for R-117202: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117202/Director-Safety-Physician-CNS-Remote",
+  "detail error for R-117567: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117567/Advisor-Project-Planning-Scheduling",
+  "detail error for R-117514: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117514/Associate-Director-LillyDirect-Payment-Service-Delivery",
+  "detail phase stopped: 15 consecutive detail pages failed"
+ ],
+ "reported_total": 795,
+ "requests": 101,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-19T10:49:07Z",
+ "status": "complete"
+}

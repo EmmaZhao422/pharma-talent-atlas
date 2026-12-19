@@ -1,0 +1,29 @@
+{
+ "ats": "phenom",
+ "company": "abbott",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-19",
+ "details_fetched": 227,
+ "details_pending": 406,
+ "duration_s": 694.4,
+ "fetched": 1882,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "vanish guard: 233 of 1811 postings listed on 2026-12-18 are missing today. The lifecycle engine does not count today towards their closure until later crawls confirm it (a real mass closure is confirmed, an unstable listing is not)",
+  "detail error for 31169608: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31169608/Ing\u00e9nieur-d-Application-en-\u00e9lectrophysiologie-Rennes-H-F",
+  "detail error for 31168715: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31168715/Representante-Trade-Pharmacy",
+  "detail error for 31162880: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31162880/Field-Clinical-Specialist-Elektrophysiologie-m-w-d-Region-Bremen-Osnabr\u00fcck",
+  "detail error for 31169599: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31169599/Senior-Product-Marketing-Omnichannel-Manager-Point-of-Care-Diagnostics-m-f-d",
+  "detail error for 31169751: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31169751/Senior-Clinical-Molecular-Geneticist",
+  "detail phase stopped: 15 consecutive detail pages failed"
+ ],
+ "reported_total": 1882,
+ "requests": 348,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-19T11:00:09Z",
+ "status": "complete"
+}
