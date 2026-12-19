@@ -1,0 +1,2523 @@
+concept_id,label,company,country,city,postings,in_title
+adc,Antibody-drug conjugates (ADC),daiichi-sankyo,(unknown),(unknown),45,6
+adc,Antibody-drug conjugates (ADC),abbvie,US,North Chicago,21,2
+adc,Antibody-drug conjugates (ADC),merck,US,Rahway,15,0
+adc,Antibody-drug conjugates (ADC),lilly,US,Richmond,14,1
+adc,Antibody-drug conjugates (ADC),abbott,US,Alameda,13,0
+adc,Antibody-drug conjugates (ADC),lilly,US,Lebanon,12,2
+adc,Antibody-drug conjugates (ADC),amgen,US,Thousand Oaks,11,2
+adc,Antibody-drug conjugates (ADC),lilly,US,Indianapolis,11,1
+adc,Antibody-drug conjugates (ADC),abbvie,US,Worcester,6,1
+adc,Antibody-drug conjugates (ADC),astrazeneca,US,Gaithersburg,6,1
+adc,Antibody-drug conjugates (ADC),merck-kgaa,US,St. Louis,6,0
+adc,Antibody-drug conjugates (ADC),abbvie,US,Waltham,5,0
+adc,Antibody-drug conjugates (ADC),astrazeneca,US,Cambridge,5,2
+adc,Antibody-drug conjugates (ADC),merck-kgaa,US,Billerica,5,0
+adc,Antibody-drug conjugates (ADC),abbvie,US,Irvine,4,0
+adc,Antibody-drug conjugates (ADC),novartis,US,Cambridge (USA),4,2
+adc,Antibody-drug conjugates (ADC),abbvie,US,South San Francisco,3,0
+adc,Antibody-drug conjugates (ADC),amgen,US,South San Francisco,3,0
+adc,Antibody-drug conjugates (ADC),bms,US,Cambridge,3,0
+adc,Antibody-drug conjugates (ADC),jnj,US,Spring House,3,0
+adc,Antibody-drug conjugates (ADC),merck-kgaa,CH,Corsier-sur-Vevey,3,1
+adc,Antibody-drug conjugates (ADC),roche,CH,Basel,3,0
+adc,Antibody-drug conjugates (ADC),roche,CN,Shanghai,3,0
+adc,Antibody-drug conjugates (ADC),takeda,US,Lexington,3,0
+adc,Antibody-drug conjugates (ADC),abbott,(unknown),(unknown),2,2
+adc,Antibody-drug conjugates (ADC),abbott,GB,Maidenhead,2,2
+adc,Antibody-drug conjugates (ADC),abbvie,US,San Francisco,2,0
+adc,Antibody-drug conjugates (ADC),amgen,US,Cambridge,2,0
+adc,Antibody-drug conjugates (ADC),astrazeneca,CA,Mississauga,2,0
+adc,Antibody-drug conjugates (ADC),bms,US,Princeton,2,0
+adc,Antibody-drug conjugates (ADC),bms,US,San Diego,2,0
+adc,Antibody-drug conjugates (ADC),gsk,GB,Stevenage,2,2
+adc,Antibody-drug conjugates (ADC),jazz,(unknown),(unknown),2,0
+adc,Antibody-drug conjugates (ADC),lilly,US,Henrico,2,0
+adc,Antibody-drug conjugates (ADC),merck-kgaa,DE,Darmstadt,2,1
+adc,Antibody-drug conjugates (ADC),merck-kgaa,Korea (the Republic of),Seoul,2,0
+adc,Antibody-drug conjugates (ADC),roche,DE,Penzberg,2,1
+adc,Antibody-drug conjugates (ADC),takeda,CN,Shanghai,2,2
+adc,Antibody-drug conjugates (ADC),abbott,AR,Florencio Varela,1,0
+adc,Antibody-drug conjugates (ADC),abbott,CA,Vancouver,1,0
+adc,Antibody-drug conjugates (ADC),abbott,CZ,Prague,1,0
+adc,Antibody-drug conjugates (ADC),abbott,ES,Madrid,1,1
+adc,Antibody-drug conjugates (ADC),abbott,IN,Mumbai,1,0
+adc,Antibody-drug conjugates (ADC),abbott,IT,Rome,1,0
+adc,Antibody-drug conjugates (ADC),abbott,JP,Osaka,1,1
+adc,Antibody-drug conjugates (ADC),abbott,JP,Tokyo,1,0
+adc,Antibody-drug conjugates (ADC),abbott,US,Abbott Park,1,0
+adc,Antibody-drug conjugates (ADC),abbott,US,Albuquerque,1,0
+adc,Antibody-drug conjugates (ADC),abbott,US,Eden Prairie,1,0
+adc,Antibody-drug conjugates (ADC),abbott,US,Fond Du Lac,1,0
+adc,Antibody-drug conjugates (ADC),abbott,US,Orange,1,0
+adc,Antibody-drug conjugates (ADC),abbott,US,Portland,1,0
+adc,Antibody-drug conjugates (ADC),abbott,US,Virginia Beach,1,0
+adc,Antibody-drug conjugates (ADC),abbvie,(unknown),Alexandria,1,0
+adc,Antibody-drug conjugates (ADC),abbvie,(unknown),Cairo,1,0
+adc,Antibody-drug conjugates (ADC),abbvie,US,Florham Park,1,0
+adc,Antibody-drug conjugates (ADC),abbvie,US,Frederick,1,0
+adc,Antibody-drug conjugates (ADC),abbvie,US,Mettawa,1,0
+adc,Antibody-drug conjugates (ADC),abbvie,US,Roanoke,1,0
+adc,Antibody-drug conjugates (ADC),amgen,KR,Seoul,1,0
+adc,Antibody-drug conjugates (ADC),amgen,US,Washington,1,0
+adc,Antibody-drug conjugates (ADC),astrazeneca,GB,Cambridge,1,0
+adc,Antibody-drug conjugates (ADC),astrazeneca,SG,Singapore,1,0
+adc,Antibody-drug conjugates (ADC),astrazeneca,US,New Haven,1,0
+adc,Antibody-drug conjugates (ADC),astrazeneca,US,South San Francisco,1,0
+adc,Antibody-drug conjugates (ADC),bms,IN,Hyderabad,1,0
+adc,Antibody-drug conjugates (ADC),bms,US,Madison,1,0
+adc,Antibody-drug conjugates (ADC),bms,US,New Brunswick,1,0
+adc,Antibody-drug conjugates (ADC),boehringer-ingelheim,(unknown),(unknown),1,0
+adc,Antibody-drug conjugates (ADC),eisai,US,Exton,1,0
+adc,Antibody-drug conjugates (ADC),gsk,Stati Uniti d'America,Branford,1,0
+adc,Antibody-drug conjugates (ADC),gsk,Stati Uniti d'America,King of Prussia,1,1
+adc,Antibody-drug conjugates (ADC),gsk,US,Collegeville,1,0
+adc,Antibody-drug conjugates (ADC),gsk,US,King of Prussia,1,0
+adc,Antibody-drug conjugates (ADC),jnj,BE,Beerse,1,0
+adc,Antibody-drug conjugates (ADC),jnj,IL,Yokneam,1,0
+adc,Antibody-drug conjugates (ADC),jnj,US,Malvern,1,0
+adc,Antibody-drug conjugates (ADC),merck,US,North Wales,1,1
+adc,Antibody-drug conjugates (ADC),merck,US,West Point,1,0
+adc,Antibody-drug conjugates (ADC),merck-kgaa,CH,Fenil-sur-Corsier,1,1
+adc,Antibody-drug conjugates (ADC),novartis,CN,Shanghai (Shanghai),1,0
+adc,Antibody-drug conjugates (ADC),sanofi,US,New Jersey,1,0
+adc,Antibody-drug conjugates (ADC),sanofi,US,Waltham,1,0
+adc,Antibody-drug conjugates (ADC),servier,US,Boston,1,0
+adc,Antibody-drug conjugates (ADC),takeda,CN,Beijing,1,1
+adc,Antibody-drug conjugates (ADC),takeda,CN,Chongqing,1,1
+adc,Antibody-drug conjugates (ADC),takeda,CN,Haerbing,1,1
+adc,Antibody-drug conjugates (ADC),takeda,CN,Hangzhou,1,1
+adc,Antibody-drug conjugates (ADC),takeda,CN,Xian,1,1
+adc,Antibody-drug conjugates (ADC),takeda,US,Boston,1,0
+adc,Antibody-drug conjugates (ADC),vertex,US,Boston,1,1
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",astrazeneca,US,Gaithersburg,32,11
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",bms,NL,Leiden,32,14
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",bms,US,(unknown),25,14
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",bms,US,Princeton,22,9
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",bms,US,Denville,16,11
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",abbvie,US,North Chicago,12,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",astrazeneca,US,Tarzana,12,9
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",bms,US,Seattle,9,2
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",astrazeneca,US,Cambridge,8,1
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",lilly,US,Boston,8,1
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",astrazeneca,US,Santa Monica,7,2
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",bms,(unknown),US,7,3
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",bms,JP,Chiyoda City,7,2
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",bms,US,Bothell,7,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",bms,US,Cambridge,6,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",jazz,(unknown),(unknown),6,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",jnj,US,Raritan,6,1
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",bms,GB,Uxbridge,5,2
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",jnj,US,Spring House,5,2
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",lilly,US,Indianapolis,5,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",novartis,US,Cambridge (USA),5,1
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",astrazeneca,US,Rockville,4,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",jnj,BE,Gent,4,2
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",astrazeneca,IN,Chennai,3,3
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",bms,(unknown),JP,3,2
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",bms,US,Madison,3,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",bms,US,New Brunswick,3,1
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",jnj,BE,Beerse,3,1
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",jnj,US,San Diego,3,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",merck-kgaa,US,Billerica,3,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",takeda,IE,Kilruddery,3,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",ucb,US,Atlanta,3,2
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",abbvie,US,South San Francisco,2,1
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",abbvie,US,Waltham,2,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",abbvie,US,Worcester,2,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",bms,(unknown),DE,2,2
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",bms,DE,Munich,2,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",bms,US,Los Angeles,2,2
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",boehringer-ingelheim,(unknown),(unknown),2,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",jnj,NL,Sassenheim,2,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",jnj,US,Malvern,2,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",lilly,US,Lebanon,2,1
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",merck-kgaa,FR,Montbonnot Saint-Martin,2,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",merck-kgaa,Korea (the Republic of),Seoul,2,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",perrigo,(unknown),US,2,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",roche,DE,Penzberg,2,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",takeda,US,Boston,2,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",ucb,BE,Braine L'alleud,2,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",abbvie,GB,Oxford,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",abbvie,US,Cambridge,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",abbvie,US,Durham,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",abbvie,US,Irvine,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",amgen,CA,Burnaby,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",astrazeneca,AU,Macquarie Park,1,1
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",astrazeneca,BR,Cotia,1,1
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",astrazeneca,CA,Mississauga,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",astrazeneca,DE,Hamburg,1,1
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",astrazeneca,ES,Barcelona,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",astrazeneca,IT,Milano,1,1
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",astrazeneca,JP,Kita-ku,1,1
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",astrazeneca,PL,Warsaw,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",astrazeneca,US,Atlanta,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",astrazeneca,US,Boston,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",astrazeneca,US,Dallas,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",astrazeneca,US,Denver,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",astrazeneca,US,Detroit,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",astrazeneca,US,Los Angeles,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",astrazeneca,US,New York City,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",astrazeneca,US,San Francisco,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",astrazeneca,US,South San Francisco,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",astrazeneca,US,Waltham,1,1
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",astrazeneca,US,Wilmington,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",bausch-health,(unknown),(unknown),1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",bausch-health,CA,Laval,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",bayer,US,Berkeley,1,1
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",bayer,US,Cambridge,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",bms,(unknown),PL,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",bms,DE,Berlin,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",bms,IN,Hyderabad,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",bms,PL,Warsaw,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",bms,US,Boston,1,1
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",bms,US,Chicago,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",bms,US,Dallas,1,1
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",bms,US,Houston,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",bms,US,Lawrence Township,1,1
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",bms,US,Miami,1,1
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",daiichi-sankyo,(unknown),(unknown),1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",grifols,US,CA-San Carlos,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",gsk,Belgio,Wavre,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",gsk,Francia,Evreux,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",gsk,SG,Jurong,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",gsk,US,Philadelphia,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",incyte,US,Chadds Ford,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",jnj,AT,Wien,1,1
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",jnj,AU,North Ryde,1,1
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",jnj,SI,Ljubljana,1,1
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",jnj,US,Boston,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",jnj,US,Chicago,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",jnj,US,Colorado (Any City),1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",jnj,US,Minneapolis,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",jnj,US,Minnesota (Any City),1,1
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",jnj,US,San Francisco,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",jnj,US,Washington (Any City),1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",jnj,US,Wilson,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",kyowa-kirin,US,La Jolla,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",lilly,US,Chicago,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",lilly,US,Houston,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",lilly,US,Los Angeles,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",lilly,US,Miami,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",lilly,US,Philadelphia,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",lilly,US,San Diego,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",lilly,US,San Francisco,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",merck-kgaa,CN,Shanghai,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",merck-kgaa,PL,Poznan,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",merck-kgaa,US,Carlsbad,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",novartis,CH,Basel (City),1,1
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",novartis,US,Cambridge (Massachusetts),1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",roche,CA,Mississauga,1,1
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",roche,US,Philadelphia,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",sanofi,US,Morristown,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",sanofi,US,New Jersey,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",sanofi,US,Waltham,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",servier,FR,BOLBEC,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",sun-pharma,(unknown),Sun Pharma Canada Inc.,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",takeda,AT,Orth a.d. Donau,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",takeda,IE,(unknown),1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",takeda,JP,Osaka,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",takeda,US,Lexington,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",ucb,BE,Anderlecht,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",ucb,GB,Slough,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",ucb,US,Cambridge,1,0
+cell_therapy,"Cell therapy (CAR-T, TCR-T, iPSC)",vertex,US,Boston,1,1
+diagnostics,Diagnostics,roche,CN,Shanghai,11,0
+diagnostics,Diagnostics,astrazeneca,US,Gaithersburg,8,0
+diagnostics,Diagnostics,roche,CN,Suzhou,8,0
+diagnostics,Diagnostics,roche,ES,Sant Cugat del Vallès,8,0
+diagnostics,Diagnostics,abbott,US,Abbott Park,6,0
+diagnostics,Diagnostics,bayer,US,USA-AA,6,0
+diagnostics,Diagnostics,daiichi-sankyo,(unknown),(unknown),6,1
+diagnostics,Diagnostics,roche,US,Tucson,6,0
+diagnostics,Diagnostics,abbott,US,Madison,5,0
+diagnostics,Diagnostics,roche,CH,Rotkreuz,5,0
+diagnostics,Diagnostics,abbvie,US,Mettawa,4,0
+diagnostics,Diagnostics,astrazeneca,US,Cambridge,4,0
+diagnostics,Diagnostics,roche,DE,Penzberg,4,0
+diagnostics,Diagnostics,roche,MY,Petaling Jaya,4,0
+diagnostics,Diagnostics,roche,NL,Almere,4,0
+diagnostics,Diagnostics,abbott,PH,Taguig City,3,0
+diagnostics,Diagnostics,grifols,ES,Parets del Valles,3,0
+diagnostics,Diagnostics,roche,GB,Motherwell,3,0
+diagnostics,Diagnostics,roche,JP,Tokyo,3,0
+diagnostics,Diagnostics,roche,US,Boston,3,0
+diagnostics,Diagnostics,abbvie,(unknown),Shanghai,2,0
+diagnostics,Diagnostics,astellas,(unknown),GB,2,0
+diagnostics,Diagnostics,astrazeneca,US,San Francisco,2,0
+diagnostics,Diagnostics,bms,US,Princeton,2,0
+diagnostics,Diagnostics,merck,US,Rahway,2,1
+diagnostics,Diagnostics,merck-kgaa,US,St. Louis,2,0
+diagnostics,Diagnostics,roche,AR,Buenos Aires,2,0
+diagnostics,Diagnostics,roche,GB,Welwyn,2,0
+diagnostics,Diagnostics,roche,IL,Hod Hasharon,2,0
+diagnostics,Diagnostics,roche,KR,Seoul,2,0
+diagnostics,Diagnostics,roche,SK,Slovakia,2,0
+diagnostics,Diagnostics,roche,US,Branchburg,2,0
+diagnostics,Diagnostics,roche,US,Indianapolis,2,0
+diagnostics,Diagnostics,roche,US,Pleasanton,2,0
+diagnostics,Diagnostics,abbott,AU,Sydney,1,0
+diagnostics,Diagnostics,abbott,GB,Bristol,1,0
+diagnostics,Diagnostics,abbott,GB,Witney,1,0
+diagnostics,Diagnostics,abbott,HK,Hong Kong,1,0
+diagnostics,Diagnostics,abbott,IT,Rome,1,0
+diagnostics,Diagnostics,abbott,JP,Matsudo-shi,1,0
+diagnostics,Diagnostics,abbott,JP,Tokyo,1,0
+diagnostics,Diagnostics,abbott,KR,Seoul,1,0
+diagnostics,Diagnostics,abbott,MY,Petaling Jaya,1,0
+diagnostics,Diagnostics,abbott,PL,Warsaw,1,0
+diagnostics,Diagnostics,abbott,RU,Moscow,1,0
+diagnostics,Diagnostics,abbott,US,La Jolla,1,0
+diagnostics,Diagnostics,abbott,US,Lake Forest,1,0
+diagnostics,Diagnostics,abbott,US,San Diego,1,0
+diagnostics,Diagnostics,abbvie,(unknown),Alexandria,1,0
+diagnostics,Diagnostics,abbvie,(unknown),Cairo,1,0
+diagnostics,Diagnostics,amgen,US,Los Angeles,1,0
+diagnostics,Diagnostics,amgen,US,Washington,1,1
+diagnostics,Diagnostics,astellas,(unknown),PL,1,1
+diagnostics,Diagnostics,astrazeneca,IE,Blanchardstown Road North,1,0
+diagnostics,Diagnostics,astrazeneca,US,Atlanta,1,0
+diagnostics,Diagnostics,astrazeneca,US,Dallas,1,0
+diagnostics,Diagnostics,astrazeneca,US,Detroit,1,0
+diagnostics,Diagnostics,astrazeneca,US,Miami,1,0
+diagnostics,Diagnostics,astrazeneca,US,Milwaukee,1,0
+diagnostics,Diagnostics,astrazeneca,US,Nashville,1,0
+diagnostics,Diagnostics,astrazeneca,US,Richmond,1,0
+diagnostics,Diagnostics,astrazeneca,US,South San Francisco,1,0
+diagnostics,Diagnostics,astrazeneca,US,Washington,1,0
+diagnostics,Diagnostics,astrazeneca,US,White Plains,1,0
+diagnostics,Diagnostics,boehringer-ingelheim,(unknown),(unknown),1,0
+diagnostics,Diagnostics,grifols,(unknown),Korea,1,0
+diagnostics,Diagnostics,grifols,AU,Clayton South,1,0
+diagnostics,Diagnostics,grifols,DE,Frankfurt am Main,1,0
+diagnostics,Diagnostics,grifols,ES,Derio,1,0
+diagnostics,Diagnostics,grifols,ES,Sant Cugat del Valles,1,0
+diagnostics,Diagnostics,grifols,US,CA-San Diego,1,0
+diagnostics,Diagnostics,grifols,US,CA-Vista,1,0
+diagnostics,Diagnostics,grifols,US,Mississauga,1,0
+diagnostics,Diagnostics,gsk,CA,Mississauga,1,0
+diagnostics,Diagnostics,incyte,US,Wilmington,1,0
+diagnostics,Diagnostics,jnj,CN,Shanghai,1,0
+diagnostics,Diagnostics,jnj,JP,Chiyoda,1,0
+diagnostics,Diagnostics,lilly,US,Remote,1,0
+diagnostics,Diagnostics,merck-kgaa,CN,Beijing,1,1
+diagnostics,Diagnostics,merck-kgaa,DE,Darmstadt,1,0
+diagnostics,Diagnostics,merck-kgaa,GB,Poole,1,0
+diagnostics,Diagnostics,merck-kgaa,IN,Mumbai,1,0
+diagnostics,Diagnostics,merck-kgaa,US,San Diego,1,1
+diagnostics,Diagnostics,novartis,GB,London (The Westworks),1,0
+diagnostics,Diagnostics,roche,BR,Sao Paulo,1,0
+diagnostics,Diagnostics,roche,CN,Beijing,1,0
+diagnostics,Diagnostics,roche,DE,Mannheim,1,0
+diagnostics,Diagnostics,roche,FR,Paris,1,0
+diagnostics,Diagnostics,roche,GB,Burgess Hill,1,0
+diagnostics,Diagnostics,roche,GR,Athens,1,0
+diagnostics,Diagnostics,roche,HK,Victoria,1,0
+diagnostics,Diagnostics,roche,IN,Mumbai,1,0
+diagnostics,Diagnostics,roche,IT,Monza,1,0
+diagnostics,Diagnostics,roche,MA,Rabat,1,0
+diagnostics,Diagnostics,roche,PL,Warsaw,1,1
+diagnostics,Diagnostics,roche,SA,Jeddah,1,0
+diagnostics,Diagnostics,roche,SG,Singapore,1,0
+diagnostics,Diagnostics,roche,US,Santa Clara,1,0
+diagnostics,Diagnostics,ucb,BE,Anderlecht,1,0
+diagnostics,Diagnostics,ucb,DE,Monheim,1,0
+diagnostics,Diagnostics,ucb,GB,Slough,1,0
+diagnostics,Diagnostics,ucb,US,Atlanta,1,0
+drug_device,Drug-device combination,abbvie,US,North Chicago,22,4
+drug_device,Drug-device combination,merck,US,Rahway,7,0
+drug_device,Drug-device combination,amgen,US,Cambridge,6,1
+drug_device,Drug-device combination,abbvie,US,Tempe,5,0
+drug_device,Drug-device combination,amgen,US,Thousand Oaks,5,0
+drug_device,Drug-device combination,lilly,US,Concord,5,0
+drug_device,Drug-device combination,novartis,AT,Schaftenau,5,1
+drug_device,Drug-device combination,takeda,US,Lexington,5,1
+drug_device,Drug-device combination,amgen,IN,Hyderabad,4,0
+drug_device,Drug-device combination,merck,US,West Point,4,0
+drug_device,Drug-device combination,teva,US,West Chester,4,1
+drug_device,Drug-device combination,abbvie,(unknown),Ludwigshafen,3,2
+drug_device,Drug-device combination,abbvie,US,Irvine,3,0
+drug_device,Drug-device combination,abbvie,US,Waltham,3,0
+drug_device,Drug-device combination,abbvie,US,Worcester,3,0
+drug_device,Drug-device combination,amgen,US,Washington,3,0
+drug_device,Drug-device combination,lilly,US,Pleasant Prairie,3,0
+drug_device,Drug-device combination,roche,CH,Basel,3,0
+drug_device,Drug-device combination,teva,GB,Runcorn,3,0
+drug_device,Drug-device combination,abbvie,(unknown),Annecy,2,0
+drug_device,Drug-device combination,abbvie,(unknown),Barceloneta,2,0
+drug_device,Drug-device combination,abbvie,US,Branchburg,2,0
+drug_device,Drug-device combination,abbvie,US,Chicago,2,1
+drug_device,Drug-device combination,amgen,US,New Albany,2,0
+drug_device,Drug-device combination,astrazeneca,IE,Blanchardstown Road North,2,0
+drug_device,Drug-device combination,boehringer-ingelheim,(unknown),(unknown),2,0
+drug_device,Drug-device combination,chiesi,IT,Parma,2,0
+drug_device,Drug-device combination,jnj,CH,Schaffhausen,2,0
+drug_device,Drug-device combination,jnj,US,Wilson,2,0
+drug_device,Drug-device combination,lilly,US,Lebanon,2,0
+drug_device,Drug-device combination,novo-nordisk,DK,Hillerød,2,0
+drug_device,Drug-device combination,sanofi,US,Cambridge (U.S.),2,0
+drug_device,Drug-device combination,abbott,US,Sylmar,1,0
+drug_device,Drug-device combination,abbvie,US,Cork,1,0
+drug_device,Drug-device combination,abbvie,US,Denver,1,0
+drug_device,Drug-device combination,abbvie,US,Miami,1,0
+drug_device,Drug-device combination,abbvie,US,Phoenix,1,0
+drug_device,Drug-device combination,abbvie,US,Pleasanton,1,0
+drug_device,Drug-device combination,abbvie,US,Waco,1,0
+drug_device,Drug-device combination,abbvie,US,Washington,1,0
+drug_device,Drug-device combination,astrazeneca,US,New Haven,1,0
+drug_device,Drug-device combination,bms,US,New Brunswick,1,0
+drug_device,Drug-device combination,chiesi,IT,Parma or Chiesi Affiliates in,1,0
+drug_device,Drug-device combination,chiesi,IT,parma,1,0
+drug_device,Drug-device combination,csl,DK,Lyngby,1,0
+drug_device,Drug-device combination,csl,US,King of Prussia,1,0
+drug_device,Drug-device combination,csl,US,Waltham,1,0
+drug_device,Drug-device combination,eisai,US,Nutley,1,0
+drug_device,Drug-device combination,jnj,BE,Beerse,1,0
+drug_device,Drug-device combination,lilly,IE,Cork,1,1
+drug_device,Drug-device combination,lilly,US,Indianapolis,1,0
+drug_device,Drug-device combination,merck,US,North Wales,1,0
+drug_device,Drug-device combination,merck-kgaa,CH,Eysins,1,1
+drug_device,Drug-device combination,novo-nordisk,IN,Bangalore,1,0
+drug_device,Drug-device combination,roche,CA,Mississauga,1,0
+drug_device,Drug-device combination,sanofi,IE,Waterford,1,0
+drug_device,Drug-device combination,sun-pharma,(unknown),Acme Plaza,1,0
+drug_device,Drug-device combination,sun-pharma,(unknown),Tandalja,1,0
+drug_device,Drug-device combination,takeda,CH,Zurich,1,1
+drug_device,Drug-device combination,takeda,US,Boston,1,1
+drug_device,Drug-device combination,teva,DE,Ulm,1,0
+drug_device,Drug-device combination,teva,IL,Kfar Saba,1,0
+drug_device,Drug-device combination,ucb,BE,Braine L'alleud,1,0
+drug_device,Drug-device combination,vertex,US,Boston,1,1
+gene_editing,"Gene editing (CRISPR, base editing)",lilly,US,Indianapolis,6,1
+gene_editing,"Gene editing (CRISPR, base editing)",lilly,US,Boston,5,0
+gene_editing,"Gene editing (CRISPR, base editing)",bms,US,Cambridge,4,0
+gene_editing,"Gene editing (CRISPR, base editing)",jazz,(unknown),(unknown),3,0
+gene_editing,"Gene editing (CRISPR, base editing)",merck-kgaa,US,Billerica,3,0
+gene_editing,"Gene editing (CRISPR, base editing)",amgen,US,South San Francisco,2,0
+gene_editing,"Gene editing (CRISPR, base editing)",astrazeneca,US,Cambridge,2,0
+gene_editing,"Gene editing (CRISPR, base editing)",bms,US,San Diego,2,0
+gene_editing,"Gene editing (CRISPR, base editing)",jnj,US,Spring House,2,0
+gene_editing,"Gene editing (CRISPR, base editing)",ucb,BE,Braine L'alleud,2,0
+gene_editing,"Gene editing (CRISPR, base editing)",abbvie,US,Irvine,1,0
+gene_editing,"Gene editing (CRISPR, base editing)",amgen,CA,Burnaby,1,0
+gene_editing,"Gene editing (CRISPR, base editing)",amgen,US,Thousand Oaks,1,0
+gene_editing,"Gene editing (CRISPR, base editing)",astrazeneca,US,Boston,1,0
+gene_editing,"Gene editing (CRISPR, base editing)",astrazeneca,US,Gaithersburg,1,0
+gene_editing,"Gene editing (CRISPR, base editing)",bayer,US,Cambridge,1,0
+gene_editing,"Gene editing (CRISPR, base editing)",boehringer-ingelheim,(unknown),(unknown),1,0
+gene_editing,"Gene editing (CRISPR, base editing)",gsk,Stati Uniti d'America,Collegeville,1,0
+gene_editing,"Gene editing (CRISPR, base editing)",merck-kgaa,IN,Bangalore,1,0
+gene_editing,"Gene editing (CRISPR, base editing)",novo-nordisk,US,San Francisco,1,0
+gene_editing,"Gene editing (CRISPR, base editing)",servier,US,Boston,1,0
+gene_editing,"Gene editing (CRISPR, base editing)",takeda,US,Cambridge,1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",lilly,US,Indianapolis,14,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",abbvie,US,North Chicago,11,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",astrazeneca,US,Gaithersburg,11,3
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",lilly,US,Lebanon,11,2
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",lilly,US,Boston,7,3
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",novartis,US,Durham,6,1
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",merck-kgaa,US,Carlsbad,5,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",bms,(unknown),US,4,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",jazz,(unknown),(unknown),4,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",jnj,US,Raritan,4,1
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",abbvie,US,Irvine,3,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",abbvie,US,Worcester,3,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",bms,US,Seattle,3,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",jnj,US,Spring House,3,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",roche,CH,Basel,3,2
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",sanofi,US,Waltham,3,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",vertex,(unknown),(unknown),3,3
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",abbvie,US,Waltham,2,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",astrazeneca,US,Cambridge,2,1
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",astrazeneca,US,Santa Monica,2,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",astrazeneca,US,Tarzana,2,1
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",boehringer-ingelheim,(unknown),(unknown),2,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",jnj,NL,Sassenheim,2,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",jnj,US,Malvern,2,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",merck-kgaa,Korea (the Republic of),Seoul,2,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",novartis,US,San Diego,2,1
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",roche,DE,Mannheim,2,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",roche,DE,Penzberg,2,1
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",sanofi,US,Cambridge (U.S.),2,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",takeda,US,Boston,2,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",ucb,BE,Anderlecht,2,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",ucb,GB,Slough,2,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",ucb,US,Atlanta,2,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",abbvie,US,Durham,1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",abbvie,US,Mettawa,1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",abbvie,US,South San Francisco,1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",amgen,US,South San Francisco,1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",amgen,US,Thousand Oaks,1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",astrazeneca,CA,Mississauga,1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",astrazeneca,US,New Haven,1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",astrazeneca,US,Rockville,1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",astrazeneca,US,Waltham,1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",bms,NL,Leiden,1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",bms,US,Bothell,1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",bms,US,Cambridge,1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",bms,US,Indianapolis,1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",bms,US,New Brunswick,1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",bms,US,Princeton,1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",bms,US,San Diego,1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",csl,CH,Glattbrugg,1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",csl,US,Boston,1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",daiichi-sankyo,(unknown),(unknown),1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",gsk,US,Philadelphia,1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",jnj,BE,Gent,1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",jnj,US,San Diego,1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",jnj,US,Wilson,1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",lilly,(unknown),(unknown),1,1
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",lilly,IN,Bangalore,1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",lilly,JP,(unknown),1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",lilly,US,Chicago,1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",lilly,US,Houston,1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",lilly,US,Los Angeles,1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",lilly,US,Miami,1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",lilly,US,Philadelphia,1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",lilly,US,San Francisco,1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",merck,US,West Point,1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",merck-kgaa,CN,Shanghai,1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",merck-kgaa,IN,Ahmedabad,1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",merck-kgaa,PL,Poznan,1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",merck-kgaa,US,Billerica,1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",novartis,(unknown),(unknown),1,1
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",novartis,CN,Shanghai (Shanghai),1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",novartis,JP,本社,1,1
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",novartis,US,Cambridge (Massachusetts),1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",novartis,US,Cambridge (USA),1,1
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",roche,CA,Mississauga,1,1
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",roche,CN,Shanghai,1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",roche,GB,Welwyn,1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",takeda,AT,Orth a.d. Donau,1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",takeda,US,Lexington,1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",ucb,BE,Braine L'alleud,1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",ucb,JP,Tokyo,1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",ucb,US,Cambridge,1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",ucb,US,San Diego,1,0
+gene_therapy,"Gene therapy (AAV, lentiviral vectors)",vertex,US,Boston,1,1
+generics_biosimilars,Generics / biosimilars,teva,US,Parsippany,16,7
+generics_biosimilars,Generics / biosimilars,amgen,US,Washington,9,3
+generics_biosimilars,Generics / biosimilars,stada,BE,(unknown),5,0
+generics_biosimilars,Generics / biosimilars,teva,NL,Haarlem,5,1
+generics_biosimilars,Generics / biosimilars,abbott,(unknown),(unknown),3,3
+generics_biosimilars,Generics / biosimilars,abbott,CH,Basel,3,1
+generics_biosimilars,Generics / biosimilars,abbott,ID,Pondok Indah,3,0
+generics_biosimilars,Generics / biosimilars,amgen,US,Thousand Oaks,3,3
+generics_biosimilars,Generics / biosimilars,organon,US,Plymouth Meeting,3,3
+generics_biosimilars,Generics / biosimilars,sanofi,DE,Frankfurt,3,0
+generics_biosimilars,Generics / biosimilars,stada,(unknown),(unknown),3,0
+generics_biosimilars,Generics / biosimilars,sun-pharma,(unknown),Sun House,3,1
+generics_biosimilars,Generics / biosimilars,teva,GB,Harlow,3,0
+generics_biosimilars,Generics / biosimilars,teva,US,West Chester,3,0
+generics_biosimilars,Generics / biosimilars,abbott,ZA,Johannesburg,2,0
+generics_biosimilars,Generics / biosimilars,amgen,IN,Hyderabad,2,0
+generics_biosimilars,Generics / biosimilars,jazz,(unknown),(unknown),2,0
+generics_biosimilars,Generics / biosimilars,organon,AU,Sydney,2,0
+generics_biosimilars,Generics / biosimilars,stada,(unknown),Issy-les-Moulineaux|France,2,0
+generics_biosimilars,Generics / biosimilars,sun-pharma,(unknown),Gurgaon,2,0
+generics_biosimilars,Generics / biosimilars,sun-pharma,(unknown),Tandalja,2,0
+generics_biosimilars,Generics / biosimilars,teva,CA,Toronto,2,0
+generics_biosimilars,Generics / biosimilars,teva,DE,Ulm,2,1
+generics_biosimilars,Generics / biosimilars,teva,HR,Zagreb,2,1
+generics_biosimilars,Generics / biosimilars,teva,IL,Tel Aviv,2,1
+generics_biosimilars,Generics / biosimilars,abbott,Chinese Mainland,Shanghai,1,0
+generics_biosimilars,Generics / biosimilars,abbott,DZ,Algiers,1,0
+generics_biosimilars,Generics / biosimilars,abbott,EG,Cairo,1,0
+generics_biosimilars,Generics / biosimilars,abbott,IN,Mumbai,1,0
+generics_biosimilars,Generics / biosimilars,abbott,MX,Cuidad de Mexico,1,0
+generics_biosimilars,Generics / biosimilars,abbott,TR,Istanbul,1,0
+generics_biosimilars,Generics / biosimilars,abbott,TW,Taipei,1,0
+generics_biosimilars,Generics / biosimilars,abbott,VN,Hanoi,1,1
+generics_biosimilars,Generics / biosimilars,abbvie,CA,Montreal,1,0
+generics_biosimilars,Generics / biosimilars,abbvie,US,Florham Park,1,0
+generics_biosimilars,Generics / biosimilars,abbvie,US,Mettawa,1,0
+generics_biosimilars,Generics / biosimilars,amgen,JP,Tokyo,1,0
+generics_biosimilars,Generics / biosimilars,amgen,NL,Breda,1,0
+generics_biosimilars,Generics / biosimilars,amgen,US,West Greenwich,1,0
+generics_biosimilars,Generics / biosimilars,gsk,Stati Uniti d'America,Philadelphia,1,0
+generics_biosimilars,Generics / biosimilars,jnj,IN,Mumbai,1,0
+generics_biosimilars,Generics / biosimilars,organon,US,Kansas,1,1
+generics_biosimilars,Generics / biosimilars,servier,AE,Abu Dhabi,1,0
+generics_biosimilars,Generics / biosimilars,servier,GB,Slough,1,0
+generics_biosimilars,Generics / biosimilars,stada,(unknown),Bad Vilbel|Germany,1,1
+generics_biosimilars,Generics / biosimilars,stada,(unknown),Milan|Italy,1,0
+generics_biosimilars,Generics / biosimilars,stada,(unknown),Sant Just Desvern|Spain,1,0
+generics_biosimilars,Generics / biosimilars,stada,(unknown),Vršac|Serbia,1,0
+generics_biosimilars,Generics / biosimilars,stada,KZ,(unknown),1,0
+generics_biosimilars,Generics / biosimilars,sun-pharma,US,Princeton,1,0
+generics_biosimilars,Generics / biosimilars,teva,BG,Sofia,1,0
+generics_biosimilars,Generics / biosimilars,teva,BG,Troyan,1,0
+generics_biosimilars,Generics / biosimilars,teva,BR,Sao Paulo,1,0
+generics_biosimilars,Generics / biosimilars,teva,CA,Montreal,1,0
+generics_biosimilars,Generics / biosimilars,teva,DE,Bayern,1,1
+generics_biosimilars,Generics / biosimilars,teva,DE,Bremen,1,1
+generics_biosimilars,Generics / biosimilars,teva,DE,Mainz,1,1
+generics_biosimilars,Generics / biosimilars,teva,DE,Stuttgart,1,1
+generics_biosimilars,Generics / biosimilars,teva,ES,Madrid,1,1
+generics_biosimilars,Generics / biosimilars,teva,IN,Navi Mumbai,1,0
+generics_biosimilars,Generics / biosimilars,teva,NL,Amsterdam,1,1
+generics_biosimilars,Generics / biosimilars,teva,US,Dallas,1,1
+generics_biosimilars,Generics / biosimilars,teva,US,Salt Lake City,1,1
+generics_biosimilars,Generics / biosimilars,teva,US,Weston,1,0
+in_vivo_cell_therapy,In vivo cell therapy (in vivo CAR-T),jnj,US,Spring House,3,2
+in_vivo_cell_therapy,In vivo cell therapy (in vivo CAR-T),abbvie,US,South San Francisco,1,1
+in_vivo_cell_therapy,In vivo cell therapy (in vivo CAR-T),astrazeneca,US,Waltham,1,0
+in_vivo_cell_therapy,In vivo cell therapy (in vivo CAR-T),jnj,US,San Diego,1,0
+in_vivo_cell_therapy,In vivo cell therapy (in vivo CAR-T),lilly,US,Boston,1,0
+medical_device,Medical devices (medtech),jnj,JP,Chiyoda,41,35
+medical_device,Medical devices (medtech),abbott,US,Alameda,31,0
+medical_device,Medical devices (medtech),jnj,US,Jacksonville,20,0
+medical_device,Medical devices (medtech),jnj,US,Raritan,20,6
+medical_device,Medical devices (medtech),abbott,US,Sylmar,19,1
+medical_device,Medical devices (medtech),abbvie,US,North Chicago,19,4
+medical_device,Medical devices (medtech),abbott,GB,Witney,18,0
+medical_device,Medical devices (medtech),jnj,US,Santa Clara,18,4
+medical_device,Medical devices (medtech),abbott,US,Madison,17,0
+medical_device,Medical devices (medtech),abbott,US,Abbott Park,16,0
+medical_device,Medical devices (medtech),abbott,IE,Kilkenny,13,0
+medical_device,Medical devices (medtech),abbott,IE,Clonmel,12,0
+medical_device,Medical devices (medtech),jnj,GB,Maidenhead,12,7
+medical_device,Medical devices (medtech),abbott,US,(unknown),11,0
+medical_device,Medical devices (medtech),jnj,DE,Norderstedt,11,0
+medical_device,Medical devices (medtech),jnj,US,Irvine,11,1
+medical_device,Medical devices (medtech),roche,CN,Suzhou,11,0
+medical_device,Medical devices (medtech),roche,ES,Sant Cugat del Vallès,11,0
+medical_device,Medical devices (medtech),abbott,US,Plymouth,10,0
+medical_device,Medical devices (medtech),jnj,CR,Grecia,10,1
+medical_device,Medical devices (medtech),jnj,SG,Singapore,10,1
+medical_device,Medical devices (medtech),abbott,US,Austin,9,0
+medical_device,Medical devices (medtech),abbvie,US,Irvine,9,2
+medical_device,Medical devices (medtech),roche,JP,Tokyo,9,0
+medical_device,Medical devices (medtech),abbott,US,Lake Forest,8,0
+medical_device,Medical devices (medtech),abbott,US,Minnetonka,8,0
+medical_device,Medical devices (medtech),abbvie,US,Austin,8,0
+medical_device,Medical devices (medtech),jnj,FR,Issy-Les-Moulineaux,8,0
+medical_device,Medical devices (medtech),jnj,PL,Warsaw,8,0
+medical_device,Medical devices (medtech),abbott,JP,Tokyo,7,1
+medical_device,Medical devices (medtech),abbott,US,St. Paul,7,0
+medical_device,Medical devices (medtech),abbvie,(unknown),Shanghai,7,0
+medical_device,Medical devices (medtech),abbvie,US,Tempe,7,3
+medical_device,Medical devices (medtech),bausch-health,US,Bothell,7,1
+medical_device,Medical devices (medtech),jnj,CH,Schaffhausen,7,0
+medical_device,Medical devices (medtech),jnj,CN,Shanghai,7,1
+medical_device,Medical devices (medtech),jnj,HK,Mongkok,7,3
+medical_device,Medical devices (medtech),jnj,IL,Kibbutz Shefayim,7,2
+medical_device,Medical devices (medtech),jnj,IL,Yokneam,7,0
+medical_device,Medical devices (medtech),abbott,US,Santa Clara,6,0
+medical_device,Medical devices (medtech),amgen,IN,Hyderabad,6,0
+medical_device,Medical devices (medtech),jnj,CH,Zug,6,0
+medical_device,Medical devices (medtech),jnj,CO,Bogotá Distrito Capital,6,0
+medical_device,Medical devices (medtech),jnj,CZ,Prague,6,0
+medical_device,Medical devices (medtech),jnj,IN,Bangalore,6,0
+medical_device,Medical devices (medtech),jnj,IN,Gurgaon,6,0
+medical_device,Medical devices (medtech),jnj,IN,Mumbai,6,0
+medical_device,Medical devices (medtech),roche,GB,Motherwell,6,0
+medical_device,Medical devices (medtech),abbott,FR,Rungis,5,0
+medical_device,Medical devices (medtech),abbott,US,Atlanta,5,1
+medical_device,Medical devices (medtech),abbott,US,New Brighton,5,0
+medical_device,Medical devices (medtech),abbott,US,Plano,5,1
+medical_device,Medical devices (medtech),abbott,US,Princeton,5,0
+medical_device,Medical devices (medtech),abbott,US,Scottsdale,5,0
+medical_device,Medical devices (medtech),abbvie,US,Branchburg,5,1
+medical_device,Medical devices (medtech),amgen,US,Cambridge,5,0
+medical_device,Medical devices (medtech),gsk,IN,Bengaluru,5,0
+medical_device,Medical devices (medtech),jnj,IE,Limerick,5,1
+medical_device,Medical devices (medtech),jnj,KR,Seoul,5,4
+medical_device,Medical devices (medtech),jnj,MX,Ciudad Juarez,5,1
+medical_device,Medical devices (medtech),jnj,NL,Leiden,5,0
+medical_device,Medical devices (medtech),roche,US,Indianapolis,5,0
+medical_device,Medical devices (medtech),takeda,US,Lexington,5,0
+medical_device,Medical devices (medtech),abbott,FR,Issy les Moulineaux,4,0
+medical_device,Medical devices (medtech),abbott,GB,Maidenhead,4,0
+medical_device,Medical devices (medtech),abbott,IT,Milan,4,1
+medical_device,Medical devices (medtech),abbott,US,Houston,4,0
+medical_device,Medical devices (medtech),abbott,US,Pleasanton,4,0
+medical_device,Medical devices (medtech),abbott,US,Temecula,4,0
+medical_device,Medical devices (medtech),abbott,US,Westford,4,0
+medical_device,Medical devices (medtech),abbvie,(unknown),Guangzhou,4,0
+medical_device,Medical devices (medtech),abbvie,US,Waco,4,0
+medical_device,Medical devices (medtech),boehringer-ingelheim,(unknown),(unknown),4,0
+medical_device,Medical devices (medtech),jnj,AR,Buenos Aires,4,0
+medical_device,Medical devices (medtech),jnj,AU,North Ryde,4,0
+medical_device,Medical devices (medtech),jnj,CN,Suzhou,4,0
+medical_device,Medical devices (medtech),jnj,ES,Madrid,4,0
+medical_device,Medical devices (medtech),jnj,GB,Birmingham,4,4
+medical_device,Medical devices (medtech),jnj,IE,Ringaskiddy,4,0
+medical_device,Medical devices (medtech),jnj,JP,Sukagawa,4,4
+medical_device,Medical devices (medtech),jnj,MX,Mexico City,4,0
+medical_device,Medical devices (medtech),jnj,MY,Petaling Jaya,4,0
+medical_device,Medical devices (medtech),jnj,TW,Taipei City,4,3
+medical_device,Medical devices (medtech),jnj,US,Danvers,4,0
+medical_device,Medical devices (medtech),jnj,US,Irving,4,4
+medical_device,Medical devices (medtech),jnj,US,Los Angeles,4,3
+medical_device,Medical devices (medtech),jnj,US,San Lorenzo,4,0
+medical_device,Medical devices (medtech),stada,BE,(unknown),4,0
+medical_device,Medical devices (medtech),abbott,Chinese Mainland,Shanghai,3,0
+medical_device,Medical devices (medtech),abbott,MY,Penang,3,0
+medical_device,Medical devices (medtech),abbott,PH,Taguig City,3,0
+medical_device,Medical devices (medtech),abbott,US,Boston,3,0
+medical_device,Medical devices (medtech),abbott,US,Hauppauge,3,0
+medical_device,Medical devices (medtech),abbott,US,Liberty,3,0
+medical_device,Medical devices (medtech),abbott,US,Maple Grove,3,0
+medical_device,Medical devices (medtech),abbott,US,Memphis,3,0
+medical_device,Medical devices (medtech),abbvie,(unknown),Annecy,3,0
+medical_device,Medical devices (medtech),abbvie,(unknown),Beijing,3,0
+medical_device,Medical devices (medtech),abbvie,(unknown),Chengdu,3,0
+medical_device,Medical devices (medtech),abbvie,US,Denver,3,0
+medical_device,Medical devices (medtech),amgen,US,Thousand Oaks,3,0
+medical_device,Medical devices (medtech),grifols,US,CA-San Diego,3,0
+medical_device,Medical devices (medtech),jnj,BE,Beerse,3,0
+medical_device,Medical devices (medtech),jnj,BR,São Paulo,3,1
+medical_device,Medical devices (medtech),jnj,CA,Markham,3,0
+medical_device,Medical devices (medtech),jnj,HK,Hong Kong,3,1
+medical_device,Medical devices (medtech),jnj,HR,Zagreb,3,0
+medical_device,Medical devices (medtech),jnj,IT,Pomezia,3,0
+medical_device,Medical devices (medtech),jnj,MY,Penang,3,0
+medical_device,Medical devices (medtech),jnj,NL,Groningen,3,0
+medical_device,Medical devices (medtech),jnj,NL,Nijmegen,3,0
+medical_device,Medical devices (medtech),jnj,SE,Solna,3,0
+medical_device,Medical devices (medtech),jnj,SI,Ljubljana,3,0
+medical_device,Medical devices (medtech),jnj,US,Cincinnati,3,2
+medical_device,Medical devices (medtech),jnj,US,Cleveland,3,2
+medical_device,Medical devices (medtech),jnj,US,Seattle,3,2
+medical_device,Medical devices (medtech),merck,US,Rahway,3,0
+medical_device,Medical devices (medtech),merck,US,West Point,3,0
+medical_device,Medical devices (medtech),merck-kgaa,US,Jaffrey,3,0
+medical_device,Medical devices (medtech),novo-nordisk,DK,Hillerød,3,0
+medical_device,Medical devices (medtech),roche,CA,Laval,3,0
+medical_device,Medical devices (medtech),roche,CH,Rotkreuz,3,0
+medical_device,Medical devices (medtech),roche,CN,Shanghai,3,0
+medical_device,Medical devices (medtech),roche,PL,Warsaw,3,0
+medical_device,Medical devices (medtech),roche,TW,Taipei,3,0
+medical_device,Medical devices (medtech),roche,US,Boston,3,0
+medical_device,Medical devices (medtech),roche,US,Branchburg,3,0
+medical_device,Medical devices (medtech),sanofi,BE,Geel,3,0
+medical_device,Medical devices (medtech),sanofi,CN,Beijing,3,0
+medical_device,Medical devices (medtech),abbott,AU,Remote,2,0
+medical_device,Medical devices (medtech),abbott,CA,Ontario,2,0
+medical_device,Medical devices (medtech),abbott,CH,Zurich,2,0
+medical_device,Medical devices (medtech),abbott,CR,Alajuela,2,0
+medical_device,Medical devices (medtech),abbott,DE,Düsseldorf,2,0
+medical_device,Medical devices (medtech),abbott,GB,London,2,0
+medical_device,Medical devices (medtech),abbott,IL,Haifa,2,0
+medical_device,Medical devices (medtech),abbott,IN,Mumbai,2,0
+medical_device,Medical devices (medtech),abbott,PL,Warsaw,2,0
+medical_device,Medical devices (medtech),abbott,SG,Singapore,2,0
+medical_device,Medical devices (medtech),abbott,TW,Kaohsiung,2,0
+medical_device,Medical devices (medtech),abbott,US,Indianapolis,2,0
+medical_device,Medical devices (medtech),abbott,US,Inland Empire,2,0
+medical_device,Medical devices (medtech),abbott,US,Irving,2,0
+medical_device,Medical devices (medtech),abbott,US,Jacksonville,2,0
+medical_device,Medical devices (medtech),abbott,US,Los Angeles,2,0
+medical_device,Medical devices (medtech),abbott,US,Manhattan,2,1
+medical_device,Medical devices (medtech),abbott,US,Miami,2,0
+medical_device,Medical devices (medtech),abbott,US,Minneapolis,2,0
+medical_device,Medical devices (medtech),abbott,US,Nashville,2,0
+medical_device,Medical devices (medtech),abbott,US,Newark,2,0
+medical_device,Medical devices (medtech),abbott,US,Phoenix,2,0
+medical_device,Medical devices (medtech),abbott,US,Portland,2,0
+medical_device,Medical devices (medtech),abbott,US,San Diego,2,0
+medical_device,Medical devices (medtech),abbott,US,Seattle,2,0
+medical_device,Medical devices (medtech),abbott,US,St. Louis,2,0
+medical_device,Medical devices (medtech),abbott,US,Tampa,2,0
+medical_device,Medical devices (medtech),abbott,US,Virginia Beach,2,0
+medical_device,Medical devices (medtech),abbott,US,Washington,2,0
+medical_device,Medical devices (medtech),abbvie,(unknown),Heredia,2,0
+medical_device,Medical devices (medtech),abbvie,(unknown),Ludwigshafen,2,1
+medical_device,Medical devices (medtech),abbvie,(unknown),Ningbo,2,0
+medical_device,Medical devices (medtech),abbvie,(unknown),Sligo,2,0
+medical_device,Medical devices (medtech),abbvie,(unknown),Xiamen,2,0
+medical_device,Medical devices (medtech),abbvie,(unknown),Xuzhou,2,0
+medical_device,Medical devices (medtech),abbvie,TW,Taipei,2,0
+medical_device,Medical devices (medtech),abbvie,US,Phoenix,2,0
+medical_device,Medical devices (medtech),abbvie,US,Seattle,2,0
+medical_device,Medical devices (medtech),abbvie,US,Worcester,2,1
+medical_device,Medical devices (medtech),amgen,US,Washington,2,0
+medical_device,Medical devices (medtech),astrazeneca,IE,Blanchardstown Road North,2,0
+medical_device,Medical devices (medtech),astrazeneca,JP,Minato-ku,2,0
+medical_device,Medical devices (medtech),bausch-health,(unknown),(unknown),2,0
+medical_device,Medical devices (medtech),bausch-health,GB,GreaterLondon,2,0
+medical_device,Medical devices (medtech),bayer,US,USA-AA,2,0
+medical_device,Medical devices (medtech),bms,US,Princeton,2,0
+medical_device,Medical devices (medtech),csl,US,Waltham,2,0
+medical_device,Medical devices (medtech),grifols,ES,Derio,2,0
+medical_device,Medical devices (medtech),jnj,AE,Dubai,2,0
+medical_device,Medical devices (medtech),jnj,AT,Wien,2,0
+medical_device,Medical devices (medtech),jnj,AU,Eight Mile Plains,2,0
+medical_device,Medical devices (medtech),jnj,AU,Osbourne Park,2,0
+medical_device,Medical devices (medtech),jnj,BE,Diegem,2,0
+medical_device,Medical devices (medtech),jnj,CL,"Las Condes, Santiago,",2,0
+medical_device,Medical devices (medtech),jnj,CN,Chongqing,2,0
+medical_device,Medical devices (medtech),jnj,CR,San José,2,0
+medical_device,Medical devices (medtech),jnj,DE,Berlin,2,0
+medical_device,Medical devices (medtech),jnj,DE,Duelmen,2,0
+medical_device,Medical devices (medtech),jnj,DE,Hamburg,2,0
+medical_device,Medical devices (medtech),jnj,DK,København Ø,2,0
+medical_device,Medical devices (medtech),jnj,IN,Aurangabad,2,0
+medical_device,Medical devices (medtech),jnj,IN,Hyderabad,2,0
+medical_device,Medical devices (medtech),jnj,IN,Kolkata,2,0
+medical_device,Medical devices (medtech),jnj,IT,Imperia,2,0
+medical_device,Medical devices (medtech),jnj,IT,Milano,2,0
+medical_device,Medical devices (medtech),jnj,JP,Ota,2,1
+medical_device,Medical devices (medtech),jnj,JP,Shizuoka,2,0
+medical_device,Medical devices (medtech),jnj,NL,Amersfoort,2,0
+medical_device,Medical devices (medtech),jnj,PE,Lima,2,0
+medical_device,Medical devices (medtech),jnj,PH,"Taguig City, Metro Manila",2,1
+medical_device,Medical devices (medtech),jnj,PT,Lisbon,2,0
+medical_device,Medical devices (medtech),jnj,SK,Bratislavský kraj,2,0
+medical_device,Medical devices (medtech),jnj,TH,Bangkok,2,0
+medical_device,Medical devices (medtech),jnj,TR,Istanbul,2,0
+medical_device,Medical devices (medtech),jnj,TW,Kaohsiung City,2,2
+medical_device,Medical devices (medtech),jnj,US,Athens,2,0
+medical_device,Medical devices (medtech),jnj,US,Austin,2,1
+medical_device,Medical devices (medtech),jnj,US,Boston,2,2
+medical_device,Medical devices (medtech),jnj,US,Cornelia,2,0
+medical_device,Medical devices (medtech),jnj,US,Dallas,2,2
+medical_device,Medical devices (medtech),jnj,US,Michigan (Any City),2,1
+medical_device,Medical devices (medtech),jnj,US,Minneapolis,2,2
+medical_device,Medical devices (medtech),jnj,US,San Jose,2,0
+medical_device,Medical devices (medtech),merck-kgaa,UY,Montevideo,2,0
+medical_device,Medical devices (medtech),roche,AT,Vienna,2,0
+medical_device,Medical devices (medtech),roche,CH,Basel,2,1
+medical_device,Medical devices (medtech),roche,DE,Mannheim,2,0
+medical_device,Medical devices (medtech),roche,DE,Penzberg,2,0
+medical_device,Medical devices (medtech),roche,ES,Madrid,2,1
+medical_device,Medical devices (medtech),roche,SG,Singapore,2,0
+medical_device,Medical devices (medtech),roche,SK,Slovakia,2,0
+medical_device,Medical devices (medtech),roche,US,Tucson,2,0
+medical_device,Medical devices (medtech),takeda,IN,Bengaluru,2,0
+medical_device,Medical devices (medtech),abbott,AU,Doncaster,1,0
+medical_device,Medical devices (medtech),abbott,AU,Sydney,1,0
+medical_device,Medical devices (medtech),abbott,BE,Zaventem,1,0
+medical_device,Medical devices (medtech),abbott,CA,Quebec,1,0
+medical_device,Medical devices (medtech),abbott,CA,St-Laurent,1,0
+medical_device,Medical devices (medtech),abbott,CO,Bogota,1,0
+medical_device,Medical devices (medtech),abbott,CZ,Prague,1,0
+medical_device,Medical devices (medtech),abbott,CZ,Usti nad Labem,1,0
+medical_device,Medical devices (medtech),abbott,Chinese Mainland,Beijing,1,0
+medical_device,Medical devices (medtech),abbott,DE,(unknown),1,0
+medical_device,Medical devices (medtech),abbott,DE,Berlin,1,0
+medical_device,Medical devices (medtech),abbott,DE,Bielefeld,1,0
+medical_device,Medical devices (medtech),abbott,DE,Eschborn,1,0
+medical_device,Medical devices (medtech),abbott,DE,Frankfurt am Main,1,0
+medical_device,Medical devices (medtech),abbott,DE,Hamburg,1,0
+medical_device,Medical devices (medtech),abbott,DE,Jena,1,0
+medical_device,Medical devices (medtech),abbott,DE,Stuttgart,1,0
+medical_device,Medical devices (medtech),abbott,DE,Wiesbaden-Delkenheim,1,0
+medical_device,Medical devices (medtech),abbott,FI,Helsinki,1,0
+medical_device,Medical devices (medtech),abbott,FR,Bordeaux,1,0
+medical_device,Medical devices (medtech),abbott,FR,Nancy,1,0
+medical_device,Medical devices (medtech),abbott,FR,Paris,1,0
+medical_device,Medical devices (medtech),abbott,GB,Bristol,1,0
+medical_device,Medical devices (medtech),abbott,GB,Glasgow,1,0
+medical_device,Medical devices (medtech),abbott,GB,Solihull,1,0
+medical_device,Medical devices (medtech),abbott,IE,Dublin,1,0
+medical_device,Medical devices (medtech),abbott,IE,Sligo,1,0
+medical_device,Medical devices (medtech),abbott,IN,Hyderabad,1,0
+medical_device,Medical devices (medtech),abbott,IN,New Delhi,1,0
+medical_device,Medical devices (medtech),abbott,IN,Salcette,1,0
+medical_device,Medical devices (medtech),abbott,IT,Bologna,1,0
+medical_device,Medical devices (medtech),abbott,IT,Latina,1,0
+medical_device,Medical devices (medtech),abbott,JP,Matsudo-shi,1,0
+medical_device,Medical devices (medtech),abbott,JP,Osaka,1,0
+medical_device,Medical devices (medtech),abbott,JP,Shinjuku-ku,1,0
+medical_device,Medical devices (medtech),abbott,KR,Seoul,1,0
+medical_device,Medical devices (medtech),abbott,NL,Heerlen,1,0
+medical_device,Medical devices (medtech),abbott,PE,Chiclayo,1,0
+medical_device,Medical devices (medtech),abbott,PL,Błonie,1,0
+medical_device,Medical devices (medtech),abbott,SA,Dammam,1,0
+medical_device,Medical devices (medtech),abbott,SA,Riyadh,1,0
+medical_device,Medical devices (medtech),abbott,SE,Solna,1,0
+medical_device,Medical devices (medtech),abbott,TW,Taipei,1,0
+medical_device,Medical devices (medtech),abbott,US,Abilene,1,0
+medical_device,Medical devices (medtech),abbott,US,Albany,1,0
+medical_device,Medical devices (medtech),abbott,US,Albuquerque,1,0
+medical_device,Medical devices (medtech),abbott,US,Anchorage,1,0
+medical_device,Medical devices (medtech),abbott,US,Arlington,1,0
+medical_device,Medical devices (medtech),abbott,US,Avon,1,0
+medical_device,Medical devices (medtech),abbott,US,Baton Rouge,1,0
+medical_device,Medical devices (medtech),abbott,US,Boise,1,0
+medical_device,Medical devices (medtech),abbott,US,Brooklyn,1,0
+medical_device,Medical devices (medtech),abbott,US,Burlington,1,0
+medical_device,Medical devices (medtech),abbott,US,Cedar Rapids,1,0
+medical_device,Medical devices (medtech),abbott,US,Charlotte,1,0
+medical_device,Medical devices (medtech),abbott,US,Chattanooga,1,0
+medical_device,Medical devices (medtech),abbott,US,Cincinnati,1,0
+medical_device,Medical devices (medtech),abbott,US,Cleveland,1,0
+medical_device,Medical devices (medtech),abbott,US,Columbus,1,0
+medical_device,Medical devices (medtech),abbott,US,Detroit,1,0
+medical_device,Medical devices (medtech),abbott,US,Eden Prairie,1,0
+medical_device,Medical devices (medtech),abbott,US,Elizabethtown,1,0
+medical_device,Medical devices (medtech),abbott,US,Eugene,1,0
+medical_device,Medical devices (medtech),abbott,US,Fargo,1,0
+medical_device,Medical devices (medtech),abbott,US,Fond Du Lac,1,0
+medical_device,Medical devices (medtech),abbott,US,Fort Collins,1,0
+medical_device,Medical devices (medtech),abbott,US,Fort Myers,1,0
+medical_device,Medical devices (medtech),abbott,US,Fort Worth,1,0
+medical_device,Medical devices (medtech),abbott,US,Georgia,1,0
+medical_device,Medical devices (medtech),abbott,US,Grand Island,1,0
+medical_device,Medical devices (medtech),abbott,US,Grand Rapids,1,0
+medical_device,Medical devices (medtech),abbott,US,Harrisburg,1,0
+medical_device,Medical devices (medtech),abbott,US,Honolulu,1,0
+medical_device,Medical devices (medtech),abbott,US,Iowa City,1,0
+medical_device,Medical devices (medtech),abbott,US,Kalamazoo,1,0
+medical_device,Medical devices (medtech),abbott,US,Kansas City,1,0
+medical_device,Medical devices (medtech),abbott,US,Knoxville,1,0
+medical_device,Medical devices (medtech),abbott,US,La Jolla,1,0
+medical_device,Medical devices (medtech),abbott,US,Lafayette,1,0
+medical_device,Medical devices (medtech),abbott,US,Las Vegas,1,0
+medical_device,Medical devices (medtech),abbott,US,Little Rock,1,0
+medical_device,Medical devices (medtech),abbott,US,Louisville,1,0
+medical_device,Medical devices (medtech),abbott,US,Lowell,1,0
+medical_device,Medical devices (medtech),abbott,US,Marietta,1,0
+medical_device,Medical devices (medtech),abbott,US,Menlo Park,1,0
+medical_device,Medical devices (medtech),abbott,US,Milpitas,1,0
+medical_device,Medical devices (medtech),abbott,US,Milwaukee,1,0
+medical_device,Medical devices (medtech),abbott,US,Naples,1,0
+medical_device,Medical devices (medtech),abbott,US,New Orleans,1,0
+medical_device,Medical devices (medtech),abbott,US,North Palm Beach,1,0
+medical_device,Medical devices (medtech),abbott,US,Oklahoma City,1,0
+medical_device,Medical devices (medtech),abbott,US,Orange,1,0
+medical_device,Medical devices (medtech),abbott,US,Orlando,1,0
+medical_device,Medical devices (medtech),abbott,US,Owasso,1,0
+medical_device,Medical devices (medtech),abbott,US,Palm Springs,1,0
+medical_device,Medical devices (medtech),abbott,US,Panama City,1,0
+medical_device,Medical devices (medtech),abbott,US,Philadelphia,1,0
+medical_device,Medical devices (medtech),abbott,US,Port Charlotte,1,0
+medical_device,Medical devices (medtech),abbott,US,Providence,1,0
+medical_device,Medical devices (medtech),abbott,US,Rapid City,1,0
+medical_device,Medical devices (medtech),abbott,US,Remote,1,0
+medical_device,Medical devices (medtech),abbott,US,Reno,1,0
+medical_device,Medical devices (medtech),abbott,US,Richmond,1,0
+medical_device,Medical devices (medtech),abbott,US,Sacramento,1,0
+medical_device,Medical devices (medtech),abbott,US,Salt Lake City,1,0
+medical_device,Medical devices (medtech),abbott,US,Santa Rosa,1,0
+medical_device,Medical devices (medtech),abbott,US,Simi Valley,1,0
+medical_device,Medical devices (medtech),abbott,US,Spokane,1,0
+medical_device,Medical devices (medtech),abbott,US,Sterling,1,0
+medical_device,Medical devices (medtech),abbott,US,Trenton,1,0
+medical_device,Medical devices (medtech),abbott,US,Tulsa,1,0
+medical_device,Medical devices (medtech),abbott,US,Twin Cities,1,0
+medical_device,Medical devices (medtech),abbott,US,Tyler,1,0
+medical_device,Medical devices (medtech),abbott,US,Ukiah,1,0
+medical_device,Medical devices (medtech),abbott,US,Waukegan,1,0
+medical_device,Medical devices (medtech),abbott,US,West Valley City,1,0
+medical_device,Medical devices (medtech),abbott,US,Westbrook,1,0
+medical_device,Medical devices (medtech),abbott,US,Youngstown,1,0
+medical_device,Medical devices (medtech),abbott,VN,Hanoi,1,1
+medical_device,Medical devices (medtech),abbvie,(unknown),Barceloneta,1,1
+medical_device,Medical devices (medtech),abbvie,(unknown),Bratislava,1,0
+medical_device,Medical devices (medtech),abbvie,(unknown),Changsha,1,0
+medical_device,Medical devices (medtech),abbvie,(unknown),Chongqing,1,0
+medical_device,Medical devices (medtech),abbvie,(unknown),Lianyungang,1,0
+medical_device,Medical devices (medtech),abbvie,(unknown),Minato City,1,0
+medical_device,Medical devices (medtech),abbvie,(unknown),Nanning,1,0
+medical_device,Medical devices (medtech),abbvie,(unknown),Nantong,1,0
+medical_device,Medical devices (medtech),abbvie,(unknown),Wuhan,1,0
+medical_device,Medical devices (medtech),abbvie,(unknown),Xiangyang,1,0
+medical_device,Medical devices (medtech),abbvie,(unknown),Yulin,1,0
+medical_device,Medical devices (medtech),abbvie,(unknown),Zwolle,1,0
+medical_device,Medical devices (medtech),abbvie,BE,Grace-Hollogne,1,0
+medical_device,Medical devices (medtech),abbvie,US,Atlanta,1,0
+medical_device,Medical devices (medtech),abbvie,US,Boston,1,0
+medical_device,Medical devices (medtech),abbvie,US,Chicago,1,0
+medical_device,Medical devices (medtech),abbvie,US,Florham Park,1,0
+medical_device,Medical devices (medtech),abbvie,US,Houston,1,0
+medical_device,Medical devices (medtech),abbvie,US,Pleasanton,1,0
+medical_device,Medical devices (medtech),abbvie,US,Portland,1,0
+medical_device,Medical devices (medtech),abbvie,US,Salt Lake City,1,0
+medical_device,Medical devices (medtech),abbvie,US,San Diego,1,0
+medical_device,Medical devices (medtech),amgen,US,New Albany,1,0
+medical_device,Medical devices (medtech),astrazeneca,US,Boston,1,0
+medical_device,Medical devices (medtech),astrazeneca,US,Cambridge,1,0
+medical_device,Medical devices (medtech),astrazeneca,US,Gaithersburg,1,0
+medical_device,Medical devices (medtech),bausch-health,PL,Warszawa,1,0
+medical_device,Medical devices (medtech),bausch-health,US,USA | Atlanta,1,0
+medical_device,Medical devices (medtech),bausch-health,US,USA | LosAngeles,1,0
+medical_device,Medical devices (medtech),bausch-health,US,USA | Nashville,1,0
+medical_device,Medical devices (medtech),bausch-health,US,USA | NewYorkCity,1,0
+medical_device,Medical devices (medtech),bausch-health,US,USA | Omaha,1,0
+medical_device,Medical devices (medtech),bausch-health,US,USA | Richmond,1,0
+medical_device,Medical devices (medtech),bausch-health,US,USA | SanAntonio,1,0
+medical_device,Medical devices (medtech),bausch-health,US,USA | Seattle,1,0
+medical_device,Medical devices (medtech),bausch-health,US,USA | Warren,1,1
+medical_device,Medical devices (medtech),bausch-health,US,USA | WestValleyCity,1,0
+medical_device,Medical devices (medtech),bayer,BR,BRA-AC,1,0
+medical_device,Medical devices (medtech),bayer,PH,Taguig,1,0
+medical_device,Medical devices (medtech),bayer,US,Indianola,1,0
+medical_device,Medical devices (medtech),bayer,US,Pittsburgh,1,0
+medical_device,Medical devices (medtech),bms,US,New Brunswick,1,0
+medical_device,Medical devices (medtech),chiesi,IT,Parma or Chiesi Affiliates in,1,0
+medical_device,Medical devices (medtech),chiesi,IT,parma,1,0
+medical_device,Medical devices (medtech),chiesi,US,Berlin,1,0
+medical_device,Medical devices (medtech),daiichi-sankyo,(unknown),(unknown),1,0
+medical_device,Medical devices (medtech),eisai,US,Atlanta,1,0
+medical_device,Medical devices (medtech),eisai,US,Boise,1,0
+medical_device,Medical devices (medtech),eisai,US,Middletown,1,0
+medical_device,Medical devices (medtech),eisai,US,Philadelphia,1,0
+medical_device,Medical devices (medtech),eisai,US,Remote,1,0
+medical_device,Medical devices (medtech),eisai,US,San Antonio,1,0
+medical_device,Medical devices (medtech),eisai,US,San Jose,1,0
+medical_device,Medical devices (medtech),eisai,US,Seattle,1,0
+medical_device,Medical devices (medtech),eisai,US,Tucson,1,0
+medical_device,Medical devices (medtech),grifols,(unknown),Korea,1,0
+medical_device,Medical devices (medtech),grifols,AU,Clayton South,1,0
+medical_device,Medical devices (medtech),grifols,DE,Frankfurt am Main,1,0
+medical_device,Medical devices (medtech),grifols,ES,Parets del Valles,1,0
+medical_device,Medical devices (medtech),grifols,ES,Santa Cruz de Tenerife,1,0
+medical_device,Medical devices (medtech),grifols,US,Mississauga,1,0
+medical_device,Medical devices (medtech),grifols,US,Montreal,1,0
+medical_device,Medical devices (medtech),grifols,US,TX-Dallas,1,0
+medical_device,Medical devices (medtech),grifols,US,TX-San Marcos,1,0
+medical_device,Medical devices (medtech),grifols,US,WI-Menasha,1,0
+medical_device,Medical devices (medtech),gsk,GB,Ware RD,1,0
+medical_device,Medical devices (medtech),gsk,Giappone,Akasaka,1,0
+medical_device,Medical devices (medtech),gsk,Stati Uniti d'America,Collegeville,1,0
+medical_device,Medical devices (medtech),jnj,AT,Vienna,1,0
+medical_device,Medical devices (medtech),jnj,AU,"Notting Hill,",1,0
+medical_device,Medical devices (medtech),jnj,CA,Montréal,1,1
+medical_device,Medical devices (medtech),jnj,CA,Ontario (Any City),1,1
+medical_device,Medical devices (medtech),jnj,CA,Vancouver,1,1
+medical_device,Medical devices (medtech),jnj,CH,Allschwil,1,0
+medical_device,Medical devices (medtech),jnj,CH,Zuchwil,1,0
+medical_device,Medical devices (medtech),jnj,CN,Beijing,1,0
+medical_device,Medical devices (medtech),jnj,CN,Guangzhou,1,0
+medical_device,Medical devices (medtech),jnj,CN,Jinan,1,0
+medical_device,Medical devices (medtech),jnj,CN,Ningbo,1,0
+medical_device,Medical devices (medtech),jnj,DE,Aachen,1,0
+medical_device,Medical devices (medtech),jnj,DE,Neuss,1,0
+medical_device,Medical devices (medtech),jnj,DK,Aalborg,1,0
+medical_device,Medical devices (medtech),jnj,ES,Alicante,1,0
+medical_device,Medical devices (medtech),jnj,ES,Barcelona,1,1
+medical_device,Medical devices (medtech),jnj,ES,Murcia,1,0
+medical_device,Medical devices (medtech),jnj,ES,Málaga,1,1
+medical_device,Medical devices (medtech),jnj,FI,Uusimaa,1,0
+medical_device,Medical devices (medtech),jnj,GB,Leeds,1,1
+medical_device,Medical devices (medtech),jnj,GB,London,1,0
+medical_device,Medical devices (medtech),jnj,GB,Northamptonshire,1,1
+medical_device,Medical devices (medtech),jnj,HU,Budapest,1,0
+medical_device,Medical devices (medtech),jnj,ID,Bandung,1,0
+medical_device,Medical devices (medtech),jnj,ID,Jakarta Selatan,1,0
+medical_device,Medical devices (medtech),jnj,IE,Dublin,1,0
+medical_device,Medical devices (medtech),jnj,IE,Galway,1,0
+medical_device,Medical devices (medtech),jnj,IL,Nes-Ziona,1,0
+medical_device,Medical devices (medtech),jnj,IL,Ramat Gan,1,0
+medical_device,Medical devices (medtech),jnj,IN,Chennai,1,0
+medical_device,Medical devices (medtech),jnj,IN,Penjerla,1,0
+medical_device,Medical devices (medtech),jnj,IN,Pune,1,0
+medical_device,Medical devices (medtech),jnj,IN,Vadodara,1,0
+medical_device,Medical devices (medtech),jnj,JP,Chuo-Ku,1,0
+medical_device,Medical devices (medtech),jnj,MX,Juarez,1,0
+medical_device,Medical devices (medtech),jnj,MY,Johor,1,0
+medical_device,Medical devices (medtech),jnj,NL,Amsterdam,1,0
+medical_device,Medical devices (medtech),jnj,NO,Oslo,1,0
+medical_device,Medical devices (medtech),jnj,NZ,Mount Wellington,1,0
+medical_device,Medical devices (medtech),jnj,PL,Gdansk,1,0
+medical_device,Medical devices (medtech),jnj,PL,Rzeszów,1,0
+medical_device,Medical devices (medtech),jnj,SA,Riyadh,1,0
+medical_device,Medical devices (medtech),jnj,SE,Göteborg,1,0
+medical_device,Medical devices (medtech),jnj,TW,Taichung City,1,1
+medical_device,Medical devices (medtech),jnj,US,Albany,1,1
+medical_device,Medical devices (medtech),jnj,US,Albuquerque,1,1
+medical_device,Medical devices (medtech),jnj,US,Anasco,1,0
+medical_device,Medical devices (medtech),jnj,US,Charleston,1,1
+medical_device,Medical devices (medtech),jnj,US,Charlotte,1,1
+medical_device,Medical devices (medtech),jnj,US,Chicago,1,1
+medical_device,Medical devices (medtech),jnj,US,Columbia,1,0
+medical_device,Medical devices (medtech),jnj,US,Fort Myers,1,1
+medical_device,Medical devices (medtech),jnj,US,Georgia (Any City),1,0
+medical_device,Medical devices (medtech),jnj,US,Guaynabo,1,1
+medical_device,Medical devices (medtech),jnj,US,Honolulu,1,1
+medical_device,Medical devices (medtech),jnj,US,Indianapolis,1,0
+medical_device,Medical devices (medtech),jnj,US,Kansas City,1,1
+medical_device,Medical devices (medtech),jnj,US,Las Vegas,1,1
+medical_device,Medical devices (medtech),jnj,US,Louisville,1,0
+medical_device,Medical devices (medtech),jnj,US,Madison,1,1
+medical_device,Medical devices (medtech),jnj,US,Memphis,1,1
+medical_device,Medical devices (medtech),jnj,US,Miami,1,1
+medical_device,Medical devices (medtech),jnj,US,Nashville,1,1
+medical_device,Medical devices (medtech),jnj,US,New Brighton,1,1
+medical_device,Medical devices (medtech),jnj,US,New Brunswick,1,0
+medical_device,Medical devices (medtech),jnj,US,New Orleans,1,1
+medical_device,Medical devices (medtech),jnj,US,North Dakota (Any City),1,0
+medical_device,Medical devices (medtech),jnj,US,Omaha,1,1
+medical_device,Medical devices (medtech),jnj,US,Orlando,1,1
+medical_device,Medical devices (medtech),jnj,US,Palo Alto,1,1
+medical_device,Medical devices (medtech),jnj,US,Pittsburgh,1,1
+medical_device,Medical devices (medtech),jnj,US,Portland,1,1
+medical_device,Medical devices (medtech),jnj,US,Rochester,1,1
+medical_device,Medical devices (medtech),jnj,US,Salt Lake City,1,1
+medical_device,Medical devices (medtech),jnj,US,San Angelo,1,0
+medical_device,Medical devices (medtech),jnj,US,San Diego,1,1
+medical_device,Medical devices (medtech),jnj,US,Sioux City,1,1
+medical_device,Medical devices (medtech),jnj,US,South Dakota (Any City),1,1
+medical_device,Medical devices (medtech),jnj,US,Spring House,1,0
+medical_device,Medical devices (medtech),jnj,US,St. Louis,1,1
+medical_device,Medical devices (medtech),jnj,US,Tacoma,1,1
+medical_device,Medical devices (medtech),jnj,US,Tampa,1,1
+medical_device,Medical devices (medtech),jnj,US,Tennessee (Any City),1,0
+medical_device,Medical devices (medtech),jnj,US,Texas (Any City),1,0
+medical_device,Medical devices (medtech),jnj,US,Vero Beach,1,1
+medical_device,Medical devices (medtech),jnj,US,Walnut Creek,1,1
+medical_device,Medical devices (medtech),jnj,US,West Palm Beach,1,1
+medical_device,Medical devices (medtech),jnj,US,Wilmington,1,1
+medical_device,Medical devices (medtech),jnj,US,Wilson,1,0
+medical_device,Medical devices (medtech),jnj,UY,Montevideo,1,0
+medical_device,Medical devices (medtech),jnj,VN,Ho Chi Minh,1,0
+medical_device,Medical devices (medtech),jnj,ZA,Eastern Cape,1,0
+medical_device,Medical devices (medtech),lilly,CN,Shanghai,1,0
+medical_device,Medical devices (medtech),lilly,IE,Cork,1,0
+medical_device,Medical devices (medtech),lilly,IN,Bangalore,1,0
+medical_device,Medical devices (medtech),lilly,PR,CAROLINA,1,0
+medical_device,Medical devices (medtech),lilly,US,Indianapolis,1,0
+medical_device,Medical devices (medtech),lilly,US,Remote,1,1
+medical_device,Medical devices (medtech),merck,US,(unknown),1,0
+medical_device,Medical devices (medtech),merck-kgaa,CH,Eysins,1,0
+medical_device,Medical devices (medtech),merck-kgaa,DE,Darmstadt,1,0
+medical_device,Medical devices (medtech),merck-kgaa,FR,Saint-Ismier,1,0
+medical_device,Medical devices (medtech),merck-kgaa,JP,Tokyo,1,0
+medical_device,Medical devices (medtech),merck-kgaa,Korea (the Republic of),Seoul,1,0
+medical_device,Medical devices (medtech),merck-kgaa,US,Indianapolis,1,0
+medical_device,Medical devices (medtech),merck-kgaa,US,Madison,1,0
+medical_device,Medical devices (medtech),merck-kgaa,US,Tempe,1,0
+medical_device,Medical devices (medtech),merck-kgaa,US,The Woodlands,1,0
+medical_device,Medical devices (medtech),merck-kgaa,VN,Hanoi,1,0
+medical_device,Medical devices (medtech),novartis,AT,Schaftenau,1,1
+medical_device,Medical devices (medtech),novartis,CN,Shanghai (Shanghai),1,0
+medical_device,Medical devices (medtech),novartis,IN,Hyderabad (Office),1,0
+medical_device,Medical devices (medtech),novartis,US,Carlsbad,1,0
+medical_device,Medical devices (medtech),novo-nordisk,CO,Bogota,1,0
+medical_device,Medical devices (medtech),novo-nordisk,DK,Hjørring,1,0
+medical_device,Medical devices (medtech),novo-nordisk,IN,Bangalore,1,0
+medical_device,Medical devices (medtech),novo-nordisk,JP,Koriyama,1,0
+medical_device,Medical devices (medtech),novo-nordisk,US,Plainsboro,1,0
+medical_device,Medical devices (medtech),organon,US,(unknown),1,0
+medical_device,Medical devices (medtech),organon,US,New York City,1,0
+medical_device,Medical devices (medtech),roche,AT,Salzburg,1,0
+medical_device,Medical devices (medtech),roche,BD,Dhaka,1,0
+medical_device,Medical devices (medtech),roche,BR,Sao Paulo,1,0
+medical_device,Medical devices (medtech),roche,CA,Canada,1,0
+medical_device,Medical devices (medtech),roche,CA,Mississauga,1,0
+medical_device,Medical devices (medtech),roche,CH,Kaiseraugst,1,0
+medical_device,Medical devices (medtech),roche,CN,Beijing,1,0
+medical_device,Medical devices (medtech),roche,FR,Meylan,1,0
+medical_device,Medical devices (medtech),roche,FR,Paris,1,0
+medical_device,Medical devices (medtech),roche,GB,Welwyn,1,0
+medical_device,Medical devices (medtech),roche,IE,Dublin,1,0
+medical_device,Medical devices (medtech),roche,IT,Monza,1,0
+medical_device,Medical devices (medtech),roche,JP,Fukuoka,1,1
+medical_device,Medical devices (medtech),roche,JP,Kanto,1,0
+medical_device,Medical devices (medtech),roche,JP,Sapporo,1,0
+medical_device,Medical devices (medtech),roche,JP,Sendai,1,0
+medical_device,Medical devices (medtech),roche,NL,Almere,1,0
+medical_device,Medical devices (medtech),roche,NZ,Auckland,1,0
+medical_device,Medical devices (medtech),roche,UA,Kyiv,1,0
+medical_device,Medical devices (medtech),roche,US,Carlsbad,1,0
+medical_device,Medical devices (medtech),roche,US,Santa Clara,1,1
+medical_device,Medical devices (medtech),sanofi,DE,Frankfurt,1,0
+medical_device,Medical devices (medtech),sanofi,FR,Gentilly,1,0
+medical_device,Medical devices (medtech),sanofi,JP,Tokyo,1,0
+medical_device,Medical devices (medtech),sanofi,US,Cambridge (U.S.),1,0
+medical_device,Medical devices (medtech),stada,(unknown),(unknown),1,0
+medical_device,Medical devices (medtech),stada,(unknown),Kiev|Ukraine,1,0
+medical_device,Medical devices (medtech),sun-pharma,(unknown),Tandalja,1,0
+medical_device,Medical devices (medtech),takeda,AT,Wien-Vienna,1,1
+medical_device,Medical devices (medtech),takeda,CN,Hongkong,1,0
+medical_device,Medical devices (medtech),takeda,GB,London,1,0
+medical_device,Medical devices (medtech),takeda,ID,Jakarta,1,0
+medical_device,Medical devices (medtech),takeda,IN,Mumbai,1,0
+medical_device,Medical devices (medtech),takeda,JP,Osaka,1,0
+medical_device,Medical devices (medtech),takeda,JP,Osaka (Juso),1,0
+medical_device,Medical devices (medtech),takeda,PL,Lodz,1,0
+medical_device,Medical devices (medtech),takeda,US,Boston,1,0
+medical_device,Medical devices (medtech),teva,GB,Runcorn,1,0
+medical_device,Medical devices (medtech),teva,IE,Waterford,1,0
+medical_device,Medical devices (medtech),teva,US,Miramar,1,0
+medical_device,Medical devices (medtech),teva,US,West Chester,1,0
+medical_device,Medical devices (medtech),ucb,BE,Anderlecht,1,0
+medical_device,Medical devices (medtech),ucb,BE,Braine L'alleud,1,0
+medical_device,Medical devices (medtech),ucb,DE,Monheim,1,0
+medical_device,Medical devices (medtech),ucb,GB,Slough,1,0
+medical_device,Medical devices (medtech),ucb,US,Atlanta,1,0
+medical_device,Medical devices (medtech),vertex,US,Boston,1,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",abbvie,US,North Chicago,50,11
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",daiichi-sankyo,(unknown),(unknown),46,15
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",sanofi,US,New Jersey,35,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Thousand Oaks,26,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",abbvie,US,Durham,21,3
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",bms,US,(unknown),20,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",lilly,US,Lebanon,20,6
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",boehringer-ingelheim,(unknown),(unknown),19,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",merck,US,Rahway,19,2
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",jnj,US,Spring House,16,6
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",lilly,US,Indianapolis,15,2
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",abbvie,SG,Singapore,14,4
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",abbvie,US,Worcester,14,2
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",bms,NL,Leiden,14,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",astrazeneca,US,Gaithersburg,12,5
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",lilly,US,Richmond,12,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",sanofi,SG,Singapore,12,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",takeda,US,Lexington,12,2
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",bms,US,Cambridge,11,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",abbvie,US,Waltham,10,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",novartis,US,Cambridge (USA),9,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",roche,CN,Shanghai,9,5
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",takeda,US,Boston,9,2
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Cambridge,8,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",roche,CH,Basel,8,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",abbvie,US,Irvine,7,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",astrazeneca,US,Cambridge,7,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",merck,US,West Point,7,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",sanofi,(unknown),(unknown),7,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",teva,US,West Chester,7,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",abbvie,US,South San Francisco,6,2
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",abbvie,US,Westport,6,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Holly Springs,6,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",astrazeneca,IE,Blanchardstown Road North,6,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",astrazeneca,US,Tarzana,6,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",jazz,(unknown),(unknown),6,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",jnj,US,Wilson,6,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",lilly,US,San Diego,6,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",sanofi,CN,Beijing,6,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",abbvie,(unknown),Sligo,5,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",abbvie,US,Waco,5,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Los Angeles,5,3
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",astrazeneca,ES,Barcelona,5,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",astrazeneca,NL,Nijmegen,5,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",astrazeneca,US,Wilmington,5,2
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",grifols,US,CA-Los Angeles,5,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",gsk,Stati Uniti d'America,Durham,5,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",merck-kgaa,Korea (the Republic of),Seoul,5,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",sanofi,US,Framingham,5,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",sanofi,US,Swiftwater,5,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",takeda,JP,Fujisawa,5,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",vertex,US,Boston,5,5
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,IN,Hyderabad,4,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,New Orleans,4,2
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,New York,4,3
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Phoenix,4,3
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Seattle,4,3
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Washington,4,2
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",astrazeneca,(unknown),(unknown),4,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",astrazeneca,US,Boston,4,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",bms,US,Princeton,4,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",chiesi,IT,Parma,4,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",grifols,US,CA-San Carlos,4,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",gsk,Stati Uniti d'America,King of Prussia,4,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",incyte,US,(unknown),4,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",jnj,BE,Beerse,4,2
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",jnj,US,Malvern,4,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",jnj,US,San Diego,4,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",lilly,US,Boston,4,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",merck,US,South San Francisco,4,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",merck-kgaa,US,Billerica,4,2
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",roche,DE,Penzberg,4,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",sanofi,DE,Frankfurt,4,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",sanofi,FR,Vitry-Sur-Seine,4,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",sanofi,US,Cambridge (U.S.),4,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",takeda,US,Cambridge,4,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",teva,US,Parsippany,4,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",abbvie,(unknown),Pathum Wan,3,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",abbvie,GB,Oxford,3,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",abbvie,US,San Francisco,3,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,SG,Singapore,3,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Atlanta,3,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Birmingham,3,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Boston,3,2
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Charlotte,3,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Denver,3,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Houston,3,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Louisville,3,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",astrazeneca,GB,London,3,2
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",astrazeneca,SE,Södertälje,3,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",astrazeneca,US,New Haven,3,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",astrazeneca,VN,District 1,3,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",csl,US,King of Prussia,3,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",grifols,US,NC-Clayton,3,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",gsk,US,Marietta,3,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",jnj,ES,Madrid,3,3
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",jnj,IE,Ringaskiddy,3,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",merck-kgaa,CH,Corsier-sur-Vevey,3,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",merck-kgaa,DE,Darmstadt,3,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",merck-kgaa,US,Carlsbad,3,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",roche,SG,Singapore,3,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",sanofi,IE,Waterford,3,2
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",sanofi,US,Morristown,3,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",sun-pharma,US,CA,3,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",teva,DE,Ulm,3,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",teva,NL,Haarlem,3,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",ucb,US,Atlanta,3,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",abbott,(unknown),(unknown),2,2
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",abbott,US,Abbott Park,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",abbott,US,Madison,2,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",abbvie,(unknown),Ludwigshafen,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",abbvie,(unknown),Seoul,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",abbvie,(unknown),Shanghai,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,CA,Burnaby,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,NL,Breda,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Austin,2,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Baltimore,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Chicago,2,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Dallas,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Detroit,2,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Fort Worth,2,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Miami,2,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Minneapolis,2,2
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Nashville-Davidson,2,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,New Brunswick,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,New Haven,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Newark,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Portland,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,San Bernardino,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,San Jose,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,South San Francisco,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,St. Louis,2,2
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Virginia Beach,2,2
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,West Greenwich,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",astrazeneca,DE,Hamburg,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",astrazeneca,GB,Cambridge,2,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",astrazeneca,US,Frederick,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",astrazeneca,US,Rockville,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",astrazeneca,VN,Dong Da,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",bms,US,Bothell,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",bms,US,Indianapolis,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",bms,US,New Brunswick,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",chiesi,IT,Milano,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",csl,US,Summit,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",grifols,ES,Parets del Valles,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",gsk,GB,Stevenage,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",gsk,SG,Tuas,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",gsk,Stati Uniti d'America,Collegeville,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",gsk,US,Collegeville,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",incyte,CH,Morges,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",incyte,US,Chadds Ford,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",incyte,US,Denver,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",incyte,US,Wilmington,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",jnj,NL,Sassenheim,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",kyowa-kirin,US,Sanford,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",lilly,US,Henrico,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",lilly,US,Houston,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",merck,US,(unknown),2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",merck,US,De Millsboro,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",merck-kgaa,JP,Tokyo,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",merck-kgaa,US,Burlington,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",merck-kgaa,US,St. Louis,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",novartis,CN,Changshu (Jiangsu Province),2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",sanofi,DE,Berlin,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",servier,FR,SUR,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",takeda,CA,(unknown),2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",takeda,IN,Bengaluru,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",takeda,US,Round Lake,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",teva,IL,Tel Aviv,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",ucb,BE,Braine L'alleud,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",ucb,US,Buffalo,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",ucb,US,Detroit,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",ucb,US,Las Vegas,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",ucb,US,New York,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",ucb,US,Orlando,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",ucb,US,Philadelphia,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",ucb,US,Phoenix,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",ucb,US,Salt Lake City,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",ucb,US,San Francisco,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",ucb,US,San Jose,2,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",abbott,CH,Basel,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",abbott,EG,Cairo,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",abbott,IN,Salcette,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",abbott,JP,Matsudo-shi,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",abbott,MX,Cuidad de Mexico,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",abbott,TR,Istanbul,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",abbott,TW,Taipei,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",abbott,US,Irving,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",abbott,US,Remote,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",abbvie,(unknown),Alexandria,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",abbvie,(unknown),Barceloneta,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",abbvie,(unknown),Cairo,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",abbvie,(unknown),Makati City,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",abbvie,IE,Sligo,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",abbvie,SA,Riyadh,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",abbvie,US,Cambridge,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",abbvie,US,Florham Park,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",abbvie,US,Mettawa,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,CA,Mississauga,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Allentown,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Arlington,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Baton Rouge,1,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Burbank,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Clearwater,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Cleveland,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Columbus,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,El Paso,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Erie,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Fort Lauderdale,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Irving,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Kansas City,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Knoxville,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Laguna Niguel,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Las Vegas,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Lexington-Fayette,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Little Rock,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Manchester,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Manhattan,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Milwaukee,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Mobile,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Moline,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Ogden,1,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Orlando,1,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Plano,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Raleigh,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Reading,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Richmond,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Riverside,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Roanoke,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Rochester,1,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,San Diego,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,St. Paul,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Syracuse,1,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Tallahassee,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Trenton,1,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",amgen,US,Tucson,1,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",astellas,IE,Tralee,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",astrazeneca,CA,Mississauga,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",astrazeneca,HU,Budapest,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",astrazeneca,IL,Kfar Saba,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",astrazeneca,IN,Chennai,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",astrazeneca,JO,Amman,1,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",astrazeneca,SG,Singapore,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",astrazeneca,US,Baltimore,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",astrazeneca,US,Detroit,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",astrazeneca,US,Los Angeles,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",astrazeneca,US,Santa Monica,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",astrazeneca,US,South San Francisco,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",bausch-health,US,Houston,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",bms,IE,D,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",bms,JP,Chiyoda City,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",bms,US,Brisbane,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",bms,US,Manatí,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",bms,US,San Diego,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",bms,US,Seattle,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",chiesi,IT,Europe,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",chiesi,US,Charlotte,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",chiesi,US,Sacramento,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",chiesi,US,Salt Lake City,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",chiesi,US,San Francisco,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",chiesi,US,St. Louis,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",chiesi,US,Toronto,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",csl,CH,Bern,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",csl,CH,Glattbrugg,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",csl,DK,Lyngby,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",csl,JP,Tokyo,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",csl,US,San Diego,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",eisai,US,Atlanta,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",eisai,US,Boise,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",eisai,US,Exton,1,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",eisai,US,Middletown,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",eisai,US,Philadelphia,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",eisai,US,Remote,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",eisai,US,San Antonio,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",eisai,US,San Jose,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",eisai,US,Seattle,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",eisai,US,Tucson,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",grifols,IE,Dublin,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",grifols,US,(unknown),1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",grifols,US,AZ-Phoenix,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",grifols,US,CA-Fresno,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",grifols,US,Leipzig Zentrum Südost,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",grifols,US,MI-Muskegon,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",grifols,US,Mississauga,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",grifols,US,Montreal,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",grifols,US,NC-Raleigh,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",gsk,(unknown),(unknown),1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",gsk,CA,Mississauga,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",gsk,"Corea, Repubblica di",Seoul,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",gsk,Francia,Amand,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",gsk,GB,London,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",gsk,IT,Rosia,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",gsk,SG,Singapore,1,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",gsk,Stati Uniti d'America,Branford,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",gsk,Stati Uniti d'America,Butler,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",gsk,Stati Uniti d'America,Cambridge,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",gsk,Stati Uniti d'America,Fresno,1,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",gsk,Stati Uniti d'America,Kansas City,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",gsk,Stati Uniti d'America,Mobile,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",gsk,Stati Uniti d'America,Raleigh East,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",gsk,Stati Uniti d'America,Rogers,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",gsk,Stati Uniti d'America,San Diego South,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",gsk,Stati Uniti d'America,St Petersburg,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",gsk,Stati Uniti d'America,Westchester,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",gsk,US,Bowling Green,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",gsk,US,King of Prussia,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",gsk,US,Knoxville,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",gsk,US,Little Rock,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",gsk,US,Torrance,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",gsk,US,Tucson,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",gsk,US,Waltham,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",gsk,VN,Ho Chi Minh City,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",incyte,US,Anaheim,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",incyte,US,Austin,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",incyte,US,Billings,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",incyte,US,Las Vegas,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",incyte,US,Newark,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",incyte,US,Sioux Falls,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",jnj,CH,Schaffhausen,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",jnj,CZ,Prague,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",jnj,NL,Leiden,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",jnj,US,Boston,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",jnj,US,Chicago,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",jnj,US,Colorado (Any City),1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",jnj,US,Gurabo,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",jnj,US,Minneapolis,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",jnj,US,San Francisco,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",jnj,US,Washington (Any City),1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",lilly,IN,Bangalore,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",lilly,PR,CAROLINA,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",lilly,US,Fogelsville,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",lilly,US,Huntsville,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",lilly,US,San Francisco,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",merck,(unknown),(unknown),1,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",merck,CA,Kirkland,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",merck,US,Chicago,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",merck,US,De Soto,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",merck,US,Los Angeles,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",merck,US,Lower Gwynedd Township,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",merck,US,North Wales,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",merck,US,Spokane,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",merck-kgaa,CH,Fenil-sur-Corsier,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",merck-kgaa,IN,Hyderabad,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",merck-kgaa,IN,New Delhi,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",merck-kgaa,PL,Poznan,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",merck-kgaa,US,Rockville,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",merck-kgaa,US,San Jose,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",merck-kgaa,VN,Hanoi,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",novartis,AT,Schaftenau,1,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",novartis,CN,Shanghai (Shanghai),1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",novartis,IN,Hyderabad (Office),1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",novartis,SG,Tuas South Avenue,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",novartis,SI,Mengeš,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",novartis,US,Cambridge (Massachusetts),1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",novartis,US,San Diego,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",novo-nordisk,DK,Høje-Taastrup,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",novo-nordisk,DK,Måløv,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",novo-nordisk,DK,Søborg,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",novo-nordisk,US,Bloomington,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",organon,AU,Sydney,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",roche,CA,Mississauga,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",roche,ES,Sant Cugat del Vallès,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",roche,MX,Yucatan,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",sanofi,FR,Le Trait,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",sanofi,HK,Wong Chuk Hang,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",sanofi,PR,xxxx,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",sanofi,RO,Bucharest,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",sanofi,US,Northborough,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",sanofi,US,Waltham,1,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",servier,FR,GIF SUR YVETTE,1,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",sun-pharma,(unknown),Bangalore,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",sun-pharma,(unknown),Gurgaon,1,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",sun-pharma,(unknown),Sun House,1,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",sun-pharma,US,FL,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",sun-pharma,US,FS-Sun,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",sun-pharma,US,MI,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",sun-pharma,US,NJ,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",sun-pharma,US,OH,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",sun-pharma,US,Princeton,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",sun-pharma,US,SD,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",sun-pharma,US,WV,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",takeda,CA,Toronto,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",takeda,DE,Singen,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",takeda,IN,"Bhartiya City, Thanisandra Main Road, Bengaluru",1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",takeda,IN,Mumbai,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",takeda,JP,Fujisawa-shi,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",takeda,JP,Hikari,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",takeda,JP,Osaka,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",takeda,PL,Warsaw,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",takeda,SG,Singapore,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",takeda,US,Colorado - Virtual,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",takeda,US,Los Angeles,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",takeda,US,Massachusetts - Virtual,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",takeda,US,Virginia - Virtual,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",teva,AU,Sydney,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",teva,CA,Montreal,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",teva,CA,Toronto,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",teva,GB,Harlow,1,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",teva,NL,Amsterdam,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",teva,US,Weston,1,1
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",ucb,CH,Bulle,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",ucb,US,Dallas,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",ucb,US,Field Based,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",ucb,US,Greensboro,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",ucb,US,Jacksonville,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",ucb,US,Knoxville,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",ucb,US,Memphis,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",ucb,US,Oklahoma City,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",ucb,US,Pittsburgh,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",ucb,US,San Diego,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",ucb,US,Seattle,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",ucb,US,Tampa,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",ucb,US,Trenton,1,0
+monoclonal_antibody,"Antibodies / biologics (mAb, bispecific)",ucb,US,Washington,1,0
+peptide,"Peptides (GLP-1, macrocycles)",lilly,US,San Diego,10,0
+peptide,"Peptides (GLP-1, macrocycles)",novo-nordisk,TW,Taipei,9,8
+peptide,"Peptides (GLP-1, macrocycles)",abbvie,US,North Chicago,8,1
+peptide,"Peptides (GLP-1, macrocycles)",lilly,US,Indianapolis,8,1
+peptide,"Peptides (GLP-1, macrocycles)",amgen,US,Thousand Oaks,7,0
+peptide,"Peptides (GLP-1, macrocycles)",lilly,US,Pasadena,4,1
+peptide,"Peptides (GLP-1, macrocycles)",merck,US,Rahway,4,0
+peptide,"Peptides (GLP-1, macrocycles)",lilly,US,Lebanon,3,0
+peptide,"Peptides (GLP-1, macrocycles)",novo-nordisk,US,Plainsboro,3,1
+peptide,"Peptides (GLP-1, macrocycles)",gsk,GB,Stevenage,2,0
+peptide,"Peptides (GLP-1, macrocycles)",lilly,US,San Francisco,2,1
+peptide,"Peptides (GLP-1, macrocycles)",novo-nordisk,DK,Måløv,2,0
+peptide,"Peptides (GLP-1, macrocycles)",amgen,IN,Hyderabad,1,0
+peptide,"Peptides (GLP-1, macrocycles)",astrazeneca,US,New Haven,1,0
+peptide,"Peptides (GLP-1, macrocycles)",astrazeneca,US,Wilmington,1,0
+peptide,"Peptides (GLP-1, macrocycles)",boehringer-ingelheim,(unknown),(unknown),1,0
+peptide,"Peptides (GLP-1, macrocycles)",lilly,IN,Bangalore,1,0
+peptide,"Peptides (GLP-1, macrocycles)",lilly,JP,(unknown),1,0
+peptide,"Peptides (GLP-1, macrocycles)",lilly,US,Boston,1,0
+peptide,"Peptides (GLP-1, macrocycles)",lilly,US,Houston,1,0
+peptide,"Peptides (GLP-1, macrocycles)",merck-kgaa,IN,Bangalore,1,0
+peptide,"Peptides (GLP-1, macrocycles)",merck-kgaa,IN,Mumbai,1,0
+peptide,"Peptides (GLP-1, macrocycles)",novo-nordisk,CN,Beijing,1,0
+peptide,"Peptides (GLP-1, macrocycles)",novo-nordisk,DK,Kalundborg,1,0
+peptide,"Peptides (GLP-1, macrocycles)",novo-nordisk,PH,Manila,1,0
+peptide,"Peptides (GLP-1, macrocycles)",roche,CH,Basel,1,0
+peptide,"Peptides (GLP-1, macrocycles)",roche,CN,Beijing,1,0
+peptide,"Peptides (GLP-1, macrocycles)",roche,CN,Chengdu,1,0
+peptide,"Peptides (GLP-1, macrocycles)",roche,CN,Guangzhou,1,0
+peptide,"Peptides (GLP-1, macrocycles)",roche,CN,Shanghai,1,0
+peptide,"Peptides (GLP-1, macrocycles)",sanofi,CN,Shanghai,1,0
+peptide,"Peptides (GLP-1, macrocycles)",ucb,BE,Braine L'alleud,1,0
+peptide,"Peptides (GLP-1, macrocycles)",ucb,US,Cambridge,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,TX-Houston,25,2
+plasma_derived,Plasma-derived / blood products,grifols,US,GA-Albany,14,1
+plasma_derived,Plasma-derived / blood products,grifols,US,FL-Jacksonville,13,0
+plasma_derived,Plasma-derived / blood products,csl,US,COLUMBUS,12,0
+plasma_derived,Plasma-derived / blood products,grifols,US,CO-Pueblo,10,1
+plasma_derived,Plasma-derived / blood products,csl,US,LAS VEGAS,9,0
+plasma_derived,Plasma-derived / blood products,grifols,US,TX-Corpus Christi,9,1
+plasma_derived,Plasma-derived / blood products,grifols,US,FL-Sarasota,8,0
+plasma_derived,Plasma-derived / blood products,grifols,US,TX-Laredo,8,1
+plasma_derived,Plasma-derived / blood products,csl,US,DALLAS,7,0
+plasma_derived,Plasma-derived / blood products,grifols,US,GA-Hinesville,7,0
+plasma_derived,Plasma-derived / blood products,grifols,US,TX-Austin,7,0
+plasma_derived,Plasma-derived / blood products,grifols,US,TX-Channelview,7,0
+plasma_derived,Plasma-derived / blood products,grifols,US,TX-El Paso,7,1
+plasma_derived,Plasma-derived / blood products,grifols,US,TX-Wichita Falls,7,0
+plasma_derived,Plasma-derived / blood products,grifols,US,UT-Salt Lake City,7,0
+plasma_derived,Plasma-derived / blood products,grifols,US,VA-Richmond,7,0
+plasma_derived,Plasma-derived / blood products,takeda,ID,Jakarta,7,3
+plasma_derived,Plasma-derived / blood products,csl,US,BROWNSVILLE,6,0
+plasma_derived,Plasma-derived / blood products,csl,US,TOLEDO,6,0
+plasma_derived,Plasma-derived / blood products,grifols,US,CA-Los Angeles,6,0
+plasma_derived,Plasma-derived / blood products,grifols,US,MO-Columbia,6,0
+plasma_derived,Plasma-derived / blood products,grifols,US,TN-Clarksville,6,0
+plasma_derived,Plasma-derived / blood products,grifols,US,TN-Memphis,6,0
+plasma_derived,Plasma-derived / blood products,grifols,US,TX-San Antonio,6,0
+plasma_derived,Plasma-derived / blood products,grifols,US,WI-Madison,6,0
+plasma_derived,Plasma-derived / blood products,csl,US,King of Prussia,5,2
+plasma_derived,Plasma-derived / blood products,csl,US,LAS CRUCES,5,0
+plasma_derived,Plasma-derived / blood products,csl,US,TULSA,5,0
+plasma_derived,Plasma-derived / blood products,grifols,US,CO-Lakewood,5,1
+plasma_derived,Plasma-derived / blood products,grifols,US,GA-Athens,5,0
+plasma_derived,Plasma-derived / blood products,grifols,US,IL-Chicago,5,0
+plasma_derived,Plasma-derived / blood products,grifols,US,IL-Wood River,5,0
+plasma_derived,Plasma-derived / blood products,grifols,US,LA-Lake Charles,5,2
+plasma_derived,Plasma-derived / blood products,grifols,US,LA-New Orleans,5,1
+plasma_derived,Plasma-derived / blood products,grifols,US,TX-San Marcos,5,0
+plasma_derived,Plasma-derived / blood products,grifols,US,VA-Norfolk,5,0
+plasma_derived,Plasma-derived / blood products,takeda,US,Cambridge,5,1
+plasma_derived,Plasma-derived / blood products,csl,US,AUBURN,4,0
+plasma_derived,Plasma-derived / blood products,csl,US,BURLINGTON,4,0
+plasma_derived,Plasma-derived / blood products,csl,US,DISTRICT HEIGHTS,4,0
+plasma_derived,Plasma-derived / blood products,csl,US,HOUSTON,4,0
+plasma_derived,Plasma-derived / blood products,csl,US,INDIANAPOLIS,4,0
+plasma_derived,Plasma-derived / blood products,csl,US,JACKSON,4,0
+plasma_derived,Plasma-derived / blood products,csl,US,Manhattan,4,0
+plasma_derived,Plasma-derived / blood products,csl,US,OMAHA,4,0
+plasma_derived,Plasma-derived / blood products,csl,US,SAGINAW,4,0
+plasma_derived,Plasma-derived / blood products,csl,US,TEMPE,4,0
+plasma_derived,Plasma-derived / blood products,csl,US,Taylor,4,0
+plasma_derived,Plasma-derived / blood products,csl,US,WICHITA,4,0
+plasma_derived,Plasma-derived / blood products,csl,US,WOONSOCKET,4,0
+plasma_derived,Plasma-derived / blood products,grifols,US,CO-Colorado Springs,4,1
+plasma_derived,Plasma-derived / blood products,grifols,US,FL-Hollywood,4,0
+plasma_derived,Plasma-derived / blood products,grifols,US,GA-Savannah,4,0
+plasma_derived,Plasma-derived / blood products,grifols,US,IA-Council Bluffs,4,0
+plasma_derived,Plasma-derived / blood products,grifols,US,NC-Clayton,4,0
+plasma_derived,Plasma-derived / blood products,grifols,US,NC-RTP,4,0
+plasma_derived,Plasma-derived / blood products,grifols,US,NV-Sparks,4,0
+plasma_derived,Plasma-derived / blood products,grifols,US,OH-Mansfield,4,0
+plasma_derived,Plasma-derived / blood products,grifols,US,OH-Toledo,4,0
+plasma_derived,Plasma-derived / blood products,grifols,US,OH-Zanesville,4,0
+plasma_derived,Plasma-derived / blood products,grifols,US,SD-Sioux Falls,4,1
+plasma_derived,Plasma-derived / blood products,grifols,US,TX-College Station,4,1
+plasma_derived,Plasma-derived / blood products,grifols,US,TX-Humble,4,1
+plasma_derived,Plasma-derived / blood products,grifols,US,TX-Killeen,4,0
+plasma_derived,Plasma-derived / blood products,grifols,US,TX-Lancaster,4,1
+plasma_derived,Plasma-derived / blood products,grifols,US,WA-Everett,4,0
+plasma_derived,Plasma-derived / blood products,csl,US,BALTIMORE,3,0
+plasma_derived,Plasma-derived / blood products,csl,US,FLINT,3,0
+plasma_derived,Plasma-derived / blood products,csl,US,LANSING,3,0
+plasma_derived,Plasma-derived / blood products,csl,US,LAWRENCE,3,0
+plasma_derived,Plasma-derived / blood products,csl,US,LEXINGTON,3,0
+plasma_derived,Plasma-derived / blood products,csl,US,MARGATE,3,0
+plasma_derived,Plasma-derived / blood products,csl,US,MEMPHIS,3,0
+plasma_derived,Plasma-derived / blood products,csl,US,MONTGOMERY,3,1
+plasma_derived,Plasma-derived / blood products,csl,US,McKinney,3,0
+plasma_derived,Plasma-derived / blood products,csl,US,OKLAHOMA CITY,3,0
+plasma_derived,Plasma-derived / blood products,csl,US,ORLANDO,3,0
+plasma_derived,Plasma-derived / blood products,csl,US,PALM BAY,3,0
+plasma_derived,Plasma-derived / blood products,csl,US,PHILADELPHIA,3,0
+plasma_derived,Plasma-derived / blood products,csl,US,Pinellas Park,3,0
+plasma_derived,Plasma-derived / blood products,csl,US,RICHMOND,3,0
+plasma_derived,Plasma-derived / blood products,csl,US,ROCHESTER,3,0
+plasma_derived,Plasma-derived / blood products,csl,US,SAN ANTONIO,3,0
+plasma_derived,Plasma-derived / blood products,csl,US,SPRINGDALE,3,0
+plasma_derived,Plasma-derived / blood products,csl,US,SPRINGFIELD,3,0
+plasma_derived,Plasma-derived / blood products,csl,US,Spokane,3,0
+plasma_derived,Plasma-derived / blood products,csl,US,Sterling Heights,3,0
+plasma_derived,Plasma-derived / blood products,csl,US,Temple,3,0
+plasma_derived,Plasma-derived / blood products,csl,US,Victorville,3,0
+plasma_derived,Plasma-derived / blood products,csl,US,WILMINGTON,3,0
+plasma_derived,Plasma-derived / blood products,csl,US,WYOMING,3,0
+plasma_derived,Plasma-derived / blood products,grifols,US,AL-Birmingham,3,0
+plasma_derived,Plasma-derived / blood products,grifols,US,FL-Gainesville,3,0
+plasma_derived,Plasma-derived / blood products,grifols,US,FL-Ocala,3,0
+plasma_derived,Plasma-derived / blood products,grifols,US,FL-Orlando,3,0
+plasma_derived,Plasma-derived / blood products,grifols,US,GA-Marietta,3,0
+plasma_derived,Plasma-derived / blood products,grifols,US,GA-Stonecrest,3,0
+plasma_derived,Plasma-derived / blood products,grifols,US,IL-Peoria,3,0
+plasma_derived,Plasma-derived / blood products,grifols,US,IN-Indianapolis,3,0
+plasma_derived,Plasma-derived / blood products,grifols,US,IN-South Bend,3,0
+plasma_derived,Plasma-derived / blood products,grifols,US,KS-Topeka,3,0
+plasma_derived,Plasma-derived / blood products,grifols,US,KY-Louisville,3,0
+plasma_derived,Plasma-derived / blood products,grifols,US,LA-Baton Rouge,3,0
+plasma_derived,Plasma-derived / blood products,grifols,US,LA-Monroe,3,0
+plasma_derived,Plasma-derived / blood products,grifols,US,MA-Worcester,3,0
+plasma_derived,Plasma-derived / blood products,grifols,US,MI-Kalamazoo,3,0
+plasma_derived,Plasma-derived / blood products,grifols,US,Montreal,3,0
+plasma_derived,Plasma-derived / blood products,grifols,US,NC-Charlotte,3,0
+plasma_derived,Plasma-derived / blood products,grifols,US,NC-Goldsboro,3,0
+plasma_derived,Plasma-derived / blood products,grifols,US,NC-Greenville,3,0
+plasma_derived,Plasma-derived / blood products,grifols,US,NC-Jacksonville,3,0
+plasma_derived,Plasma-derived / blood products,grifols,US,NC-Kannapolis,3,0
+plasma_derived,Plasma-derived / blood products,grifols,US,NC-Winston Salem,3,0
+plasma_derived,Plasma-derived / blood products,grifols,US,OH-Bowling Green,3,0
+plasma_derived,Plasma-derived / blood products,grifols,US,ON-Toronto,3,0
+plasma_derived,Plasma-derived / blood products,grifols,US,SD-Brookings,3,0
+plasma_derived,Plasma-derived / blood products,grifols,US,TN-Cookeville,3,0
+plasma_derived,Plasma-derived / blood products,grifols,US,TX-Bryan,3,1
+plasma_derived,Plasma-derived / blood products,grifols,US,TX-San Angelo,3,0
+plasma_derived,Plasma-derived / blood products,grifols,US,UT-Roy,3,0
+plasma_derived,Plasma-derived / blood products,grifols,US,UT-Taylorsville,3,0
+plasma_derived,Plasma-derived / blood products,grifols,US,VA-Bristol,3,0
+plasma_derived,Plasma-derived / blood products,grifols,US,VA-Danville,3,0
+plasma_derived,Plasma-derived / blood products,grifols,US,WI-Milwaukee,3,0
+plasma_derived,Plasma-derived / blood products,takeda,IN,Bengaluru,3,0
+plasma_derived,Plasma-derived / blood products,takeda,US,Los Angeles,3,0
+plasma_derived,Plasma-derived / blood products,amgen,US,Boston,2,0
+plasma_derived,Plasma-derived / blood products,amgen,US,Phoenix,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,AMARILLO,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,ARLINGTON,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,Aston,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,BIRMINGHAM,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,Boise,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,CANTON,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,CLIFTON,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,CORPUS CHRISTI,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,DECATUR,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,Dover,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,EL PASO,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,ELYRIA,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,EVANSVILLE,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,East Point,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,Fairfield,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,Fort Gratiot,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,GREENVILLE,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,Greece,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,HALTOM CITY,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,HENRICO,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,HILLSBORO,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,Hidalgo,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,KANSAS CITY,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,Kent,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,LAWTON,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,LOUISVILLE,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,La Crosse,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,Largo,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,MCALLEN,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,MESQUITE,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,MIAMI,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,MUSKEGON,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,NORFOLK,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,Nogales,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,North Miami,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,OCALA,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,PARKERSBURG,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,PONTIAC,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,Port St Lucie,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,Rainbow City,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,Raleigh,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,Riviera Beach,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,Round Rock,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,Smyrna,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,South Milwaukee,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,Southfield,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,St Louis,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,State College,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,TAMPA,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,TERRE HAUTE,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,TOPEKA,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,W Lafayette,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,WESLACO,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,WINSTON-SALEM,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,Warr Acres,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,Wilkes Barre,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,YEADON,2,0
+plasma_derived,Plasma-derived / blood products,csl,US,YORK,2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,(unknown),2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,AR-Bentonville,2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,AR-Conway,2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,CA - Calexico,2,1
+plasma_derived,Plasma-derived / blood products,grifols,US,CA-Upland,2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,CT-Stamford,2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,FL-Altamonte Springs,2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,FL-Ft Myers,2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,FL-Ft Walton Bch,2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,FL-Winter Haven,2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,GA-Columbus,2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,GA-Norcross,2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,GA-Statesboro,2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,ID-Twin Falls,2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,IL-Carbondale,2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,IL-Elgin,2,1
+plasma_derived,Plasma-derived / blood products,grifols,US,IL-Rockford,2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,KS-Wichita,2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,KY-Owensboro,2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,KY-Paducah,2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,MI-Benton Harbor,2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,MO-St. Louis,2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,NC-Fayetteville,2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,NC-Gastonia,2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,NC-Raleigh,2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,NM-Las Cruces,2,1
+plasma_derived,Plasma-derived / blood products,grifols,US,NV-Carson City,2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,NV-Las Vegas,2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,NV-Reno,2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,OH-Canton,2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,OH-Cleveland,2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,OH-Shaker Heights,2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,OH-Whitehall,2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,OH-Youngstown,2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,OR-Eugene,2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,OR-Portland,2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,SC-Greenwood,2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,TX-Beaumont,2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,TX-Brownsville,2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,TX-Dallas,2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,TX-McAllen,2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,TX-Odessa,2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,TX-Victoria,2,1
+plasma_derived,Plasma-derived / blood products,grifols,US,UT-Cedar City,2,1
+plasma_derived,Plasma-derived / blood products,grifols,US,UT-Ogden,2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,VA-Hampton,2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,VA-Newport News,2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,VA-Roanoke,2,0
+plasma_derived,Plasma-derived / blood products,grifols,US,WA-Kennewick,2,0
+plasma_derived,Plasma-derived / blood products,takeda,CH,Zurich,2,0
+plasma_derived,Plasma-derived / blood products,takeda,CN,Beijing,2,0
+plasma_derived,Plasma-derived / blood products,takeda,DE,Oranienburg,2,0
+plasma_derived,Plasma-derived / blood products,takeda,PL,Warsaw,2,0
+plasma_derived,Plasma-derived / blood products,takeda,US,Boston,2,0
+plasma_derived,Plasma-derived / blood products,amgen,US,Albany,1,0
+plasma_derived,Plasma-derived / blood products,amgen,US,Ann Arbor,1,0
+plasma_derived,Plasma-derived / blood products,amgen,US,Atlanta,1,0
+plasma_derived,Plasma-derived / blood products,amgen,US,Birmingham,1,0
+plasma_derived,Plasma-derived / blood products,amgen,US,Las Vegas,1,0
+plasma_derived,Plasma-derived / blood products,amgen,US,Los Angeles,1,0
+plasma_derived,Plasma-derived / blood products,amgen,US,Philadelphia,1,0
+plasma_derived,Plasma-derived / blood products,amgen,US,Portland,1,0
+plasma_derived,Plasma-derived / blood products,amgen,US,Sacramento,1,0
+plasma_derived,Plasma-derived / blood products,amgen,US,San Jose,1,0
+plasma_derived,Plasma-derived / blood products,amgen,US,Wilmington,1,0
+plasma_derived,Plasma-derived / blood products,bms,US,Seattle,1,0
+plasma_derived,Plasma-derived / blood products,boehringer-ingelheim,(unknown),(unknown),1,0
+plasma_derived,Plasma-derived / blood products,csl,CA,Ottawa,1,0
+plasma_derived,Plasma-derived / blood products,csl,CN,Shanghai,1,0
+plasma_derived,Plasma-derived / blood products,csl,DE,Göttingen,1,0
+plasma_derived,Plasma-derived / blood products,csl,DE,Hattersheim,1,0
+plasma_derived,Plasma-derived / blood products,csl,ES,Barcelona,1,1
+plasma_derived,Plasma-derived / blood products,csl,JP,Tokyo,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,ABILENE,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,AKRON,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,ALBUQUERQUE,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,ALLENTOWN,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,AUGUSTA,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,Arvada,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,BRADLEY,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,BUFFALO,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,Boca Raton,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,CHAMPAIGN,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,CHARLOTTE,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,CHATTANOOGA,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,CHICAGO,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,COLUMBIA,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,Cheektowaga,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,DAYTON,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,DOTHAN,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,Dalton,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,Davenport,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,Decatur,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,EAST PROVIDENCE,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,EAU CLAIRE,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,FAYETTEVILLE,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,FORT WAYNE,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,Federal Way,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,Gilbert,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,Glen Burnie,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,Grand Junction,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,Greenacres,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,Gresham,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,HARLINGEN,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,HOBART,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,HUNTSVILLE,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,Highland Park,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,JOHNSTON,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,JONESBORO,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,Joliet,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,Kankakee,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,Kansas City,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,LAKELAND,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,LAWRENCEVILLE,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,LITTLE ROCK,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,LUBBOCK,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,Lackawanna,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,Lincoln Park,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,MCKEESPORT,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,MUNCIE,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,Madison,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,Mechanicsburg,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,Medford,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,Melrose Park,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,Milwaukee,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,Montgomery,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,Mustang,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,N.Charleston,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,NIAGARA FALLS,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,Nampa,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,Newark,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,Norman,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,Northglenn,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,O'Fallon,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,PITTSBURGH,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,Pensacola,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,Philadelphia,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,Portage,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,ROCK HILL,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,Racine,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,Rome,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,S Salt Lake City,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,SAN LUIS,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,SPARTANBURG,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,SYRACUSE,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,San Juan,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,Stockton,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,TOA BAJA,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,TUCSON,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,Vancouver,1,0
+plasma_derived,Plasma-derived / blood products,csl,US,Waltham,1,1
+plasma_derived,Plasma-derived / blood products,grifols,IT,Home Office,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,AL-Dothan,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,AR-Little Rock,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,CA-Bakersfield,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,CA-Bellflower,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,CA-Chula Vista,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,CA-Lancaster,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,CA-Reseda,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,CA-San Diego,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,CA-Van Nuys,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,CA-Vista,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,CO-Denver,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,FL-St. Petersburg,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,GA-Macon,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,IA-Iowa City,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,ID-Boise,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,ID-Pocatello,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,IN-Merrillville,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,KS-Kansas City,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,LA-Shreveport,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,MI-Battle Creek,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,MI-Farmington Hills,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,MI-Muskegon,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,MN-Moorhead,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,MO-Independence,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,MO-Kansas City,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,MS-Hattiesburg,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,Mississauga,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,NC-North Carolina,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,NE-Kearney,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,NV-North Las Vegas,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,OK-Edmond,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,PA-Allentown,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,PA-Lancaster,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,PA-Reading,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,SC-Clemson,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,SC-Greenville,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,SC-Rock Hill,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,TX-Arlington,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,TX-Lufkin,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,TX-Nacogdoches,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,TX-While Settlement,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,UT-Logan,1,0
+plasma_derived,Plasma-derived / blood products,grifols,US,WI-Menasha,1,0
+plasma_derived,Plasma-derived / blood products,merck-kgaa,US,Billerica,1,0
+plasma_derived,Plasma-derived / blood products,takeda,AT,Wien-Vienna,1,0
+plasma_derived,Plasma-derived / blood products,takeda,DE,Singen,1,0
+plasma_derived,Plasma-derived / blood products,takeda,IE,(unknown),1,0
+plasma_derived,Plasma-derived / blood products,takeda,IE,Kilruddery,1,0
+plasma_derived,Plasma-derived / blood products,takeda,IT,S. Rufina / Cittaducale,1,0
+plasma_derived,Plasma-derived / blood products,takeda,JP,Osaka,1,1
+plasma_derived,Plasma-derived / blood products,takeda,PL,Lodz,1,0
+plasma_derived,Plasma-derived / blood products,takeda,US,Colorado - Virtual,1,0
+plasma_derived,Plasma-derived / blood products,takeda,US,Lexington,1,0
+plasma_derived,Plasma-derived / blood products,takeda,US,Round Lake,1,0
+plasma_derived,Plasma-derived / blood products,takeda,US,Social Circle,1,0
+plasma_derived,Plasma-derived / blood products,takeda,US,Virginia - Virtual,1,0
+protein_degrader,"Targeted protein degradation (PROTAC, molecular glue)",amgen,US,Thousand Oaks,4,2
+protein_degrader,"Targeted protein degradation (PROTAC, molecular glue)",bms,US,San Diego,4,0
+protein_degrader,"Targeted protein degradation (PROTAC, molecular glue)",lilly,US,Indianapolis,4,2
+protein_degrader,"Targeted protein degradation (PROTAC, molecular glue)",abbvie,US,North Chicago,3,0
+protein_degrader,"Targeted protein degradation (PROTAC, molecular glue)",jazz,(unknown),(unknown),2,0
+protein_degrader,"Targeted protein degradation (PROTAC, molecular glue)",merck-kgaa,US,Billerica,2,1
+protein_degrader,"Targeted protein degradation (PROTAC, molecular glue)",amgen,US,South San Francisco,1,0
+protein_degrader,"Targeted protein degradation (PROTAC, molecular glue)",amgen,US,Washington,1,0
+protein_degrader,"Targeted protein degradation (PROTAC, molecular glue)",bms,US,Cambridge,1,0
+protein_degrader,"Targeted protein degradation (PROTAC, molecular glue)",bms,US,Madison,1,0
+protein_degrader,"Targeted protein degradation (PROTAC, molecular glue)",bms,US,Princeton,1,0
+protein_degrader,"Targeted protein degradation (PROTAC, molecular glue)",boehringer-ingelheim,(unknown),(unknown),1,0
+protein_degrader,"Targeted protein degradation (PROTAC, molecular glue)",gsk,Stati Uniti d'America,Branford,1,0
+protein_degrader,"Targeted protein degradation (PROTAC, molecular glue)",jnj,US,San Diego,1,0
+protein_degrader,"Targeted protein degradation (PROTAC, molecular glue)",lilly,US,San Francisco,1,0
+protein_degrader,"Targeted protein degradation (PROTAC, molecular glue)",merck,US,Rahway,1,0
+protein_degrader,"Targeted protein degradation (PROTAC, molecular glue)",merck-kgaa,IN,Bangalore,1,0
+protein_degrader,"Targeted protein degradation (PROTAC, molecular glue)",takeda,JP,Fujisawa,1,0
+radiopharmaceutical,"Radiopharmaceuticals (radioligand therapy, theranostics)",bms,US,Indianapolis,13,4
+radiopharmaceutical,"Radiopharmaceuticals (radioligand therapy, theranostics)",bms,(unknown),US,12,2
+radiopharmaceutical,"Radiopharmaceuticals (radioligand therapy, theranostics)",bms,US,San Diego,9,1
+radiopharmaceutical,"Radiopharmaceuticals (radioligand therapy, theranostics)",lilly,US,Indianapolis,6,2
+radiopharmaceutical,"Radiopharmaceuticals (radioligand therapy, theranostics)",novartis,US,Field Sales (USA),6,6
+radiopharmaceutical,"Radiopharmaceuticals (radioligand therapy, theranostics)",novartis,US,Cambridge (USA),5,0
+radiopharmaceutical,"Radiopharmaceuticals (radioligand therapy, theranostics)",novartis,NL,Baarle Nassau,4,0
+radiopharmaceutical,"Radiopharmaceuticals (radioligand therapy, theranostics)",novartis,US,Indianapolis,4,0
+radiopharmaceutical,"Radiopharmaceuticals (radioligand therapy, theranostics)",novartis,JP,Sasayama,3,3
+radiopharmaceutical,"Radiopharmaceuticals (radioligand therapy, theranostics)",novartis,US,Millburn,3,0
+radiopharmaceutical,"Radiopharmaceuticals (radioligand therapy, theranostics)",astrazeneca,US,Boston,2,0
+radiopharmaceutical,"Radiopharmaceuticals (radioligand therapy, theranostics)",bms,US,Princeton,2,0
+radiopharmaceutical,"Radiopharmaceuticals (radioligand therapy, theranostics)",jazz,(unknown),(unknown),2,0
+radiopharmaceutical,"Radiopharmaceuticals (radioligand therapy, theranostics)",novartis,CN,Haiyan (Zhejiang Province),2,1
+radiopharmaceutical,"Radiopharmaceuticals (radioligand therapy, theranostics)",novartis,US,East Hanover,2,2
+radiopharmaceutical,"Radiopharmaceuticals (radioligand therapy, theranostics)",abbvie,US,North Chicago,1,0
+radiopharmaceutical,"Radiopharmaceuticals (radioligand therapy, theranostics)",amgen,US,Thousand Oaks,1,0
+radiopharmaceutical,"Radiopharmaceuticals (radioligand therapy, theranostics)",astrazeneca,CA,Hamilton,1,0
+radiopharmaceutical,"Radiopharmaceuticals (radioligand therapy, theranostics)",astrazeneca,US,Cambridge,1,0
+radiopharmaceutical,"Radiopharmaceuticals (radioligand therapy, theranostics)",astrazeneca,US,Gaithersburg,1,0
+radiopharmaceutical,"Radiopharmaceuticals (radioligand therapy, theranostics)",astrazeneca,US,Richmond,1,0
+radiopharmaceutical,"Radiopharmaceuticals (radioligand therapy, theranostics)",bayer,AU,Melbourne,1,0
+radiopharmaceutical,"Radiopharmaceuticals (radioligand therapy, theranostics)",bms,IN,Hyderabad,1,0
+radiopharmaceutical,"Radiopharmaceuticals (radioligand therapy, theranostics)",bms,US,Minneapolis,1,1
+radiopharmaceutical,"Radiopharmaceuticals (radioligand therapy, theranostics)",lilly,(unknown),(unknown),1,1
+radiopharmaceutical,"Radiopharmaceuticals (radioligand therapy, theranostics)",lilly,CA,Toronto,1,1
+radiopharmaceutical,"Radiopharmaceuticals (radioligand therapy, theranostics)",lilly,US,Philadelphia,1,1
+radiopharmaceutical,"Radiopharmaceuticals (radioligand therapy, theranostics)",lilly,US,Stamford,1,0
+radiopharmaceutical,"Radiopharmaceuticals (radioligand therapy, theranostics)",merck,US,Rahway,1,1
+radiopharmaceutical,"Radiopharmaceuticals (radioligand therapy, theranostics)",novartis,(unknown),(unknown),1,1
+radiopharmaceutical,"Radiopharmaceuticals (radioligand therapy, theranostics)",novartis,CH,Basel (City),1,0
+radiopharmaceutical,"Radiopharmaceuticals (radioligand therapy, theranostics)",novartis,CN,Beijing (Beijing),1,0
+radiopharmaceutical,"Radiopharmaceuticals (radioligand therapy, theranostics)",novartis,DE,Halle (Saale),1,0
+radiopharmaceutical,"Radiopharmaceuticals (radioligand therapy, theranostics)",novartis,DE,Rhineland-Palatinate (Novartis Pharma GmbH),1,0
+radiopharmaceutical,"Radiopharmaceuticals (radioligand therapy, theranostics)",novartis,DE,Saxony-Anhalt (Novartis Pharma GmbH),1,0
+radiopharmaceutical,"Radiopharmaceuticals (radioligand therapy, theranostics)",novartis,ES,Barcelona Gran Vía,1,0
+radiopharmaceutical,"Radiopharmaceuticals (radioligand therapy, theranostics)",novartis,FR,Huningue,1,0
+radiopharmaceutical,"Radiopharmaceuticals (radioligand therapy, theranostics)",novartis,IN,Hyderabad (Office),1,0
+radiopharmaceutical,"Radiopharmaceuticals (radioligand therapy, theranostics)",novartis,JP,Toranomon (NPKK Head Office),1,0
+radiopharmaceutical,"Radiopharmaceuticals (radioligand therapy, theranostics)",novartis,US,Carlsbad,1,0
+radiopharmaceutical,"Radiopharmaceuticals (radioligand therapy, theranostics)",novartis,US,Distant Employee - Distant Working Arrangement (DWA) (USA),1,0
+radiopharmaceutical,"Radiopharmaceuticals (radioligand therapy, theranostics)",novartis,US,Field Non-Sales (USA),1,1
+radiopharmaceutical,"Radiopharmaceuticals (radioligand therapy, theranostics)",takeda,JP,Fujisawa-shi,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",lilly,US,Indianapolis,24,1
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",sanofi,US,New Jersey,23,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",roche,CH,Basel,15,3
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",amgen,US,Thousand Oaks,14,1
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",lilly,US,Houston,14,5
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",lilly,US,Lebanon,14,3
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",abbvie,US,North Chicago,13,1
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",sanofi,US,Waltham,10,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",lilly,US,Boston,9,4
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",merck-kgaa,US,Billerica,7,4
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",sanofi,US,Morristown,7,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",sanofi,DE,Berlin,6,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",bms,US,Cambridge,5,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",sanofi,CN,Guangzhou,5,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",sanofi,US,Cambridge (U.S.),5,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",abbvie,US,Worcester,4,1
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",boehringer-ingelheim,(unknown),(unknown),3,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",gsk,GB,Stevenage,3,3
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",jnj,US,Spring House,3,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",lilly,US,Pasadena,3,1
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",merck,US,Rahway,3,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",amgen,US,Cambridge,2,1
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",astrazeneca,US,Cambridge,2,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",gsk,ID,Jakarta Selatan,2,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",jnj,BE,Beerse,2,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",jnj,US,San Diego,2,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",lilly,IN,Hyderabad,2,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",merck-kgaa,Korea (the Republic of),Seoul,2,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",roche,DE,Penzberg,2,1
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",sanofi,SG,Singapore,2,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",ucb,BE,Braine L'alleud,2,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",abbott,US,Madison,1,1
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",abbvie,US,Cambridge,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",abbvie,US,Durham,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",amgen,US,Washington,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",astrazeneca,GB,Cambridge,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",astrazeneca,IE,Blanchardstown Road North,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",astrazeneca,US,Gaithersburg,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",astrazeneca,US,New Haven,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",bayer,DE,Wuppertal,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",bms,IN,Hyderabad,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",bms,US,New Brunswick,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",bms,US,San Diego,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",bms,US,Seattle,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",grifols,US,CA-San Diego,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",gsk,DE,München,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",gsk,ID,Aceh,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",gsk,ID,DKI Jakarta,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",gsk,ID,Sulawesi Selatan,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",gsk,ID,Sumatera Utara,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",gsk,Stati Uniti d'America,Branford,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",gsk,Stati Uniti d'America,Cambridge,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",gsk,Stati Uniti d'America,Collegeville,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",gsk,Stati Uniti d'America,San Diego,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",gsk,US,Cambridge,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",gsk,US,Collegeville,1,1
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",jazz,(unknown),(unknown),1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",jnj,IN,Hyderabad,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",lilly,CN,Shanghai,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",lilly,IN,Bangalore,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",lilly,US,San Diego,1,1
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",lilly,US,San Francisco,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",lilly,US,South San Francisco,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",merck,US,West Point,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",merck-kgaa,IN,Mumbai,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",merck-kgaa,US,Indianapolis,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",merck-kgaa,US,St. Louis,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",novartis,IN,Hyderabad (Office),1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",novartis,US,Cambridge (USA),1,1
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",novo-nordisk,DK,Måløv,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",novo-nordisk,US,Lexington,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",novo-nordisk,US,San Francisco,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",novo-nordisk,US,Waltham,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",roche,CH,Rotkreuz,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",roche,DE,Mannheim,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",sanofi,CN,Beijing,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",sanofi,CN,Chengdu,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",sanofi,CN,Hangzhou,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",sanofi,CZ,Praha 6 - Dejvice,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",sanofi,DE,Frankfurt,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",sanofi,FR,Lyon,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",sanofi,IN,Mumbai,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",sanofi,PL,Warsaw,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",sanofi,US,Moosic,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",sanofi,US,Swiftwater,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",sanofi,VN,Ho Chi Minh City,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",servier,FR,Gidy,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",servier,FR,SACLAY,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",servier,FR,SUR,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",takeda,JP,Fujisawa,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",takeda,US,Boston,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",ucb,US,Cambridge,1,0
+rna_therapeutics,"RNA therapeutics (mRNA, siRNA, antisense, LNP)",vertex,(unknown),Leiden Center I,1,1
+small_molecule,Small molecules,abbvie,US,North Chicago,48,0
+small_molecule,Small molecules,lilly,US,Indianapolis,42,7
+small_molecule,Small molecules,takeda,US,Boston,19,6
+small_molecule,Small molecules,roche,CH,Basel,18,0
+small_molecule,Small molecules,lilly,US,Houston,16,4
+small_molecule,Small molecules,amgen,US,Thousand Oaks,15,0
+small_molecule,Small molecules,bms,US,Cambridge,15,1
+small_molecule,Small molecules,merck,US,Rahway,13,0
+small_molecule,Small molecules,lilly,US,Lebanon,12,3
+small_molecule,Small molecules,boehringer-ingelheim,(unknown),(unknown),10,1
+small_molecule,Small molecules,jnj,BE,Beerse,9,0
+small_molecule,Small molecules,jazz,(unknown),(unknown),8,0
+small_molecule,Small molecules,bms,US,Princeton,7,0
+small_molecule,Small molecules,lilly,US,Boston,7,0
+small_molecule,Small molecules,merck,US,West Point,7,1
+small_molecule,Small molecules,amgen,US,South San Francisco,6,1
+small_molecule,Small molecules,astrazeneca,US,Cambridge,6,1
+small_molecule,Small molecules,bms,US,San Diego,6,1
+small_molecule,Small molecules,lilly,US,San Diego,6,0
+small_molecule,Small molecules,novartis,US,Cambridge (USA),6,0
+small_molecule,Small molecules,novo-nordisk,US,Petersburg,6,0
+small_molecule,Small molecules,takeda,JP,Fujisawa,6,2
+small_molecule,Small molecules,amgen,US,Washington,5,0
+small_molecule,Small molecules,gsk,US,Collegeville,5,2
+small_molecule,Small molecules,merck,US,Elkton,5,2
+small_molecule,Small molecules,takeda,US,Lexington,5,0
+small_molecule,Small molecules,abbvie,US,Irvine,4,0
+small_molecule,Small molecules,astrazeneca,IE,Blanchardstown Road North,4,0
+small_molecule,Small molecules,lilly,US,Pasadena,4,1
+small_molecule,Small molecules,lilly,US,San Francisco,4,2
+small_molecule,Small molecules,merck,US,South San Francisco,4,0
+small_molecule,Small molecules,merck-kgaa,US,Billerica,4,0
+small_molecule,Small molecules,novo-nordisk,US,Lexington,4,1
+small_molecule,Small molecules,roche,CN,Shanghai,4,1
+small_molecule,Small molecules,servier,US,Boston,4,1
+small_molecule,Small molecules,teva,US,West Chester,4,0
+small_molecule,Small molecules,abbvie,US,Worcester,3,0
+small_molecule,Small molecules,amgen,IN,Hyderabad,3,0
+small_molecule,Small molecules,amgen,US,Cambridge,3,0
+small_molecule,Small molecules,bayer,DE,Wuppertal,3,0
+small_molecule,Small molecules,gsk,GB,Stevenage,3,0
+small_molecule,Small molecules,gsk,Regno Unito,Stevenage,3,1
+small_molecule,Small molecules,gsk,Stati Uniti d'America,Collegeville,3,0
+small_molecule,Small molecules,jnj,US,San Diego,3,0
+small_molecule,Small molecules,lilly,US,Remote,3,0
+small_molecule,Small molecules,merck,US,Boston,3,0
+small_molecule,Small molecules,novartis,US,Morrisville,3,0
+small_molecule,Small molecules,sanofi,US,Cambridge (U.S.),3,0
+small_molecule,Small molecules,abbvie,SG,Singapore,2,0
+small_molecule,Small molecules,abbvie,US,San Francisco,2,0
+small_molecule,Small molecules,abbvie,US,Waltham,2,0
+small_molecule,Small molecules,amgen,DK,Copenhagen,2,0
+small_molecule,Small molecules,astrazeneca,GB,Cambridge,2,0
+small_molecule,Small molecules,astrazeneca,US,Boston,2,0
+small_molecule,Small molecules,astrazeneca,US,New Haven,2,2
+small_molecule,Small molecules,chiesi,IT,Parma,2,0
+small_molecule,Small molecules,incyte,US,Wilmington,2,0
+small_molecule,Small molecules,jazz,GB,Sittingbourne,2,0
+small_molecule,Small molecules,jnj,BE,Geel,2,0
+small_molecule,Small molecules,lilly,IN,Hyderabad,2,0
+small_molecule,Small molecules,lilly,US,South San Francisco,2,0
+small_molecule,Small molecules,merck-kgaa,US,St. Louis,2,0
+small_molecule,Small molecules,servier,FR,SUR,2,0
+small_molecule,Small molecules,servier,FR,SURESNES,2,0
+small_molecule,Small molecules,servier,FR,saclay,2,0
+small_molecule,Small molecules,takeda,IE,50 - 58 Baggot Street Lower,2,2
+small_molecule,Small molecules,vertex,US,San Diego,2,2
+small_molecule,Small molecules,abbvie,(unknown),Ludwigshafen,1,1
+small_molecule,Small molecules,abbvie,US,Florham Park,1,0
+small_molecule,Small molecules,abbvie,US,Mettawa,1,0
+small_molecule,Small molecules,abbvie,US,South San Francisco,1,0
+small_molecule,Small molecules,abbvie,US,Waco,1,0
+small_molecule,Small molecules,amgen,US,Holly Springs,1,0
+small_molecule,Small molecules,amgen,US,Juncos,1,0
+small_molecule,Small molecules,astrazeneca,CA,Mississauga,1,0
+small_molecule,Small molecules,astrazeneca,ES,Barcelona,1,0
+small_molecule,Small molecules,astrazeneca,SG,Singapore,1,0
+small_molecule,Small molecules,astrazeneca,US,South San Francisco,1,0
+small_molecule,Small molecules,bayer,IN,Vapi,1,0
+small_molecule,Small molecules,bms,GB,Moreton,1,0
+small_molecule,Small molecules,bms,IN,Hyderabad,1,0
+small_molecule,Small molecules,bms,US,Madison,1,0
+small_molecule,Small molecules,bms,US,New Brunswick,1,0
+small_molecule,Small molecules,csl,CH,Bern,1,0
+small_molecule,Small molecules,csl,CH,Glattbrugg,1,0
+small_molecule,Small molecules,gsk,CA,Mississauga,1,0
+small_molecule,Small molecules,gsk,GB,Barnard Castle,1,0
+small_molecule,Small molecules,gsk,Regno Unito,Ware,1,0
+small_molecule,Small molecules,gsk,Stati Uniti d'America,Branford,1,0
+small_molecule,Small molecules,gsk,Stati Uniti d'America,San Diego,1,0
+small_molecule,Small molecules,incyte,CH,Morges,1,0
+small_molecule,Small molecules,jnj,CN,Xian,1,0
+small_molecule,Small molecules,jnj,IN,Hyderabad,1,0
+small_molecule,Small molecules,jnj,US,Cambridge,1,0
+small_molecule,Small molecules,lilly,(unknown),(unknown),1,1
+small_molecule,Small molecules,lilly,ES,Alcobendas,1,0
+small_molecule,Small molecules,lilly,GB,BASINGSTOKE,1,0
+small_molecule,Small molecules,lilly,IN,Bangalore,1,0
+small_molecule,Small molecules,lilly,NL,Katwijk,1,0
+small_molecule,Small molecules,lilly,US,Huntsville,1,0
+small_molecule,Small molecules,lilly,US,Louisville,1,0
+small_molecule,Small molecules,merck-kgaa,CN,Guangzhou,1,0
+small_molecule,Small molecules,merck-kgaa,DE,Darmstadt,1,0
+small_molecule,Small molecules,merck-kgaa,IN,New Delhi,1,0
+small_molecule,Small molecules,merck-kgaa,JP,Tokyo,1,0
+small_molecule,Small molecules,merck-kgaa,Korea (the Republic of),Seoul,1,1
+small_molecule,Small molecules,merck-kgaa,US,Burlington,1,0
+small_molecule,Small molecules,novartis,US,Morrisville (North Carolina),1,1
+small_molecule,Small molecules,novo-nordisk,CN,Shanghai,1,0
+small_molecule,Small molecules,novo-nordisk,DK,Bagsværd,1,0
+small_molecule,Small molecules,novo-nordisk,US,Waltham,1,0
+small_molecule,Small molecules,organon,US,Florham Park,1,0
+small_molecule,Small molecules,roche,DE,Penzberg,1,0
+small_molecule,Small molecules,sanofi,DE,Frankfurt,1,0
+small_molecule,Small molecules,sanofi,US,New Jersey,1,0
+small_molecule,Small molecules,servier,FR,Gidy,1,0
+small_molecule,Small molecules,servier,FR,SACLAY,1,0
+small_molecule,Small molecules,sun-pharma,(unknown),Dewas SGO,1,0
+small_molecule,Small molecules,takeda,IE,(unknown),1,0
+small_molecule,Small molecules,takeda,JP,Fujisawa-shi,1,0
+small_molecule,Small molecules,takeda,JP,Osaka,1,0
+small_molecule,Small molecules,takeda,JP,Osaka (Juso),1,1
+small_molecule,Small molecules,takeda,US,Cambridge,1,0
+small_molecule,Small molecules,teva,IE,Waterford,1,0
+small_molecule,Small molecules,teva,IL,Kfar Saba,1,0
+small_molecule,Small molecules,ucb,US,Cambridge,1,1
+small_molecule,Small molecules,ucb,US,San Diego,1,0
+vaccine,Vaccines,sanofi,CN,Beijing,49,1
+vaccine,Vaccines,sanofi,CN,Hangzhou,49,2
+vaccine,Vaccines,sanofi,CN,Guangzhou,41,6
+vaccine,Vaccines,sanofi,IN,Hyderabad,35,0
+vaccine,Vaccines,sanofi,CN,Chengdu,31,1
+vaccine,Vaccines,sanofi,US,New Jersey,27,8
+vaccine,Vaccines,boehringer-ingelheim,(unknown),(unknown),25,0
+vaccine,Vaccines,gsk,CA,Quebec,21,0
+vaccine,Vaccines,sanofi,ES,Barcelona,19,0
+vaccine,Vaccines,takeda,DE,Singen,14,0
+vaccine,Vaccines,merck,US,Rahway,13,0
+vaccine,Vaccines,merck,US,West Point,13,2
+vaccine,Vaccines,sanofi,US,Waltham,13,1
+vaccine,Vaccines,gsk,SG,Tuas,12,0
+vaccine,Vaccines,gsk,US,Collegeville,12,0
+vaccine,Vaccines,astrazeneca,VN,Dong Da,11,0
+vaccine,Vaccines,gsk,Belgio,Wavre,11,3
+vaccine,Vaccines,gsk,US,Marietta,11,0
+vaccine,Vaccines,merck,US,North Wales,11,6
+vaccine,Vaccines,sanofi,SG,Singapore,11,1
+vaccine,Vaccines,sanofi,US,Morristown,11,1
+vaccine,Vaccines,sanofi,US,Swiftwater,11,0
+vaccine,Vaccines,takeda,DE,Oranienburg,11,0
+vaccine,Vaccines,gsk,Stati Uniti d'America,Collegeville,10,0
+vaccine,Vaccines,sanofi,CA,Toronto,10,0
+vaccine,Vaccines,sanofi,CO,Bogota,10,0
+vaccine,Vaccines,astrazeneca,VN,District 1,9,0
+vaccine,Vaccines,takeda,IN,Bengaluru,9,1
+vaccine,Vaccines,gsk,Regno Unito,London,8,0
+vaccine,Vaccines,gsk,TW,Taipei,8,6
+vaccine,Vaccines,astrazeneca,US,Gaithersburg,7,1
+vaccine,Vaccines,sanofi,DE,Berlin,7,3
+vaccine,Vaccines,sanofi,FR,Gentilly,7,5
+vaccine,Vaccines,astrazeneca,NL,Nijmegen,6,0
+vaccine,Vaccines,gsk,FR,Evreux,6,0
+vaccine,Vaccines,gsk,Francia,Evreux,6,0
+vaccine,Vaccines,gsk,GB,Stevenage,6,0
+vaccine,Vaccines,gsk,Stati Uniti d'America,Marietta,6,0
+vaccine,Vaccines,sanofi,US,Cambridge (U.S.),6,0
+vaccine,Vaccines,csl,US,Summit,5,2
+vaccine,Vaccines,gsk,Germania,Marburg,5,0
+vaccine,Vaccines,gsk,Giappone,Akasaka,5,1
+vaccine,Vaccines,gsk,JP,Akasaka,5,0
+vaccine,Vaccines,gsk,Stati Uniti d'America,Philadelphia,5,3
+vaccine,Vaccines,gsk,US,Durham,5,0
+vaccine,Vaccines,astrazeneca,US,Cambridge,4,0
+vaccine,Vaccines,daiichi-sankyo,(unknown),(unknown),4,0
+vaccine,Vaccines,gsk,DE,München,4,0
+vaccine,Vaccines,gsk,ID,DKI Jakarta,4,0
+vaccine,Vaccines,gsk,US,King of Prussia,4,0
+vaccine,Vaccines,gsk,US,Waltham,4,0
+vaccine,Vaccines,abbott,(unknown),(unknown),3,3
+vaccine,Vaccines,abbott,VN,Ho Chi Minh City,3,1
+vaccine,Vaccines,amgen,US,Thousand Oaks,3,1
+vaccine,Vaccines,gsk,BE,Rixensart,3,1
+vaccine,Vaccines,gsk,BE,Wavre,3,0
+vaccine,Vaccines,gsk,BR,São Paulo,3,0
+vaccine,Vaccines,gsk,GB,London,3,1
+vaccine,Vaccines,gsk,GB,Ware RD,3,0
+vaccine,Vaccines,gsk,ID,Jakarta Selatan,3,0
+vaccine,Vaccines,gsk,ID,Jakarta Timur,3,0
+vaccine,Vaccines,gsk,IN,Bengaluru,3,0
+vaccine,Vaccines,gsk,Regno Unito,Stevenage,3,0
+vaccine,Vaccines,gsk,Stati Uniti d'America,Waltham,3,0
+vaccine,Vaccines,gsk,US,Philadelphia,3,0
+vaccine,Vaccines,merck,US,De Millsboro,3,0
+vaccine,Vaccines,merck,US,South San Francisco,3,0
+vaccine,Vaccines,merck-kgaa,US,Billerica,3,0
+vaccine,Vaccines,sanofi,BE,Diegem,3,3
+vaccine,Vaccines,sanofi,FR,Marcy-L' Etoile,3,0
+vaccine,Vaccines,sanofi,HU,Budapest,3,0
+vaccine,Vaccines,sanofi,MX,"Ciudad de Mexico, CDMX",3,0
+vaccine,Vaccines,takeda,PL,Warsaw,3,0
+vaccine,Vaccines,takeda,US,Boston,3,0
+vaccine,Vaccines,abbott,IN,Mumbai,2,1
+vaccine,Vaccines,bms,NL,Leiden,2,0
+vaccine,Vaccines,csl,NL,Amsterdam,2,0
+vaccine,Vaccines,gsk,AR,Buenos Aires,2,1
+vaccine,Vaccines,gsk,CA,Mississauga,2,0
+vaccine,Vaccines,gsk,FR,Amand,2,0
+vaccine,Vaccines,gsk,FR,Mayenne,2,0
+vaccine,Vaccines,gsk,Francia,Amand,2,0
+vaccine,Vaccines,gsk,ID,Sumatera Utara,2,0
+vaccine,Vaccines,gsk,IL,Israel,2,2
+vaccine,Vaccines,gsk,IT,Rosia,2,0
+vaccine,Vaccines,gsk,IT,Siena,2,0
+vaccine,Vaccines,gsk,Polonia,Warsaw,2,0
+vaccine,Vaccines,gsk,Stati Uniti d'America,Cambridge,2,0
+vaccine,Vaccines,gsk,Stati Uniti d'America,Durham,2,0
+vaccine,Vaccines,gsk,Stati Uniti d'America,Hamilton,2,0
+vaccine,Vaccines,gsk,Stati Uniti d'America,King of Prussia,2,0
+vaccine,Vaccines,gsk,Stati Uniti d'America,Phoenix,2,1
+vaccine,Vaccines,gsk,TW,Motian Tower Zhongzheng District,2,2
+vaccine,Vaccines,gsk,US,San Francisco,2,0
+vaccine,Vaccines,gsk,VN,Hanoi,2,0
+vaccine,Vaccines,jnj,US,Spring House,2,0
+vaccine,Vaccines,jnj,US,Wilson,2,0
+vaccine,Vaccines,lilly,US,Boston,2,0
+vaccine,Vaccines,lilly,US,Indianapolis,2,0
+vaccine,Vaccines,merck,(unknown),(unknown),2,2
+vaccine,Vaccines,merck,US,Millsboro,2,0
+vaccine,Vaccines,merck-kgaa,Korea (the Republic of),Seoul,2,0
+vaccine,Vaccines,merck-kgaa,US,Carlsbad,2,0
+vaccine,Vaccines,roche,CN,Shanghai,2,0
+vaccine,Vaccines,sanofi,HK,Wong Chuk Hang,2,2
+vaccine,Vaccines,sanofi,KR,Seoul,2,1
+vaccine,Vaccines,sanofi,MX,Toluca,2,0
+vaccine,Vaccines,sanofi,TW,"Xinyi Dist.,",2,2
+vaccine,Vaccines,takeda,IN,Mumbai,2,2
+vaccine,Vaccines,takeda,JP,Hikari,2,1
+vaccine,Vaccines,takeda,US,Lexington,2,0
+vaccine,Vaccines,abbott,CO,Barranquilla,1,0
+vaccine,Vaccines,abbott,CO,Medellin,1,0
+vaccine,Vaccines,abbott,IN,GUWAHATI,1,0
+vaccine,Vaccines,abbvie,US,Irvine,1,0
+vaccine,Vaccines,amgen,DE,Munich (Research),1,0
+vaccine,Vaccines,astrazeneca,DE,Hamburg,1,0
+vaccine,Vaccines,astrazeneca,FR,Courbevoie,1,0
+vaccine,Vaccines,astrazeneca,US,Boston,1,1
+vaccine,Vaccines,bms,US,(unknown),1,0
+vaccine,Vaccines,bms,US,Brisbane,1,0
+vaccine,Vaccines,boehringer-ingelheim,(unknown),CN,1,0
+vaccine,Vaccines,boehringer-ingelheim,(unknown),MA,1,0
+vaccine,Vaccines,csl,AR,Buenos Aires,1,0
+vaccine,Vaccines,csl,GB,Liverpool,1,0
+vaccine,Vaccines,csl,GB,Maidenhead,1,0
+vaccine,Vaccines,csl,US,AUSTIN,1,0
+vaccine,Vaccines,csl,US,FORT WAYNE,1,1
+vaccine,Vaccines,csl,US,Gainesville,1,0
+vaccine,Vaccines,csl,US,HOLLY SPRINGS,1,0
+vaccine,Vaccines,csl,US,Indianapolis,1,1
+vaccine,Vaccines,csl,US,King of Prussia,1,0
+vaccine,Vaccines,csl,US,Washington,1,0
+vaccine,Vaccines,gsk,AU,Sydney Metro,1,1
+vaccine,Vaccines,gsk,Belgio,Rixensart,1,0
+vaccine,Vaccines,gsk,CA,(unknown),1,1
+vaccine,Vaccines,gsk,CA,Calgary,1,1
+vaccine,Vaccines,gsk,CA,Montreal,1,0
+vaccine,Vaccines,gsk,CA,Regina,1,1
+vaccine,Vaccines,gsk,CA,Vancouver,1,1
+vaccine,Vaccines,gsk,CO,Medellín,1,0
+vaccine,Vaccines,gsk,CR,San Jose,1,0
+vaccine,Vaccines,gsk,DE,Heidelberg,1,0
+vaccine,Vaccines,gsk,Danemark,Vallensbæk Strand,1,1
+vaccine,Vaccines,gsk,Francia,Rueil Malmaison,1,0
+vaccine,Vaccines,gsk,GB,Barnard Castle,1,0
+vaccine,Vaccines,gsk,GB,Irvine,1,0
+vaccine,Vaccines,gsk,GB,Ware,1,0
+vaccine,Vaccines,gsk,GR,Athens,1,1
+vaccine,Vaccines,gsk,Germania,Heidelberg,1,0
+vaccine,Vaccines,gsk,Germania,Munich,1,0
+vaccine,Vaccines,gsk,Germania,München,1,0
+vaccine,Vaccines,gsk,Giappone,Field Worker,1,1
+vaccine,Vaccines,gsk,Giappone,Imaichi,1,0
+vaccine,Vaccines,gsk,Görögország,Athens,1,0
+vaccine,Vaccines,gsk,HK,The Gateway,1,1
+vaccine,Vaccines,gsk,ID,Aceh,1,1
+vaccine,Vaccines,gsk,ID,Jawa Timur,1,1
+vaccine,Vaccines,gsk,ID,Sulawesi Selatan,1,0
+vaccine,Vaccines,gsk,ID,Sumatera Selatan,1,0
+vaccine,Vaccines,gsk,KR,Seoul,1,1
+vaccine,Vaccines,gsk,MX,Mexico City,1,0
+vaccine,Vaccines,gsk,MX,Monterrey,1,0
+vaccine,Vaccines,gsk,MX,Tijuana,1,0
+vaccine,Vaccines,gsk,Messico,Querétaro,1,0
+vaccine,Vaccines,gsk,NZ,Regional,1,0
+vaccine,Vaccines,gsk,PE,(unknown),1,0
+vaccine,Vaccines,gsk,PK,Karachi,1,0
+vaccine,Vaccines,gsk,Paesi Bassi,Amersfoort,1,1
+vaccine,Vaccines,gsk,Paesi Bassi,Netherlands,1,1
+vaccine,Vaccines,gsk,Perù,(unknown),1,0
+vaccine,Vaccines,gsk,Polonia,Poznan,1,0
+vaccine,Vaccines,gsk,Polonia,Poznan Grunwaldzka,1,0
+vaccine,Vaccines,gsk,Regno Unito,Harlow,1,0
+vaccine,Vaccines,gsk,Regno Unito,Ware,1,0
+vaccine,Vaccines,gsk,SA,Jeddah,1,0
+vaccine,Vaccines,gsk,SG,Singapore,1,0
+vaccine,Vaccines,gsk,Spagna,Burgos,1,0
+vaccine,Vaccines,gsk,Stati Uniti d'America,Atlanta South,1,0
+vaccine,Vaccines,gsk,Stati Uniti d'America,Fresno,1,0
+vaccine,Vaccines,gsk,Stati Uniti d'America,Illinois Central,1,0
+vaccine,Vaccines,gsk,Stati Uniti d'America,Las Vegas,1,0
+vaccine,Vaccines,gsk,Stati Uniti d'America,Mobile,1,0
+vaccine,Vaccines,gsk,Stati Uniti d'America,Montgomery,1,1
+vaccine,Vaccines,gsk,Stati Uniti d'America,Raleigh East,1,0
+vaccine,Vaccines,gsk,Stati Uniti d'America,San Diego,1,0
+vaccine,Vaccines,gsk,Stati Uniti d'America,St Petersburg,1,0
+vaccine,Vaccines,gsk,Stati Uniti d'America,Trenton,1,0
+vaccine,Vaccines,gsk,Stati Uniti d'America,Zebulon,1,0
+vaccine,Vaccines,gsk,Szingapúr,Tuas,1,0
+vaccine,Vaccines,gsk,TW,Kaohsiung,1,0
+vaccine,Vaccines,gsk,TW,Taichung,1,1
+vaccine,Vaccines,gsk,Taïwan,Motian Tower Zhongzheng District,1,1
+vaccine,Vaccines,gsk,Thailandia,(unknown),1,0
+vaccine,Vaccines,gsk,US,California Central,1,1
+vaccine,Vaccines,gsk,US,Cambridge,1,0
+vaccine,Vaccines,gsk,US,Charleston South,1,0
+vaccine,Vaccines,gsk,US,Chicago,1,1
+vaccine,Vaccines,gsk,US,Indianapolis North,1,0
+vaccine,Vaccines,gsk,US,Knoxville,1,0
+vaccine,Vaccines,gsk,US,Las Vegas,1,1
+vaccine,Vaccines,gsk,US,Orlando,1,1
+vaccine,Vaccines,gsk,US,Zebulon,1,0
+vaccine,Vaccines,gsk,VN,Ho Chi Minh City,1,0
+vaccine,Vaccines,gsk,VN,North Provinces,1,1
+vaccine,Vaccines,jnj,BE,Gent,1,0
+vaccine,Vaccines,jnj,US,Malvern,1,0
+vaccine,Vaccines,jnj,US,Raritan,1,0
+vaccine,Vaccines,lilly,US,Annapolis,1,0
+vaccine,Vaccines,lilly,US,San Diego,1,0
+vaccine,Vaccines,merck,US,Arkansas,1,0
+vaccine,Vaccines,merck,US,Chicago,1,0
+vaccine,Vaccines,merck,US,De Soto,1,0
+vaccine,Vaccines,merck,US,Los Angeles,1,0
+vaccine,Vaccines,merck,US,Lower Gwynedd Township,1,0
+vaccine,Vaccines,merck,US,REMOTE,1,1
+vaccine,Vaccines,merck,US,Spokane,1,0
+vaccine,Vaccines,merck,US,Wilson,1,0
+vaccine,Vaccines,merck,US,Worthington,1,0
+vaccine,Vaccines,merck-kgaa,IN,Ahmedabad,1,0
+vaccine,Vaccines,merck-kgaa,IN,Hyderabad,1,0
+vaccine,Vaccines,merck-kgaa,IN,New Delhi,1,0
+vaccine,Vaccines,merck-kgaa,US,Jaffrey,1,0
+vaccine,Vaccines,roche,DE,Mannheim,1,0
+vaccine,Vaccines,sanofi,(unknown),(unknown),1,0
+vaccine,Vaccines,sanofi,AU,Woolloongabba,1,0
+vaccine,Vaccines,sanofi,BR,Suzano,1,0
+vaccine,Vaccines,sanofi,CN,Shanghai,1,0
+vaccine,Vaccines,sanofi,CZ,Praha 6 - Dejvice,1,0
+vaccine,Vaccines,sanofi,DK,Østerbro,1,1
+vaccine,Vaccines,sanofi,FR,Le Trait,1,0
+vaccine,Vaccines,sanofi,FR,Lyon,1,1
+vaccine,Vaccines,sanofi,GB,Reading,1,0
+vaccine,Vaccines,sanofi,IN,Mumbai,1,1
+vaccine,Vaccines,sanofi,JP,Tokyo,1,0
+vaccine,Vaccines,sanofi,MX,Cuautitlan,1,0
+vaccine,Vaccines,sanofi,MY,Kuala Lumpur,1,1
+vaccine,Vaccines,sanofi,PL,Warsaw,1,0
+vaccine,Vaccines,sanofi,SE,Stockholm,1,1
+vaccine,Vaccines,sanofi,US,Moosic,1,1
+vaccine,Vaccines,sanofi,VN,Ho Chi Minh City,1,0
+vaccine,Vaccines,sanofi,ZA,Johannesburg,1,0
+vaccine,Vaccines,takeda,AT,Orth a.d. Donau,1,0
+vaccine,Vaccines,takeda,CH,Glattpark-Opfikon,1,1
+vaccine,Vaccines,takeda,ID,Jakarta,1,1
+vaccine,Vaccines,takeda,ID,Makassar,1,1
+vaccine,Vaccines,takeda,IE,(unknown),1,0
+vaccine,Vaccines,takeda,IE,Kilruddery,1,0
+vaccine,Vaccines,takeda,IN,"Bhartiya City, Thanisandra Main Road, Bengaluru",1,0
+vaccine,Vaccines,takeda,IN,Delhi,1,1
+vaccine,Vaccines,takeda,IN,Telangana - Virtual,1,1
+vaccine,Vaccines,takeda,JP,Fujisawa,1,0
+vaccine,Vaccines,takeda,JP,Osaka (Juso),1,0
+vaccine,Vaccines,takeda,JP,Tokyo,1,0
+vaccine,Vaccines,takeda,PL,Lodz,1,0
+vaccine,Vaccines,teva,AU,Sydney,1,0
+vaccine,Vaccines,ucb,GB,Slough,1,0
+vaccine,Vaccines,ucb,US,San Diego,1,0

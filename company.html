@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Companies · Pharma Talent Atlas</title>
+<meta name="description" content="Daily snapshots of public job postings from the largest pharma companies, turned into posting lifecycles and structured tags. Coverage, caveats and downloads included.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314221c'/%3E%3Crect x='6' y='6' width='8' height='8' fill='%235b93f5'/%3E%3Crect x='18' y='6' width='8' height='8' fill='%235b93f5'/%3E%3Crect x='6' y='18' width='8' height='8' fill='%235b93f5'/%3E%3Crect x='19' y='19' width='6' height='6' fill='none' stroke='%23f1f4ee' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/atlas.css">
+<script>try{var t=localStorage.getItem("atlas-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <p class="brand"><a class="wordmark" href="index.html">Pharma Talent Atlas</a> <span class="market">Job postings at the largest pharma companies</span></p>
+    <nav class="site-nav" aria-label="Sections">
+      <ul>
+      <li><a href="index.html">Overview</a></li>
+      <li><a href="company.html" aria-current="page">Companies</a></li>
+      <li><a href="new.html">New and closed</a></li>
+      <li><a href="explorer.html">Explorer</a></li>
+      <li><a href="survival.html">Durations</a></li>
+      <li><a href="terms.html">Distinctive terms</a></li>
+      <li><a href="postings.html">Postings</a></li>
+      <li><a href="downloads.html">Downloads</a></li>
+      <li><a href="methodology.html">Methodology</a></li>
+      </ul>
+    </nav>
+    <button id="theme-toggle" class="theme" type="button">Dark mode</button>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+
+<header class="page-head">
+  <p class="dateline">Company profile</p>
+  <h1 id="co-title">Company</h1>
+  <p class="standfirst" id="co-lede"></p>
+  <div class="filters"><label>Company<select id="co-select"></select></label></div>
+</header>
+<section class="band" aria-labelledby="h-glance"><div class="row">
+  <h2 class="label" id="h-glance">At a glance</h2>
+  <div class="stats" id="co-tiles"></div>
+  <aside class="note" aria-label="Crawl record"><dl class="facts" id="co-facts"></dl></aside>
+</div></section>
+<section class="band" aria-labelledby="h-who"><div class="row">
+  <h2 class="label" id="h-who">Who they are hiring<small>open postings</small></h2>
+  <div class="wide two-col">
+    <figure class="fig"><h3>Function mix</h3><p class="cap">Function family from the job title, by rule.</p><div id="co-function"></div></figure>
+    <figure class="fig"><h3>Seniority mix</h3><p class="cap">From title keywords. "Unknown" means no keyword matched.</p><div id="co-seniority"></div></figure>
+  </div>
+</div></section>
+<section class="band" aria-labelledby="h-what"><div class="row">
+  <h2 class="label" id="h-what">What the work involves<small>share of open postings that mention each</small></h2>
+  <div class="wide three-col">
+    <figure class="fig"><h3>Modalities</h3><p class="cap">Mentioned in the title or description.</p><div id="co-modality"></div></figure>
+    <figure class="fig"><h3>Skills and techniques</h3><p class="cap">The 15 most mentioned.</p><div id="co-skill"></div></figure>
+    <figure class="fig"><h3>Therapeutic areas</h3><p class="cap">The 10 most mentioned.</p><div id="co-ta"></div></figure>
+  </div>
+</div></section>
+<section class="band" aria-labelledby="h-where"><div class="row">
+  <h2 class="label" id="h-where">Where<small>hiring hubs</small></h2>
+  <div class="wide two-col">
+    <figure class="fig"><h3>Largest sites</h3><p class="cap" id="co-hub-sub"></p><div id="co-hubs"></div></figure>
+    <figure class="fig"><h3>Most similar companies</h3><p class="cap">Cosine similarity of skill and modality profiles, weighted by how distinctive each concept is. It compares posting text, not business models.</p><div id="co-similar" style="margin-top:.6rem"></div></figure>
+  </div>
+</div></section>
+<section class="band" aria-labelledby="h-time"><div class="row">
+  <h2 class="label" id="h-time">Over time</h2>
+  <div class="wide two-col">
+    <figure class="fig"><h3>Open postings</h3><p class="cap">Postings not yet confirmed closed at the end of each crawl day. This includes postings missing from the latest crawl that wait for a second complete crawl.</p><div id="co-stock"></div></figure>
+    <figure class="fig"><h3>New and closed postings per week</h3><p class="cap">New excludes postings already open at the first crawl. The daily counts are on the <a href="new.html">New and closed</a> page.</p><div id="co-flow"></div></figure>
+    <figure class="fig"><h3>Posting duration</h3><p class="cap">Kaplan–Meier estimate: the share of postings still open, by age in days.</p><div id="co-survival"></div></figure>
+  </div>
+</div></section>
+<section class="band" aria-labelledby="h-terms"><div class="row">
+  <h2 class="label" id="h-terms">Distinctive terms</h2>
+  <figure class="fig"><p class="cap" style="margin-top:0">Words over-represented in this company's descriptions against all others (weighted log-odds, shown as a z-score).</p><div id="co-terms"></div></figure>
+</div></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div class="foot-notes">
+      <p>Public job postings only. Postings are not hires, coverage is partial, and tags are machine-made. Read the <a href="methodology.html">methodology and caveats</a> before using any number.</p>
+      <p>The first version of the code, the registry, the labels and this design were written by Claude (an AI model) at Emma Zhao's direction in December 2026, and have not yet been checked line by line by a person.</p>
+    </div>
+    <div class="foot-links">
+      <p>Data through 19 December 2026. Built 2026-12-19T11:15:41+00:00 by pharma-talent-atlas 0.1.0.</p>
+      <p><a href="downloads.html">Downloads</a><span class="sep" aria-hidden="true">/</span><a href="https://github.com/EmmaZhao422/pharma-talent-atlas">Source on GitHub</a><span class="sep" aria-hidden="true">/</span><a href="https://emmazhao422.github.io/">Emma Zhao</a></p>
+      <p>Code: MIT. Derived data: CC BY 4.0. Job-description text is not redistributed.</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/charts.js"></script>
+<script src="assets/app.js"></script>
+<script>AtlasPages.company();</script>
+</body>
+</html>

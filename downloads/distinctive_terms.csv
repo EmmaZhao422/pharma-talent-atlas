@@ -1,0 +1,1411 @@
+group_type,group,rank,term,z,delta,delta_lo,delta_hi,stable,count_group,count_rest
+company,abbott,1,division,46.488,3.2735,3.0672,3.5075,True,606,302
+company,abbott,2,diagnostics,35.091,2.2421,2.015,2.4284,True,420,587
+company,abbott,3,now,33.006,1.7137,1.5738,1.8322,True,527,1250
+company,abbott,4,nutrition,32.091,3.7075,2.9768,4.889,True,307,99
+company,abbott,5,devices,31.935,1.9228,1.7701,2.0549,True,419,806
+company,abbott,6,live,29.068,1.5757,1.3841,1.7755,True,465,1266
+company,abbott,7,medical devices,28.805,2.1224,1.956,2.2789,True,301,474
+company,abbott,8,millions people,28.407,2.5211,2.2819,2.7617,True,247,261
+company,abbott,9,device,27.896,1.5066,1.292,1.6993,True,460,1342
+company,abbott,10,adult,27.454,3.0602,2.7342,3.4028,True,211,130
+company,abbott,11,science-based,27.181,2.699,2.2535,3.2738,True,216,191
+company,abbott,12,count,26.604,2.9788,2.5061,3.4782,True,199,133
+company,abbott,13,help get,26.248,3.5381,3.2146,3.9387,True,199,76
+company,abbott,14,people around,25.368,2.201,1.9588,2.4508,True,224,326
+company,abbott,15,family,24.589,2.1866,1.8921,2.4789,True,212,313
+company,abbott,16,facebook,23.978,2.8904,2.4993,3.3551,True,163,119
+company,abbott,17,millions,22.943,1.633,1.4403,1.8459,True,274,704
+company,abbott,18,bodies,22.711,1.8237,1.6201,2.0429,True,228,484
+company,abbott,19,help people,22.706,2.5384,2.2349,2.7977,True,157,163
+company,abbott,20,brands,22.589,1.6729,1.5011,1.8924,True,256,632
+company,abbott,21,medical device,22.577,1.4575,1.1951,1.7071,True,318,974
+company,abbott,22,heart,22.521,1.6706,1.4473,1.8913,True,255,631
+company,abbott,23,develops,21.086,1.2279,1.0349,1.4001,True,371,1430
+company,abbott,24,get,20.846,1.4262,1.2294,1.6112,True,281,888
+company,abbott,25,around world,20.758,1.3895,1.2,1.5814,True,291,954
+company,abbott,26,diagnostic,20.726,1.7355,1.505,1.9754,True,204,473
+company,abbott,27,keeping,20.72,1.645,1.3528,1.9543,True,221,561
+company,abbott,28,pain,20.599,2.4489,2.1411,2.7221,True,133,151
+company,abbott,29,helping,20.485,1.1936,1.0262,1.3432,True,368,1468
+company,abbott,30,divisional,20.053,2.5515,2.2236,2.8918,True,122,125
+company,abbvie,1,in-field,22.962,3.7661,3.0273,4.479,True,177,47
+company,abbvie,2,credentials,20.673,2.9213,1.7784,3.8124,True,131,81
+company,abbvie,3,aesthetics,20.297,4.2812,3.8755,4.8151,True,164,26
+company,abbvie,4,commensurate,20.049,2.6797,1.6337,3.5666,True,127,100
+company,abbvie,5,degree health,19.825,2.5754,1.098,3.4161,True,127,111
+company,abbvie,6,code conduct,19.741,2.1268,1.3237,2.71,True,149,204
+company,abbvie,7,reasonable,19.405,2.4252,1.3268,3.1299,True,127,129
+company,abbvie,8,material handling,19.345,2.4819,1.2735,3.3169,True,124,119
+company,abbvie,9,pass,18.944,2.1896,0.9653,2.9147,True,133,171
+company,abbvie,10,sciences pharmacy,18.501,2.0307,0.925,2.7557,True,138,208
+company,abbvie,11,health sciences,17.92,2.0931,0.6796,2.9539,True,125,177
+company,abbvie,12,car,17.713,1.7891,0.9556,2.4546,True,149,286
+company,abbvie,13,policies applicable,17.637,2.3947,1.2739,3.1943,True,106,111
+company,abbvie,14,neuroscience,17.321,1.7413,1.4514,2.0326,True,148,298
+company,abbvie,15,brand performance,17.183,2.2826,1.1729,3.0921,True,105,123
+company,abbvie,16,powered,16.819,1.9882,0.7332,2.7526,True,117,184
+company,abbvie,17,distance,16.473,2.1224,0.6825,2.9883,True,104,143
+company,abbvie,18,identify develop,16.467,1.9622,0.6944,2.742,True,114,184
+company,abbvie,19,credentialing,16.076,2.1849,0.2711,3.1978,True,96,124
+company,abbvie,20,good standing,15.61,2.0527,0.2463,3.2169,True,97,143
+company,abbvie,21,possesses,15.6,1.7522,0.8322,2.4793,True,119,237
+company,abbvie,22,record success,15.348,2.1732,0.7453,3.1559,True,88,115
+company,abbvie,23,peers,14.934,1.1779,0.7865,1.5607,True,206,729
+company,abbvie,24,verbally,14.729,2.0204,0.4559,2.929,True,88,134
+company,abbvie,25,applicable,14.678,0.6355,0.4724,0.8067,True,620,3778
+company,abbvie,26,bar,14.48,1.9301,1.5381,2.3479,True,90,150
+company,abbvie,27,needs customer,14.38,2.0817,-0.0907,3.2363,False,81,116
+company,abbvie,28,quickly,14.324,1.0428,0.6108,1.4438,True,235,952
+company,abbvie,29,hired,14.163,1.6501,0.3187,2.4815,True,107,236
+company,abbvie,30,degree least,14.11,1.8398,-0.0313,2.6857,False,91,166
+company,amgen,1,expect,58.021,2.8532,2.7132,3.0201,True,1123,654
+company,amgen,2,careers,53.966,3.078,2.8826,3.2436,True,968,450
+company,amgen,3,contributions,51.64,2.7038,2.5593,2.8581,True,904,611
+company,amgen,4,seek,51.242,2.8755,2.7275,3.0533,True,875,498
+company,amgen,5,let,49.202,3.6508,3.4462,3.8564,True,874,229
+company,amgen,6,serve patients,48.914,4.1576,3.4841,4.8905,True,1014,160
+company,amgen,7,basic,46.472,1.59,1.4826,1.6932,True,1268,2613
+company,amgen,8,unique,46.118,2.048,1.8618,2.1971,True,896,1167
+company,amgen,9,vital,45.669,3.0472,2.8648,3.2333,True,693,332
+company,amgen,10,incentives,43.059,3.916,3.6487,4.1455,True,722,145
+company,amgen,11,different,43.053,1.7454,1.6158,1.8584,True,953,1680
+company,amgen,12,yet,42.748,4.4841,4.2232,4.8107,True,888,101
+company,amgen,13,deadline,42.184,3.7358,3.4607,3.9755,True,657,158
+company,amgen,14,doctorate,40.68,3.5147,3.1942,3.9827,True,580,174
+company,amgen,15,world,40.421,1.5139,1.4079,1.6125,True,1033,2296
+company,amgen,16,associate degree,39.034,2.5813,2.2789,2.8239,True,528,403
+company,amgen,17,application deadline,38.133,4.3044,3.9355,4.6386,True,654,89
+company,amgen,18,sponsorship,37.533,2.1344,1.8171,2.3873,True,568,678
+company,amgen,19,serve,34.227,1.1747,1.0861,1.2552,True,1120,3495
+company,amgen,20,award-winning,33.426,4.7382,4.3896,5.1678,True,613,54
+company,amgen,21,master degree,33.384,1.3456,1.1854,1.4996,True,849,2232
+company,amgen,22,win,33.059,2.8539,2.4187,3.3375,True,365,212
+company,amgen,23,long-term,32.888,1.4023,1.217,1.5722,True,771,1915
+company,amgen,24,long-term incentives,32.527,5.1521,4.83,5.5283,True,722,42
+company,amgen,25,doctorate degree,31.661,4.7988,4.4286,5.3244,True,567,47
+company,amgen,26,associate,31.111,1.3168,1.0939,1.549,True,764,2067
+company,amgen,27,thrive,29.126,1.7377,1.4448,1.9879,True,439,779
+company,amgen,28,master,28.963,1.0318,0.8955,1.1503,True,1006,3621
+company,amgen,29,application,26.907,1.0878,0.9059,1.2344,True,791,2691
+company,amgen,30,change,26.093,0.894,0.8231,0.9757,True,1057,4367
+company,astellas,1,courage,31.324,4.6184,4.3166,5.0126,True,63,170
+company,astellas,2,sense urgency,30.043,4.2331,3.9866,4.4986,True,63,250
+company,astellas,3,outcome,29.616,4.0802,3.8594,4.2729,True,64,296
+company,astellas,4,urgency,26.131,3.4121,3.1939,3.5798,True,65,587
+company,astellas,5,sense,24.402,3.1763,2.9002,3.4264,True,64,732
+company,astellas,6,behaviors,19.076,2.8648,2.5933,3.1204,True,47,734
+company,astellas,7,careers,18.974,2.4961,2.2679,2.7048,True,60,1358
+company,astellas,8,scope,17.215,2.1263,2.0161,2.2252,True,67,2201
+company,astellas,9,purpose,15.601,1.9052,1.7713,2.0101,True,68,2792
+company,astellas,10,integrity,14.893,1.83,1.7036,1.9314,True,67,2968
+company,astellas,11,values,14.705,2.1238,1.8761,2.3227,True,49,1612
+company,astellas,12,accountability,14.424,1.7985,1.6397,1.9188,True,65,2972
+company,astellas,13,essential,13.647,1.7703,1.5648,1.9487,True,60,2822
+company,astellas,14,benefits,12.789,1.6419,1.4546,1.789,True,61,3267
+company,astellas,15,continue,12.549,2.4591,2.1573,2.764,True,27,633
+company,astellas,16,li-onsite,12.423,2.7842,2.2548,3.2652,True,21,355
+company,astellas,17,li-hybrid,12.38,2.3342,1.9962,2.6172,True,29,771
+company,astellas,18,organizational,12.146,1.4958,1.324,1.6098,True,66,4100
+company,astellas,19,onsite,12.004,2.3018,1.9503,2.6207,True,28,769
+company,astellas,20,location,11.482,1.3907,1.2605,1.509,True,68,4700
+company,astellas,21,one,11.423,1.4269,1.2512,1.5733,True,64,4263
+company,astellas,22,focus,11.394,1.412,1.266,1.5347,True,65,4396
+company,astellas,23,innovation,11.212,1.4001,1.2287,1.5545,True,64,4381
+company,astellas,24,capabilities,9.749,1.2544,1.119,1.3707,True,60,4762
+company,astellas,25,impact,8.633,1.0476,0.9281,1.1514,True,67,6569
+company,astellas,26,permanent,7.997,2.1626,1.5344,2.6902,True,14,442
+company,astellas,27,intelligent,7.145,2.2923,1.3593,2.7426,True,10,277
+company,astellas,28,distance,6.908,2.3383,1.3183,3.0952,True,9,238
+company,astellas,29,importance,6.851,2.1934,1.5172,2.643,True,10,306
+company,astellas,30,require,6.805,1.4856,1.0536,1.8138,True,21,1315
+company,astrazeneca,1,closing,56.131,3.6016,3.4414,3.7935,True,657,385
+company,astrazeneca,2,posted,51.933,4.3489,3.9973,4.8052,True,656,182
+company,astrazeneca,3,date,51.517,2.5317,2.3518,2.673,True,656,1121
+company,astrazeneca,4,closing date,47.031,4.8609,4.614,5.1341,True,656,109
+company,astrazeneca,5,desirable,33.676,2.0907,1.9536,2.2431,True,357,947
+company,astrazeneca,6,accountabilities,31.071,2.0621,1.9137,2.2392,True,310,846
+company,astrazeneca,7,life-changing medicines,27.838,3.3178,3.0654,3.636,True,161,125
+company,astrazeneca,8,bold,27.091,2.2836,2.087,2.5348,True,205,448
+company,astrazeneca,9,essential,26.68,1.3719,1.2051,1.5357,True,447,2435
+company,astrazeneca,10,ambition,22.492,1.9464,1.7164,2.1564,True,177,542
+company,astrazeneca,11,life-changing,22.428,1.9319,1.7379,2.1492,True,178,553
+company,astrazeneca,12,typical,21.184,2.6256,2.2852,2.9163,True,107,166
+company,astrazeneca,13,entrepreneurial,20.319,2.0796,1.8703,2.3408,True,131,351
+company,astrazeneca,14,prescription,19.219,2.4914,1.9431,2.9664,True,93,165
+company,astrazeneca,15,days week,19.109,1.8187,1.5944,2.0094,True,142,494
+company,astrazeneca,16,medicines,19.012,1.0779,0.9421,1.2407,True,353,2580
+company,astrazeneca,17,turn,18.86,1.4646,1.2418,1.6311,True,199,987
+company,astrazeneca,18,ready,18.84,1.1935,1.0325,1.3391,True,287,1868
+company,astrazeneca,19,pace,18.687,2.176,1.9323,2.4454,True,104,253
+company,astrazeneca,20,introduction,18.668,1.8147,1.5893,2.0191,True,136,475
+company,astrazeneca,21,difference,18.448,1.5174,1.2944,1.7339,True,179,842
+company,astrazeneca,22,here,17.381,1.2669,1.0676,1.4745,True,219,1324
+company,astrazeneca,23,ambitious,16.61,1.8219,1.5668,2.0505,True,107,371
+company,astrazeneca,24,alongside,16.371,1.4644,1.2379,1.6298,True,150,744
+company,astrazeneca,25,cell therapy,15.558,2.076,1.6305,2.478,True,77,207
+company,astrazeneca,26,next,15.279,1.1825,0.9849,1.3513,True,192,1263
+company,astrazeneca,27,discovery development,15.211,1.7583,1.2561,2.1377,True,95,351
+company,astrazeneca,28,week,15.145,1.3218,1.1522,1.5055,True,154,881
+company,astrazeneca,29,medicines patients,15.068,1.727,1.3875,1.987,True,96,366
+company,astrazeneca,30,put,14.645,1.8674,1.5424,2.1424,True,80,265
+company,bausch-health,1,aesthetics,8.792,2.9953,1.7102,3.5567,True,9,181
+company,bausch-health,2,revenue,7.37,2.0505,1.3119,2.4866,True,13,678
+company,bausch-health,3,expense,6.81,2.0601,1.2808,2.5706,True,11,568
+company,bausch-health,4,maintain accurate,6.096,1.9302,0.8945,2.4564,True,10,589
+company,bausch-health,5,closely cross-functional,5.942,2.2607,0.5673,2.9634,True,7,295
+company,bausch-health,6,driver license,5.793,1.5407,0.2648,2.1703,True,14,1226
+company,bausch-health,7,minimum,5.791,0.9496,0.7671,1.1093,True,36,5800
+company,bausch-health,8,marketing business,5.73,2.3587,0.7866,3.12,True,6,229
+company,bausch-health,9,administrative,5.716,1.5787,0.6029,2.0378,True,13,1095
+company,bausch-health,10,conference,5.69,2.3416,-2.3046,3.1586,False,6,233
+company,bausch-health,11,periods,5.588,1.9798,0.0274,2.7361,True,8,448
+company,bausch-health,12,ii,5.527,2.0973,1.3216,2.6522,True,7,348
+company,bausch-health,13,degree minimum,5.391,1.9077,-0.0933,2.563,False,8,482
+company,bausch-health,14,sales leadership,5.306,2.1775,-2.2626,3.0131,False,6,275
+company,bausch-health,15,medical devices,5.305,1.6729,0.6901,2.172,True,10,765
+company,bausch-health,16,driver,5.294,1.4046,0.1499,1.9968,True,14,1409
+company,bausch-health,17,record success,5.153,2.3221,-2.355,3.6396,False,5,198
+company,bausch-health,18,duties assigned,5.106,1.6981,-0.2672,2.335,False,9,671
+company,bausch-health,19,demonstrated track,4.959,2.2314,-2.3551,3.3033,False,5,217
+company,bausch-health,20,prescribing,4.808,2.161,-2.3551,3.3844,False,5,233
+company,bausch-health,21,business reviews,4.764,1.9478,0.2768,2.7352,True,6,347
+company,bausch-health,22,actively participate,4.763,2.14,-2.2552,3.0081,False,5,238
+company,bausch-health,23,indications,4.722,1.5669,0.1627,2.1217,True,9,767
+company,bausch-health,24,workshops,4.71,1.7781,0.518,2.4124,True,7,481
+company,bausch-health,25,managed care,4.704,1.9226,-2.3072,2.921,False,6,356
+company,bausch-health,26,li-remote,4.668,1.7619,-2.1747,2.4343,False,7,489
+company,bausch-health,27,reasonable,4.65,2.0875,-2.2432,3.1741,False,5,251
+company,bausch-health,28,sustained,4.626,1.8899,-2.2813,2.6082,False,6,368
+company,bausch-health,29,starting,4.625,2.0757,0.6301,2.7312,True,5,254
+company,bausch-health,30,job-related,4.617,2.0719,-2.3551,3.1774,False,5,255
+company,bayer,1,name,38.054,3.3966,3.1681,3.5861,True,202,331
+company,bayer,2,tasks,26.634,1.5952,1.4666,1.6973,True,306,3046
+company,bayer,3,driving record,16.037,2.287,1.4999,2.8427,True,59,293
+company,bayer,4,phone,15.471,2.0853,1.7925,2.4202,True,64,389
+company,bayer,5,architect,13.658,1.8754,1.4905,2.1595,True,60,450
+company,bayer,6,consultant,13.519,2.1615,0.8952,2.7709,True,46,259
+company,bayer,7,holidays,13.461,2.1231,1.585,2.4977,True,47,275
+company,bayer,8,purpose,13.265,1.074,0.9301,1.2352,True,161,2699
+company,bayer,9,credentialing,12.717,2.2909,0.403,3.3826,True,37,183
+company,bayer,10,embrace,11.533,1.7795,1.2814,2.2251,True,47,388
+company,bayer,11,paid,11.285,1.6978,1.1927,2.1153,True,49,439
+company,bayer,12,lieu,11.052,1.9402,0.5507,2.7516,True,37,260
+company,bayer,13,clean,10.755,1.3322,0.6447,1.7857,True,70,905
+company,bayer,14,landscapes,10.517,1.957,0.0321,2.7226,True,33,228
+company,bayer,15,accordance applicable,10.468,1.8532,1.4315,2.2524,True,36,276
+company,bayer,16,business challenges,10.421,1.9711,0.3231,2.7258,True,32,218
+company,bayer,17,plant,10.287,1.3326,1.0265,1.59,True,64,827
+company,bayer,18,launching,10.022,1.9944,-0.3779,2.846,False,29,193
+company,bayer,19,disability,9.866,1.6845,1.2615,2.0655,True,38,345
+company,bayer,20,consumer,9.651,1.5011,0.8479,2.0038,True,45,491
+company,bayer,21,degree computer,9.623,1.3858,0.914,1.7261,True,52,637
+company,bayer,22,institutional,9.544,1.7263,0.6464,2.3687,True,34,296
+company,bayer,23,valid driver,9.347,1.1504,0.5555,1.6008,True,70,1086
+company,bayer,24,demand,9.206,1.0852,0.5523,1.4664,True,76,1259
+company,bayer,25,until,9.079,1.5394,0.9674,1.925,True,38,399
+company,bayer,26,devops,8.909,1.5767,1.1235,2.0226,True,35,354
+company,bayer,27,institutions,8.716,1.3167,0.3686,1.891,True,47,617
+company,bayer,28,driver license,8.583,1.061,0.4514,1.514,True,69,1171
+company,bayer,29,aws,8.58,1.3572,0.8651,1.739,True,43,542
+company,bayer,30,driver,8.481,1.0039,0.4804,1.4133,True,75,1348
+company,bms,1,rights,59.338,3.2402,3.0144,3.4282,True,766,596
+company,bms,2,protection,59.054,3.1217,2.95,3.2844,True,766,671
+company,bms,3,data protection,52.428,4.5544,4.3298,4.7949,True,766,160
+company,bms,4,disabilities,50.485,4.739,4.5313,4.9947,True,766,133
+company,bms,5,compensation benefits,44.91,3.4886,3.303,3.6515,True,439,266
+company,bms,6,candidate,42.203,1.7261,1.5639,1.8598,True,766,2710
+company,bms,7,compensation,42.016,2.2399,2.0967,2.371,True,518,1095
+company,bms,8,bms,37.041,5.1343,4.9047,5.4921,True,497,58
+company,bms,9,people disabilities,34.569,6.1286,5.828,6.6207,True,766,33
+company,bms,10,cell therapy,26.398,3.1416,2.6749,3.5358,True,153,131
+company,bms,11,people,25.448,0.9781,0.8501,1.0993,True,766,5727
+company,bms,12,benefits,23.442,1.1712,1.0595,1.284,True,465,2863
+company,bms,13,cell,21.32,1.7518,1.3184,2.0615,True,191,657
+company,bms,14,thought leaders,21.166,2.2078,1.4245,2.9154,True,134,292
+company,bms,15,limited following,20.6,2.7631,1.5337,3.5686,True,100,125
+company,bms,16,holds,19.62,2.4409,1.2204,3.2619,True,102,176
+company,bms,17,rights data,19.306,7.7942,7.1295,9.506,True,755,6
+company,bms,18,unsolicited,18.929,2.2603,0.8374,3.0796,True,104,215
+company,bms,19,thought,18.314,1.4792,0.9967,1.876,True,187,845
+company,bms,20,scientific degree,18.123,2.4416,0.7482,3.2451,True,87,150
+company,bms,21,speakers,18.053,2.3325,0.5301,3.2891,True,91,175
+company,bms,22,good standing,17.862,2.4038,0.5123,3.5578,True,86,154
+company,bms,23,label,17.692,2.1496,0.82,2.9242,True,97,224
+company,bms,24,therapy,17.564,1.4142,1.0154,1.7314,True,186,897
+company,bms,25,advanced scientific,17.558,2.2498,0.708,3.0866,True,90,188
+company,bms,26,scientific clinical,17.528,1.7041,0.7605,2.2743,True,135,487
+company,bms,27,timely compliant,17.493,2.4163,0.4693,3.3226,True,82,145
+company,bms,28,speaker programs,17.346,2.491,0.2261,3.7003,True,78,128
+company,bms,29,myers,17.302,6.5966,6.0173,7.526,True,261,7
+company,bms,30,seeks,17.256,2.0582,0.7228,2.8177,True,98,248
+company,boehringer-ingelheim,1,age,36.051,3.3489,2.8033,3.8822,True,241,223
+company,boehringer-ingelheim,2,older,34.685,4.1871,3.5197,5.0949,True,240,96
+company,boehringer-ingelheim,3,eligibility,33.379,2.7339,2.4134,3.0408,True,236,404
+company,boehringer-ingelheim,4,duties,28.623,1.6443,1.4938,1.7806,True,362,1845
+company,boehringer-ingelheim,5,animal,25.257,3.2875,2.954,3.6204,True,119,117
+company,boehringer-ingelheim,6,bi,23.167,1.8526,1.6445,2.0254,True,194,802
+company,boehringer-ingelheim,7,age older,20.023,6.4436,5.3915,11.6764,True,240,10
+company,boehringer-ingelheim,8,accredited,18.654,1.9171,1.5414,2.2675,True,119,461
+company,boehringer-ingelheim,9,institution,17.939,2.4289,1.9905,2.8654,True,78,181
+company,boehringer-ingelheim,10,mobility,17.583,2.29,1.9147,2.663,True,81,216
+company,boehringer-ingelheim,11,compensation,17.564,1.323,1.0802,1.509,True,201,1412
+company,boehringer-ingelheim,12,development delivery,17.097,2.3256,1.9319,2.6678,True,75,193
+company,boehringer-ingelheim,13,internationally,16.813,2.0659,1.6646,2.347,True,86,287
+company,boehringer-ingelheim,14,realize,16.36,2.3427,1.9175,2.7571,True,68,172
+company,boehringer-ingelheim,15,strength,15.883,2.0273,1.6409,2.3385,True,79,274
+company,boehringer-ingelheim,16,reflect,15.793,1.9502,1.6052,2.2232,True,83,311
+company,boehringer-ingelheim,17,incumbent,15.499,1.9493,1.5665,2.2799,True,80,300
+company,boehringer-ingelheim,18,advantage,15.252,1.2353,1.064,1.4091,True,172,1319
+company,boehringer-ingelheim,19,healthy,15.203,1.8333,1.4985,2.1363,True,85,358
+company,boehringer-ingelheim,20,degree accredited,15.008,2.1182,1.4498,2.74,True,66,209
+company,boehringer-ingelheim,21,networking,14.264,1.4815,1.1367,1.8038,True,108,647
+company,boehringer-ingelheim,22,five,14.178,1.6016,1.1506,2.0035,True,93,494
+company,boehringer-ingelheim,23,offering,13.551,1.7641,1.3541,2.1674,True,72,325
+company,boehringer-ingelheim,24,brand strategies,13.464,1.9778,1.1696,2.5008,True,59,215
+company,boehringer-ingelheim,25,discovery development,13.22,1.6726,1.2721,2.0058,True,75,371
+company,boehringer-ingelheim,26,recruitment process,13.159,1.8107,1.4402,2.1852,True,65,280
+company,boehringer-ingelheim,27,adequate,13.041,1.8806,1.4928,2.1887,True,60,241
+company,boehringer-ingelheim,28,tasks,12.717,0.8143,0.6113,0.9686,True,264,3088
+company,boehringer-ingelheim,29,topics,12.275,1.2957,1.0451,1.5312,True,102,736
+company,boehringer-ingelheim,30,outlook,12.047,1.482,0.9474,1.8232,True,77,461
+company,chiesi,1,offer,23.743,2.2973,2.1891,2.4025,True,114,1607
+company,chiesi,2,need,19.991,1.9578,1.8695,2.0644,True,109,2160
+company,chiesi,3,looking,17.202,1.7973,1.6943,1.9058,True,95,2211
+company,chiesi,4,rare diseases,14.109,2.5643,2.1322,2.8981,True,33,355
+company,chiesi,5,location,11.931,1.1657,1.0558,1.2765,True,106,4662
+company,chiesi,6,technical operations,11.517,2.632,2.1635,3.0259,True,21,211
+company,chiesi,7,sustainability,11.073,2.0039,1.5373,2.3098,True,32,604
+company,chiesi,8,rare,10.845,1.7673,1.2385,2.0587,True,39,934
+company,chiesi,9,embedded,9.351,2.0434,1.4147,2.4336,True,22,399
+company,chiesi,10,compensation,9.265,1.395,0.9696,1.6725,True,45,1568
+company,chiesi,11,fosters,9.255,2.0212,1.4546,2.4122,True,22,408
+company,chiesi,12,benefit,9.197,1.5993,1.185,1.9205,True,34,964
+company,chiesi,13,europe,8.984,2.117,1.5454,2.4914,True,19,320
+company,chiesi,14,measure,8.904,1.7776,1.2709,2.1582,True,26,616
+company,chiesi,15,salary,8.789,1.3068,0.9976,1.5862,True,46,1752
+company,chiesi,16,affiliate,8.724,1.8551,1.2974,2.2526,True,23,504
+company,chiesi,17,drugs,8.69,2.3202,1.7946,2.7235,True,15,206
+company,chiesi,18,certified,8.592,1.7856,1.1749,2.214,True,24,564
+company,chiesi,19,offered,8.555,1.956,1.3418,2.5877,True,20,396
+company,chiesi,20,salary range,8.42,1.4602,1.088,1.7741,True,34,1109
+company,chiesi,21,range,7.826,1.05,0.7805,1.3222,True,56,2765
+company,chiesi,22,rare disease,7.694,1.7502,1.1798,2.1535,True,20,487
+company,chiesi,23,hybrid,7.356,1.1852,0.8988,1.4876,True,39,1679
+company,chiesi,24,usa,7.243,1.3821,0.788,1.9657,True,28,988
+company,chiesi,25,transparency,7.217,1.4906,0.9819,1.8983,True,24,759
+company,chiesi,26,remote,7.101,1.2648,0.8166,1.5742,True,32,1271
+company,chiesi,27,boston,6.942,1.8938,1.1673,2.4156,True,14,295
+company,chiesi,28,sustainable,6.743,1.1298,0.7784,1.3993,True,36,1639
+company,chiesi,29,ethical,6.702,1.1738,0.7855,1.4761,True,33,1437
+company,chiesi,30,research development,6.702,1.3257,0.8633,1.6785,True,26,971
+company,csl,1,hse,37.747,3.6045,2.9266,4.129,True,194,252
+company,csl,2,safety environmental,37.741,3.4641,2.8738,3.9344,True,198,296
+company,csl,3,safety health,37.694,3.8871,3.1926,4.4815,True,190,186
+company,csl,4,donor,37.644,3.1569,2.3709,4.1734,True,212,431
+company,csl,5,osha,37.404,3.266,2.6558,3.7516,True,203,370
+company,csl,6,procedures sops,37.12,3.3264,2.7555,3.7682,True,197,338
+company,csl,7,occupational safety,37.086,4.3643,3.6156,5.1888,True,191,116
+company,csl,8,diploma equivalent,36.072,3.9188,3.1629,4.4153,True,174,165
+company,csl,9,outlined,35.824,3.7058,2.9056,4.2576,True,173,203
+company,csl,10,health administration,35.811,4.6869,3.7952,5.9638,True,191,84
+company,csl,11,administration osha,35.311,4.7686,3.8352,6.1116,True,190,77
+company,csl,12,follows,35.241,3.0712,2.5195,3.5004,True,191,423
+company,csl,13,sufficient,35.153,3.173,2.4007,3.6931,True,184,368
+company,csl,14,health safety,35.112,2.8449,2.2905,3.262,True,207,575
+company,csl,15,forms,34.516,2.9306,2.3258,3.3601,True,193,492
+company,csl,16,supplies,34.411,3.0571,2.4146,3.556,True,183,411
+company,csl,17,immune,34.331,3.2232,2.4988,3.7714,True,173,329
+company,csl,18,assistant,34.271,3.4402,2.6538,3.9958,True,164,251
+company,csl,19,equivalent combination,34.208,3.0874,2.2731,3.5759,True,179,390
+company,csl,20,combination education,34.066,3.0792,2.2458,3.5667,True,178,391
+company,csl,21,recording,33.712,4.4406,3.4962,4.9926,True,160,90
+company,csl,22,promotes,33.131,2.9567,2.1827,3.5036,True,176,437
+company,csl,23,occupational,32.751,2.6979,1.8091,3.4132,True,193,621
+company,csl,24,alerts,31.766,3.8727,2.6463,4.4686,True,135,134
+company,csl,25,reaction,31.578,4.1652,2.8003,4.7671,True,135,100
+company,csl,26,equivalent minimum,31.274,3.4242,2.476,4.0229,True,137,213
+company,csl,27,clean,31.136,2.4868,1.8487,2.9193,True,196,779
+company,csl,28,operating procedures,30.801,2.3375,1.8822,2.7378,True,211,974
+company,csl,29,donors,30.537,3.4497,2.2905,5.2316,True,130,197
+company,csl,30,standard operating,30.354,2.3086,1.8346,2.7233,True,209,993
+company,daiichi-sankyo,1,salary range,24.678,2.6406,2.4101,2.881,True,95,1048
+company,daiichi-sankyo,2,salary,20.915,2.1787,1.9691,2.3832,True,97,1701
+company,daiichi-sankyo,3,intern,17.012,2.6795,2.2556,3.1519,True,44,466
+company,daiichi-sankyo,4,summer,16.523,3.0118,2.4132,3.6235,True,34,258
+company,daiichi-sankyo,5,range,16.422,1.6994,1.4789,1.8881,True,96,2725
+company,daiichi-sankyo,6,travel time,13.997,2.6688,2.2054,3.0111,True,30,321
+company,daiichi-sankyo,7,approximately,13.988,2.112,1.6733,2.5268,True,46,861
+company,daiichi-sankyo,8,week,12.835,1.9512,1.5252,2.366,True,45,990
+company,daiichi-sankyo,9,currently,12.584,1.8476,1.4379,2.2892,True,48,1172
+company,daiichi-sankyo,10,currently enrolled,11.746,2.6085,1.9647,3.2142,True,22,250
+company,daiichi-sankyo,11,europe,11.221,2.4193,1.858,2.9366,True,23,316
+company,daiichi-sankyo,12,accredited,11.03,2.0965,1.5104,2.5932,True,29,551
+company,daiichi-sankyo,13,works,10.584,1.3771,1.0515,1.6765,True,60,2354
+company,daiichi-sankyo,14,enrolled,10.08,2.155,1.5268,2.6581,True,23,412
+company,daiichi-sankyo,15,oncology,10.032,1.4312,1.1215,1.6648,True,50,1857
+company,daiichi-sankyo,16,continued,9.975,2.0834,1.531,2.4407,True,24,462
+company,daiichi-sankyo,17,biostatistics,9.832,2.0986,1.6456,2.4648,True,23,436
+company,daiichi-sankyo,18,european,8.994,2.1749,1.4459,2.6631,True,18,316
+company,daiichi-sankyo,19,hours,8.985,1.3341,0.8301,1.7421,True,46,1884
+company,daiichi-sankyo,20,cro,8.862,2.1408,1.4381,2.5924,True,18,327
+company,daiichi-sankyo,21,college,8.827,2.1317,1.1754,2.7703,True,18,330
+company,daiichi-sankyo,22,seeking,8.501,1.247,0.8647,1.6502,True,47,2102
+company,daiichi-sankyo,23,education bachelor,8.368,1.4939,1.1085,1.8116,True,32,1115
+company,daiichi-sankyo,24,german,8.246,1.9835,1.2103,2.466,True,18,383
+company,daiichi-sankyo,25,internship,8.185,1.8157,1.1774,2.3415,True,21,529
+company,daiichi-sankyo,26,benefits,8.132,1.0525,0.7584,1.2669,True,60,3268
+company,daiichi-sankyo,27,powerpoint,8.014,1.5032,0.8747,1.8856,True,29,1001
+company,daiichi-sankyo,28,graduate,7.818,1.7311,1.129,2.2387,True,21,576
+company,daiichi-sankyo,29,cros,7.461,2.0379,1.4244,2.4498,True,14,282
+company,daiichi-sankyo,30,pharmaceutical industry,7.334,1.1225,0.832,1.4182,True,43,2181
+company,eisai,1,transparency,21.028,3.068,2.8806,3.2307,True,50,733
+company,eisai,2,participation,21.026,3.0016,2.8709,3.1597,True,52,815
+company,eisai,3,right,18.328,2.587,2.4582,2.7072,True,52,1236
+company,eisai,4,language,15.623,2.2324,2.0797,2.3739,True,50,1698
+company,eisai,5,salary,15.429,2.2036,2.0236,2.3655,True,50,1748
+company,eisai,6,neurology,13.15,2.9495,2.232,3.4869,True,21,346
+company,eisai,7,essential functions,11.793,2.9389,2.118,3.3585,True,17,283
+company,eisai,8,relationships customers,10.822,2.8647,1.6065,3.5639,True,15,269
+company,eisai,9,disease state,10.135,2.3551,1.4727,2.9276,True,19,569
+company,eisai,10,adhering,9.784,2.7753,0.2572,3.3785,True,13,255
+company,eisai,11,decision-makers,9.366,2.5455,1.0936,3.1196,True,14,346
+company,eisai,12,professional relationships,8.698,2.554,0.6562,3.2861,True,12,294
+company,eisai,13,landscape,8.533,1.5568,1.2732,1.8472,True,30,2015
+company,eisai,14,ad,8.435,2.2801,1.4942,2.8434,True,14,452
+company,eisai,15,pathway,8.226,2.6519,0.9606,3.4941,True,10,222
+company,eisai,16,demonstrated success,8.21,2.0678,0.9368,2.6617,True,16,640
+company,eisai,17,impacting,8.148,2.3836,1.1364,3.036,True,12,349
+company,eisai,18,sr,8.144,1.9296,0.8542,2.396,True,18,828
+company,eisai,19,congresses,8.105,2.1099,1.129,2.6345,True,15,575
+company,eisai,20,access reimbursement,8.082,2.4743,0.9071,3.3437,True,11,292
+company,eisai,21,bill,8.061,2.5953,1.0123,3.6875,True,10,235
+company,eisai,22,vehicle,7.95,2.323,1.1037,3.2046,True,12,371
+company,eisai,23,state,7.875,1.4854,1.054,1.7979,True,28,2022
+company,eisai,24,strategic business,7.861,2.1185,0.7474,2.632,True,14,532
+company,eisai,25,nj,7.846,2.2914,1.4072,2.7923,True,12,383
+company,eisai,26,federal state,7.789,2.5025,0.6729,3.3301,True,10,258
+company,eisai,27,stakeholders develop,7.733,2.6263,0.5119,3.5336,True,9,205
+company,eisai,28,foreign,7.693,2.6118,-2.2982,3.3989,False,9,208
+company,eisai,29,less,7.635,2.0554,0.7651,2.6346,True,14,567
+company,eisai,30,food drug,7.589,2.5743,-2.2982,3.4708,False,9,216
+company,grifols,1,north,59.563,3.4373,3.1285,3.6526,True,613,588
+company,grifols,2,america,58.719,3.2219,2.8879,3.4427,True,611,727
+company,grifols,3,usa,58.631,3.7292,3.3031,4.0329,True,592,424
+company,grifols,4,plasma,52.848,4.3649,3.8051,4.9049,True,533,202
+company,grifols,5,lift,52.513,3.4031,3.0236,3.6405,True,478,474
+company,grifols,6,performed,51.896,3.1259,2.7399,3.3896,True,486,636
+company,grifols,7,simple,51.874,3.8593,3.4272,4.0614,True,468,294
+company,grifols,8,hands,51.835,3.3528,2.8547,3.5608,True,468,488
+company,grifols,9,lbs,51.773,3.9509,3.489,4.2606,True,471,270
+company,grifols,10,instructions,51.636,2.9192,2.4059,3.1504,True,507,816
+company,grifols,11,occupational,51.566,3.6414,3.1255,4.0939,True,457,357
+company,grifols,12,demands,51.362,3.2311,2.8209,3.4562,True,467,550
+company,grifols,13,fast,51.265,3.1958,2.7513,3.4064,True,468,571
+company,grifols,14,movement,51.178,3.9287,3.4356,4.2058,True,459,269
+company,grifols,15,maximum,51.088,4.0832,3.6572,4.3157,True,468,235
+company,grifols,16,hand,51.023,4.0853,3.6506,4.3068,True,467,234
+company,grifols,17,lifting,51.016,4.1441,3.7002,4.4936,True,472,223
+company,grifols,18,electrical,51.01,3.1319,2.6959,3.3488,True,469,610
+company,grifols,19,learn,50.962,2.13,1.9078,2.2876,True,733,2602
+company,grifols,20,frequent,50.805,3.7776,3.2858,4.0214,True,446,304
+company,grifols,21,north america,50.351,5.009,4.6395,5.2852,True,608,121
+company,grifols,22,below,50.065,3.5578,3.0831,3.8168,True,431,366
+company,grifols,23,protective equipment,50.057,3.778,3.2075,4.0588,True,433,295
+company,grifols,24,protective,50.011,3.4201,2.7864,3.7024,True,433,422
+company,grifols,25,personal protective,49.911,3.8518,3.2992,4.1448,True,433,274
+company,grifols,26,infectious,49.862,3.5185,2.8809,3.9701,True,428,378
+company,grifols,27,objects,48.947,4.4759,3.9588,4.8371,True,472,160
+company,grifols,28,eye,48.607,3.802,3.1631,4.1095,True,409,272
+company,grifols,29,diploma ged,48.422,2.9572,2.1767,3.3581,True,441,683
+company,grifols,30,donor,48.381,3.9794,3.2178,4.7718,True,413,230
+company,gsk,1,ahead,41.867,3.2806,3.1053,3.4616,True,417,267
+company,gsk,2,vaccines,36.7,2.6901,2.5003,2.9082,True,347,401
+company,gsk,3,science technology,35.607,2.3839,2.202,2.5692,True,365,573
+company,gsk,4,get,34.814,2.1548,1.9797,2.3242,True,393,776
+company,gsk,5,billion,32.384,3.0703,2.7786,3.3975,True,252,199
+company,gsk,6,impact health,28.841,4.5264,4.177,4.9395,True,261,48
+company,gsk,7,ambitions,27.971,2.9097,2.5458,3.2518,True,192,178
+company,gsk,8,uniting,27.289,4.1441,3.671,4.5712,True,204,55
+company,gsk,9,aim,26.353,2.5668,2.1647,2.9807,True,186,243
+company,gsk,10,positive impact,26.327,3.2857,2.796,3.771,True,165,105
+company,gsk,11,arrangement,25.411,3.1885,2.8804,3.4758,True,154,108
+company,gsk,12,together,24.661,1.3134,1.1854,1.4324,True,429,1966
+company,gsk,13,patient impact,23.499,2.4754,2.0284,2.83,True,153,219
+company,gsk,14,disease,23.148,1.1143,0.9814,1.2667,True,508,2842
+company,gsk,15,unite,22.423,2.8025,2.4516,3.13,True,126,130
+company,gsk,16,basic,22.318,1.0288,0.8828,1.1493,True,547,3334
+company,gsk,17,therefore,20.881,2.6708,2.1232,3.1591,True,113,133
+company,gsk,18,introduction,20.845,1.8812,1.6302,2.1601,True,170,441
+company,gsk,19,fluency,20.509,1.4043,1.261,1.563,True,264,1104
+company,gsk,20,annual sales,20.326,2.6125,1.8676,3.2701,True,109,136
+company,gsk,21,course,20.293,1.9583,1.6184,2.2402,True,152,365
+company,gsk,22,characteristics,19.482,2.3505,2.0116,2.6733,True,111,180
+company,gsk,23,bold,19.313,1.742,1.4148,2.0689,True,164,489
+company,gsk,24,medicines,19.293,1.0245,0.9004,1.1598,True,412,2521
+company,gsk,25,positively,19.2,2.2077,1.8527,2.4787,True,116,217
+company,gsk,26,offers,18.82,1.3407,1.0769,1.5914,True,241,1074
+company,gsk,27,healthcare systems,18.56,1.8886,1.4268,2.2427,True,134,345
+company,gsk,28,momentum,18.425,2.2757,1.6147,2.8354,True,103,180
+company,gsk,29,talent,18.359,1.0187,0.8438,1.1777,True,377,2320
+company,gsk,30,grow career,18.301,2.3716,1.9971,2.7549,True,97,154
+company,incyte,1,respect,24.054,3.0851,2.9039,3.2667,True,66,744
+company,incyte,2,privacy,21.757,2.757,2.6,2.89,True,66,1034
+company,incyte,3,dermatology,10.133,2.5953,1.922,3.2682,True,16,294
+company,incyte,4,willingness travel,9.241,2.149,1.5028,2.5311,True,19,547
+company,incyte,5,complex scientific,6.939,2.0257,0.847,2.6041,True,12,391
+company,incyte,6,launching,6.905,2.3431,0.319,3.0761,True,9,213
+company,incyte,7,disease state,6.68,1.7981,0.3369,2.4763,True,14,574
+company,incyte,8,french,6.561,2.101,1.3422,2.603,True,10,302
+company,incyte,9,willingness,6.011,1.3106,0.5941,1.6747,True,21,1411
+company,incyte,10,access reimbursement,6.002,2.023,0.4382,2.8099,True,9,294
+company,incyte,11,business plan,5.992,1.8201,-2.6201,2.5379,False,11,441
+company,incyte,12,affairs market,5.987,2.1454,0.1698,3.0302,True,8,231
+company,incyte,13,demonstrated success,5.79,1.6124,0.7526,2.1434,True,13,643
+company,incyte,14,legal,5.672,1.0868,0.7262,1.3641,True,27,2279
+company,incyte,15,reflects,5.601,2.0017,-0.1595,2.8184,False,8,267
+company,incyte,16,pharmd,5.56,1.4373,0.2345,1.9508,True,15,886
+company,incyte,17,degree equivalent,5.526,1.4284,0.2406,1.9706,True,15,894
+company,incyte,18,strategically,5.496,1.5285,0.4407,2.0758,True,13,700
+company,incyte,19,oncology,5.373,1.1161,0.5628,1.4345,True,23,1884
+company,incyte,20,reimbursement,5.323,1.2184,0.4186,1.7139,True,19,1402
+company,incyte,21,diverse perspectives,5.183,1.9791,-0.2833,2.7686,False,7,239
+company,incyte,22,medical affairs,5.182,1.0758,0.6059,1.4579,True,23,1963
+company,incyte,23,patient services,5.107,1.8191,-0.4148,2.6741,False,8,321
+company,incyte,24,hematology,5.095,1.5407,0.7604,2.0105,True,11,585
+company,incyte,25,communicate complex,4.998,1.6744,0.6069,2.341,True,9,418
+company,incyte,26,exceed,4.983,1.5059,-2.6202,2.2607,False,11,606
+company,incyte,27,affairs,4.965,0.8998,0.5876,1.2236,True,30,3066
+company,incyte,28,audiences,4.908,1.1871,0.5351,1.6569,True,17,1295
+company,incyte,29,customer contact,4.9,2.0229,-2.8566,3.5378,False,6,196
+company,incyte,30,salesforce,4.897,1.742,-0.4199,2.5307,False,8,347
+company,jazz,1,li-remote,18.809,2.908,2.5148,3.2824,True,46,450
+company,jazz,2,only,14.568,1.9612,1.65,2.1562,True,57,1443
+company,jazz,3,candidates,10.83,1.4436,1.1569,1.6276,True,57,2431
+company,jazz,4,essential,10.383,1.3469,1.1032,1.5819,True,60,2822
+company,jazz,5,meet business,8.028,2.1144,0.9798,2.8201,True,15,325
+company,jazz,6,cros,8.007,2.1869,1.0723,2.6375,True,14,282
+company,jazz,7,publication,7.908,1.9491,1.2646,2.5228,True,17,435
+company,jazz,8,lines,7.732,1.8479,1.0623,2.3912,True,18,510
+company,jazz,9,high performing,7.488,2.2107,0.8939,2.8432,True,12,236
+company,jazz,10,early development,7.399,2.0922,1.2463,2.6013,True,13,288
+company,jazz,11,empowering,7.399,2.0922,1.2245,2.4857,True,13,288
+company,jazz,12,pharmaceuticals,7.236,1.6777,0.9324,2.2604,True,19,639
+company,jazz,13,pathway,7.105,2.1894,0.9135,2.7665,True,11,221
+company,jazz,14,growth mindset,7.059,2.0768,0.2367,2.6616,True,12,270
+company,jazz,15,prescribing,7.023,2.1627,0.2578,3.0773,True,11,227
+company,jazz,16,affairs market,7.01,2.1584,0.8145,2.8645,True,11,228
+company,jazz,17,rare disease,6.988,1.7685,0.66,2.2217,True,16,491
+company,jazz,18,rwe,6.878,2.1157,1.2223,2.8318,True,11,238
+company,jazz,19,essential functions,6.851,2.0126,1.3571,2.4842,True,12,288
+company,jazz,20,adapting,6.797,1.8419,0.8887,2.3516,True,14,399
+company,jazz,21,cross functional,6.761,1.332,0.6991,1.6619,True,26,1240
+company,jazz,22,managed care,6.753,1.9012,0.357,2.6181,True,13,349
+company,jazz,23,measurable business,6.509,1.8299,0.9697,2.2064,True,13,375
+company,jazz,24,outcomes research,6.47,2.0856,1.163,2.8262,True,10,223
+company,jazz,25,urgency,6.432,1.5736,0.5855,2.0748,True,17,635
+company,jazz,26,regional sales,6.405,2.0635,0.3936,2.9174,True,10,228
+company,jazz,27,diverse perspectives,6.303,2.0292,0.5887,2.5132,True,10,236
+company,jazz,28,franchise,6.302,1.7028,1.0005,2.1738,True,14,459
+company,jazz,29,pharmacology,6.286,1.6985,0.5723,2.2633,True,14,461
+company,jazz,30,development programs,6.278,1.6964,1.045,2.0642,True,14,462
+company,jnj,1,posting,65.744,2.9248,2.7799,3.0621,True,1674,723
+company,jnj,2,category,63.346,3.499,3.3808,3.6261,True,1674,407
+company,jnj,3,locations,61.481,2.1721,2.0509,2.281,True,1674,1535
+company,jnj,4,function,56.717,1.8573,1.7924,1.9289,True,1674,2103
+company,jnj,5,sub,43.89,5.1993,4.9509,5.5219,True,1674,74
+company,jnj,6,united,42.059,2.1326,1.9457,2.2872,True,797,759
+company,jnj,7,judgement,41.044,2.4084,2.2737,2.585,True,692,500
+company,jnj,8,united states,39.322,2.3456,2.0933,2.559,True,646,497
+company,jnj,9,searching,36.72,2.6891,2.227,3.3506,True,528,288
+company,jnj,10,states,36.352,1.8813,1.6918,2.0461,True,678,830
+company,jnj,11,savvy,34.302,3.6194,3.3698,3.9979,True,507,109
+company,jnj,12,centricity,33.127,2.9497,2.32,3.6335,True,426,179
+company,jnj,13,america,32.799,1.8097,1.326,2.3755,True,578,760
+company,jnj,14,reasoning,32.064,2.9358,2.4977,3.3448,True,399,170
+company,jnj,15,ai,31.598,1.1538,1.0592,1.2476,True,1045,2650
+company,jnj,16,recruiting,30.238,2.4273,2.2,2.6782,True,374,265
+company,jnj,17,customer centricity,29.766,3.937,3.6272,4.3823,True,422,66
+company,jnj,18,people leader,29.173,3.67,3.2873,4.1751,True,372,76
+company,jnj,19,integration,28.91,1.1927,1.0904,1.287,True,828,2019
+company,jnj,20,analytical reasoning,27.364,4.112,3.1133,5.7264,True,381,50
+company,jnj,21,inclusive leadership,27.228,3.6129,2.8737,4.4382,True,319,69
+company,jnj,22,medicine,26.518,1.1913,1.0585,1.3084,True,698,1704
+company,jnj,23,behavior,26.375,1.7934,1.4332,2.0765,True,378,505
+company,jnj,24,commission,25.833,3.0278,2.6428,3.42,True,260,101
+company,jnj,25,medtech,25.788,4.9928,4.6017,5.4784,True,516,28
+company,jnj,26,vacation,25.738,2.6074,2.3256,2.8857,True,262,155
+company,jnj,27,calendar,25.727,2.2415,2.0195,2.462,True,286,244
+company,jnj,28,problem solving,25.723,1.2736,1.1162,1.4221,True,589,1324
+company,jnj,29,vendor selection,25.561,3.1426,2.7562,3.5083,True,257,89
+company,jnj,30,talent,24.077,1.0528,0.9276,1.1837,True,709,1988
+company,kyowa-kirin,1,awards,16.648,3.8986,3.6268,4.1629,True,20,201
+company,kyowa-kirin,2,staffing,16.25,3.6792,3.4717,3.8908,True,21,263
+company,kyowa-kirin,3,disability,14.441,3.3094,3.1358,3.5309,True,20,363
+company,kyowa-kirin,4,essential functions,13.624,3.3951,3.0556,3.6338,True,17,283
+company,kyowa-kirin,5,well-being,13.61,3.1023,2.8079,3.3442,True,20,447
+company,kyowa-kirin,6,referral,13.173,2.918,2.5837,3.274,True,21,565
+company,kyowa-kirin,7,insurance,12.357,2.7268,2.5514,2.9163,True,21,685
+company,kyowa-kirin,8,recruitment,10.707,2.3471,2.2286,2.4804,True,21,1005
+company,kyowa-kirin,9,assistance,10.575,2.3764,2.1887,2.5632,True,20,929
+company,kyowa-kirin,10,agencies,10.358,2.2677,2.1543,2.3984,True,21,1089
+company,kyowa-kirin,11,non-technical,9.54,2.5708,2.1836,2.8002,True,14,534
+company,kyowa-kirin,12,match,9.499,2.9067,2.3555,3.4802,True,11,299
+company,kyowa-kirin,13,cultural,8.223,2.4968,1.8616,2.8632,True,11,452
+company,kyowa-kirin,14,physical,8.153,1.9749,1.726,2.1804,True,17,1186
+company,kyowa-kirin,15,domestic,7.69,2.0551,1.6186,2.3675,True,14,900
+company,kyowa-kirin,16,demands,7.303,1.9485,1.4213,2.3678,True,14,1003
+company,kyowa-kirin,17,rare disease,7.271,2.3085,1.5907,2.6989,True,10,497
+company,kyowa-kirin,18,sitting,7.173,2.4042,1.5342,3.186,True,9,406
+company,kyowa-kirin,19,multinational,7.166,2.4017,1.7209,2.801,True,9,407
+company,kyowa-kirin,20,california,7.049,2.6924,1.7696,3.2174,True,7,236
+company,kyowa-kirin,21,development commercialization,6.877,2.6234,1.7391,3.0682,True,7,253
+company,kyowa-kirin,22,eu,6.777,2.1459,1.6888,2.4929,True,10,586
+company,kyowa-kirin,23,suite,6.662,2.2264,1.4756,2.5525,True,9,486
+company,kyowa-kirin,24,international travel,6.587,2.2004,1.5092,2.6073,True,9,499
+company,kyowa-kirin,25,nj,6.576,2.335,1.628,2.7518,True,8,387
+company,kyowa-kirin,26,applicant,6.575,2.7135,1.4409,3.3326,True,6,198
+company,kyowa-kirin,27,adequate,6.504,2.4746,1.6532,2.9613,True,7,294
+company,kyowa-kirin,28,education bachelor,6.359,1.7552,1.2464,2.0274,True,13,1134
+company,kyowa-kirin,29,ambiguity,6.237,1.875,1.3624,2.2534,True,11,849
+company,kyowa-kirin,30,north,6.199,1.7096,1.1909,2.0648,True,13,1188
+company,lilly,1,preferences,39.233,3.5192,2.9505,4.1343,True,298,213
+company,lilly,2,indianapolis,31.161,4.3336,4.0361,4.6012,True,215,68
+company,lilly,3,basic bachelor,24.45,2.1517,1.7118,2.4845,True,175,491
+company,lilly,4,startup,23.966,2.7536,2.4379,3.0356,True,125,192
+company,lilly,5,basic,21.074,1.0844,0.9445,1.2006,True,423,3458
+company,lilly,6,gmp manufacturing,20.744,2.5561,2.1388,2.8594,True,101,189
+company,lilly,7,molecules,20.391,2.0898,1.8137,2.3648,True,127,379
+company,lilly,8,manufacturing site,19.856,2.2723,1.8829,2.576,True,107,266
+company,lilly,9,molecule,19.262,2.0816,1.8085,2.304,True,114,343
+company,lilly,10,caring,17.894,2.423,2.006,2.8375,True,80,171
+company,lilly,11,medicines,17.749,1.0604,0.9559,1.1954,True,313,2620
+company,lilly,12,api,16.479,1.6756,1.4129,1.8679,True,118,533
+company,lilly,13,tech,16.433,1.6618,1.4694,1.8996,True,119,545
+company,lilly,14,project delivery,16.179,1.9335,1.5495,2.2345,True,90,314
+company,lilly,15,unite,15.944,2.2251,1.9082,2.5182,True,71,185
+company,lilly,16,intended,15.897,1.8404,1.4427,2.1237,True,94,360
+company,lilly,17,help build,15.661,2.0005,1.503,2.3253,True,80,261
+company,lilly,18,stem,15.645,2.0669,1.7574,2.3969,True,76,232
+company,lilly,19,modalities,15.632,1.6772,1.389,1.9269,True,106,478
+company,lilly,20,people around,15.536,1.7035,1.4662,1.9208,True,102,448
+company,lilly,21,facility,15.338,1.2233,1.0267,1.3894,True,179,1272
+company,lilly,22,manufacturing operations,15.24,1.4878,1.1716,1.7355,True,124,676
+company,lilly,23,manufacturing facility,15.099,1.9724,1.2152,2.3864,True,76,255
+company,lilly,24,small molecule,15.099,2.1923,1.8207,2.4913,True,65,175
+company,lilly,25,discovery,15.015,1.1919,0.9962,1.3793,True,180,1320
+company,lilly,26,hse,14.968,1.78,1.3402,2.2902,True,88,358
+company,lilly,27,described,14.792,2.2835,1.92,2.6193,True,59,145
+company,lilly,28,life-changing medicines,14.321,1.9985,1.6955,2.3019,True,67,219
+company,lilly,29,domestic international,13.593,1.6669,1.3996,1.9897,True,81,369
+company,lilly,30,construction,13.43,1.7627,1.3799,2.0585,True,72,298
+company,merck,1,hazardous,44.111,3.4364,3.236,3.629,True,284,392
+company,merck,2,driving license,44.035,4.2563,4.0191,4.5322,True,283,172
+company,merck,3,requisition,44.02,4.2833,4.1151,4.469,True,284,168
+company,merck,4,id,43.955,4.3014,4.1226,4.4844,True,284,165
+company,merck,5,visa,43.845,4.31,4.0855,4.5394,True,283,163
+company,merck,6,arrangements,43.599,3.3119,3.1654,3.4341,True,284,444
+company,merck,7,contingent,43.594,4.3733,3.6663,5.2481,True,283,153
+company,merck,8,know,43.345,3.0726,2.9306,3.2038,True,299,594
+company,merck,9,valid driving,43.197,4.462,4.205,4.7856,True,283,140
+company,merck,10,puerto,42.811,4.7279,4.0298,5.4055,True,298,113
+company,merck,11,puerto rico,42.811,4.7279,4.0298,5.4055,True,298,113
+company,merck,12,rico,42.811,4.7279,4.0298,5.4055,True,298,113
+company,merck,13,flexible arrangements,42.347,4.6364,4.4611,4.8278,True,284,118
+company,merck,14,visa sponsorship,40.692,4.8816,4.6838,5.1095,True,283,92
+company,merck,15,workers,39.949,4.9845,4.7652,5.2416,True,283,83
+company,merck,16,hazardous material,38.283,5.1984,5.0014,5.3935,True,283,67
+company,merck,17,residents,38.05,5.3439,4.9401,5.7877,True,298,61
+company,merck,18,rights,37.958,2.4866,2.2315,2.7037,True,298,1064
+company,merck,19,employee status,37.512,5.2921,5.1006,5.4683,True,283,61
+company,merck,20,sponsorship,37.501,2.5345,2.3626,2.7264,True,283,963
+company,merck,21,requisition id,37.41,5.3122,5.1043,5.5067,True,284,60
+company,merck,22,relocation,36.748,2.4644,2.2774,2.6532,True,283,1033
+company,merck,23,only,36.562,2.3648,2.2304,2.4789,True,298,1202
+company,merck,24,status regular,35.952,5.3593,5.1772,5.5774,True,268,54
+company,merck,25,end,35.44,2.3377,2.2112,2.4675,True,285,1181
+company,merck,26,supplement,35.342,5.6476,5.3334,6.1431,True,298,45
+company,merck,27,valid,34.835,2.2232,2.0686,2.412,True,298,1385
+company,merck,28,here,34.466,2.2659,2.1348,2.3865,True,283,1260
+company,merck,29,shift,33.896,2.1903,1.9629,2.3629,True,289,1388
+company,merck,30,license hazardous,33.776,5.4255,5.1543,5.713,True,244,46
+company,merck-kgaa,1,life science,30.884,2.6794,2.4003,2.994,True,199,399
+company,merck-kgaa,2,chemical,22.241,1.6668,1.4394,1.8955,True,210,1160
+company,merck-kgaa,3,minimum bachelor,21.765,1.9374,1.7326,2.1289,True,156,657
+company,merck-kgaa,4,chemicals,21.103,2.4602,2.0817,2.8719,True,103,257
+company,merck-kgaa,5,attributes,16.666,1.7733,1.3579,2.1297,True,106,526
+company,merck-kgaa,6,chemistry,16.43,1.3428,1.1069,1.5446,True,169,1291
+company,merck-kgaa,7,curious,16.338,1.7618,1.4555,2.0461,True,103,517
+company,merck-kgaa,8,minimum,15.76,0.8032,0.7156,0.9097,True,413,5423
+company,merck-kgaa,9,life,15.224,0.8135,0.6731,0.907,True,376,4886
+company,merck-kgaa,10,discipline,14.028,0.8705,0.7463,1.0165,True,280,3435
+company,merck-kgaa,11,broad range,13.889,1.8757,1.3529,2.2904,True,67,300
+company,merck-kgaa,12,mechanical,13.072,1.3495,1.0453,1.6314,True,106,804
+company,merck-kgaa,13,empowers,12.882,1.8883,1.4037,2.3261,True,57,252
+company,merck-kgaa,14,impacts,12.719,1.562,1.1843,1.9069,True,77,472
+company,merck-kgaa,15,assistance program,12.616,2.0472,1.1897,2.6675,True,48,181
+company,merck-kgaa,16,hold,12.432,1.341,1.0047,1.6051,True,97,742
+company,merck-kgaa,17,erp,12.192,1.4017,1.0973,1.6817,True,86,619
+company,merck-kgaa,18,pm,12.103,1.457,1.0312,1.8486,True,79,538
+company,merck-kgaa,19,english,12.075,0.7056,0.5417,0.8474,True,312,4516
+company,merck-kgaa,20,science,12.043,0.6151,0.5087,0.7061,True,406,6437
+company,merck-kgaa,21,everyone,11.971,1.7309,1.1089,2.1962,True,57,295
+company,merck-kgaa,22,pace,11.871,1.7142,1.1557,2.1281,True,57,300
+company,merck-kgaa,23,advantage,11.864,1.0694,0.8496,1.2694,True,135,1356
+company,merck-kgaa,24,sap,11.723,0.9823,0.7234,1.2459,True,155,1699
+company,merck-kgaa,25,technical discipline,11.558,1.7937,1.3027,2.2987,True,50,243
+company,merck-kgaa,26,iso,11.52,1.42,1.0898,1.7599,True,75,530
+company,merck-kgaa,27,backgrounds,11.206,1.5034,0.9928,1.9816,True,64,416
+company,merck-kgaa,28,hands-on,11.124,0.7671,0.6129,0.9107,True,225,3061
+company,merck-kgaa,29,physical,10.81,1.08,0.7447,1.3944,True,110,1093
+company,merck-kgaa,30,chemical engineering,10.717,1.3625,1.0704,1.6685,True,70,524
+company,novartis,1,relocation,42.866,3.1149,2.9167,3.3456,True,229,1087
+company,novartis,2,accessible,42.585,3.7543,3.5646,3.9645,True,180,450
+company,novartis,3,only,36.587,2.7885,2.6134,2.9457,True,198,1302
+company,novartis,4,offer,32.086,2.5247,2.375,2.7096,True,180,1541
+company,novartis,5,play,22.314,2.2027,1.986,2.3855,True,111,1310
+company,novartis,6,location,21.222,1.5362,1.373,1.69,True,198,4570
+company,novartis,7,expectation,20.825,3.2477,2.7755,3.6463,True,51,211
+company,novartis,8,shape,18.791,1.6394,1.3773,1.8214,True,137,2847
+company,novartis,9,remotely,17.242,3.0634,2.5942,3.5098,True,38,189
+company,novartis,10,head,16.598,1.8727,1.5868,2.1421,True,83,1363
+company,novartis,11,help,16.529,1.269,1.1438,1.4096,True,174,5251
+company,novartis,12,patients,15.441,1.18,1.0514,1.3238,True,175,5776
+company,novartis,13,east,15.402,2.7939,2.1901,3.3094,True,35,228
+company,novartis,14,li-hybrid,15.321,2.1023,1.8397,2.3665,True,57,743
+company,novartis,15,sponsor,15.21,2.5794,1.9797,3.0233,True,39,315
+company,novartis,16,director,14.719,1.3874,0.845,1.8848,True,116,3104
+company,novartis,17,meaningful,14.558,1.5552,1.3533,1.713,True,91,2056
+company,novartis,18,li-onsite,14.187,2.4535,2.1229,2.8182,True,37,339
+company,novartis,19,shape future,14.1,2.0628,1.7048,2.3549,True,50,678
+company,novartis,20,country,13.902,1.8272,1.5128,2.0937,True,61,1048
+company,novartis,21,note,13.589,1.9217,1.5121,2.2521,True,53,828
+company,novartis,22,associate director,13.568,1.8459,0.2279,2.8454,True,57,961
+company,novartis,23,lead,13.405,0.9135,0.7911,1.0251,True,218,9418
+company,novartis,24,medicines patients,13.346,2.2569,1.8684,2.5983,True,38,424
+company,novartis,25,strengthen,13.121,1.4832,1.219,1.672,True,81,1967
+company,novartis,26,strategy,13.016,0.9691,0.8132,1.106,True,183,7471
+company,novartis,27,strategic,12.852,0.962,0.8336,1.1053,True,181,7442
+company,novartis,28,domestic,12.547,1.8212,1.2804,2.1734,True,50,864
+company,novartis,29,international,12.436,1.307,0.9914,1.5674,True,93,2697
+company,novartis,30,manager,12.426,1.0443,0.8321,1.2311,True,144,5446
+company,novo-nordisk,1,begins,38.489,4.7289,4.4714,5.0371,True,312,84
+company,novo-nordisk,2,start,37.674,2.6032,2.4526,2.7769,True,302,682
+company,novo-nordisk,3,today,36.795,2.5392,2.4048,2.677,True,297,715
+company,novo-nordisk,4,here,35.881,2.1846,2.0537,2.3108,True,348,1195
+company,novo-nordisk,5,chronic,32.845,3.2335,3.0058,3.4828,True,189,227
+company,novo-nordisk,6,begins here,32.389,5.3925,5.0236,5.8499,True,296,41
+company,novo-nordisk,7,useful,31.153,3.8187,3.5268,4.1268,True,166,111
+company,novo-nordisk,8,now,30.536,1.891,1.744,2.025,True,317,1460
+company,novo-nordisk,9,ready,30.373,1.7748,1.6233,1.8872,True,349,1806
+company,novo-nordisk,10,novo,30.345,6.3431,5.9923,6.945,True,449,24
+company,novo-nordisk,11,expect,29.936,1.8678,1.6996,2.0599,True,311,1466
+company,novo-nordisk,12,essential functions,29.934,3.4563,3.1801,3.6659,True,153,147
+company,novo-nordisk,13,soon,29.516,3.6772,3.4379,3.9565,True,148,114
+company,novo-nordisk,14,turn,27.151,1.993,1.8443,2.1789,True,230,956
+company,novo-nordisk,15,department,26.921,1.6126,1.511,1.6903,True,324,1972
+company,novo-nordisk,16,reviewed,26.169,2.7884,2.5198,3.0748,True,135,253
+company,novo-nordisk,17,people living,26.037,2.8015,2.4845,3.1117,True,133,246
+company,novo-nordisk,18,serious,25.638,2.2331,1.9664,2.5292,True,172,562
+company,novo-nordisk,19,bring,24.914,1.3875,1.2806,1.5007,True,364,2776
+company,novo-nordisk,20,december,24.609,2.7745,2.4594,3.0976,True,120,228
+company,novo-nordisk,21,essential,24.569,1.4139,1.2623,1.5569,True,342,2540
+company,novo-nordisk,22,basis,24.202,1.8425,1.6808,1.9897,True,208,1005
+company,novo-nordisk,23,encourage,22.772,2.0309,1.7926,2.2205,True,157,628
+company,novo-nordisk,24,organisation,22.734,2.1322,1.8979,2.2964,True,145,524
+company,novo-nordisk,25,living,22.152,2.0445,1.7579,2.3406,True,147,580
+company,novo-nordisk,26,colleagues,22.087,1.2314,1.1237,1.3427,True,357,3183
+company,novo-nordisk,27,obesity,21.847,2.5946,2.2023,2.9476,True,102,232
+company,novo-nordisk,28,value chain,20.484,2.6361,2.346,2.8933,True,88,192
+company,novo-nordisk,29,take ownership,20.197,2.1136,1.8281,2.3691,True,116,427
+company,novo-nordisk,30,diabetes,19.928,2.2321,1.9089,2.496,True,104,340
+company,organon,1,relocation relocation,28.954,4.476,4.0969,4.8652,True,56,165
+company,organon,2,relocation visa,28.749,4.4059,4.0343,4.7977,True,56,177
+company,organon,3,employee status,28.188,4.0027,3.6861,4.3511,True,60,284
+company,organon,4,hazardous material,28.092,3.9818,3.6674,4.3165,True,60,290
+company,organon,5,visa sponsorship,27.7,3.8992,3.6204,4.2033,True,60,315
+company,organon,6,requisition id,27.528,3.9617,3.6722,4.3001,True,58,286
+company,organon,7,flexible arrangements,27.291,3.8171,3.5433,4.121,True,60,342
+company,organon,8,valid driving,26.983,3.7575,3.4734,4.035,True,60,363
+company,organon,9,visa,26.657,3.6962,3.432,3.9892,True,60,386
+company,organon,10,driving license,26.532,3.6732,3.4041,3.9254,True,60,395
+company,organon,11,status regular,26.184,3.9325,3.5984,4.2384,True,53,269
+company,organon,12,id,25.957,3.6494,3.3995,3.8921,True,58,391
+company,organon,13,requisition,25.916,3.6417,3.3851,3.902,True,58,394
+company,organon,14,canada,24.866,3.7555,3.5315,3.9323,True,51,309
+company,organon,15,number,24.548,3.3319,3.108,3.5579,True,60,556
+company,organon,16,hazardous,23.911,3.2297,3.0313,3.398,True,60,616
+company,organon,17,license hazardous,23.828,3.8619,3.4105,4.2277,True,45,245
+company,organon,18,secondary,23.738,3.5334,3.3446,3.6947,True,51,386
+company,organon,19,arrangements,23.396,3.1488,2.9801,3.3193,True,60,668
+company,organon,20,salary range,20.155,2.6672,2.4715,2.8324,True,60,1083
+company,organon,21,sponsorship,19.52,2.5768,2.3935,2.7698,True,60,1186
+company,organon,22,relocation,19.116,2.5197,2.3623,2.6948,True,60,1256
+company,organon,23,valid,17.553,2.2819,2.1105,2.454,True,61,1622
+company,organon,24,shift,17.311,2.2684,2.0554,2.4482,True,60,1617
+company,organon,25,salary,16.789,2.1967,2.0485,2.3172,True,60,1738
+company,organon,26,flexible,16.502,2.1575,1.9225,2.3621,True,60,1808
+company,organon,27,material,16.398,2.1433,1.997,2.2695,True,60,1834
+company,organon,28,license,16.358,2.1195,1.9454,2.2816,True,61,1910
+company,organon,29,status,15.493,2.0203,1.9069,2.1185,True,60,2076
+company,organon,30,range,13.629,1.7545,1.6192,1.8778,True,61,2760
+company,perrigo,1,scope,20.776,2.3294,2.2453,2.4241,True,82,2186
+company,perrigo,2,consumer,13.555,2.6707,2.2724,2.9567,True,27,509
+company,perrigo,3,packaging,13.104,2.4349,1.9935,2.7519,True,30,717
+company,perrigo,4,safety quality,11.653,2.42,1.8478,2.9002,True,24,582
+company,perrigo,5,stand,10.248,2.7123,1.5441,3.3301,True,15,271
+company,perrigo,6,equipment,10.002,1.3992,1.0688,1.6907,True,51,3473
+company,perrigo,7,food,9.429,2.3215,1.7568,2.7827,True,17,455
+company,perrigo,8,manufacturing environment,9.357,2.1153,1.6466,2.4978,True,20,659
+company,perrigo,9,pm,9.308,2.1607,1.5573,2.6379,True,19,598
+company,perrigo,10,overtime,9.167,2.4971,0.0162,3.2328,True,14,314
+company,perrigo,11,read,9.074,2.2298,1.3652,2.7996,True,17,499
+company,perrigo,12,maintenance,8.847,1.4157,1.1065,1.6633,True,39,2610
+company,perrigo,13,operator,8.72,2.5703,1.0787,3.2711,True,12,250
+company,perrigo,14,industrial,8.579,1.933,1.4437,2.323,True,20,792
+company,perrigo,15,orders,8.515,2.0258,1.1484,2.5935,True,18,649
+company,perrigo,16,save,8.453,2.4864,1.4054,3.1321,True,12,272
+company,perrigo,17,feel,8.355,2.1117,1.275,2.651,True,16,529
+company,perrigo,18,math,8.076,2.3693,1.2374,3.0223,True,12,306
+company,perrigo,19,manufacturing,8.07,1.1129,0.9002,1.3127,True,52,4740
+company,perrigo,20,preventive maintenance,8.024,2.464,1.7359,3.0428,True,11,255
+company,perrigo,21,cgmp,7.995,1.6365,1.2366,1.9006,True,24,1283
+company,perrigo,22,asset,7.944,1.6257,1.2694,1.9174,True,24,1297
+company,perrigo,23,utility,7.912,2.2234,1.3582,2.6997,True,13,384
+company,perrigo,24,european,7.912,2.3187,1.2693,2.8193,True,12,322
+company,perrigo,25,environmental,7.906,1.5843,1.2147,1.9387,True,25,1409
+company,perrigo,26,schedule,7.733,1.4107,1.0784,1.7328,True,30,2017
+company,perrigo,27,reading,7.516,2.1969,0.9999,3.0455,True,12,364
+company,perrigo,28,occasionally,7.506,2.1042,1.3279,2.6289,True,13,433
+company,perrigo,29,cleaning,7.459,2.0115,0.6036,2.5973,True,14,512
+company,perrigo,30,preventive,7.355,1.7414,1.1173,2.178,True,18,865
+company,roche,1,equal,60.859,3.4641,3.316,3.6137,True,894,471
+company,roche,2,diagnostics,30.78,2.0757,1.8723,2.2799,True,324,683
+company,roche,3,hold,22.772,1.7867,1.5683,2.0032,True,220,619
+company,roche,4,annual bonus,21.821,2.9477,2.6235,3.2484,True,117,103
+company,roche,5,diagnostic,21.499,1.8503,1.563,2.0767,True,186,491
+company,roche,6,end-to-end,19.615,1.1358,1.0088,1.2341,True,353,1906
+company,roche,7,agile,19.063,1.2589,1.0991,1.3942,True,277,1322
+company,roche,8,love,18.917,2.149,1.7795,2.4919,True,117,229
+company,roche,9,architect,18.359,1.8292,1.5515,2.1124,True,138,372
+company,roche,10,proven track,17.966,1.2797,1.1284,1.476,True,239,1117
+company,roche,11,mindset,17.85,0.9221,0.8111,1.0159,True,430,2876
+company,roche,12,bridge,17.602,1.9562,1.7022,2.1834,True,115,273
+company,roche,13,seamless,17.325,1.4991,1.2813,1.6815,True,169,634
+company,roche,14,innovate,16.492,1.916,1.6286,2.155,True,104,257
+company,roche,15,bonus,16.376,1.6261,1.3846,1.8965,True,132,436
+company,roche,16,english,16.343,0.7468,0.658,0.8513,True,538,4290
+company,roche,17,ecosystem,16.02,1.2685,1.0608,1.4537,True,193,912
+company,roche,18,strict,15.618,1.8399,1.57,2.0851,True,99,264
+company,roche,19,seamlessly,15.248,2.0667,1.7755,2.3901,True,80,170
+company,roche,20,affiliates,15.085,1.7355,1.4602,2.0399,True,101,299
+company,roche,21,affiliate,14.957,1.567,1.301,1.7883,True,117,410
+company,roche,22,healthier,14.794,1.785,1.4691,2.0742,True,93,262
+company,roche,23,domain,14.322,1.4513,1.183,1.6886,True,122,480
+company,roche,24,possess,14.021,1.1169,0.7649,1.4911,True,186,1023
+company,roche,25,bring,13.983,0.7815,0.6658,0.913,True,361,2779
+company,roche,26,solutions,13.674,0.5698,0.5024,0.631,True,635,6046
+company,roche,27,frameworks,13.66,0.942,0.7886,1.1093,True,242,1586
+company,roche,28,track record,13.653,0.8028,0.6741,0.9434,True,327,2464
+company,roche,29,determined,13.393,1.3824,1.0316,1.7434,True,116,489
+company,roche,30,high-impact,13.374,1.36,1.1323,1.591,True,119,513
+company,sanofi,1,main,54.038,2.7371,2.6305,2.84,True,720,849
+company,sanofi,2,title,48.741,2.7241,2.5778,2.8778,True,588,702
+company,sanofi,3,choose,43.938,4.7475,4.5006,5.0786,True,628,99
+company,sanofi,4,soft,30.26,2.4958,2.0457,2.8644,True,245,367
+company,sanofi,5,location,28.456,1.1574,1.0399,1.2565,True,709,4059
+company,sanofi,6,vaccines,27.999,2.1807,1.9621,2.3939,True,245,503
+company,sanofi,7,improve people,26.341,3.2319,2.5692,4.1568,True,159,114
+company,sanofi,8,millions,24.246,1.7934,1.6076,2.0174,True,243,735
+company,sanofi,9,languages,23.957,1.7615,1.4425,2.0276,True,244,762
+company,sanofi,10,li-onsite,22.705,2.4113,2.0116,2.7909,True,143,233
+company,sanofi,11,people lives,21.479,2.0654,1.7257,2.3691,True,155,357
+company,sanofi,12,specialty care,21.425,2.7155,2.3285,3.0521,True,114,137
+company,sanofi,13,ai-powered,21.092,2.669,2.361,2.9628,True,112,141
+company,sanofi,14,lives,20.132,1.1591,1.0055,1.3481,True,354,2021
+company,sanofi,15,li-hybrid,19.901,1.6776,1.3636,2.0021,True,182,618
+company,sanofi,16,shape future,19.672,1.7191,1.4549,2.0186,True,171,557
+company,sanofi,17,manufacturing supply,19.292,2.1568,1.6553,2.4864,True,118,248
+company,sanofi,18,vaccine,19.027,2.099,1.8501,2.3521,True,119,265
+company,sanofi,19,cambridge ma,16.945,2.1951,1.8443,2.5122,True,89,180
+company,sanofi,20,global healthcare,16.804,1.8992,1.607,2.1618,True,107,291
+company,sanofi,21,protect,16.798,1.5806,1.323,1.818,True,143,535
+company,sanofi,22,every,16.647,1.0567,0.9028,1.194,True,287,1815
+company,sanofi,23,prevention,15.946,1.7423,1.3349,2.069,True,110,350
+company,sanofi,24,li-remote,15.848,1.6906,0.6702,2.3527,True,114,382
+company,sanofi,25,make real,15.842,2.1689,1.8387,2.5298,True,79,164
+company,sanofi,26,transforming,15.428,1.4243,1.1585,1.6168,True,144,630
+company,sanofi,27,make impact,15.106,1.7975,1.418,2.1231,True,94,283
+company,sanofi,28,immune,14.79,1.6057,1.0919,2.0315,True,108,394
+company,sanofi,29,ma,14.737,1.3108,1.0622,1.5707,True,152,745
+company,sanofi,30,ai-driven,14.702,1.9297,1.5589,2.1651,True,80,211
+company,servier,1,profile,23.621,2.8635,2.6386,3.0389,True,75,716
+company,servier,2,cardiology,15.008,2.9987,2.589,3.5992,True,28,233
+company,servier,3,spirit,13.918,2.7466,2.358,3.1643,True,28,300
+company,servier,4,governed,13.114,2.52,2.1716,2.8125,True,29,390
+company,servier,5,oncology,12.038,1.6262,1.3911,1.7996,True,56,1851
+company,servier,6,salary range,11.843,1.856,1.2726,2.2301,True,42,1101
+company,servier,7,commitment,11.831,1.5287,1.2551,1.7285,True,61,2225
+company,servier,8,foundation,11.37,2.0854,1.7818,2.3905,True,31,645
+company,servier,9,group,11.182,1.4674,1.2618,1.6907,True,59,2289
+company,servier,10,salary,10.746,1.5498,1.0418,1.8229,True,49,1749
+company,servier,11,boston,10.607,2.448,1.6876,2.9404,True,20,289
+company,servier,12,benefit,10.54,1.8077,1.3674,2.2212,True,35,963
+company,servier,13,entrepreneurial,10.393,2.1712,1.583,2.6306,True,24,458
+company,servier,14,neurology,10.332,2.3173,1.6418,2.7331,True,21,346
+company,servier,15,desire,9.387,2.147,1.5809,2.6431,True,20,391
+company,servier,16,progress,9.29,1.349,1.0854,1.6092,True,48,2098
+company,servier,17,patient needs,9.039,2.1812,1.7153,2.5503,True,18,340
+company,servier,18,candidate,9.003,1.1372,0.8476,1.3525,True,63,3413
+company,servier,19,targeting,8.893,2.1438,1.7105,2.5225,True,18,353
+company,servier,20,education bachelor,8.811,1.5731,0.8181,1.9453,True,32,1115
+company,servier,21,hard,8.519,2.3419,1.7232,2.8582,True,14,225
+company,servier,22,independent,8.405,1.5764,1.234,1.8317,True,29,1007
+company,servier,23,remote,8.402,1.4746,1.0214,1.8037,True,33,1270
+company,servier,24,range,8.297,1.1539,0.7995,1.3943,True,52,2769
+company,servier,25,every day,8.171,1.8558,1.2817,2.3532,True,20,524
+company,servier,26,passionate,8.054,1.4827,1.1868,1.6766,True,30,1145
+company,servier,27,become,7.948,1.6407,1.1456,2.0332,True,24,781
+company,servier,28,international,7.939,1.1255,0.8806,1.3248,True,50,2740
+company,servier,29,scientific excellence,7.91,2.2505,1.7165,2.6698,True,13,229
+company,servier,30,therapeutic,7.856,1.0417,0.8474,1.258,True,57,3401
+company,stada,1,trusted partner,25.381,3.8894,3.5751,4.1766,True,51,256
+company,stada,2,caring,22.278,3.8392,3.4712,4.2024,True,40,211
+company,stada,3,full-time,20.845,3.1822,2.9101,3.4861,True,47,479
+company,stada,4,permanent,19.503,3.1887,2.9086,3.4583,True,41,415
+company,stada,5,cooperation,18.086,3.5188,3.0896,3.8594,True,30,218
+company,stada,6,consumer,17.821,2.9589,2.591,3.1811,True,39,497
+company,stada,7,strength,17.693,3.2311,2.9595,3.4603,True,33,320
+company,stada,8,inclusive environment,17.256,3.4637,3.0749,3.7507,True,28,215
+company,stada,9,pharmacists,17.169,3.1757,2.6884,3.5769,True,32,328
+company,stada,10,promotes,14.774,2.6382,2.1983,2.9591,True,33,580
+company,stada,11,age,14.605,2.7959,2.3195,3.1856,True,29,435
+company,stada,12,offer,14.271,2.0205,1.772,2.2593,True,51,1670
+company,stada,13,looking,14.253,1.8711,1.6799,2.0644,True,59,2247
+company,stada,14,every day,14.21,2.6634,2.2876,2.9665,True,30,514
+company,stada,15,free,13.985,3.0325,2.5992,3.3918,True,23,272
+company,stada,16,orientation,13.669,2.5095,2.1512,2.7618,True,31,620
+company,stada,17,social,13.621,2.458,2.0173,2.7145,True,32,674
+company,stada,18,promotion,13.564,2.4888,2.1132,2.8091,True,31,633
+company,stada,19,insurance,12.849,2.3907,2.0467,2.7313,True,30,676
+company,stada,20,expand,12.587,2.3391,2.0069,2.5749,True,30,712
+company,stada,21,group,12.361,1.7242,1.5053,1.8632,True,52,2296
+company,stada,22,wellbeing,12.168,2.8868,2.3488,3.2414,True,19,260
+company,stada,23,trusted,11.936,1.6799,1.506,1.8217,True,51,2355
+company,stada,24,look,11.926,2.5443,2.0879,2.9225,True,23,444
+company,stada,25,pharmacies,11.584,2.7343,2.1545,3.2018,True,19,303
+company,stada,26,enjoy,11.461,2.56,2.0527,2.9233,True,21,399
+company,stada,27,creative,11.419,2.1118,1.7455,2.3604,True,30,895
+company,stada,28,agility,11.06,1.8856,1.563,2.1021,True,35,1312
+company,stada,29,values,11.058,1.7828,1.4533,1.9728,True,39,1622
+company,stada,30,want,10.901,2.261,1.7567,2.5746,True,24,616
+company,sun-pharma,1,estimate,40.283,4.9532,4.7294,5.2221,True,168,109
+company,sun-pharma,2,grade,36.171,3.8234,3.5338,4.0717,True,134,269
+company,sun-pharma,3,business unit,35.696,3.0922,2.8609,3.2863,True,165,689
+company,sun-pharma,4,title,33.348,2.6901,2.4504,2.8816,True,178,1112
+company,sun-pharma,5,educational,32.204,2.5961,2.3752,2.8262,True,176,1208
+company,sun-pharma,6,matters,32.044,2.5379,2.3443,2.7286,True,181,1317
+company,sun-pharma,7,qualification,29.777,2.1565,1.9803,2.3134,True,208,2219
+company,sun-pharma,8,unit,28.752,2.3531,2.1546,2.5303,True,166,1453
+company,sun-pharma,9,success,21.996,1.627,1.4701,1.7649,True,192,3482
+company,sun-pharma,10,travel,19.843,1.4019,1.2674,1.5341,True,208,4730
+company,sun-pharma,11,pharm,16.663,2.6701,2.1143,3.2731,True,45,286
+company,sun-pharma,12,location,16.395,1.2587,1.0578,1.4415,True,175,4593
+company,sun-pharma,13,plant,16.329,2.0436,1.7556,2.2952,True,69,822
+company,sun-pharma,14,batch,15.76,2.0312,1.6838,2.2683,True,65,784
+company,sun-pharma,15,cgmp,14.52,1.7235,1.4643,2.0034,True,75,1232
+company,sun-pharma,16,cleaning,14.112,2.1753,1.7638,2.5431,True,46,480
+company,sun-pharma,17,physical,13.264,1.6759,1.4027,1.9894,True,66,1137
+company,sun-pharma,18,noise,13.207,2.629,2.096,3.1394,True,29,192
+company,sun-pharma,19,sop,12.909,1.9073,1.5201,2.2338,True,49,669
+company,sun-pharma,20,pharma,12.548,1.5938,1.2988,1.8169,True,65,1216
+company,sun-pharma,21,preventive,12.522,1.7706,1.4619,2.0667,True,53,830
+company,sun-pharma,22,records,11.864,1.3005,1.0264,1.5569,True,86,2161
+company,sun-pharma,23,gmp,11.697,1.3569,1.1059,1.5873,True,77,1828
+company,sun-pharma,24,documents,11.678,1.2796,1.0552,1.4845,True,86,2207
+company,sun-pharma,25,sops,11.676,1.3729,1.0989,1.6085,True,75,1752
+company,sun-pharma,26,machines,11.602,2.3068,1.2783,3.4707,True,28,256
+company,sun-pharma,27,stand,11.568,2.299,1.8092,2.7974,True,28,258
+company,sun-pharma,28,production,11.419,1.1399,0.9189,1.3843,True,103,3043
+company,sun-pharma,29,preventive maintenance,11.139,2.2972,1.7993,2.7241,True,26,240
+company,sun-pharma,30,warehouse,11.124,1.9183,1.5198,2.3671,True,36,486
+company,takeda,1,type,60.067,3.4449,3.315,3.5695,True,853,472
+company,takeda,2,full time,55.399,4.2202,4.013,4.4005,True,848,216
+company,takeda,3,regular,47.41,1.9803,1.9071,2.062,True,812,1944
+company,takeda,4,full,47.209,1.9086,1.8371,1.9983,True,849,2184
+company,takeda,5,locations,46.002,1.8375,1.7505,1.9279,True,853,2356
+company,takeda,6,employee,45.89,1.8316,1.7567,1.9103,True,853,2370
+company,takeda,7,base salary,43.858,3.9682,3.428,4.4474,True,495,162
+company,takeda,8,salary range,43.484,2.5932,2.3911,2.7657,True,498,645
+company,takeda,9,base,41.816,2.3888,2.1877,2.5537,True,499,793
+company,takeda,10,worker,41.087,5.5212,5.2062,5.793,True,853,59
+company,takeda,11,statement,40.382,2.9499,2.7154,3.154,True,394,357
+company,takeda,12,eeo,36.378,4.4149,3.9867,4.855,True,392,82
+company,takeda,13,salary,35.926,1.8926,1.7367,2.0539,True,498,1300
+company,takeda,14,yes,35.681,3.6287,3.278,3.9519,True,307,141
+company,takeda,15,range,33.704,1.5481,1.418,1.6684,True,602,2219
+company,takeda,16,type full,32.314,6.2929,5.9248,6.8423,True,848,27
+company,takeda,17,exempt,31.712,5.0364,4.6664,5.5718,True,392,44
+company,takeda,18,time,28.515,1.0531,1.0099,1.107,True,853,5163
+company,takeda,19,ma,27.808,2.0193,1.8278,2.1901,True,272,625
+company,takeda,20,boston ma,24.227,3.4407,3.1177,3.7379,True,139,77
+company,takeda,21,boston,23.171,2.6491,2.3889,2.9317,True,139,170
+company,takeda,22,accountabilities,23.128,1.624,1.3951,1.8036,True,262,894
+company,takeda,23,ind,21.338,2.6188,2.3065,2.9262,True,119,150
+company,takeda,24,poland,19.593,2.3614,1.9806,2.7592,True,111,181
+company,takeda,25,contribute,18.928,0.8366,0.7485,0.9171,True,579,4349
+company,takeda,26,reflects,18.606,2.3221,1.4047,2.862,True,102,173
+company,takeda,27,time type,18.095,7.9521,6.9036,11.3167,True,853,5
+company,takeda,28,cambridge,18.034,1.8879,1.5837,2.1643,True,126,330
+company,takeda,29,patient-focused,17.982,1.9444,1.4475,2.3781,True,120,297
+company,takeda,30,regular time,17.964,7.9033,7.1687,9.4689,True,811,5
+company,teva,1,already,51.419,4.6004,4.387,4.8447,True,384,185
+company,teva,2,spend,50.841,3.3261,3.0889,3.5037,True,369,636
+company,teva,3,take care,49.074,4.9,4.2698,5.4403,True,381,136
+company,teva,4,day,38.171,2.1537,1.9814,2.2945,True,370,2061
+company,teva,5,take,36.252,1.9805,1.9011,2.0506,True,385,2551
+company,teva,6,care,29.221,1.5681,1.4844,1.6456,True,381,3815
+company,teva,7,salary range,20.923,1.8918,1.5902,2.1071,True,139,1004
+company,teva,8,impact,18.681,1.0116,0.9385,1.0701,True,359,6277
+company,teva,9,salary,16.885,1.4513,1.2111,1.6456,True,147,1651
+company,teva,10,savings,14.209,2.1612,1.8096,2.5155,True,51,281
+company,teva,11,range,13.406,1.0796,0.8436,1.2491,True,163,2658
+company,teva,12,assistance program,12.691,2.2528,1.8665,2.6837,True,38,191
+company,teva,13,weekend,12.29,1.848,1.0511,2.3963,True,50,377
+company,teva,14,stock,11.501,1.8198,1.5177,2.1611,True,45,349
+company,teva,15,air,11.363,1.9185,1.1122,2.4193,True,40,281
+company,teva,16,face-to-face,11.055,2.0071,0.9403,2.5482,True,35,225
+company,teva,17,much,10.759,2.0124,1.4801,2.5546,True,33,211
+company,teva,18,overnight travel,10.562,1.6566,0.8463,2.3056,True,45,411
+company,teva,19,sales pharmaceutical,10.481,2.105,0.7713,3.2258,True,29,169
+company,teva,20,adheres,10.416,2.0486,1.2248,2.7485,True,30,185
+company,teva,21,driving record,10.237,1.7565,0.7339,2.4336,True,38,314
+company,teva,22,rewards,10.234,1.7821,0.9686,2.2588,True,37,298
+company,teva,23,travel approximately,10.03,1.9608,1.3121,2.3666,True,30,202
+company,teva,24,retirement,9.69,1.7299,1.2405,2.1802,True,35,297
+company,teva,25,acceptable,9.685,1.6295,0.7267,2.2471,True,39,366
+company,teva,26,pharmaceutical,9.43,0.5678,0.4709,0.6714,True,284,7748
+company,teva,27,good,8.833,0.6872,0.5298,0.8508,True,171,4135
+company,teva,28,influential,8.778,1.6305,0.5343,2.2995,True,32,300
+company,teva,29,purchase,8.732,1.4194,1.0442,1.7716,True,41,475
+company,teva,30,assistance,8.618,1.1564,0.7983,1.5073,True,59,890
+company,ucb,1,mark,45.386,5.4936,5.1855,5.8608,True,303,88
+company,ucb,2,make mark,36.263,6.3861,6.0427,6.8088,True,303,36
+company,ucb,3,looking,33.624,2.2043,2.0934,2.3293,True,262,2044
+company,ucb,4,patients looking,28.128,6.581,6.1412,7.2291,True,205,20
+company,ucb,5,belgium,26.262,3.082,2.7783,3.3751,True,95,307
+company,ucb,6,make,25.517,1.5091,1.4333,1.5881,True,303,4747
+company,ucb,7,patients,22.704,1.3358,1.279,1.4008,True,303,5648
+company,ucb,8,join,21.48,1.4362,1.3005,1.5805,True,236,3974
+company,ucb,9,collaborative,18.357,1.3651,1.1932,1.5228,True,190,3434
+company,ucb,10,minimum bachelor,17.353,2.041,1.6271,2.3472,True,80,733
+company,ucb,11,digital technology,17.077,2.6783,2.0326,3.1141,True,49,237
+company,ucb,12,biologic,16.963,2.5881,1.4418,3.1375,True,51,270
+company,ucb,13,offices,16.649,2.3888,1.8979,2.8471,True,56,362
+company,ucb,14,dermatology,16.301,2.5576,1.7898,3.1666,True,48,262
+company,ucb,15,rare diseases,15.483,2.344,1.4647,2.796,True,50,338
+company,ucb,16,specialty pharmacy,14.902,2.3535,1.2777,2.8456,True,46,308
+company,ucb,17,rare,14.359,1.7448,1.2577,2.0894,True,73,900
+company,ucb,18,patient,13.741,1.0184,0.8694,1.1395,True,188,4813
+company,ucb,19,pharmacies,13.636,2.3019,1.1073,2.7929,True,40,282
+company,ucb,20,strengthen,13.569,1.3504,1.041,1.6284,True,106,1942
+company,ucb,21,neurology,13.18,2.1819,1.5076,2.7804,True,41,326
+company,ucb,22,interested,13.037,2.2507,1.7803,2.7667,True,38,282
+company,ucb,23,immunology,12.956,1.5529,1.0216,1.9043,True,74,1106
+company,ucb,24,living,12.521,1.7535,1.239,2.1953,True,55,672
+company,ucb,25,field reimbursement,12.356,2.2559,0.5557,3.0752,True,34,251
+company,ucb,26,rare disease,12.355,1.9269,1.1453,2.4589,True,45,462
+company,ucb,27,payers,11.713,1.9126,1.1146,2.4281,True,41,427
+company,ucb,28,thought leader,11.595,2.2534,0.7743,3.039,True,30,222
+company,ucb,29,patient services,11.578,2.0947,0.847,2.7282,True,34,295
+company,ucb,30,reimbursement,11.578,1.3706,0.8793,1.6828,True,75,1346
+function,clinical_development,1,study,33.728,1.7768,1.5513,1.9577,True,482,1422
+function,clinical_development,2,trial,33.202,1.9968,1.796,2.1803,True,393,930
+function,clinical_development,3,clinical trial,30.819,2.0342,1.81,2.2346,True,330,752
+function,clinical_development,4,trials,29.774,1.9057,1.6535,2.113,True,338,876
+function,clinical_development,5,clinical trials,28.47,1.9633,1.7132,2.1625,True,296,724
+function,clinical_development,6,protocol,28.365,2.1289,1.8766,2.321,True,263,545
+function,clinical_development,7,clinical,28.137,1.0896,0.9871,1.1744,True,779,4576
+function,clinical_development,8,clinical research,27.528,1.9054,1.4849,2.2604,True,289,749
+function,clinical_development,9,clinical study,27.466,2.5819,2.2164,2.8404,True,199,262
+function,clinical_development,10,global clinical,27.392,3.1424,2.789,3.4767,True,177,133
+function,clinical_development,11,clinical development,25.065,1.5782,1.3535,1.8074,True,322,1158
+function,clinical_development,12,clinical operations,23.682,2.0645,1.7099,2.3915,True,191,422
+function,clinical_development,13,studies,23.52,1.3202,1.0834,1.4669,True,385,1793
+function,clinical_development,14,clinical studies,23.399,2.1964,1.871,2.5184,True,172,333
+function,clinical_development,15,good clinical,21.578,2.4914,2.0471,2.8637,True,127,183
+function,clinical_development,16,investigator,20.527,1.9113,1.4409,2.3094,True,160,412
+function,clinical_development,17,gcp,20.526,1.8872,1.6217,2.1416,True,163,430
+function,clinical_development,18,drug development,20.236,1.5427,1.2096,1.799,True,218,812
+function,clinical_development,19,investigators,19.282,1.7525,1.1194,2.3244,True,161,486
+function,clinical_development,20,development clinical,19.083,2.0064,1.5902,2.3119,True,129,302
+function,clinical_development,21,study design,18.225,2.027,1.6262,2.3714,True,116,266
+function,clinical_development,22,clinical data,18.196,1.6055,1.2953,1.8852,True,165,577
+function,clinical_development,23,cro,18.152,2.1101,1.7062,2.4341,True,109,230
+function,clinical_development,24,data review,17.576,2.3176,1.861,2.6021,True,91,156
+function,clinical_development,25,start-up,16.98,1.9944,1.6222,2.266,True,103,244
+function,clinical_development,26,clinical practice,16.216,1.6134,1.1708,2.0223,True,130,451
+function,clinical_development,27,physicians,15.584,1.403,0.8461,1.8998,True,152,651
+function,clinical_development,28,cros,15.481,1.9881,1.5811,2.2702,True,86,205
+function,clinical_development,29,investigational,15.184,2.0008,1.4828,2.3801,True,82,193
+function,clinical_development,30,development strategy,14.874,1.9951,1.5753,2.3492,True,79,187
+function,cmc_manufacturing,1,manufacturing,46.709,1.4717,1.3746,1.5521,True,1772,2331
+function,cmc_manufacturing,2,equipment,40.252,1.4921,1.2708,1.7778,True,1292,1664
+function,cmc_manufacturing,3,production,39.323,1.5181,1.3803,1.6383,True,1205,1512
+function,cmc_manufacturing,4,facility,33.256,1.912,1.7575,2.0933,True,660,558
+function,cmc_manufacturing,5,gmp,32.377,1.611,1.4276,1.7895,True,757,865
+function,cmc_manufacturing,6,cgmp,29.923,1.8098,1.5989,2.0672,True,565,529
+function,cmc_manufacturing,7,mechanical,29.673,2.2602,2.0249,2.471,True,461,275
+function,cmc_manufacturing,8,plant,29.371,2.2327,2.0469,2.4052,True,455,279
+function,cmc_manufacturing,9,safety,28.445,0.9967,0.9028,1.0972,True,1199,2534
+function,cmc_manufacturing,10,supply,27.847,1.1447,1.0335,1.2568,True,916,1669
+function,cmc_manufacturing,11,chemical,27.778,1.6186,1.4244,1.792,True,554,628
+function,cmc_manufacturing,12,troubleshooting,27.224,1.3936,1.1826,1.6076,True,650,923
+function,cmc_manufacturing,13,shift,26.767,1.4316,1.0735,1.7044,True,605,827
+function,cmc_manufacturing,14,manufacturing operations,26.642,2.07,1.8675,2.273,True,395,285
+function,cmc_manufacturing,15,manufacturing environment,26.173,2.3023,2.0744,2.5394,True,355,203
+function,cmc_manufacturing,16,engineering,26.059,0.8234,0.7392,0.8973,True,1399,3517
+function,cmc_manufacturing,17,maintenance,25.43,1.1054,0.9888,1.2402,True,808,1531
+function,cmc_manufacturing,18,facilities,24.792,1.5258,1.3467,1.6891,True,476,592
+function,cmc_manufacturing,19,operation,24.705,1.4205,1.2474,1.5985,True,521,720
+function,cmc_manufacturing,20,supply chain,24.564,1.2067,1.0717,1.3446,True,656,1123
+function,cmc_manufacturing,21,safety quality,23.893,2.2226,1.9463,2.4522,True,302,187
+function,cmc_manufacturing,22,pm,23.383,2.1273,1.8729,2.4149,True,298,203
+function,cmc_manufacturing,23,batch,23.377,1.7493,1.5282,1.9842,True,358,356
+function,cmc_manufacturing,24,manufacturing processes,23.275,1.9803,1.7259,2.1916,True,313,247
+function,cmc_manufacturing,25,industrial,23.186,1.782,1.5527,2.0092,True,345,332
+function,cmc_manufacturing,26,good manufacturing,22.857,1.8744,1.6165,2.2113,True,318,279
+function,cmc_manufacturing,27,chain,22.851,1.0757,0.9553,1.2058,True,682,1331
+function,cmc_manufacturing,28,packaging,22.828,1.8198,1.5912,2.0359,True,327,303
+function,cmc_manufacturing,29,site,22.721,0.8825,0.7815,0.9779,True,942,2231
+function,cmc_manufacturing,30,operations,22.423,0.642,0.5863,0.6962,True,1623,4892
+function,commercial,1,sales,55.973,1.9933,1.8697,2.1422,True,1949,1323
+function,commercial,2,marketing,46.052,1.6524,1.5239,1.7772,True,1590,1517
+function,commercial,3,territory,45.933,2.3019,1.8664,2.7824,True,1197,596
+function,commercial,4,account,44.872,2.3409,2.1328,2.5107,True,1134,543
+function,commercial,5,market,44.235,1.35,1.2667,1.4214,True,1904,2459
+function,commercial,6,accounts,40.285,2.342,2.0964,2.5519,True,914,437
+function,commercial,7,customer,38.08,1.1227,0.9847,1.2376,True,1859,3013
+function,commercial,8,brand,37.502,1.7932,1.6064,1.979,True,965,799
+function,commercial,9,customers,36.682,1.3483,1.209,1.4859,True,1312,1696
+function,commercial,10,selling,33.456,3.4982,3.0508,4.0127,True,699,105
+function,commercial,11,reimbursement,33.105,2.2443,1.9979,2.4515,True,630,332
+function,commercial,12,hospital,32.541,2.525,2.1491,2.8472,True,583,232
+function,commercial,13,account management,32.265,3.2322,2.8698,3.54,True,607,119
+function,commercial,14,driver,31.965,2.1518,1.8174,2.4723,True,602,348
+function,commercial,15,driver license,31.747,2.4343,2.0073,2.8812,True,560,244
+function,commercial,16,customer needs,31.387,1.9533,1.3788,2.4011,True,624,440
+function,commercial,17,specialty,31.235,1.7666,1.5779,1.9584,True,680,578
+function,commercial,18,valid driver,30.817,2.4616,2.0368,2.9762,True,526,223
+function,commercial,19,market access,29.113,1.4995,1.2966,1.7192,True,716,795
+function,commercial,20,targets,29.02,1.5255,1.2696,1.7017,True,696,753
+function,commercial,21,valid,28.902,1.6727,1.4369,1.9097,True,618,577
+function,commercial,22,assigned territory,28.564,2.9126,2.3913,3.5812,True,452,122
+function,commercial,23,customer engagement,28.08,2.128,1.8132,2.3492,True,468,277
+function,commercial,24,business plans,27.775,2.8782,2.4684,3.2613,True,426,119
+function,commercial,25,license,27.303,1.4485,1.2315,1.6291,True,659,770
+function,commercial,26,growth,27.132,1.0854,0.9286,1.2352,True,996,1674
+function,commercial,27,geography,26.533,2.4854,1.9455,3.1314,True,389,161
+function,commercial,28,dynamics,26.218,1.66,1.4783,1.8509,True,513,485
+function,commercial,29,competitive,26.142,1.1017,0.9368,1.2545,True,903,1493
+function,commercial,30,promotional,25.793,1.828,1.5478,2.0899,True,448,358
+function,corporate,1,accounting,35.16,2.81,2.5648,3.0519,True,453,239
+function,corporate,2,finance,33.093,1.493,1.3546,1.6164,True,740,1459
+function,corporate,3,hr,29.206,2.1082,1.9349,2.2842,True,372,396
+function,corporate,4,financial,24.478,1.1398,1.0149,1.2641,True,625,1754
+function,corporate,5,law,24.195,2.1025,1.8922,2.328,True,256,274
+function,corporate,6,finance accounting,23.502,2.863,2.5413,3.2039,True,202,101
+function,corporate,7,human resources,23.145,2.3497,2.1029,2.5736,True,213,178
+function,corporate,8,finance business,22.228,2.6112,2.3157,2.9394,True,185,119
+function,corporate,9,corporate,21.743,1.081,0.9458,1.2062,True,540,1607
+function,corporate,10,relations,21.536,1.9881,1.7515,2.2889,True,215,258
+function,corporate,11,tax,21.35,2.8219,2.5373,3.1167,True,167,87
+function,corporate,12,legal,21.246,1.1056,0.9706,1.2334,True,496,1440
+function,corporate,13,business leaders,20.708,1.9684,1.7081,2.2023,True,201,246
+function,corporate,14,shared services,20.235,2.8237,2.5213,3.1087,True,150,78
+function,corporate,15,internal controls,20.123,2.8903,2.5959,3.2214,True,148,72
+function,corporate,16,financial analysis,20.017,2.4241,2.1524,2.7596,True,156,121
+function,corporate,17,business partner,19.986,1.98,1.7427,2.2303,True,186,225
+function,corporate,18,counsel,19.783,2.913,2.543,3.3014,True,143,68
+function,corporate,19,sap,19.511,1.1077,0.9489,1.2576,True,417,1208
+function,corporate,20,multinational,19.259,2.0315,1.7732,2.3092,True,168,193
+function,corporate,21,degree finance,19.146,2.6239,2.2912,3.0094,True,137,87
+function,corporate,22,financial planning,18.953,2.1322,1.7696,2.4923,True,155,161
+function,corporate,23,reporting,18.743,0.7257,0.635,0.8103,True,823,3496
+function,corporate,24,matters,18.331,1.1428,0.9847,1.3113,True,349,976
+function,corporate,25,transactions,18.184,1.8842,1.6104,2.1007,True,163,217
+function,corporate,26,business administration,18.104,1.432,1.2101,1.676,True,236,494
+function,corporate,27,english,17.001,0.6789,0.5621,0.8114,True,767,3414
+function,corporate,28,audit,16.975,1.0417,0.8315,1.1822,True,351,1086
+function,corporate,29,senior leaders,16.827,1.3921,1.1563,1.6279,True,213,464
+function,corporate,30,administration,16.709,0.941,0.7858,1.1092,True,407,1393
+function,data_computational,1,python,41.633,2.3905,2.2142,2.563,True,645,572
+function,data_computational,2,data science,40.248,2.646,2.4607,2.8201,True,568,390
+function,data_computational,3,statistics,35.419,2.6319,2.4618,2.8043,True,441,307
+function,data_computational,4,machine learning,35.0,2.7036,2.4951,2.9209,True,426,276
+function,data_computational,5,computer science,34.299,1.7943,1.6208,1.964,True,592,953
+function,data_computational,6,sql,32.344,2.3776,2.1584,2.6148,True,391,351
+function,data_computational,7,datasets,31.519,2.5349,2.3311,2.8011,True,356,273
+function,data_computational,8,machine,31.145,1.9975,1.79,2.2396,True,428,562
+function,data_computational,9,statistical,30.617,1.9099,1.7394,2.0893,True,436,625
+function,data_computational,10,agentic,30.228,2.6189,2.3805,2.84,True,322,227
+function,data_computational,11,programming,29.822,2.0271,1.8514,2.2338,True,386,492
+function,data_computational,12,quantitative,29.491,2.0493,1.8637,2.2559,True,373,465
+function,data_computational,13,ai,28.971,1.1668,1.0395,1.2527,True,820,2474
+function,data_computational,14,models,28.666,1.3355,1.2137,1.4585,True,641,1633
+function,data_computational,15,computational,28.336,2.4738,2.2034,2.8303,True,292,238
+function,data_computational,16,modeling,28.171,1.7282,1.5641,1.909,True,420,722
+function,data_computational,17,advanced analytics,27.828,2.3108,2.1007,2.5125,True,296,284
+function,data_computational,18,analytics,27.422,1.1422,1.0566,1.2252,True,762,2356
+function,data_computational,19,mathematics,27.247,2.901,2.5408,3.2454,True,254,135
+function,data_computational,20,generative,25.79,2.3136,2.0988,2.5356,True,254,243
+function,data_computational,21,pipelines,25.636,1.8366,1.6045,2.0941,True,321,495
+function,data_computational,22,data engineering,25.497,2.6767,2.3489,2.9582,True,227,151
+function,data_computational,23,reusable,25.284,1.9336,1.7184,2.1575,True,293,410
+function,data_computational,24,data sources,25.196,2.118,1.9253,2.3273,True,263,306
+function,data_computational,25,sources,24.967,1.7127,1.5505,1.8708,True,334,583
+function,data_computational,26,ai/ml,24.964,2.2903,2.024,2.5596,True,240,235
+function,data_computational,27,cloud,24.932,1.5876,1.3839,1.8172,True,371,734
+function,data_computational,28,ml,24.851,2.838,2.5209,3.1531,True,212,120
+function,data_computational,29,data quality,24.58,1.6205,1.435,1.7842,True,350,670
+function,data_computational,30,biostatistics,24.495,2.2911,2.0272,2.5402,True,231,226
+function,donor_center,1,center,57.381,2.7956,2.6455,3.0228,True,629,1273
+function,donor_center,2,occupational,54.528,4.1999,3.8469,4.4471,True,508,252
+function,donor_center,3,school diploma,53.75,2.9641,2.5924,3.1624,True,521,890
+function,donor_center,4,diploma,52.929,2.7686,2.4619,2.9367,True,541,1124
+function,donor_center,5,plasma,52.485,4.7993,4.3834,5.3082,True,558,152
+function,donor_center,6,usa,52.173,3.4111,2.7179,3.7098,True,448,489
+function,donor_center,7,school,51.724,2.6237,2.3195,2.815,True,550,1321
+function,donor_center,8,north america,51.64,4.1019,3.4059,4.4836,True,448,245
+function,donor_center,9,north,51.355,3.1816,2.466,3.4449,True,450,618
+function,donor_center,10,high school,51.266,2.7053,2.3468,2.9251,True,521,1153
+function,donor_center,11,america,50.032,2.9679,2.3348,3.216,True,451,767
+function,donor_center,12,confidentiality,49.68,3.8075,3.3184,4.0516,True,402,295
+function,donor_center,13,instructions,49.068,2.9441,2.466,3.1538,True,437,761
+function,donor_center,14,location north,48.726,4.6033,3.9499,5.1195,True,450,149
+function,donor_center,15,performed,48.702,3.1337,2.484,3.3594,True,409,589
+function,donor_center,16,donor,47.581,5.1422,4.489,5.8774,True,528,102
+function,donor_center,17,customer service,47.546,3.11,2.0982,3.3478,True,392,578
+function,donor_center,18,protective equipment,47.478,3.7,3.091,4.0562,True,366,299
+function,donor_center,19,personal protective,47.445,3.762,3.1447,4.0998,True,366,281
+function,donor_center,20,protective,47.137,3.4066,2.8695,3.7029,True,366,401
+function,donor_center,21,diploma ged,46.058,3.0348,1.7982,3.3762,True,375,596
+function,donor_center,22,ged,45.522,2.9543,1.7212,3.2992,True,375,646
+function,donor_center,23,superior,45.42,3.6912,-3.7566,4.1065,False,335,276
+function,donor_center,24,frequent,45.384,3.4799,2.6628,3.7823,True,337,343
+function,donor_center,25,movement,45.148,3.5501,2.569,3.8825,True,332,315
+function,donor_center,26,lbs,45.116,3.525,2.4931,3.8899,True,332,323
+function,donor_center,27,lifting,45.069,3.6232,2.5557,3.9899,True,330,291
+function,donor_center,28,hand,45.012,3.5504,2.3754,3.8936,True,330,313
+function,donor_center,29,maximum,45.006,3.6375,2.3554,4.0056,True,329,286
+function,donor_center,30,objects,44.967,3.776,2.7071,4.1546,True,329,249
+function,engineering_it,1,engineer,37.189,2.0966,1.8512,2.3274,True,610,649
+function,engineering_it,2,security,37.105,1.9649,1.8307,2.1017,True,650,789
+function,engineering_it,3,architecture,36.332,2.0724,1.938,2.2393,True,589,642
+function,engineering_it,4,cloud,33.931,2.0442,1.8189,2.2567,True,521,584
+function,engineering_it,5,infrastructure,33.401,2.0843,1.9045,2.2459,True,495,533
+function,engineering_it,6,computer science,33.219,1.7289,1.5683,1.8829,True,609,936
+function,engineering_it,7,degree computer,31.574,2.4638,2.1911,2.6911,True,387,285
+function,engineering_it,8,engineering,29.634,0.9929,0.9219,1.0808,True,1167,3749
+function,engineering_it,9,configuration,28.402,2.3809,2.1922,2.5937,True,320,256
+function,engineering_it,10,ci/cd,27.437,2.4533,2.1272,2.7659,True,293,218
+function,engineering_it,11,platform,26.913,1.3185,1.1765,1.4379,True,596,1381
+function,engineering_it,12,software,26.656,1.2411,1.0851,1.3894,True,645,1615
+function,engineering_it,13,secure,26.589,1.7399,1.557,1.8796,True,387,588
+function,engineering_it,14,engineers,26.235,1.5502,1.4079,1.7273,True,442,812
+function,engineering_it,15,apis,26.138,2.0997,1.8729,2.3392,True,301,319
+function,engineering_it,16,integrations,25.959,2.0778,1.8826,2.2671,True,300,325
+function,engineering_it,17,devops,25.574,2.7377,2.4664,3.0034,True,243,136
+function,engineering_it,18,computer,25.098,1.0905,0.974,1.2197,True,711,2070
+function,engineering_it,19,aws,24.784,2.0738,1.7821,2.3371,True,274,298
+function,engineering_it,20,incident,24.744,2.0243,1.8035,2.2818,True,280,320
+function,engineering_it,21,enterprise,24.741,1.0914,0.9899,1.1879,True,690,2007
+function,engineering_it,22,solution,24.565,1.4369,1.2963,1.5579,True,434,893
+function,engineering_it,23,azure,24.55,2.2232,1.9532,2.5198,True,252,236
+function,engineering_it,24,software engineering,24.3,2.3701,2.0644,2.6482,True,235,190
+function,engineering_it,25,automation,24.253,1.0773,0.9608,1.1903,True,678,2000
+function,engineering_it,26,architect,24.012,2.1824,1.9385,2.4423,True,245,239
+function,engineering_it,27,user,23.869,1.3684,1.2402,1.5054,True,442,974
+function,engineering_it,28,cybersecurity,23.857,2.3067,2.0511,2.5093,True,231,199
+function,engineering_it,29,software development,23.359,2.3726,2.1089,2.5996,True,217,175
+function,engineering_it,30,agile,23.344,1.3362,1.2138,1.4613,True,439,999
+function,medical_affairs,1,medical affairs,50.2,2.4203,2.2903,2.5376,True,851,869
+function,medical_affairs,2,affairs,41.371,1.693,1.5595,1.7815,True,879,1858
+function,medical_affairs,3,md,39.404,2.5741,2.4037,2.7411,True,502,439
+function,medical_affairs,4,therapeutic area,37.668,2.1184,1.9333,2.3039,True,545,752
+function,medical_affairs,5,exchange,37.11,2.5959,2.2585,2.8255,True,443,379
+function,medical_affairs,6,msl,37.011,3.9368,3.1835,4.6576,True,483,108
+function,medical_affairs,7,investigators,36.674,2.9943,2.5262,3.4463,True,411,236
+function,medical_affairs,8,medical scientific,36.195,3.3967,3.1112,3.6884,True,409,157
+function,medical_affairs,9,liaison,35.951,2.2127,1.7031,2.5669,True,474,595
+function,medical_affairs,10,medical science,35.882,3.8619,3.0884,4.5521,True,444,107
+function,medical_affairs,11,pharmd,35.563,2.4375,2.2126,2.6322,True,425,426
+function,medical_affairs,12,clinical research,34.84,2.1804,1.8469,2.511,True,452,586
+function,medical_affairs,13,therapeutic,32.122,1.3615,1.2364,1.4691,True,745,2193
+function,medical_affairs,14,medical strategy,31.723,4.1026,3.7538,4.3819,True,375,71
+function,medical_affairs,15,scientific exchange,31.707,4.1919,3.7576,4.5288,True,387,67
+function,medical_affairs,16,opinion,31.547,2.2436,1.924,2.5146,True,360,438
+function,medical_affairs,17,medical education,31.043,3.607,3.3104,3.8885,True,312,97
+function,medical_affairs,18,scientific,30.82,1.074,0.9824,1.15,True,1032,4053
+function,medical_affairs,19,advisory,30.62,2.2795,2.0953,2.4619,True,334,392
+function,medical_affairs,20,evidence generation,30.14,2.4014,2.1017,2.6666,True,309,321
+function,medical_affairs,21,opinion leaders,30.029,2.3536,2.0113,2.669,True,312,340
+function,medical_affairs,22,advisory boards,29.786,3.1138,2.8315,3.3646,True,271,138
+function,medical_affairs,23,scientific medical,29.553,3.7458,3.4562,4.0856,True,292,79
+function,medical_affairs,24,clinical practice,29.449,2.4428,2.0961,2.7779,True,291,290
+function,medical_affairs,25,boards,29.384,2.4971,2.3195,2.6855,True,285,269
+function,medical_affairs,26,scientific data,29.162,2.6063,2.105,2.9548,True,273,231
+function,medical_affairs,27,field medical,29.149,3.5299,3.2183,3.8143,True,271,91
+function,medical_affairs,28,evidence,29.148,1.4798,1.3185,1.5968,True,536,1401
+function,medical_affairs,29,scientific engagement,28.563,3.6728,3.3793,4.0201,True,268,78
+function,medical_affairs,30,phd,28.534,1.4118,1.2647,1.5335,True,554,1550
+function,other,1,graduate,9.117,1.1676,0.7784,1.4715,True,70,465
+function,other,2,internship,8.936,1.17,0.7674,1.5166,True,67,444
+function,other,3,enrolled,7.475,1.1181,0.6238,1.535,True,51,356
+function,other,4,dependencies,7.354,0.8438,0.565,1.0546,True,84,772
+function,other,5,soft,7.26,0.9683,0.6313,1.3153,True,63,511
+function,other,6,intern,7.196,1.0309,0.6104,1.3695,True,55,419
+function,other,7,business process,7.025,1.0571,0.6236,1.3863,True,50,371
+function,other,8,global business,6.823,1.0841,0.6844,1.37,True,45,325
+function,other,9,governance,6.813,0.4491,0.3272,0.5724,True,246,3360
+function,other,10,project management,6.799,0.5225,0.3412,0.647,True,182,2309
+function,other,11,student,6.581,1.1263,0.6311,1.5523,True,39,270
+function,other,12,coordination,6.522,0.5726,0.385,0.7515,True,140,1689
+function,other,13,transformation,6.48,0.5956,0.3836,0.768,True,128,1509
+function,other,14,creation,6.472,0.7299,0.4099,0.9487,True,86,886
+function,other,15,search,6.421,1.0677,0.5596,1.4077,True,41,301
+function,other,16,service delivery,6.328,1.0513,0.6067,1.3589,True,41,306
+function,other,17,stakeholder,6.319,0.4178,0.3129,0.5167,True,244,3439
+function,other,18,full-time,6.316,0.9544,0.367,1.3502,True,49,403
+function,other,19,business operations,6.274,0.9688,0.6044,1.2914,True,47,381
+function,other,20,regions,6.056,0.8212,0.4515,1.1209,True,60,564
+function,other,21,dashboards,5.993,0.6866,0.4361,0.8973,True,83,893
+function,other,22,enhancements,5.94,0.8503,0.5221,1.1104,True,54,493
+function,other,23,crucial,5.777,1.0888,0.5416,1.4618,True,32,230
+function,other,24,end-to-end,5.747,0.496,0.2993,0.6709,True,144,1876
+function,other,25,improve people,5.644,1.141,0.5675,1.6109,True,28,191
+function,other,26,estimate,5.63,1.0964,0.6116,1.5187,True,30,214
+function,other,27,timeliness,5.607,1.0917,0.5419,1.5139,True,30,215
+function,other,28,kpis,5.525,0.577,0.3707,0.7628,True,99,1189
+function,other,29,business case,5.498,1.1312,0.5905,1.543,True,27,186
+function,other,30,playbooks,5.487,1.0861,0.6927,1.4697,True,29,209
+function,quality,1,quality assurance,39.361,2.4994,2.3123,2.6525,True,444,561
+function,quality,2,assurance,38.534,2.217,2.0322,2.3422,True,482,808
+function,quality,3,quality management,38.091,2.7592,2.5701,2.9468,True,386,376
+function,quality,4,quality systems,36.411,2.7558,2.5801,2.9702,True,353,345
+function,quality,5,qa,34.861,2.641,2.4312,2.8135,True,333,365
+function,quality,6,qc,34.343,2.8759,2.5983,3.0911,True,307,266
+function,quality,7,quality control,33.614,2.5827,2.3666,2.7538,True,315,366
+function,quality,8,inspections,32.729,2.0894,1.9572,2.2015,True,374,712
+function,quality,9,audits,32.455,1.8068,1.679,1.9258,True,450,1137
+function,quality,10,investigations,32.018,1.934,1.8091,2.0819,True,397,883
+function,quality,11,capa,31.123,2.4485,2.2696,2.6116,True,283,376
+function,quality,12,deviations,30.81,2.0533,1.8972,2.2082,True,339,669
+function,quality,13,gmp,30.246,1.7045,1.5294,1.8701,True,427,1195
+function,quality,14,quality system,27.724,2.7722,2.4569,3.0044,True,204,196
+function,quality,15,capas,27.393,2.6182,2.3815,2.86,True,207,232
+function,quality,16,inspection,26.996,1.8162,1.6121,1.9613,True,309,773
+function,quality,17,regulatory inspections,26.814,2.8205,2.58,3.0443,True,189,173
+function,quality,18,qms,26.361,3.0718,2.7993,3.3752,True,177,126
+function,quality,19,cgmp,25.599,1.7414,1.5127,1.911,True,296,798
+function,quality,20,change controls,25.58,2.5242,2.2784,2.7587,True,186,229
+function,quality,21,control,24.531,1.138,1.0182,1.2463,True,558,2754
+function,quality,22,quality compliance,24.479,1.7792,1.6001,1.9227,True,262,680
+function,quality,23,product quality,24.361,2.0994,1.8636,2.3361,True,206,388
+function,quality,24,inspection readiness,23.484,2.0221,1.7177,2.2514,True,201,409
+function,quality,25,release,23.417,1.7045,1.4723,1.8892,True,256,716
+function,quality,26,investigation,23.201,1.9862,1.7988,2.1772,True,201,424
+function,quality,27,manufacturing,22.808,0.9973,0.8883,1.1136,True,614,3489
+function,quality,28,change control,22.701,1.9044,1.7546,2.0955,True,204,467
+function,quality,29,data integrity,22.69,1.7015,1.5037,1.8597,True,241,676
+function,quality,30,approve,22.63,2.1257,1.912,2.3625,True,175,321
+function,regulatory,1,regulatory affairs,39.625,2.8405,2.6863,2.9912,True,272,682
+function,regulatory,2,global regulatory,32.29,2.9998,2.7951,3.198,True,170,363
+function,regulatory,3,regulatory strategy,30.947,4.2144,3.9572,4.5408,True,139,88
+function,regulatory,4,submission,30.885,2.4718,2.2671,2.6477,True,199,721
+function,regulatory,5,submissions,30.067,2.2355,2.0749,2.3889,True,220,1010
+function,regulatory,6,authorities,28.525,2.4595,2.2317,2.6762,True,171,627
+function,regulatory,7,registration,28.441,2.8973,2.5018,3.2228,True,137,324
+function,regulatory,8,health authorities,26.293,2.9685,2.7405,3.1872,True,114,251
+function,regulatory,9,affairs,25.742,1.609,1.4462,1.7837,True,285,2452
+function,regulatory,10,regulatory submissions,24.611,2.3314,2.1187,2.5289,True,138,575
+function,regulatory,11,health authority,24.512,2.5634,2.3163,2.7815,True,119,393
+function,regulatory,12,approval,22.986,1.9187,1.7651,2.0609,True,166,1046
+function,regulatory,13,labeling,22.3,2.696,2.4183,2.9798,True,92,266
+function,regulatory,14,regulatory environment,20.976,2.9904,2.6696,3.2852,True,72,155
+function,regulatory,15,dossiers,20.077,3.0336,2.7071,3.3294,True,65,134
+function,regulatory,16,approvals,19.506,2.1068,1.8691,2.3182,True,102,532
+function,regulatory,17,cmc,18.008,2.0774,1.8025,2.3407,True,89,478
+function,regulatory,18,regulatory authorities,17.452,2.5736,2.1446,2.9141,True,60,196
+function,regulatory,19,regulatory,17.266,0.9451,0.8665,1.0153,True,352,5895
+function,regulatory,20,eu,17.017,2.0244,1.7609,2.2512,True,83,470
+function,regulatory,21,regulatory submission,17.006,2.6407,2.2832,2.978,True,55,168
+function,regulatory,22,regulatory agencies,16.275,2.3156,1.9386,2.6058,True,61,258
+function,regulatory,23,regulatory documents,15.711,2.3947,2.1056,2.8365,True,54,211
+function,regulatory,24,preparation,15.556,1.3512,1.1483,1.511,True,144,1602
+function,regulatory,25,responses,15.503,1.7818,1.4858,1.9984,True,86,621
+function,regulatory,26,regulatory compliance,15.338,1.5154,1.2978,1.706,True,113,1066
+function,regulatory,27,authority,15.115,1.2439,1.0751,1.3758,True,159,1970
+function,regulatory,28,regulations,15.013,1.0629,0.9349,1.1607,True,212,3151
+function,regulatory,29,documents,15.009,1.243,1.1018,1.4271,True,157,1947
+function,regulatory,30,marketed,13.489,2.1837,1.8195,2.4784,True,46,222
+function,research,1,scientist,32.484,2.2235,1.7107,2.6744,True,400,457
+function,research,2,discovery,30.333,1.6977,1.4827,1.8752,True,484,936
+function,research,3,biology,29.938,1.7066,1.525,1.881,True,468,897
+function,research,4,molecular,29.376,2.3532,2.0907,2.5558,True,311,312
+function,research,5,assays,28.641,2.9318,2.6427,3.2337,True,265,149
+function,research,6,experimental,28.426,2.2823,1.9811,2.5328,True,299,322
+function,research,7,drug discovery,27.411,2.4436,2.1644,2.7161,True,263,241
+function,research,8,experiments,27.376,2.2673,1.9863,2.5439,True,279,305
+function,research,9,scientists,25.813,1.5369,1.3113,1.7194,True,406,922
+function,research,10,biochemistry,25.471,2.145,1.9254,2.3909,True,255,315
+function,research,11,novel,24.869,1.9201,1.6385,2.1552,True,276,427
+function,research,12,research,23.581,0.8989,0.7901,1.0016,True,847,3645
+function,research,13,characterization,23.445,2.2631,1.8879,2.6207,True,205,225
+function,research,14,scientific,23.443,0.8523,0.724,0.9825,True,923,4162
+function,research,15,molecules,23.349,2.1676,1.9236,2.4498,True,212,256
+function,research,16,chemistry,23.243,1.419,1.2361,1.6198,True,373,953
+function,research,17,molecular biology,23.018,2.9647,2.673,3.2721,True,171,93
+function,research,18,assay,22.759,2.5566,2.2211,2.8308,True,176,144
+function,research,19,laboratory,22.554,1.182,0.928,1.4275,True,476,1542
+function,research,20,drug,22.339,1.006,0.8806,1.1599,True,620,2396
+function,research,21,translational,22.138,2.0268,1.711,2.3388,True,205,285
+function,research,22,vitro,21.563,2.9842,2.6046,3.3857,True,150,80
+function,research,23,protein,21.547,2.31,1.7972,2.8873,True,170,178
+function,research,24,pharmacology,20.904,1.9614,1.676,2.2508,True,190,282
+function,research,25,phd,20.42,1.0782,0.8708,1.2846,True,458,1646
+function,research,26,preclinical,20.319,2.5076,2.1519,2.8123,True,142,122
+function,research,27,cell,20.319,1.5945,1.3009,1.8421,True,238,510
+function,research,28,immunology,20.07,1.4226,1.2718,1.5986,True,277,705
+function,research,29,multidisciplinary,19.967,1.6475,1.3343,1.8822,True,219,445
+function,research,30,methods,19.582,1.0813,0.9288,1.2397,True,419,1501
+function,safety_pv,1,pharmacovigilance,30.011,3.4686,3.2353,3.6868,True,92,399
+function,safety_pv,2,patient safety,24.916,3.3346,3.0858,3.5366,True,67,332
+function,safety_pv,3,safety,14.556,1.4209,1.3106,1.5064,True,107,3626
+function,safety_pv,4,detection,14.368,2.6175,2.1903,2.9527,True,33,335
+function,safety_pv,5,periodic,13.746,2.3733,1.8567,2.6423,True,36,467
+function,safety_pv,6,risk management,13.41,1.7922,1.5214,2.0391,True,58,1350
+function,safety_pv,7,responses,10.808,1.9213,1.4724,2.2342,True,33,674
+function,safety_pv,8,signals,10.175,2.2934,1.7211,2.7699,True,21,295
+function,safety_pv,9,inspections,10.156,1.6499,1.2621,1.9704,True,39,1047
+function,safety_pv,10,sections,10.149,2.4159,1.562,2.806,True,19,236
+function,safety_pv,11,oversight,10.058,1.3556,1.101,1.5848,True,56,2024
+function,safety_pv,12,marketed,9.945,2.3625,1.852,2.7905,True,19,249
+function,safety_pv,13,assessment,9.874,1.3683,1.0962,1.5492,True,53,1891
+function,safety_pv,14,literature,9.829,1.971,1.5239,2.2868,True,26,505
+function,safety_pv,15,authorities,9.807,1.7635,1.4311,2.0705,True,32,766
+function,safety_pv,16,adverse,9.764,2.0421,1.6793,2.4207,True,24,434
+function,safety_pv,17,profile,9.659,1.8272,1.2072,2.1599,True,29,651
+function,safety_pv,18,management activities,9.443,2.0159,1.5608,2.4631,True,23,427
+function,safety_pv,19,epidemiology,9.358,2.2771,1.6431,2.7603,True,18,257
+function,safety_pv,20,clinical development,9.302,1.4328,1.0835,1.6724,True,43,1437
+function,safety_pv,21,health authorities,9.105,2.0889,1.609,2.4914,True,20,345
+function,safety_pv,22,risk,9.068,1.0648,0.9004,1.226,True,73,3542
+function,safety_pv,23,case,8.89,1.5925,1.1445,1.891,True,32,910
+function,safety_pv,24,evaluation,8.448,1.2828,1.0319,1.4907,True,44,1711
+function,safety_pv,25,committees,8.22,1.9261,1.2318,2.2715,True,19,386
+function,safety_pv,26,input,8.123,1.2938,0.8994,1.5165,True,40,1538
+function,safety_pv,27,patient,8.121,0.9518,0.7531,1.1109,True,73,3972
+function,safety_pv,28,drug,8.104,1.0494,0.7838,1.2548,True,60,2956
+function,safety_pv,29,audits inspections,8.005,2.1229,1.5871,2.594,True,15,250
+function,safety_pv,30,assigned products,7.887,2.168,1.0615,2.8477,True,14,223

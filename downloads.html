@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Downloads · Pharma Talent Atlas</title>
+<meta name="description" content="Daily snapshots of public job postings from the largest pharma companies, turned into posting lifecycles and structured tags. Coverage, caveats and downloads included.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314221c'/%3E%3Crect x='6' y='6' width='8' height='8' fill='%235b93f5'/%3E%3Crect x='18' y='6' width='8' height='8' fill='%235b93f5'/%3E%3Crect x='6' y='18' width='8' height='8' fill='%235b93f5'/%3E%3Crect x='19' y='19' width='6' height='6' fill='none' stroke='%23f1f4ee' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/atlas.css">
+<script>try{var t=localStorage.getItem("atlas-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <p class="brand"><a class="wordmark" href="index.html">Pharma Talent Atlas</a> <span class="market">Job postings at the largest pharma companies</span></p>
+    <nav class="site-nav" aria-label="Sections">
+      <ul>
+      <li><a href="index.html">Overview</a></li>
+      <li><a href="company.html">Companies</a></li>
+      <li><a href="new.html">New and closed</a></li>
+      <li><a href="explorer.html">Explorer</a></li>
+      <li><a href="survival.html">Durations</a></li>
+      <li><a href="terms.html">Distinctive terms</a></li>
+      <li><a href="postings.html">Postings</a></li>
+      <li><a href="downloads.html" aria-current="page">Downloads</a></li>
+      <li><a href="methodology.html">Methodology</a></li>
+      </ul>
+    </nav>
+    <button id="theme-toggle" class="theme" type="button">Dark mode</button>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+
+<header class="page-head">
+  <h1>Downloads</h1>
+  <p class="standfirst">Extracts of the derived tables as CSV and Parquet. Column definitions are in the data dictionary (docs/data_dictionary.md in the repository).</p>
+</header>
+<section class="band" aria-labelledby="h-files"><div class="row">
+  <h2 class="label" id="h-files">Files</h2>
+  <div id="dl-table"></div>
+  <aside class="note"><ul>
+    <li><strong>Code: MIT. Derived data: CC BY 4.0.</strong> Job-description text is not redistributed.</li>
+    <li>A table with zero rows is not broken. It needs more crawl days than the record has; the overview lists what each analysis needs.</li>
+    <li>Coverage gaps and the caveats in the <a href="methodology.html">methodology</a> travel with the data. Please cite them with any figure.</li>
+  </ul></aside>
+</div></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div class="foot-notes">
+      <p>Public job postings only. Postings are not hires, coverage is partial, and tags are machine-made. Read the <a href="methodology.html">methodology and caveats</a> before using any number.</p>
+      <p>The first version of the code, the registry, the labels and this design were written by Claude (an AI model) at Emma Zhao's direction in December 2026, and have not yet been checked line by line by a person.</p>
+    </div>
+    <div class="foot-links">
+      <p>Data through 19 December 2026. Built 2026-12-19T11:15:41+00:00 by pharma-talent-atlas 0.1.0.</p>
+      <p><a href="downloads.html">Downloads</a><span class="sep" aria-hidden="true">/</span><a href="https://github.com/EmmaZhao422/pharma-talent-atlas">Source on GitHub</a><span class="sep" aria-hidden="true">/</span><a href="https://emmazhao422.github.io/">Emma Zhao</a></p>
+      <p>Code: MIT. Derived data: CC BY 4.0. Job-description text is not redistributed.</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/charts.js"></script>
+<script src="assets/app.js"></script>
+<script>AtlasPages.downloads();</script>
+</body>
+</html>

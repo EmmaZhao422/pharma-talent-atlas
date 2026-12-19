@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postings · Pharma Talent Atlas</title>
+<meta name="description" content="Daily snapshots of public job postings from the largest pharma companies, turned into posting lifecycles and structured tags. Coverage, caveats and downloads included.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314221c'/%3E%3Crect x='6' y='6' width='8' height='8' fill='%235b93f5'/%3E%3Crect x='18' y='6' width='8' height='8' fill='%235b93f5'/%3E%3Crect x='6' y='18' width='8' height='8' fill='%235b93f5'/%3E%3Crect x='19' y='19' width='6' height='6' fill='none' stroke='%23f1f4ee' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/atlas.css">
+<script>try{var t=localStorage.getItem("atlas-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <p class="brand"><a class="wordmark" href="index.html">Pharma Talent Atlas</a> <span class="market">Job postings at the largest pharma companies</span></p>
+    <nav class="site-nav" aria-label="Sections">
+      <ul>
+      <li><a href="index.html">Overview</a></li>
+      <li><a href="company.html">Companies</a></li>
+      <li><a href="new.html">New and closed</a></li>
+      <li><a href="explorer.html">Explorer</a></li>
+      <li><a href="survival.html">Durations</a></li>
+      <li><a href="terms.html">Distinctive terms</a></li>
+      <li><a href="postings.html" aria-current="page">Postings</a></li>
+      <li><a href="downloads.html">Downloads</a></li>
+      <li><a href="methodology.html">Methodology</a></li>
+      </ul>
+    </nav>
+    <button id="theme-toggle" class="theme" type="button">Dark mode</button>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+
+<header class="page-head">
+  <h1>Postings</h1>
+  <p class="standfirst">Every tracked posting with a link to the original page. Only derived fields are shown; description text stays with the employer's site.</p>
+  <div class="filters" role="search" aria-label="Filter postings">
+    <label class="grow">Search title, modality or company<input type="search" id="ps-q" placeholder="For example scientist II, radioligand, peptide chemist" autocomplete="off"></label>
+    <label class="grow">Location<input type="search" id="ps-place" placeholder="City, state or country: Boston, Massachusetts, Switzerland" autocomplete="off"></label>
+    <label>Company<select id="ps-company"></select></label>
+    <label>Function<select id="ps-function"></select></label>
+    <label>Seniority<select id="ps-seniority"></select></label>
+    <label>Lowest degree mentioned<select id="ps-degree"></select></label>
+    <label>Modality<select id="ps-modality"></select></label>
+    <label>First seen<select id="ps-new"><option value="">Any time</option><option value="2">Last 48 hours</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></label>
+    <label>Status<select id="ps-status"><option value="">All</option><option value="open" selected>Open</option><option value="closed">Closed</option></select></label>
+    <label class="check"><input type="checkbox" id="ps-pharma"> Pharma business only</label>
+    <label class="check"><input type="checkbox" id="ps-noever"> Hide standing requisitions</label>
+  </div>
+  <p class="cap" style="margin-top:.7rem">Every word typed must occur, in any order; the search reads titles, modality tags and company names, never description text (which is not published). Location, seniority and degree come from machine-made tags; a posting with no tag does not match a filter on that tag. "First seen" counts from the first crawl that listed the posting, and nothing first seen on a company's first crawl day counts as new. Filters are kept in the page address, so a filtered view can be bookmarked or shared.</p>
+</header>
+<section class="band" aria-label="Postings table"><div class="row flat">
+  <div><p class="count" id="ps-count" aria-live="polite" style="margin:0 0 .6rem">Loading postings…</p><div id="ps-table"></div></div>
+</div></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div class="foot-notes">
+      <p>Public job postings only. Postings are not hires, coverage is partial, and tags are machine-made. Read the <a href="methodology.html">methodology and caveats</a> before using any number.</p>
+      <p>The first version of the code, the registry, the labels and this design were written by Claude (an AI model) at Emma Zhao's direction in December 2026, and have not yet been checked line by line by a person.</p>
+    </div>
+    <div class="foot-links">
+      <p>Data through 19 December 2026. Built 2026-12-19T11:15:41+00:00 by pharma-talent-atlas 0.1.0.</p>
+      <p><a href="downloads.html">Downloads</a><span class="sep" aria-hidden="true">/</span><a href="https://github.com/EmmaZhao422/pharma-talent-atlas">Source on GitHub</a><span class="sep" aria-hidden="true">/</span><a href="https://emmazhao422.github.io/">Emma Zhao</a></p>
+      <p>Code: MIT. Derived data: CC BY 4.0. Job-description text is not redistributed.</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/charts.js"></script>
+<script src="assets/app.js"></script>
+<script>AtlasPages.postings();</script>
+</body>
+</html>
