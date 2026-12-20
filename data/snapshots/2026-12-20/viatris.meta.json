@@ -1,0 +1,22 @@
+{
+ "ats": "none",
+ "company": "viatris",
+ "completeness": null,
+ "crawl_date": "2026-12-20",
+ "details_fetched": 0,
+ "details_pending": 0,
+ "duration_s": 0.0,
+ "fetched": 0,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "no permitted route (coverage=no_permitted_route)"
+ ],
+ "reported_total": null,
+ "requests": 0,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-20T10:52:36Z",
+ "status": "skipped"
+}

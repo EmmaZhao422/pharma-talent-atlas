@@ -1,0 +1,20 @@
+{
+ "ats": "eightfold",
+ "company": "bms",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-20",
+ "details_fetched": 12,
+ "details_pending": 0,
+ "duration_s": 160.2,
+ "fetched": 679,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [],
+ "reported_total": 679,
+ "requests": 81,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-20T10:52:48Z",
+ "status": "complete"
+}

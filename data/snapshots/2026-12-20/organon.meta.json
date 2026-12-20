@@ -1,0 +1,28 @@
+{
+ "ats": "phenom",
+ "company": "organon",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-20",
+ "details_fetched": 1,
+ "details_pending": 5,
+ "duration_s": 26.4,
+ "fetched": 109,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "609 sitemap URLs were further locale / location copies of a listed id (English page preferred; 0 replaced a non-English first hit)",
+  "detail error for R543843: ValueError: no schema.org JobPosting found at https://jobs.organon.com/us/en/job/R543843/Assoc-Spclst-Payroll-Accounting",
+  "detail error for R543172: ValueError: no schema.org JobPosting found at https://jobs.organon.com/us/en/job/R543172/Senior-Technician-Quality-Control-Planner",
+  "detail error for R542204: ValueError: no schema.org JobPosting found at https://jobs.organon.com/us/en/job/R542204/Senior-Lab-Technician-Quality-Control",
+  "detail error for R543881: ValueError: no schema.org JobPosting found at https://jobs.organon.com/us/en/job/R543881/Site-Quality-Head-Cramlington",
+  "detail error for R543119: ValueError: no schema.org JobPosting found at https://jobs.organon.com/us/en/job/R543119/Sr-Specialist-FP-A-1-Year-Contractor"
+ ],
+ "reported_total": 109,
+ "requests": 14,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-20T10:55:30Z",
+ "status": "complete"
+}

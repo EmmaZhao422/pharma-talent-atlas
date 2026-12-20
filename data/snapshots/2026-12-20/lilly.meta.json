@@ -1,0 +1,28 @@
+{
+ "ats": "phenom",
+ "company": "lilly",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-20",
+ "details_fetched": 29,
+ "details_pending": 107,
+ "duration_s": 100.2,
+ "fetched": 765,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for R-117324: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117324/Manager-Market-Access-Oncology",
+  "detail error for R-117268: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117268/Consumer-Marketing-Manager-Hungary",
+  "detail error for R-117243: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117243/Clinical-Research-Physician-Scientist",
+  "detail error for R-117405: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117405/Associate-Vice-President-Emerging-Areas-External-Innovation-and-Strategy",
+  "detail error for R-114476: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-114476/Senior-Director-GxP-Learning-and-Development-Global-Process-Owner-GPO",
+  "detail phase stopped: 15 consecutive detail pages failed"
+ ],
+ "reported_total": 765,
+ "requests": 51,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-20T10:52:27Z",
+ "status": "complete"
+}

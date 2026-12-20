@@ -1,0 +1,20 @@
+{
+ "ats": "greenhouse",
+ "company": "kyowa-kirin",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-20",
+ "details_fetched": 0,
+ "details_pending": 0,
+ "duration_s": 2.2,
+ "fetched": 19,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [],
+ "reported_total": 19,
+ "requests": 2,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-20T10:53:36Z",
+ "status": "complete"
+}

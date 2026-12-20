@@ -1,0 +1,29 @@
+{
+ "ats": "phenom",
+ "company": "merck",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-20",
+ "details_fetched": 2,
+ "details_pending": 89,
+ "duration_s": 38.3,
+ "fetched": 297,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "258 sitemap URLs were further locale / location copies of a listed id (English page preferred; 258 replaced a non-English first hit)",
+  "detail error for R431928: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R431928/Specialist-Technical-Support",
+  "detail error for R419641: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R419641/Senior-Specialist-Indirect-Site-Services-Procurement",
+  "detail error for R429585: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R429585/Technician-Technical-Operations",
+  "detail error for R432272: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R432272/Lab-Technician",
+  "detail error for R432654: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R432654/Senior-Diector-Pharmacometrics-QP2-Oncology",
+  "detail phase stopped: 15 consecutive detail pages failed"
+ ],
+ "reported_total": 297,
+ "requests": 20,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-20T10:52:26Z",
+ "status": "complete"
+}

@@ -1,0 +1,28 @@
+{
+ "ats": "phenom",
+ "company": "abbott",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-20",
+ "details_fetched": 134,
+ "details_pending": 429,
+ "duration_s": 484.3,
+ "fetched": 1967,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for 31169871: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31169871/Team-Member-I-Pipeline",
+  "detail error for 31169877: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31169877/Sr-District-Sales-Manager-Medan",
+  "detail error for 31165326: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31165326/Associate-Brand-Manager-Similac-Delivery-Performance-Nutrition-Columbus-OH",
+  "detail error for 31162216: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31162216/Quality-System-and-Equipment-Specialist",
+  "detail error for 31170040: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170040/Junior-Officer-Warehouse",
+  "detail phase stopped: 15 consecutive detail pages failed"
+ ],
+ "reported_total": 1967,
+ "requests": 243,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-20T10:56:53Z",
+ "status": "complete"
+}
