@@ -1,0 +1,23 @@
+{
+ "ats": "phenom",
+ "company": "eisai",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-21",
+ "details_fetched": 2,
+ "details_pending": 1,
+ "duration_s": 8.5,
+ "fetched": 52,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for R4172: ValueError: no schema.org JobPosting found at https://careers.eisai.com/us/en/job/R4172/Medical-Science-Liaison-MSL-or-Sr-MSL-Neurology-Alzheimer-s-Disease-Field-Based-Adirondacks-Connecticut-Western-NY-Bronx"
+ ],
+ "reported_total": 52,
+ "requests": 5,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-21T13:03:24Z",
+ "status": "complete"
+}

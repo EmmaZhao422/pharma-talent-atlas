@@ -1,0 +1,22 @@
+{
+ "ats": "successfactors",
+ "company": "sun-pharma",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-21",
+ "details_fetched": 21,
+ "details_pending": 0,
+ "duration_s": 44.4,
+ "fetched": 294,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total"
+ ],
+ "reported_total": 294,
+ "requests": 23,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-21T13:06:48Z",
+ "status": "complete"
+}

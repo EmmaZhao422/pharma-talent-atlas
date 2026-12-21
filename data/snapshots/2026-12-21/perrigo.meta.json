@@ -1,0 +1,22 @@
+{
+ "ats": "successfactors",
+ "company": "perrigo",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-21",
+ "details_fetched": 0,
+ "details_pending": 0,
+ "duration_s": 2.1,
+ "fetched": 83,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total"
+ ],
+ "reported_total": 83,
+ "requests": 2,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-21T13:04:53Z",
+ "status": "complete"
+}

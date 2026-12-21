@@ -1,0 +1,29 @@
+{
+ "ats": "phenom",
+ "company": "merck",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-21",
+ "details_fetched": 0,
+ "details_pending": 90,
+ "duration_s": 34.3,
+ "fetched": 286,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "247 sitemap URLs were further locale / location copies of a listed id (English page preferred; 247 replaced a non-English first hit)",
+  "detail error for R430575: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R430575/Associate-Director-Legal-Administration",
+  "detail error for R432472: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R432472/Sr-Specialist-Data-Science",
+  "detail error for R431528: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R431528/2027-Future-Talent-Program-Global-Security-and-Enterprise-Resilience-Intern",
+  "detail error for R431909: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R431909/Senior-Specialist-Engineering",
+  "detail error for R431899: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R431899/Quality-Assurance-Specialist",
+  "detail phase stopped: 15 consecutive detail pages failed"
+ ],
+ "reported_total": 286,
+ "requests": 18,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-21T13:02:03Z",
+ "status": "complete"
+}

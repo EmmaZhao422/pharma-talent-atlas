@@ -1,0 +1,28 @@
+{
+ "ats": "phenom",
+ "company": "abbott",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-21",
+ "details_fetched": 94,
+ "details_pending": 436,
+ "duration_s": 334.2,
+ "fetched": 1906,
+ "gated": false,
+ "http_errors": 2,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for 31170281: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170281/Technical-Services-Specialist-Intern",
+  "detail error for 31167944: HttpError: HTTP 410 for https://www.jobs.abbott/us/en/job/31167944/TPM-QA-Manager",
+  "detail error for 31170351: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170351/Product-Specialist-Oncology",
+  "detail error for 31170350: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170350/Medical-Representative",
+  "detail error for 31167430: HttpError: HTTP 410 for https://www.jobs.abbott/us/en/job/31167430/Sales-Specialist-\u5317\u6d77\u9053-Point-of-Care",
+  "detail phase stopped: 15 consecutive detail pages failed"
+ ],
+ "reported_total": 1906,
+ "requests": 168,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-21T13:10:15Z",
+ "status": "complete"
+}

@@ -1,0 +1,27 @@
+{
+ "ats": "phenom",
+ "company": "lilly",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-21",
+ "details_fetched": 51,
+ "details_pending": 105,
+ "duration_s": 318.3,
+ "fetched": 775,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for R-117614: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117614/\u533b\u836f\u4ee3\u8868-\u76ae\u79d1\u514d\u75ab",
+  "detail error for R-117645: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117645/\u533b\u836f\u4ee3\u8868-\u76ae\u79d1\u514d\u75ab",
+  "detail error for R-117659: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117659/\u533b\u836f\u4ee3\u8868-\u76ae\u79d1\u514d\u75ab",
+  "detail error for R-117540: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117540/\u533b\u836f\u4ee3\u8868-\u795e\u7ecf\u79d1\u5b66\u4e8b\u4e1a\u90e8",
+  "detail error for R-116820: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-116820/\u533b\u836f\u4ee3\u8868-\u5fc3\u8840\u7ba1\u4ee3\u8c22\u5065\u5eb7\u4e8b\u4e1a\u90e8"
+ ],
+ "reported_total": 775,
+ "requests": 160,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-21T13:02:12Z",
+ "status": "complete"
+}

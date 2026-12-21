@@ -1,0 +1,23 @@
+{
+ "ats": "jsonld",
+ "company": "novartis",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-21",
+ "details_fetched": 0,
+ "details_pending": 162,
+ "duration_s": 4.0,
+ "fetched": 1160,
+ "gated": true,
+ "http_errors": 1,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail phase stopped (Blocked): bot-challenge page (HTTP 403) from https://www.novartis.com/careers/career-search/job/details/req-10084503-institutional-sales-rep-area-sales-manager: host is refusing us"
+ ],
+ "reported_total": 1160,
+ "requests": 3,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-21T13:02:37Z",
+ "status": "complete"
+}
