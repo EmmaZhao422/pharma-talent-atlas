@@ -1,0 +1,29 @@
+{
+ "ats": "phenom",
+ "company": "merck",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-22",
+ "details_fetched": 11,
+ "details_pending": 100,
+ "duration_s": 82.7,
+ "fetched": 292,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "253 sitemap URLs were further locale / location copies of a listed id (English page preferred; 253 replaced a non-English first hit)",
+  "detail error for R426473: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R426473/Scientist-Drug-Device-Combination-Products-On-site",
+  "detail error for R432719: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R432719/Associate-Principal-Scientist-Translational-Clinical-Biomarkers-Hematology",
+  "detail error for R432910: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R432910/Senior-Scientist-DSCS-Digital-Technologies-Laboratory-Automation-Automation-Systems-Engineer-Hybrid",
+  "detail error for R432863: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R432863/Regional-Medical-Scientific-Director-Cardiopulmonary-Pulmonary-Hypertension-Mid-Atlantic-Territory",
+  "detail error for R431907: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R431907/Director-Regional-Marketing-Oncology",
+  "detail phase stopped: 15 consecutive detail pages failed"
+ ],
+ "reported_total": 292,
+ "requests": 42,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-22T12:44:02Z",
+ "status": "complete"
+}

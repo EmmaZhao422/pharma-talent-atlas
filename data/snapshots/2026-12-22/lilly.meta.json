@@ -1,0 +1,28 @@
+{
+ "ats": "phenom",
+ "company": "lilly",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-22",
+ "details_fetched": 74,
+ "details_pending": 112,
+ "duration_s": 218.2,
+ "fetched": 763,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for R-117122: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117122/Apprentice-Legal-Mexico",
+  "detail error for R-116969: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-116969/Environmental-Associate-Air-Pollution-Control",
+  "detail error for R-117051: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117051/Associate-Director-Digital-Data-Lead",
+  "detail error for R-113257: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-113257/Associate-Director-Director-Senior-Director-Regulatory-Scientist-Global-Regulatory-Affairs-Intercontinental-Hub-APAC-AMETA-LATAM",
+  "detail error for R-116813: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-116813/Automation-System-Engineer",
+  "detail phase stopped: 15 consecutive detail pages failed"
+ ],
+ "reported_total": 763,
+ "requests": 110,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-22T12:43:55Z",
+ "status": "complete"
+}

@@ -1,0 +1,22 @@
+{
+ "ats": "phenom",
+ "company": "ucb",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-22",
+ "details_fetched": 24,
+ "details_pending": 0,
+ "duration_s": 50.3,
+ "fetched": 356,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total"
+ ],
+ "reported_total": 356,
+ "requests": 26,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-22T12:57:57Z",
+ "status": "complete"
+}

@@ -1,0 +1,28 @@
+{
+ "ats": "phenom",
+ "company": "abbott",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-22",
+ "details_fetched": 24,
+ "details_pending": 391,
+ "duration_s": 132.3,
+ "fetched": 1755,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for 31170225: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170225/Sr-Process-Engineer",
+  "detail error for 31169948: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31169948/Senior-Manager-Medical-Affairs-Brain-Therapies-Outside-USA",
+  "detail error for 31170381: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170381/Commercial-Excellence-Analyst-UK-Ireland",
+  "detail error for 31170288: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170288/Manufacturing-Operator-Packaging-Night-Shift-6-30p-7-00a-rotating-weekends-Tipp-City-Plant",
+  "detail error for 31170017: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170017/Screening-Product-Manager",
+  "detail phase stopped: 15 consecutive detail pages failed"
+ ],
+ "reported_total": 1755,
+ "requests": 67,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-22T12:58:47Z",
+ "status": "complete"
+}

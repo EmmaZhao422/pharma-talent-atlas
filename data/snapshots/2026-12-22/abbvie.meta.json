@@ -1,0 +1,23 @@
+{
+ "ats": "jsonld",
+ "company": "abbvie",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-22",
+ "details_fetched": 112,
+ "details_pending": 0,
+ "duration_s": 238.0,
+ "fetched": 1797,
+ "gated": false,
+ "http_errors": 1,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for 37247: HttpError: HTTP 404 for https://careers.abbvie.com/en/job/ueruen-uzman-dermatoloji-in-bursa-bursa-jid-37247"
+ ],
+ "reported_total": 1797,
+ "requests": 119,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-22T12:43:56Z",
+ "status": "complete"
+}
