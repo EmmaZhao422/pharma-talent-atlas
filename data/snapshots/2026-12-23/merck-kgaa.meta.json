@@ -1,0 +1,23 @@
+{
+ "ats": "phenom",
+ "company": "merck-kgaa",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-23",
+ "details_fetched": 46,
+ "details_pending": 1,
+ "duration_s": 100.3,
+ "fetched": 942,
+ "gated": false,
+ "http_errors": 1,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for 307454: HttpError: HTTP 410 for https://careers.emdgroup.com/us/en/job/307454/Technician"
+ ],
+ "reported_total": 942,
+ "requests": 51,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-23T12:28:18Z",
+ "status": "complete"
+}

@@ -1,0 +1,28 @@
+{
+ "ats": "phenom",
+ "company": "lilly",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-23",
+ "details_fetched": 69,
+ "details_pending": 124,
+ "duration_s": 226.3,
+ "fetched": 794,
+ "gated": false,
+ "http_errors": 2,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for R-117588: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117588/Brand-Manager-Oncology",
+  "detail error for R-113490: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-113490/Operator-Parenteral-Manufacturing",
+  "detail error for R-116371: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-116371/Site-Microbiologist-m-w-d",
+  "detail error for R-117400: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117400/Advisor-Analytical-Chemistry-sgRNA-Capability",
+  "detail error for R-117519: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117519/\u533b\u836f\u4ee3\u8868-\u5fc3\u8840\u7ba1\u4ee3\u8c22\u5065\u5eb7\u4e8b\u4e1a\u90e8",
+  "detail phase stopped: 15 consecutive detail pages failed"
+ ],
+ "reported_total": 794,
+ "requests": 114,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-23T12:22:05Z",
+ "status": "complete"
+}

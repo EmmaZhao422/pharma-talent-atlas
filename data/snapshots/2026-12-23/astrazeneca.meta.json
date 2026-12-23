@@ -1,0 +1,27 @@
+{
+ "ats": "jsonld",
+ "company": "astrazeneca",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-23",
+ "details_fetched": 50,
+ "details_pending": 2,
+ "duration_s": 106.0,
+ "fetched": 500,
+ "gated": false,
+ "http_errors": 2,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "vanish guard: 51 of 500 postings listed on 2026-12-22 are missing today. The lifecycle engine does not count today towards their closure until later crawls confirm it (a real mass closure is confirmed, an unstable listing is not)",
+  "capped listing: the source lists at most 500 postings, so a posting that drops out of the list has not necessarily closed. Recorded as partial on purpose.",
+  "volatile list token: 448 of 449 described postings carry a new list token today; treated as a site-wide regeneration stamp, not as edits (details are re-read on the 14-day refresh cycle instead)",
+  "detail error for 104955361360: HttpError: HTTP 404 for https://careers.astrazeneca.com/job/osaka/astrazeneca-onc-mr-%e3%82%aa%e3%83%b3%e3%82%b3%e3%83%ad%e3%82%b7%e3%83%bc%e4%ba%8b%e6%a5%ad%e6%9c%ac%e9%83%a8/7684/104955361360",
+  "detail error for 104920804656: HttpError: HTTP 404 for https://careers.astrazeneca.com/job/madrid/primary-care-specialist-caceres/7684/104920804656"
+ ],
+ "reported_total": 500,
+ "requests": 54,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-23T12:22:09Z",
+ "status": "partial"
+}

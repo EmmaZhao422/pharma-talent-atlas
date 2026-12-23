@@ -1,0 +1,23 @@
+{
+ "ats": "phenom",
+ "company": "eisai",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-23",
+ "details_fetched": 13,
+ "details_pending": 1,
+ "duration_s": 30.3,
+ "fetched": 51,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for R4278: ValueError: no schema.org JobPosting found at https://careers.eisai.com/us/en/job/R4278/Medical-Director-Neurology"
+ ],
+ "reported_total": 51,
+ "requests": 16,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-23T12:24:35Z",
+ "status": "complete"
+}

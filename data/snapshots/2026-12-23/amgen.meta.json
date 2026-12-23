@@ -1,0 +1,23 @@
+{
+ "ats": "jsonld",
+ "company": "amgen",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-23",
+ "details_fetched": 37,
+ "details_pending": 0,
+ "duration_s": 78.2,
+ "fetched": 1402,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "volatile list token: 1365 of 1372 described postings carry a new list token today; treated as a site-wide regeneration stamp, not as edits (details are re-read on the 14-day refresh cycle instead)"
+ ],
+ "reported_total": 1402,
+ "requests": 40,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-23T12:28:59Z",
+ "status": "complete"
+}

@@ -1,0 +1,28 @@
+{
+ "ats": "phenom",
+ "company": "abbott",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-23",
+ "details_fetched": 223,
+ "details_pending": 478,
+ "duration_s": 762.4,
+ "fetched": 1923,
+ "gated": false,
+ "http_errors": 3,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for 31170333: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170333/Senior-SAP-Application-Analyst-SAP-Business-AI-Joule",
+  "detail error for 31170216: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170216/Sr-Field-Clinical-Specialist",
+  "detail error for 31170023: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170023/Screening-Sales-Representative-Worcester-MA",
+  "detail error for 31170171: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170171/Senior-UX-Designer-iSens",
+  "detail error for 31169688: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31169688/Revenue-Cycle-Systems-and-Analytics-Coordinator-IV",
+  "detail phase stopped: 15 consecutive detail pages failed"
+ ],
+ "reported_total": 1923,
+ "requests": 382,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-23T12:34:24Z",
+ "status": "complete"
+}

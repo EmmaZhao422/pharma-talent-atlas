@@ -1,0 +1,29 @@
+{
+ "ats": "phenom",
+ "company": "merck",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-23",
+ "details_fetched": 9,
+ "details_pending": 104,
+ "duration_s": 96.3,
+ "fetched": 294,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "255 sitemap URLs were further locale / location copies of a listed id (English page preferred; 255 replaced a non-English first hit)",
+  "detail error for R432436: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R432436/Director-Clinical-Operations-Ophthalmology",
+  "detail error for R430596: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R430596/Senior-Reliability-Engineer-Predictive-Maintenance",
+  "detail error for R422102: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R422102/Senior-Director-Clinical-Science-Vaccines-Hybrid",
+  "detail error for R432434: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R432434/HVAC-Compliance-Technical-Supervisor",
+  "detail error for R424155: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R424155/Senior-Scientist-Sterile-Product-Development-Onsite",
+  "detail phase stopped: 15 consecutive detail pages failed"
+ ],
+ "reported_total": 294,
+ "requests": 49,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-23T12:22:04Z",
+ "status": "complete"
+}
