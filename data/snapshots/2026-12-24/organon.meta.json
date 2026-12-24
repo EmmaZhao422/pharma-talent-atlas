@@ -1,0 +1,28 @@
+{
+ "ats": "phenom",
+ "company": "organon",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-24",
+ "details_fetched": 2,
+ "details_pending": 10,
+ "duration_s": 38.2,
+ "fetched": 111,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "621 sitemap URLs were further locale / location copies of a listed id (English page preferred; 0 replaced a non-English first hit)",
+  "detail error for R543289: ValueError: no schema.org JobPosting found at https://jobs.organon.com/us/en/job/R543289/Senior-Technician-Asset-Manager",
+  "detail error for R543843: ValueError: no schema.org JobPosting found at https://jobs.organon.com/us/en/job/R543843/Assoc-Spclst-Payroll-Accounting",
+  "detail error for R543172: ValueError: no schema.org JobPosting found at https://jobs.organon.com/us/en/job/R543172/Senior-Technician-Quality-Control-Planner",
+  "detail error for R542978: ValueError: no schema.org JobPosting found at https://jobs.organon.com/us/en/job/R542978/Pharmaceutical-Information-Specialist",
+  "detail error for R543011: ValueError: no schema.org JobPosting found at https://jobs.organon.com/us/en/job/R543011/\u533b\u836f\u4fe1\u606f\u526f\u7ecf\u7406"
+ ],
+ "reported_total": 111,
+ "requests": 20,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-24T12:34:52Z",
+ "status": "complete"
+}

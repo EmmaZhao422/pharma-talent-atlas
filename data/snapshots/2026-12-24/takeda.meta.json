@@ -1,0 +1,23 @@
+{
+ "ats": "jsonld",
+ "company": "takeda",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-24",
+ "details_fetched": 8,
+ "details_pending": 0,
+ "duration_s": 18.0,
+ "fetched": 922,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "volatile list token: 914 of 915 described postings carry a new list token today; treated as a site-wide regeneration stamp, not as edits (details are re-read on the 14-day refresh cycle instead)"
+ ],
+ "reported_total": 922,
+ "requests": 10,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-24T12:32:15Z",
+ "status": "complete"
+}

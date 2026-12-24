@@ -1,0 +1,29 @@
+{
+ "ats": "phenom",
+ "company": "abbott",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-24",
+ "details_fetched": 238,
+ "details_pending": 510,
+ "duration_s": 716.4,
+ "fetched": 1901,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "vanish guard: 201 of 1923 postings listed on 2026-12-23 are missing today. The lifecycle engine does not count today towards their closure until later crawls confirm it (a real mass closure is confirmed, an unstable listing is not)",
+  "detail error for 31170551: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170551/HACCP-co\u00f6rdinator",
+  "detail error for 31170018: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170018/-\ud55c\uad6d\uc560\ubcf4\ud2b8\uc9c4\ub2e8-RA-Specialist-\uacc4\uc57d\uc9c1",
+  "detail error for 31170500: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170500/Medical-Sales-Representative-ANI-Zaragoza",
+  "detail error for 31170493: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170493/Key-Account-Manager-Thrombis-Kottayam",
+  "detail error for 31170475: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170475/Medical-Sales-Representative-ANI-Alicante-Murcia",
+  "detail phase stopped: 15 consecutive detail pages failed"
+ ],
+ "reported_total": 1901,
+ "requests": 359,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-24T12:39:12Z",
+ "status": "complete"
+}

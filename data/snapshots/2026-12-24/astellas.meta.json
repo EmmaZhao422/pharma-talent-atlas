@@ -1,0 +1,22 @@
+{
+ "ats": "successfactors",
+ "company": "astellas",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-24",
+ "details_fetched": 1,
+ "details_pending": 0,
+ "duration_s": 4.2,
+ "fetched": 58,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total"
+ ],
+ "reported_total": 58,
+ "requests": 3,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-24T12:34:48Z",
+ "status": "complete"
+}

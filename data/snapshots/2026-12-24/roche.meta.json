@@ -1,0 +1,27 @@
+{
+ "ats": "phenom",
+ "company": "roche",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-24",
+ "details_fetched": 56,
+ "details_pending": 2,
+ "duration_s": 132.3,
+ "fetched": 1266,
+ "gated": false,
+ "http_errors": 6,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for ROCHGLOBAL202612132151EXTERNALENGLOBAL: HttpError: HTTP 410 for https://careers.roche.com/global/en/job/ROCHGLOBAL202612132151EXTERNALENGLOBAL/NGS-Account-Manager",
+  "detail error for ROCHGLOBAL202609124120EXTERNALENGLOBAL: HttpError: HTTP 410 for https://careers.roche.com/global/en/job/ROCHGLOBAL202609124120EXTERNALENGLOBAL/Business-Systems-Analyst-Incentive-Compensation-Fixed-Term",
+  "detail error for ROCHGLOBAL202611130173EXTERNALENGLOBAL: HttpError: HTTP 410 for https://careers.roche.com/global/en/job/ROCHGLOBAL202611130173EXTERNALENGLOBAL/2027-Summer-Intern-Site-Engineering-and-Technical-Support",
+  "detail error for ROCHGLOBAL202609122594EXTERNALENGLOBAL: HttpError: HTTP 410 for https://careers.roche.com/global/en/job/ROCHGLOBAL202609122594EXTERNALENGLOBAL/\u914d\u6db2\u5b9e\u4e60\u751f",
+  "detail error for ROCHGLOBAL202612130889EXTERNALENGLOBAL: HttpError: HTTP 410 for https://careers.roche.com/global/en/job/ROCHGLOBAL202612130889EXTERNALENGLOBAL/Technical-Support-Engineer-Central-CL-\u4e2d\u5340"
+ ],
+ "reported_total": 1266,
+ "requests": 67,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-24T12:33:45Z",
+ "status": "complete"
+}

@@ -1,0 +1,29 @@
+{
+ "ats": "phenom",
+ "company": "merck",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-24",
+ "details_fetched": 4,
+ "details_pending": 106,
+ "duration_s": 84.3,
+ "fetched": 292,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "253 sitemap URLs were further locale / location copies of a listed id (English page preferred; 253 replaced a non-English first hit)",
+  "detail error for R432553: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R432553/Associate-Director-Quality-Assurance",
+  "detail error for R433102: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R433102/Senior-Specialist-Regulatory-Affairs-CMC",
+  "detail error for R432712: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R432712/Utility-Techn-Stationary-Engi",
+  "detail error for R433200: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R433200/Assoc-Dir-Maintenance",
+  "detail error for R421885: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R421885/Director-Global-Cardiometabolic-Public-Policy",
+  "detail phase stopped: 15 consecutive detail pages failed"
+ ],
+ "reported_total": 292,
+ "requests": 43,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-24T12:30:57Z",
+ "status": "complete"
+}

@@ -1,0 +1,28 @@
+{
+ "ats": "phenom",
+ "company": "lilly",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-24",
+ "details_fetched": 35,
+ "details_pending": 145,
+ "duration_s": 166.2,
+ "fetched": 807,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for R-117339: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117339/\u533b\u836f\u4ee3\u8868-\u5fc3\u8840\u7ba1\u4ee3\u8c22\u5065\u5eb7\u4e8b\u4e1a\u90e8",
+  "detail error for R-116774: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-116774/Pharmaceutical-Sales-Associate-Territory-Manager-Cardiometabolic-Health",
+  "detail error for R-117724: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117724/\u533b\u836f\u4ee3\u8868-\u5fc3\u8840\u7ba1\u4ee3\u8c22\u5065\u5eb7\u4e8b\u4e1a\u90e8",
+  "detail error for R-117236: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117236/\u533b\u836f\u4ee3\u8868-\u5fc3\u8840\u7ba1\u5065\u5eb7\u4ee3\u8c22\u4e8b\u4e1a\u90e8",
+  "detail error for R-117247: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117247/\u533b\u836f\u4ee3\u8868-\u5fc3\u8840\u7ba1\u4ee3\u8c22\u5065\u5eb7\u4e8b\u4e1a\u90e8",
+  "detail phase stopped: 15 consecutive detail pages failed"
+ ],
+ "reported_total": 807,
+ "requests": 84,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-24T12:30:58Z",
+ "status": "complete"
+}
