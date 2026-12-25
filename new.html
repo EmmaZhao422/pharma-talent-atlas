@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New and closed · Pharma Talent Atlas</title>
+<meta name="description" content="Daily snapshots of public job postings from the largest pharma companies, turned into posting lifecycles and structured tags. Coverage, caveats and downloads included.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314221c'/%3E%3Crect x='6' y='6' width='8' height='8' fill='%235b93f5'/%3E%3Crect x='18' y='6' width='8' height='8' fill='%235b93f5'/%3E%3Crect x='6' y='18' width='8' height='8' fill='%235b93f5'/%3E%3Crect x='19' y='19' width='6' height='6' fill='none' stroke='%23f1f4ee' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/atlas.css">
+<script>try{var t=localStorage.getItem("atlas-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <p class="brand"><a class="wordmark" href="index.html">Pharma Talent Atlas</a> <span class="market">Job postings at the largest pharma companies</span></p>
+    <nav class="site-nav" aria-label="Sections">
+      <ul>
+      <li><a href="index.html">Overview</a></li>
+      <li><a href="company.html">Companies</a></li>
+      <li><a href="new.html" aria-current="page">New and closed</a></li>
+      <li><a href="explorer.html">Explorer</a></li>
+      <li><a href="survival.html">Durations</a></li>
+      <li><a href="terms.html">Distinctive terms</a></li>
+      <li><a href="postings.html">Postings</a></li>
+      <li><a href="downloads.html">Downloads</a></li>
+      <li><a href="methodology.html">Methodology</a></li>
+      </ul>
+    </nav>
+    <button id="theme-toggle" class="theme" type="button">Dark mode</button>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+
+
+<header class="page-head">
+  <h1>New and closed</h1>
+  <p class="standfirst">What appeared and what disappeared, day by day, since the first crawl. 13 crawl days so far, through 25 December 2026: enough to list new postings, not enough for a trend.</p>
+</header>
+
+<section class="band" aria-labelledby="h-feed"><div class="row flat">
+  <h2 class="label" id="h-feed">New postings<small>first seen on the latest crawl days, newest first</small></h2>
+  <div>
+    <div class="filters" role="search" aria-label="Filter new postings">
+      <label class="grow">Search title, place or modality<input type="search" id="nf-q" placeholder="For example scientist Boston, radioligand, Massachusetts" autocomplete="off"></label>
+      <label>First seen<select id="nf-window"></select></label>
+      <label>Function<select id="nf-function"></select></label>
+      <label>Modality<select id="nf-modality"></select></label>
+      <label>Company<select id="nf-company"></select></label>
+      <label>Country<select id="nf-country"></select></label>
+      <label class="check"><input type="checkbox" id="nf-clean" checked> Hide standing requisitions, reposts and non-pharma businesses</label>
+    </div>
+    <p class="count" id="nf-count" aria-live="polite" style="margin:.6rem 0">Loading…</p>
+    <div id="nf-table"></div>
+    <p class="cap" style="margin-top:.8rem">"First seen" is the first crawl that listed the posting id, not the day the employer opened the job. Where the employer's own posting date is two or more days older, the row says so: the job was probably open earlier and missing from the listing, or was re-listed. Postings first seen on a company's very first crawl are not "new" and are left out.</p>
+  </div>
+</div></section>
+
+<section class="band" aria-labelledby="h-daily"><div class="row flat">
+  <h2 class="label" id="h-daily">Day by day<small>new and closed postings per crawl day</small></h2>
+  <div>
+    <div class="filters"><label>Company<select id="fl-company"></select></label></div>
+    <div id="fl-table" style="margin-top:.8rem"></div>
+    <div class="caveat" id="fl-caveat"></div>
+  </div>
+</div></section>
+
+<section class="band" aria-labelledby="h-byco"><div class="row flat">
+  <h2 class="label" id="h-byco">By company<small>totals since the first crawl</small></h2>
+  <div><div id="fl-companies"></div></div>
+</div></section>
+
+<section class="band" aria-labelledby="h-audit"><div class="row">
+  <h2 class="label" id="h-audit">How far to trust a closure</h2>
+  <div>
+    <figure class="fig"><h3>Closures under three versions of the rule</h3><p class="cap">A posting is closed after it is absent from N complete crawls in a row. The site uses N = 2 with the mass-disappearance guard. "Reopened" are closures the data later contradicted.</p><div id="fl-sens"></div></figure>
+    <figure class="fig" style="margin-top:2rem"><h3>Does a complete crawl list every open posting?</h3><p class="cap">For each route: postings listed both before and after a complete crawl were alive on that day. The share of them the crawl itself listed is its detection rate. Routes with any miss are shown; the rest missed none.</p><div id="fl-detect"></div></figure>
+  </div>
+  <aside class="note"><ul>
+    <li><strong>A closure is not a hire</strong>, and with 13 crawl days every closure seen so far happened within days of the first crawl.</li>
+    <li id="fl-flags"></li>
+    <li>For most routes "complete" means "the whole sitemap was read". A sitemap can omit live postings; the detection rate measures how often it did.</li>
+  </ul></aside>
+</div></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div class="foot-notes">
+      <p>Public job postings only. Postings are not hires, coverage is partial, and tags are machine-made. Read the <a href="methodology.html">methodology and caveats</a> before using any number.</p>
+      <p>The first version of the code, the registry, the labels and this design were written by Claude (an AI model) at Emma Zhao's direction in December 2026, and have not yet been checked line by line by a person.</p>
+    </div>
+    <div class="foot-links">
+      <p>Data through 25 December 2026. Built 2026-12-25T12:43:37+00:00 by pharma-talent-atlas 0.1.0.</p>
+      <p><a href="downloads.html">Downloads</a><span class="sep" aria-hidden="true">/</span><a href="https://github.com/EmmaZhao422/pharma-talent-atlas">Source on GitHub</a><span class="sep" aria-hidden="true">/</span><a href="https://emmazhao422.github.io/">Emma Zhao</a></p>
+      <p>Code: MIT. Derived data: CC BY 4.0. Job-description text is not redistributed.</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/charts.js"></script>
+<script src="assets/app.js"></script>
+<script>AtlasPages.flows();</script>
+</body>
+</html>

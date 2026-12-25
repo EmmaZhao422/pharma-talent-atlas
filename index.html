@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview · Pharma Talent Atlas</title>
+<meta name="description" content="Daily snapshots of public job postings from the largest pharma companies, turned into posting lifecycles and structured tags. Coverage, caveats and downloads included.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314221c'/%3E%3Crect x='6' y='6' width='8' height='8' fill='%235b93f5'/%3E%3Crect x='18' y='6' width='8' height='8' fill='%235b93f5'/%3E%3Crect x='6' y='18' width='8' height='8' fill='%235b93f5'/%3E%3Crect x='19' y='19' width='6' height='6' fill='none' stroke='%23f1f4ee' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/atlas.css">
+<script>try{var t=localStorage.getItem("atlas-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <p class="brand"><a class="wordmark" href="index.html">Pharma Talent Atlas</a> <span class="market">Job postings at the largest pharma companies</span></p>
+    <nav class="site-nav" aria-label="Sections">
+      <ul>
+      <li><a href="index.html" aria-current="page">Overview</a></li>
+      <li><a href="company.html">Companies</a></li>
+      <li><a href="new.html">New and closed</a></li>
+      <li><a href="explorer.html">Explorer</a></li>
+      <li><a href="survival.html">Durations</a></li>
+      <li><a href="terms.html">Distinctive terms</a></li>
+      <li><a href="postings.html">Postings</a></li>
+      <li><a href="downloads.html">Downloads</a></li>
+      <li><a href="methodology.html">Methodology</a></li>
+      </ul>
+    </nav>
+    <button id="theme-toggle" class="theme" type="button">Dark mode</button>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+
+
+<section class="lead" aria-labelledby="h-lead">
+  <p class="dateline"><strong>Overview.</strong> Data through 25 December 2026, from 13 crawl days.</p>
+  <div class="row">
+    <div class="lead-story">
+      <h1 id="h-lead">22,653 open postings at 35 of the 50 largest pharma companies, as read on 25 December 2026.</h1>
+      <p class="summary">Daily snapshots of public job postings, turned into posting lifecycles (when a job opens, changes and closes) and structured tags: function, seniority, modality, skills and therapeutic area.</p>
+    </div>
+    <aside class="note" aria-label="How to read this site"><ul>
+      <li><strong>13 crawl days so far.</strong> That is enough to list what is open and what appeared since the first crawl. It is not enough for weekly series, durations or shift tests: those pages say so and stay mostly empty.</li>
+      <li><strong>Postings are not hires.</strong> A posting can be cancelled, filled internally, kept open as a pipeline, or cover several hires.</li>
+      <li>Function, seniority and modality tags are machine-made. In an AI-judged sample of real postings about 9 in 10 function tags and 8 in 10 modality tags were right; nobody has measured what they miss. The <a href="terms.html">evaluation</a> has the figures and their intervals.</li>
+    </ul></aside>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="h-cov"><div class="row">
+  <h2 class="label" id="h-cov">Coverage<small>one square per registry company</small></h2>
+  <div>
+    <p class="dateline" id="coverage-text"><strong>34 of 50 registry companies have a verified, permitted route.</strong> 16 have no permitted route (gated, disallowed or not found).</p>
+    <div class="units" id="coverage-units" style="margin-top:.7rem"></div>
+  </div>
+  <aside class="note"><ul>
+    <li><strong>Coverage is partial and the gaps are not random.</strong> The missing companies are mostly those whose only known route is a gated Workday tenant, plus most hiring in Japan and China. Nothing here describes the largest 50 as a whole.</li>
+    <li>A bot challenge, an HTTP 429 or a 403 is a stop sign. The route is recorded as gated and left alone; the crawler has no workaround.</li>
+  </ul></aside>
+</div></section>
+
+<section class="band" aria-labelledby="h-counts"><div class="row">
+  <h2 class="label" id="h-counts">Headline counts</h2>
+  <div class="wide stats" id="tiles"></div>
+</div></section>
+
+<section class="band" aria-labelledby="h-now"><div class="row">
+  <h2 class="label" id="h-now">Hiring now<small>open postings, all covered companies</small></h2>
+  <div class="two-col">
+    <figure class="fig"><h3>Open postings by function</h3><p class="cap">Function family from the job title, by rule.</p><div id="ov-function"></div></figure>
+    <figure class="fig"><h3>Modalities mentioned</h3><p class="cap">Share of open postings whose title or description mentions the modality. One posting can mention several.</p><div id="ov-modality"></div></figure>
+  </div>
+  <aside class="note"><ul>
+    <li><strong>These are counts of postings, not of people or budgets.</strong> Some sitemaps cover a whole conglomerate (Abbott, Bayer, Merck KGaA) or plasma-collection centres (CSL, Grifols), so their counts include roles outside pharma research and development.</li>
+    <li id="ov-scope"></li>
+    <li>"Other" holds titles the rules could not place. It is large, and it is shown rather than hidden.</li>
+  </ul></aside>
+</div></section>
+
+<section class="band" aria-labelledby="h-sm"><div class="row">
+  <h2 class="label" id="h-sm">Company by company<small>function mix of open postings</small></h2>
+  <div class="wide">
+    <p class="cap" style="margin-bottom:.6rem">Each panel is one company; bars are the share of its open postings in each function, in the same order and on the same scale, so shapes can be compared. Select a company for its full profile.</p>
+    <div class="sm" id="ov-sm"></div>
+    <div class="sm-more" id="ov-sm-more"></div>
+  </div>
+</div></section>
+
+<section class="band" aria-labelledby="h-unlock"><div class="row">
+  <h2 class="label" id="h-unlock">What the record can say so far<small>13 crawl days</small></h2>
+  <ol class="unlock">
+    <li class="on"><span class="m" aria-hidden="true"></span><span class="need">1 crawl day</span><span class="what">What is open now, by company, function, seniority, modality and site.</span><span class="state">Reached</span></li>
+    <li class="on"><span class="m" aria-hidden="true"></span><span class="need">2 crawl days</span><span class="what">New postings per day: <a href="new.html">the list of what appeared</a>. Postings already open on the first day have no known start.</span><span class="state">Reached</span></li>
+    <li class="on"><span class="m" aria-hidden="true"></span><span class="need">3 complete crawls</span><span class="what">First closures: 6,927 so far, all from the first day's stock. A posting counts as closed only after it is absent from two complete crawls in a row. <a href="new.html#h-audit">How far to trust them</a>.</span><span class="state">Reached</span></li>
+    <li class=""><span class="m" aria-hidden="true"></span><span class="need">About 8 to 12 weeks</span><span class="what">Posting durations: Kaplan–Meier estimates by company, function and seniority.</span><span class="state">Not yet</span></li>
+    <li class=""><span class="m" aria-hidden="true"></span><span class="need">16 weeks</span><span class="what">Shift alerts on full windows: the last 28 days against the 84 before. Earlier tests compare thirds of the record.</span><span class="state">Not yet</span></li>
+  </ol>
+  <aside class="note"><ul><li>Thresholds come from the <a href="methodology.html">methodology</a>. Reaching a day count makes an analysis possible; it does not make its result reliable.</li></ul></aside>
+</div></section>
+
+<section class="band" aria-labelledby="h-ways"><div class="row">
+  <h2 class="label" id="h-ways">Go deeper</h2>
+  <nav class="wide ways" aria-label="Main views">
+    <a href="company.html"><strong>Companies</strong><span>One profile per company: function and seniority mix, modalities, skills, hiring hubs and the most similar companies.</span></a>
+    <a href="new.html"><strong>New and closed</strong><span>Postings first seen in the last 48 hours, filterable by function and modality; new and closed per day and company, with what each count can and cannot mean.</span></a>
+    <a href="explorer.html"><strong>Explorer</strong><span>Weekly series of new postings by function, modality, skill and therapeutic area, with shift tests.</span></a>
+    <a href="postings.html"><strong>Postings</strong><span>Search all 29,580 tracked postings. Every row links to the employer's own page.</span></a>
+    <a href="downloads.html"><strong>Downloads</strong><span>The derived tables as CSV and Parquet, with a data dictionary.</span></a>
+  </nav>
+</div></section>
+
+<section class="band" aria-labelledby="h-companies"><div class="row flat">
+  <h2 class="label" id="h-companies">Companies<small>open postings are those present on the latest complete crawl; select a column heading to sort</small></h2>
+  <div id="companies"></div>
+</div></section>
+
+<section class="band" aria-labelledby="h-reg"><div class="row flat">
+  <h2 class="label" id="h-reg">Registry and routes<small>every company in the registry, covered or not</small></h2>
+  <div id="coverage"></div>
+</div></section>
+
+<section class="band" aria-labelledby="h-health"><div class="row flat">
+  <h2 class="label" id="h-health">Crawl health<small>latest crawl per company</small></h2>
+  <div>
+    <p class="cap" style="margin-bottom:.6rem">A crawl only counts as evidence that a posting closed when it is complete. Gated means the site answered with a bot challenge or HTTP 429; the crawler stops and does not work around it.</p>
+    <div id="health"></div>
+  </div>
+</div></section>
+
+<section class="band" aria-labelledby="h-alerts"><div class="row">
+  <h2 class="label" id="h-alerts">Shift alerts</h2>
+  <div id="alerts"></div>
+  <aside class="note"><ul><li>An alert is a concept whose share of new postings changed between a baseline and a recent window (exact Poisson rate test, Benjamini–Hochberg q of 0.10 or less, rate ratio of at least 1.5). Alerts are leads for a person to read postings, not findings.</li></ul></aside>
+</div></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div class="foot-notes">
+      <p>Public job postings only. Postings are not hires, coverage is partial, and tags are machine-made. Read the <a href="methodology.html">methodology and caveats</a> before using any number.</p>
+      <p>The first version of the code, the registry, the labels and this design were written by Claude (an AI model) at Emma Zhao's direction in December 2026, and have not yet been checked line by line by a person.</p>
+    </div>
+    <div class="foot-links">
+      <p>Data through 25 December 2026. Built 2026-12-25T12:43:37+00:00 by pharma-talent-atlas 0.1.0.</p>
+      <p><a href="downloads.html">Downloads</a><span class="sep" aria-hidden="true">/</span><a href="https://github.com/EmmaZhao422/pharma-talent-atlas">Source on GitHub</a><span class="sep" aria-hidden="true">/</span><a href="https://emmazhao422.github.io/">Emma Zhao</a></p>
+      <p>Code: MIT. Derived data: CC BY 4.0. Job-description text is not redistributed.</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/charts.js"></script>
+<script src="assets/app.js"></script>
+<script>AtlasPages.overview();</script>
+</body>
+</html>

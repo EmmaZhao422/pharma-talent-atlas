@@ -1,0 +1,10 @@
+stratum,companies,covered,missing,coverage,open_postings,weight
+"China / India, rank 26-50",5,1,4,0.2,310,5.0
+"Europe / other, rank 1-10",4,4,0,1.0,4438,1.0
+"Europe / other, rank 11-25",7,6,1,0.857,4589,1.167
+"Europe / other, rank 26-50",11,8,3,0.727,2925,1.375
+"Japan, rank 11-25",3,3,0,1.0,1308,1.0
+"Japan, rank 26-50",4,2,2,0.5,68,2.0
+"US, rank 1-10",6,5,1,0.833,4956,1.2
+"US, rank 11-25",5,2,3,0.4,1591,2.5
+"US, rank 26-50",5,4,1,0.8,2468,1.25

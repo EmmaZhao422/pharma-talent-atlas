@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Label postings (blind) · Pharma Talent Atlas</title>
+<meta name="description" content="Blind human labeling of a stratified sample of 100 job postings from Pharma Talent Atlas. The page does not load the tagger's labels.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314221c'/%3E%3Crect x='6' y='6' width='8' height='8' fill='%235b93f5'/%3E%3Crect x='18' y='6' width='8' height='8' fill='%235b93f5'/%3E%3Crect x='6' y='18' width='8' height='8' fill='%235b93f5'/%3E%3Crect x='19' y='19' width='6' height='6' fill='none' stroke='%23f1f4ee' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/atlas.css">
+<link rel="stylesheet" href="label.css">
+<script>try{var t=localStorage.getItem("atlas-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <p class="brand"><a class="wordmark" href="../index.html">Pharma Talent Atlas</a> <span class="market">Human labeling</span></p>
+    <nav class="lnav" aria-label="Sections">
+      <ul>
+        <li><a href="./" aria-current="page">Label (blind)</a></li>
+        <li><a href="https://github.com/EmmaZhao422/pharma-talent-atlas/blob/main/docs/labeling.md">How this works</a></li>
+        <li><a href="https://github.com/EmmaZhao422/pharma-talent-atlas/blob/main/labeling/manifest.json">Sample manifest</a></li>
+      </ul>
+    </nav>
+    <button id="theme-toggle" class="theme" type="button">Dark mode</button>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+  <div class="lhead">
+    <h1>Label 100 job postings, without seeing the machine's tags</h1>
+    <p class="standfirst">Every quality figure of this project so far is one AI agreeing with another. This page collects labels from a person. It shows one job posting at a time and never loads what the tagger decided.</p>
+    <p class="status-line">Status of human labels: <strong id="human-status">No human labels yet</strong> · sheet <span id="sheet-id">…</span></p>
+  </div>
+
+  <details class="zh" open lang="zh-Hans">
+    <summary>中文说明（第一次请读完，约 2 分钟）</summary>
+    <ol>
+      <li><b>做什么：</b>页面每次只显示一条招聘信息（职位名称、公司、地点）。<b>仓库里不保存职位描述的原文</b>，所以请点“Open the original posting”在新标签页读原帖，然后回答四个问题：(1) 职能类别；(2) 职级；(3) 最低学历要求；(4) 涉及的药物类型（可多选，没有就选“None of these”）。按你自己的理解标，不用猜机器会怎么标，难的条目也不要跳过。</li>
+      <li><b>要多久：</b>30 条大约 15 分钟。一共 100 条，可以分几次做：每提交一条都会自动保存在这台电脑的这个浏览器里，下次打开会从上次的位置继续。</li>
+      <li><b>必须“盲标”：</b>标完之前，<b>不要</b>去主站（Postings、Explorer 页面或下载的数据）查这些职位的标签，也不要打开仓库里的 <code>labeling/machine_labels.json</code>，也不要让 AI 先告诉你答案。如果某一条你之前已经看过机器的标签，请勾选“I had already seen the tagger's labels”。</li>
+      <li><b>帖子已下线：</b>如果链接打不开或职位已撤下，勾选“Posting gone”，然后只凭标题能判断的就标（比如职能、职级），其余留空直接提交。</li>
+      <li><b>有两个约定需要你来定：</b>(a) 销售岗位的“Key Account Manager / Territory Manager”（没有下属）算 manager 还是普通职级 mid？(b) “Head of 某地区或某部门”算 director 还是 executive？之前 AI 之间意见不一致。请按你认为对的标，并且前后保持一致；想说明理由可以写在 Note 里。</li>
+      <li><b>先填昵称：</b>在“Labeler nickname”里填一个昵称（只能用小写字母和数字，例如 <code>ez</code>）。不要填真实姓名、邮箱或学号；备注（Note）里也不要写任何人的名字（包括招聘联系人）。</li>
+      <li><b>导出之后做什么（两种办法任选一种）：</b>点“Export my labels”，浏览器会下载一个文件，名字类似 <code>labels_talent-atlas_ez_2026-12-20.json</code>。
+        <ol>
+          <li>自己上传：打开 <a href="https://github.com/EmmaZhao422/pharma-talent-atlas/upload/main/labeling/submissions">github.com/EmmaZhao422/pharma-talent-atlas/upload/main/labeling/submissions</a>（或者从仓库首页依次点 <code>labeling</code> 文件夹 → <code>submissions</code> 文件夹 → 右上角 <b>Add file</b> → <b>Upload files</b>），把下载的文件拖进去，页面最下面选 <b>Commit directly to the main branch</b>，点绿色的 <b>Commit changes</b>。</li>
+          <li>或者把这个文件交给你的 AI 助手，告诉它：“把这个文件放进 pharma-talent-atlas 仓库的 <code>labeling/submissions/</code> 文件夹并提交到 main”。</li>
+        </ol>
+      </li>
+      <li><b>上传之后会发生什么：</b>GitHub 会自动运行评分脚本（约 2 到 5 分钟，不需要你操作），把“人工标签 vs 机器标签”的一致率报告写到仓库的 <code>docs/human_eval/report.md</code>，本页顶部的状态会在网站下一次重建后（大约 10 分钟）从“No human labels yet”变成“Human-verified: n=…”。没标完也可以先上传一次，之后再上传更新的文件即可（同一昵称以最新的为准）。</li>
+    </ol>
+    <p class="keys"><b>快捷键：</b>数字键 <code>1</code>–<code>9</code>、<code>0</code> 和字母 <code>Q</code>–<code>O</code> 选择当前问题的选项（每个选项前面标着对应的键；多选题再按一次取消）；<code>↑</code> <code>↓</code> 切换问题；<code>Enter</code> 提交并进入下一条；<code>Z</code> 或 <code>Backspace</code> 撤销（回到上一条修改）；<code>S</code> 暂时跳过；<code>L</code> 打开原帖；<code>X</code> 帖子已下线；<code>C</code> 已见过机器标签；<code>N</code> 写备注。</p>
+  </details>
+
+  <p id="loading" class="loading">Loading the labeling sheet…</p>
+  <noscript><p class="loading">This page needs JavaScript. See docs/labeling.md in the repository.</p></noscript>
+
+  <div id="tool" hidden>
+    <div class="runbar">
+      <div><label for="labeler">Labeler nickname (a–z, 0–9; not your real name)</label><input type="text" id="labeler" maxlength="16" autocomplete="off" spellcheck="false" placeholder="e.g. ez"></div>
+      <div>
+        <p class="prog-text" id="progress-text">0 of 0 labelled</p>
+        <div class="prog" id="bar-wrap" role="progressbar" aria-label="Items labelled" aria-valuemin="0" aria-valuenow="0" aria-valuemax="0"><i id="bar"></i></div>
+        <p class="save-state" id="save-state" role="status"></p>
+      </div>
+      <div class="acts"><button type="button" class="btn solid" id="export" disabled>Export my labels</button></div>
+    </div>
+
+    <div class="work" id="work">
+      <article class="item" id="item" aria-live="polite"></article>
+      <div>
+        <div id="fields"></div>
+        <div class="actions">
+          <span class="open" id="open-count"></span>
+          <button type="button" class="btn" id="back">Undo / back (Z)</button>
+          <button type="button" class="btn" id="skip">Skip for now (S)</button>
+          <button type="button" class="btn solid big" id="submit">Submit and next (Enter)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="finished" id="finished" hidden>
+      <h2>All <span id="finished-n">0</span> items are labelled. Thank you.</h2>
+      <p>Export the file and upload it as described below. 全部标完了：请导出文件并按下面的步骤上传。</p>
+      <div class="acts"><button type="button" class="btn solid big" id="export2">Export my labels</button><button type="button" class="btn" id="review">Go back and review (Z)</button></div>
+    </div>
+
+    <div class="steps" id="after-export" hidden lang="zh-Hans">
+      <h2>导出之后</h2>
+      <ol>
+        <li>文件 <code id="export-name"></code> 已经下载到你的“下载”文件夹。</li>
+        <li>打开 <a href="https://github.com/EmmaZhao422/pharma-talent-atlas/upload/main/labeling/submissions" target="_blank" rel="noopener">labeling/submissions 的上传页面</a>，把文件拖进去，选 <b>Commit directly to the main branch</b>，点 <b>Commit changes</b>。或者把文件交给 AI 助手，让它放进 <code>labeling/submissions/</code>。</li>
+        <li>几分钟后看 <a href="https://github.com/EmmaZhao422/pharma-talent-atlas/blob/main/docs/human_eval/report.md" target="_blank" rel="noopener">docs/human_eval/report.md</a>。上传之前请不要打开它对照自己的答案。</li>
+      </ol>
+    </div>
+
+    <p class="lfoot"><button type="button" class="btn link" id="reset">Start over: erase the labels saved on this device</button></p>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div class="foot-notes">
+      <p>Blind by construction: this page loads the item texts only. The tagger's labels are not published under this address.</p>
+      <p>This page was written by Claude (an AI model) at Emma Zhao's direction in December 2026. The labels entered here are a person's; the scoring report says who labelled what.</p>
+    </div>
+    <div class="foot-links">
+      <p><a href="../index.html">Back to the Atlas</a><span class="sep" aria-hidden="true">/</span><a href="https://github.com/EmmaZhao422/pharma-talent-atlas/tree/main/labeling">labeling/ on GitHub</a></p>
+      <p>Public job postings only. Job-description text is not redistributed.</p>
+    </div>
+  </div>
+</footer>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="config.js"></script>
+<script src="label.js"></script>
+</body>
+</html>

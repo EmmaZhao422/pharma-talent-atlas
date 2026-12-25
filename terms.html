@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distinctive terms · Pharma Talent Atlas</title>
+<meta name="description" content="Daily snapshots of public job postings from the largest pharma companies, turned into posting lifecycles and structured tags. Coverage, caveats and downloads included.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314221c'/%3E%3Crect x='6' y='6' width='8' height='8' fill='%235b93f5'/%3E%3Crect x='18' y='6' width='8' height='8' fill='%235b93f5'/%3E%3Crect x='6' y='18' width='8' height='8' fill='%235b93f5'/%3E%3Crect x='19' y='19' width='6' height='6' fill='none' stroke='%23f1f4ee' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/atlas.css">
+<script>try{var t=localStorage.getItem("atlas-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <p class="brand"><a class="wordmark" href="index.html">Pharma Talent Atlas</a> <span class="market">Job postings at the largest pharma companies</span></p>
+    <nav class="site-nav" aria-label="Sections">
+      <ul>
+      <li><a href="index.html">Overview</a></li>
+      <li><a href="company.html">Companies</a></li>
+      <li><a href="new.html">New and closed</a></li>
+      <li><a href="explorer.html">Explorer</a></li>
+      <li><a href="survival.html">Durations</a></li>
+      <li><a href="terms.html" aria-current="page">Distinctive terms</a></li>
+      <li><a href="postings.html">Postings</a></li>
+      <li><a href="downloads.html">Downloads</a></li>
+      <li><a href="methodology.html">Methodology</a></li>
+      </ul>
+    </nav>
+    <button id="theme-toggle" class="theme" type="button">Dark mode</button>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+
+<header class="page-head">
+  <h1>Distinctive terms</h1>
+  <p class="standfirst">Terms that set one group's job descriptions apart from everyone else's: a weighted log-odds ratio with an informative Dirichlet prior (Monroe, Colaresi and Quinn 2008). Boilerplate paragraphs are removed first.</p>
+  <div class="filters">
+    <label>Group by<select id="tm-type"><option value="company">Company</option><option value="function">Function</option></select></label>
+    <label>Group<select id="tm-group"></select></label>
+  </div>
+</header>
+<section class="band" aria-labelledby="tm-title"><div class="row">
+  <h2 class="label">Terms</h2>
+  <figure class="fig"><h3 id="tm-title">Top terms</h3><p class="cap">z-score of the log-odds ratio. Hover a bar, or open the table view, for counts.</p><div id="tm-chart"></div></figure>
+  <aside class="note"><ul><li>Description text is read at crawl time and is not stored in the repository or shown here. What is stored for each description is which of 4,000 common terms it contains (terms seen at three or more companies); these statistics are computed from that.</li><li>The z-score assumes postings are independent. They are not: one template is advertised in many territories. The download adds a bootstrap interval (<code>delta_lo</code>, <code>delta_hi</code>) that resamples kinds of job rather than postings, and marks terms whose interval includes zero as not stable.</li><li>Company lists still mostly show template wording (how a company writes its adverts), not what it hires for. The function lists are the more informative ones.</li></ul></aside>
+</div></section>
+<section class="band" aria-labelledby="h-topics"><div class="row">
+  <h2 class="label" id="h-topics">Topics<small>exploratory</small></h2>
+  <figure class="fig"><p class="cap" style="margin-top:0">Non-negative matrix factorisation of TF-IDF vectors; average topic weight across descriptions.</p><div id="tm-topics" style="margin-top:.6rem"></div></figure>
+</div></section>
+<section class="band" aria-labelledby="h-eval"><div class="row">
+  <h2 class="label" id="h-eval">How the tags score</h2>
+  <div>
+    <div class="callout"><h3>Checked against real postings (AI-judged, not by a person)</h3><ul>
+      <li>An AI reviewer (Claude) read a stratified random sample of 60 real postings from the 12 December 2026 crawl and judged each tag. Share of assigned tags that were right, with 95% Wilson intervals: function 76% (64 to 86), seniority 88% (76 to 94), lowest degree 79% (65 to 89), modality 64% of tags (45 to 80).</li>
+      <li>The errors were systematic and were fixed (plasma-centre staff counted as manufacturing, "medical device" in lists of industries read as a modality, "physician" read as an MD requirement, and others). A second, fresh sample of 40 postings under the fixed rules scored: function 92% (79 to 97), seniority 97% (87 to 99), lowest degree 97% (84 to 99), modality 81% of tags (57 to 93).</li>
+      <li>These are precision figures on small samples, judged by an AI and not by a person. Recall (the roles a tag misses) was not measured. Per-posting judgements are in <code>docs/reviews/validation_2026-12-12.csv</code>.</li>
+    </ul></div>
+    <div class="callout" style="margin-top:1rem"><h3>The table below shows development-set figures</h3><ul>
+      <li>The gold titles were labelled by an AI model (Claude) without seeing the rule output, and have not been checked by a person.</li>
+      <li>The rules were then improved using their errors on these same titles, so the figures below are optimistic. Before that tuning the rules scored 70.4% on function and 87.2% on seniority.</li>
+      <li>A gold set of this size gives a 95% interval of roughly 7 points either way. Treat function family as approximately right for large groups and unreliable for small ones.</li>
+    </ul></div>
+    <div id="tm-eval" style="margin-top:1rem"></div>
+  </div>
+  <aside class="note"><ul><li>The text-model row measures agreement with the rules on an unseen employer (company-grouped cross-validation against rule labels). It is not accuracy against truth.</li><li>Skill and therapeutic-area tags have no measured precision or recall. Modality precision is the figure above; its recall is unknown. Tags count mentions, not requirements.</li><li>About one description in five is not in English. Titles, degree words and a few modality words are recognised in the most common other languages; skills are not.</li></ul></aside>
+</div></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div class="foot-notes">
+      <p>Public job postings only. Postings are not hires, coverage is partial, and tags are machine-made. Read the <a href="methodology.html">methodology and caveats</a> before using any number.</p>
+      <p>The first version of the code, the registry, the labels and this design were written by Claude (an AI model) at Emma Zhao's direction in December 2026, and have not yet been checked line by line by a person.</p>
+    </div>
+    <div class="foot-links">
+      <p>Data through 25 December 2026. Built 2026-12-25T12:43:37+00:00 by pharma-talent-atlas 0.1.0.</p>
+      <p><a href="downloads.html">Downloads</a><span class="sep" aria-hidden="true">/</span><a href="https://github.com/EmmaZhao422/pharma-talent-atlas">Source on GitHub</a><span class="sep" aria-hidden="true">/</span><a href="https://emmazhao422.github.io/">Emma Zhao</a></p>
+      <p>Code: MIT. Derived data: CC BY 4.0. Job-description text is not redistributed.</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/charts.js"></script>
+<script src="assets/app.js"></script>
+<script>AtlasPages.terms();</script>
+</body>
+</html>

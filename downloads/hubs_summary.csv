@@ -1,0 +1,36 @@
+company,postings,n_sites,hhi,effective_sites,top_site,top_site_share,unknown_share
+abbott,2184.0,716,0.0141,70.95,"Madison, WI, US",0.0712,0.1516
+abbvie,1797.0,285,0.0815,12.27,"North Chicago, IL, US",0.2521,0.0
+amgen,1371.0,354,0.1208,8.28,"Hyderabad, IN",0.3187,0.0
+astellas,59.0,24,0.0957,10.45,"Tralee, IE",0.2373,0.0
+astrazeneca,927.0,139,0.0371,26.97,"Gaithersburg, MD, US",0.1328,0.0086
+bausch-health,92.0,45,0.0523,19.12,"Bridgewater, NJ, US",0.1594,0.25
+bayer,474.0,140,0.0402,24.9,"USA-AA, US",0.1385,0.0021
+bms,658.0,206,0.0493,20.29,"Princeton, NJ, US",0.1506,0.0
+boehringer-ingelheim,909.0,6,0.4064,2.46,CN,0.6087,0.9747
+chiesi,128.0,50,0.0964,10.37,"Parma, IT",0.2578,0.0
+csl,1126.0,291,0.0083,120.99,"King of Prussia, PA, US",0.04,0.0009
+daiichi-sankyo,317.0,0,,,,,1.0
+eisai,50.0,45,0.2082,4.8,"Nutley, NJ, US",0.4427,-0.0
+grifols,928.0,240,0.0183,54.53,"Parets del Valles, ES",0.0948,0.0
+gsk,888.0,394,0.0152,65.91,"Bengaluru, IN",0.0505,0.0045
+incyte,81.0,38,0.1021,9.79,"Wilmington, DE, US",0.216,0.0
+jazz,64.0,48,0.0704,14.21,California,0.1667,0.0
+jnj,1391.0,420,0.0156,64.13,"Chiyoda, Tokyo, JP",0.0639,0.0
+kyowa-kirin,18.0,9,0.2099,4.76,"Princeton, NJ, US",0.3333,0.0
+lilly,814.0,84,0.1286,7.78,"Indianapolis, IN, US",0.3258,0.0811
+merck,296.0,185,0.1324,7.56,"Rahway, NJ, US",0.3144,0.1014
+merck-kgaa,958.0,157,0.0261,38.28,"Bangalore, Karnataka, IN",0.0793,0.0
+novartis,1174.0,181,0.0235,42.6,"Shanghai (Shanghai), CN",0.0773,0.2283
+novo-nordisk,647.0,146,0.0292,34.28,"Bagsværd, Capital Region of Denmark, DK",0.0726,0.0
+organon,111.0,75,0.0852,11.74,"Molenstraat, Oss, NL",0.257,0.036
+perrigo,83.0,23,0.0867,11.54,"US, 10457",0.1687,0.0
+roche,1290.0,264,0.0316,31.66,"Shanghai, Shanghai, CN",0.1061,0.0047
+sanofi,1047.0,91,0.042,23.8,"Beijing, CN",0.0969,0.0096
+servier,266.0,80,0.0682,14.66,"Budapest, HU",0.2068,0.0
+stada,147.0,24,0.0683,14.64,KZ,0.1216,0.4966
+sun-pharma,310.0,86,0.0909,11.01,"Sun House, Corporate Office",0.2581,0.0
+takeda,932.0,187,0.0383,26.13,"Boston, MA, US",0.1144,0.0011
+teva,545.0,268,0.0315,31.77,"Ulm, DE",0.0862,0.0
+ucb,351.0,57,0.0863,11.59,"Anderlecht, Brussels, BE",0.1538,0.0
+vertex,220.0,11,0.6525,1.53,"Boston, MA, US",0.8029,0.0545
