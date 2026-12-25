@@ -1,0 +1,20 @@
+{
+ "ats": "eightfold",
+ "company": "teva",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-25",
+ "details_fetched": 11,
+ "details_pending": 0,
+ "duration_s": 132.3,
+ "fetched": 543,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [],
+ "reported_total": 543,
+ "requests": 67,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-25T12:21:12Z",
+ "status": "complete"
+}

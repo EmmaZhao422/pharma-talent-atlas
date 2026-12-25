@@ -1,0 +1,28 @@
+{
+ "ats": "phenom",
+ "company": "abbott",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-25",
+ "details_fetched": 274,
+ "details_pending": 139,
+ "duration_s": 838.3,
+ "fetched": 1617,
+ "gated": false,
+ "http_errors": 3,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "vanish guard: 305 of 1901 postings listed on 2026-12-24 are missing today. The lifecycle engine does not count today towards their closure until later crawls confirm it (a real mass closure is confirmed, an unstable listing is not)",
+  "detail error for 31170649: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170649/Product-Specialist-Women-s-Health-HCM",
+  "detail error for 31170457: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170457/Medical-Nutrition-Rep",
+  "detail error for 31170463: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170463/Medical-Nutrition-Rep",
+  "detail error for 31170453: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170453/Medical-Nutrition-Rep",
+  "detail error for 31169489: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31169489/Medical-Nutrition-Rep"
+ ],
+ "reported_total": 1617,
+ "requests": 420,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-25T12:24:04Z",
+ "status": "complete"
+}

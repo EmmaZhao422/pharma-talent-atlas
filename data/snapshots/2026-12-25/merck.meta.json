@@ -1,0 +1,28 @@
+{
+ "ats": "phenom",
+ "company": "merck",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-25",
+ "details_fetched": 81,
+ "details_pending": 24,
+ "duration_s": 214.3,
+ "fetched": 284,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "245 sitemap URLs were further locale / location copies of a listed id (English page preferred; 245 replaced a non-English first hit)",
+  "detail error for R429585: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R429585/Technician-Technical-Operations",
+  "detail error for R432654: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R432654/Senior-Diector-Pharmacometrics-QP2-Oncology",
+  "detail error for R431089: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R431089/Assoc-Principal-Scientist-Stat-Programming-Late-Stage-Oncology-Hybrid",
+  "detail error for R432080: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R432080/Director-Data-Science-Translational-PK-PD",
+  "detail error for R430981: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R430981/Associate-Director-Market-Access-Hybrid"
+ ],
+ "reported_total": 284,
+ "requests": 108,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-25T12:16:53Z",
+ "status": "complete"
+}

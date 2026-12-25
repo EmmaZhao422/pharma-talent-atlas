@@ -1,0 +1,25 @@
+{
+ "ats": "jsonld",
+ "company": "csl",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-25",
+ "details_fetched": 3,
+ "details_pending": 1,
+ "duration_s": 10.2,
+ "fetched": 1123,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "3 sitemap URLs were further locale / location copies of a listed id (English page preferred; 0 replaced a non-English first hit)",
+  "volatile list token: 1119 of 1119 described postings carry a new list token today; treated as a site-wide regeneration stamp, not as edits (details are re-read on the 14-day refresh cycle instead)",
+  "detail error for r-295594: ValueError: no schema.org JobPosting found at https://jobs.csl.com/en/jobs/assistant-financial-accountant-en-r-295594"
+ ],
+ "reported_total": 1123,
+ "requests": 6,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-25T12:23:46Z",
+ "status": "complete"
+}

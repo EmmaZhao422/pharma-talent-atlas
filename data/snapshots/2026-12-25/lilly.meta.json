@@ -1,0 +1,27 @@
+{
+ "ats": "phenom",
+ "company": "lilly",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-25",
+ "details_fetched": 113,
+ "details_pending": 47,
+ "duration_s": 326.2,
+ "fetched": 765,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for R-117244: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117244/\u533b\u836f\u4ee3\u8868-\u5fc3\u8840\u7ba1\u4ee3\u8c22\u5065\u5eb7\u4e8b\u4e1a\u90e8",
+  "detail error for R-117782: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117782/\u533b\u836f\u4ee3\u8868-\u795e\u7ecf\u79d1\u5b66\u4e8b\u4e1a\u90e8",
+  "detail error for R-99819: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-99819/Sr-Principal-Industrial-Hygienist",
+  "detail error for R-117324: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117324/Manager-Market-Access-Oncology",
+  "detail error for R-117247: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117247/\u533b\u836f\u4ee3\u8868-\u5fc3\u8840\u7ba1\u4ee3\u8c22\u5065\u5eb7\u4e8b\u4e1a\u90e8"
+ ],
+ "reported_total": 765,
+ "requests": 164,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-25T12:16:43Z",
+ "status": "complete"
+}

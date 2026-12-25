@@ -1,0 +1,24 @@
+{
+ "ats": "phenom",
+ "company": "organon",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-25",
+ "details_fetched": 6,
+ "details_pending": 0,
+ "duration_s": 26.2,
+ "fetched": 102,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "567 sitemap URLs were further locale / location copies of a listed id (English page preferred; 0 replaced a non-English first hit)",
+  "volatile list token: 88 of 96 described postings carry a new list token today; treated as a site-wide regeneration stamp, not as edits (details are re-read on the 14-day refresh cycle instead)"
+ ],
+ "reported_total": 102,
+ "requests": 14,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-25T12:19:29Z",
+ "status": "complete"
+}
