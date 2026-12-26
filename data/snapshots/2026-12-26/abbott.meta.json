@@ -1,0 +1,24 @@
+{
+ "ats": "phenom",
+ "company": "abbott",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-26",
+ "details_fetched": 542,
+ "details_pending": 2,
+ "duration_s": 1100.3,
+ "fetched": 1862,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for 31168571: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31168571/Specialist-Technical-Support-West-Coast",
+  "detail error for 31169683: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31169683/Team-Member-I"
+ ],
+ "reported_total": 1862,
+ "requests": 551,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-26T11:57:10Z",
+ "status": "complete"
+}

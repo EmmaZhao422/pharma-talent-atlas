@@ -1,0 +1,26 @@
+{
+ "ats": "phenom",
+ "company": "lilly",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-26",
+ "details_fetched": 185,
+ "details_pending": 4,
+ "duration_s": 384.2,
+ "fetched": 766,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for R-117392: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117392/Senior-Director-Social-LillyDirect",
+  "detail error for R-117385: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117385/Associate-Director-SEO-and-GEO-LillyDirect",
+  "detail error for R-117381: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117381/Senior-Director-Marketing-Strategy-and-Operations-LillyDirect",
+  "detail error for R-117389: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117389/Senior-Director-Performance-Marketing-LillyDirect"
+ ],
+ "reported_total": 766,
+ "requests": 193,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-26T11:43:50Z",
+ "status": "complete"
+}

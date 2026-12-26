@@ -1,0 +1,27 @@
+{
+ "ats": "phenom",
+ "company": "organon",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-26",
+ "details_fetched": 25,
+ "details_pending": 4,
+ "duration_s": 72.2,
+ "fetched": 109,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "609 sitemap URLs were further locale / location copies of a listed id (English page preferred; 0 replaced a non-English first hit)",
+  "detail error for R543172: ValueError: no schema.org JobPosting found at https://jobs.organon.com/us/en/job/R543172/Senior-Technician-Quality-Control-Planner",
+  "detail error for R543011: ValueError: no schema.org JobPosting found at https://jobs.organon.com/us/en/job/R543011/\u533b\u836f\u4fe1\u606f\u526f\u7ecf\u7406",
+  "detail error for R542204: ValueError: no schema.org JobPosting found at https://jobs.organon.com/us/en/job/R542204/Senior-Lab-Technician-Quality-Control",
+  "detail error for R541096: ValueError: no schema.org JobPosting found at https://jobs.organon.com/us/en/job/R541096/Sr-Customer-Rep-Sales-GHH"
+ ],
+ "reported_total": 109,
+ "requests": 37,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-26T11:58:26Z",
+ "status": "complete"
+}
