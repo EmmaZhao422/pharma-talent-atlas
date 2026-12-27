@@ -1,0 +1,23 @@
+{
+ "ats": "phenom",
+ "company": "merck",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-27",
+ "details_fetched": 40,
+ "details_pending": 0,
+ "duration_s": 84.3,
+ "fetched": 275,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "236 sitemap URLs were further locale / location copies of a listed id (English page preferred; 236 replaced a non-English first hit)"
+ ],
+ "reported_total": 275,
+ "requests": 43,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-27T11:50:35Z",
+ "status": "complete"
+}

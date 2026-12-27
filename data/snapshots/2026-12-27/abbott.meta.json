@@ -1,0 +1,26 @@
+{
+ "ats": "phenom",
+ "company": "abbott",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-27",
+ "details_fetched": 166,
+ "details_pending": 4,
+ "duration_s": 352.3,
+ "fetched": 1925,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for 31170575: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170575/ESPECIALISTA-DE-SOPORTE-CLINICO",
+  "detail error for 31169955: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31169955/VISITADOR-MEDICO",
+  "detail error for 31168571: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31168571/Specialist-Technical-Support-West-Coast",
+  "detail error for 31169683: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31169683/Team-Member-I"
+ ],
+ "reported_total": 1925,
+ "requests": 177,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-27T12:03:19Z",
+ "status": "complete"
+}

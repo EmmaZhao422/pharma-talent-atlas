@@ -1,0 +1,22 @@
+{
+ "ats": "phenom",
+ "company": "roche",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-27",
+ "details_fetched": 183,
+ "details_pending": 0,
+ "duration_s": 374.3,
+ "fetched": 1240,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total"
+ ],
+ "reported_total": 1240,
+ "requests": 188,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-27T11:56:24Z",
+ "status": "complete"
+}
