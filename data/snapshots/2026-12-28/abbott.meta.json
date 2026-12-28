@@ -1,0 +1,27 @@
+{
+ "ats": "phenom",
+ "company": "abbott",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-28",
+ "details_fetched": 390,
+ "details_pending": 16,
+ "duration_s": 824.3,
+ "fetched": 2000,
+ "gated": false,
+ "http_errors": 3,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for 31170569: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170569/Field-Service-Engineer-II-Virginia-VA",
+  "detail error for 31170495: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170495/Field-Service-Engineer-II-Bronx-Westchester-NY",
+  "detail error for 31170498: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170498/Senior-Facilities-Engineer-Point-of-Care-Ottawa",
+  "detail error for 31170656: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170656/Field-Clinical-Engineer",
+  "detail error for 31170447: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170447/Senior-Regional-OT-Manager"
+ ],
+ "reported_total": 2000,
+ "requests": 413,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-28T14:37:51Z",
+ "status": "complete"
+}

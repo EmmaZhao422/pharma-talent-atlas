@@ -1,0 +1,27 @@
+{
+ "ats": "phenom",
+ "company": "lilly",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-28",
+ "details_fetched": 176,
+ "details_pending": 9,
+ "duration_s": 378.2,
+ "fetched": 797,
+ "gated": false,
+ "http_errors": 1,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for R-117791: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117791/\u533b\u836f\u4ee3\u8868-\u5fc3\u8840\u7ba1\u4ee3\u8c22\u5065\u5eb7\u4e8b\u4e1a\u90e8",
+  "detail error for R-117786: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117786/Medical-Representative",
+  "detail error for R-117821: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117821/\u533b\u836f\u4ee3\u8868-\u795e\u7ecf\u79d1\u5b66\u4e8b\u4e1a\u90e8",
+  "detail error for R-117810: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117810/Sr-Principal-Instrument-Engineer",
+  "detail error for R-117208: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117208/Associate-Director-Unified-Experience-Measurement-Web-Data-Foundation-Web-Analytics-Platforms"
+ ],
+ "reported_total": 797,
+ "requests": 190,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-28T14:22:20Z",
+ "status": "complete"
+}

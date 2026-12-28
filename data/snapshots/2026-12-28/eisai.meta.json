@@ -1,0 +1,22 @@
+{
+ "ats": "phenom",
+ "company": "eisai",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-28",
+ "details_fetched": 14,
+ "details_pending": 0,
+ "duration_s": 30.2,
+ "fetched": 50,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total"
+ ],
+ "reported_total": 50,
+ "requests": 16,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-28T14:29:02Z",
+ "status": "complete"
+}

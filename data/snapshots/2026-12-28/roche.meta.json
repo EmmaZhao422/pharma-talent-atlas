@@ -1,0 +1,24 @@
+{
+ "ats": "phenom",
+ "company": "roche",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-28",
+ "details_fetched": 199,
+ "details_pending": 0,
+ "duration_s": 410.2,
+ "fetched": 1229,
+ "gated": false,
+ "http_errors": 2,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for ROCHGLOBAL202611128725EXTERNALENGLOBAL: HttpError: HTTP 410 for https://careers.roche.com/global/en/job/ROCHGLOBAL202611128725EXTERNALENGLOBAL/AI-Business-Development-Intern",
+  "detail error for ROCHGLOBAL202611129433EXTERNALENGLOBAL: HttpError: HTTP 410 for https://careers.roche.com/global/en/job/ROCHGLOBAL202611129433EXTERNALENGLOBAL/\u6cbb\u7597\u9886\u57df\u7ecf\u7406-\u773c\u79d1\u6cbb\u7597\u9886\u57df\uff08\u4e4c\u9c81\u6728\u9f50\uff09"
+ ],
+ "reported_total": 1229,
+ "requests": 206,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-28T14:28:38Z",
+ "status": "complete"
+}

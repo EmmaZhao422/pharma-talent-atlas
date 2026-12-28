@@ -1,0 +1,22 @@
+{
+ "ats": "jsonld",
+ "company": "jnj",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-28",
+ "details_fetched": 218,
+ "details_pending": 0,
+ "duration_s": 438.1,
+ "fetched": 1292,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total"
+ ],
+ "reported_total": 1292,
+ "requests": 220,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-28T14:22:18Z",
+ "status": "complete"
+}

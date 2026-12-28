@@ -1,0 +1,26 @@
+{
+ "ats": "jsonld",
+ "company": "novartis",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-28",
+ "details_fetched": 0,
+ "details_pending": 6,
+ "duration_s": 4.0,
+ "fetched": 456,
+ "gated": true,
+ "http_errors": 1,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "drop guard: 456 postings vs 1148 on 2026-12-27; treated as partial (a real drop is confirmed by the next crawl)",
+  "vanish guard: 692 of 1148 postings listed on 2026-12-27 are missing today. The lifecycle engine does not count today towards their closure until later crawls confirm it (a real mass closure is confirmed, an unstable listing is not)",
+  "volatile list token: 447 of 450 described postings carry a new list token today; treated as a site-wide regeneration stamp, not as edits (details are re-read on the 14-day refresh cycle instead)",
+  "detail phase stopped (Blocked): bot-challenge page (HTTP 403) from https://www.novartis.com/careers/career-search/job/details/req-10084503-institutional-sales-rep-area-sales-manager: host is refusing us"
+ ],
+ "reported_total": 456,
+ "requests": 3,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-28T14:24:11Z",
+ "status": "partial"
+}

@@ -1,0 +1,26 @@
+{
+ "ats": "phenom",
+ "company": "merck",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-28",
+ "details_fetched": 39,
+ "details_pending": 3,
+ "duration_s": 88.3,
+ "fetched": 273,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "234 sitemap URLs were further locale / location copies of a listed id (English page preferred; 0 replaced a non-English first hit)",
+  "detail error for R418979: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R418979/Associate-Scientist-Post-Doc-Fellow-Epidemiology",
+  "detail error for R428749: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R428749/Senior-Associate-Administrative-Services-Social-Impact-Sustainability",
+  "detail error for R428650: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R428650/Specialist-Engineering"
+ ],
+ "reported_total": 273,
+ "requests": 45,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-28T14:22:43Z",
+ "status": "complete"
+}

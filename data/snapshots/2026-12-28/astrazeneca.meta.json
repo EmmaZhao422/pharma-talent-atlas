@@ -1,0 +1,25 @@
+{
+ "ats": "jsonld",
+ "company": "astrazeneca",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-28",
+ "details_fetched": 80,
+ "details_pending": 1,
+ "duration_s": 164.0,
+ "fetched": 500,
+ "gated": false,
+ "http_errors": 1,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "capped listing: the source lists at most 500 postings, so a posting that drops out of the list has not necessarily closed. Recorded as partial on purpose.",
+  "volatile list token: 491 of 491 described postings carry a new list token today; treated as a site-wide regeneration stamp, not as edits (details are re-read on the 14-day refresh cycle instead)",
+  "detail error for 105147521856: HttpError: HTTP 404 for https://careers.astrazeneca.com/job/stockholm/medical-affairs-lead-lung-cancer-sweden-nordic-marketing-company/7684/105147521856"
+ ],
+ "reported_total": 500,
+ "requests": 83,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-28T14:22:26Z",
+ "status": "partial"
+}
