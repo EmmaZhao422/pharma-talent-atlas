@@ -1,0 +1,29 @@
+{
+ "ats": "phenom",
+ "company": "abbott",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-29",
+ "details_fetched": 10,
+ "details_pending": 33,
+ "duration_s": 98.3,
+ "fetched": 1760,
+ "gated": false,
+ "http_errors": 4,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "vanish guard: 263 of 2000 postings listed on 2026-12-28 are missing today. The lifecycle engine does not count today towards their closure until later crawls confirm it (a real mass closure is confirmed, an unstable listing is not)",
+  "detail error for 31170323: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170323/Incoming-Quality-Assurance-Technician-IQA-Tech-1-Casa-Grande-AZ",
+  "detail error for 31170482: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170482/HR-Business-Partner-m-f-d",
+  "detail error for 31170696: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170696/Technical-Services-Specialist",
+  "detail error for 31170005: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170005/Territory-Manager-Electrophysiology-LAAO-Fort-Lauderdale-FL",
+  "detail error for 31170770: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170770/Therapy-Business-Manager-Neurolife-Delhi",
+  "detail phase stopped: 15 consecutive detail pages failed"
+ ],
+ "reported_total": 1760,
+ "requests": 50,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-29T13:45:49Z",
+ "status": "complete"
+}

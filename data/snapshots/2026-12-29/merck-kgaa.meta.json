@@ -1,0 +1,22 @@
+{
+ "ats": "phenom",
+ "company": "merck-kgaa",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-29",
+ "details_fetched": 25,
+ "details_pending": 0,
+ "duration_s": 56.3,
+ "fetched": 939,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total"
+ ],
+ "reported_total": 939,
+ "requests": 29,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-29T13:44:24Z",
+ "status": "complete"
+}

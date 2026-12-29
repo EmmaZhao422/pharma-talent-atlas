@@ -1,0 +1,27 @@
+{
+ "ats": "phenom",
+ "company": "lilly",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-29",
+ "details_fetched": 152,
+ "details_pending": 16,
+ "duration_s": 342.3,
+ "fetched": 792,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for R-117801: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117801/\u533b\u836f\u4ee3\u8868-\u5fc3\u8840\u7ba1\u4ee3\u8c22\u5065\u5eb7\u4e8b\u4e1a\u90e8",
+  "detail error for R-117645: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117645/\u533b\u836f\u4ee3\u8868-\u76ae\u79d1\u514d\u75ab",
+  "detail error for R-117727: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117727/Associate-Director-Tech-Lilly",
+  "detail error for R-117762: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117762/\u533b\u836f\u4ee3\u8868-\u5fc3\u8840\u7ba1\u4ee3\u8c22\u5065\u5eb7\u4e8b\u4e1a\u90e8",
+  "detail error for R-117800: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117800/\u533b\u836f\u4ee3\u8868-\u514d\u75ab\u4ea7\u54c1\u7ec4"
+ ],
+ "reported_total": 792,
+ "requests": 172,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-29T13:35:11Z",
+ "status": "complete"
+}

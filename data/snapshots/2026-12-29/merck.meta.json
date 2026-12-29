@@ -1,0 +1,28 @@
+{
+ "ats": "phenom",
+ "company": "merck",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-29",
+ "details_fetched": 3,
+ "details_pending": 6,
+ "duration_s": 22.3,
+ "fetched": 273,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "234 sitemap URLs were further locale / location copies of a listed id (English page preferred; 0 replaced a non-English first hit)",
+  "detail error for R414464: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R414464/Specialist-Technical-Product-Management",
+  "detail error for R432559: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R432559/Associate-Warehouse-Technician",
+  "detail error for R430653: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R430653/Associate-Director-Finance-Planning-Analysis-Hybrid-NJ-or-PA",
+  "detail error for R428749: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R428749/Senior-Associate-Administrative-Services-Social-Impact-Sustainability",
+  "detail error for R418979: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R418979/Associate-Scientist-Post-Doc-Fellow-Epidemiology"
+ ],
+ "reported_total": 273,
+ "requests": 12,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-29T13:35:25Z",
+ "status": "complete"
+}
