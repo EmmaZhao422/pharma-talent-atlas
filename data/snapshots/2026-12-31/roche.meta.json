@@ -1,0 +1,24 @@
+{
+ "ats": "phenom",
+ "company": "roche",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-31",
+ "details_fetched": 50,
+ "details_pending": 1,
+ "duration_s": 112.2,
+ "fetched": 1166,
+ "gated": false,
+ "http_errors": 2,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for ROCHGLOBAL202611130604EXTERNALENGLOBAL: HttpError: HTTP 410 for https://careers.roche.com/global/en/job/ROCHGLOBAL202611130604EXTERNALENGLOBAL/\u6cbb\u7597\u9886\u57df\u7ecf\u7406-\u8840\u53cb\u75c5-\u798f\u5dde",
+  "detail error for ROCHGLOBAL202612133120EXTERNALENGLOBAL: HttpError: HTTP 410 for https://careers.roche.com/global/en/job/ROCHGLOBAL202612133120EXTERNALENGLOBAL/\u6cbb\u7597\u9886\u57df\u7ecf\u7406-\u4e73\u817a\u764c\u6cbb\u7597\u9886\u57df-\u5510\u5c71"
+ ],
+ "reported_total": 1166,
+ "requests": 57,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-31T13:13:21Z",
+ "status": "complete"
+}

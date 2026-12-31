@@ -1,0 +1,27 @@
+{
+ "ats": "jsonld",
+ "company": "sanofi",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-31",
+ "details_fetched": 109,
+ "details_pending": 0,
+ "duration_s": 282.1,
+ "fetched": 958,
+ "gated": false,
+ "http_errors": 30,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for 47226001600: HttpError: HTTP 404 for https://jobs.sanofi.com/en/job/milan/clinical-science-associate-respiratory-veneto-e-friuli-venezia-giulia/2649/47226001600",
+  "detail error for 47230933248: HttpError: HTTP 404 for https://jobs.sanofi.com/en/job/geel/head-of-compliance-and-regulatory-affairs/2649/47230933248",
+  "detail error for 47230933504: HttpError: HTTP 404 for https://jobs.sanofi.com/en/job/geel/head-of-quality-systems/2649/47230933504",
+  "detail error for 47245436160: HttpError: HTTP 404 for https://jobs.sanofi.com/en/job/singapore/solution-implementation-lead/2649/47245436160",
+  "detail error for 47254940352: HttpError: HTTP 404 for https://jobs.sanofi.com/en/job/hyderabad/senior-analyst-data-and-process-management/2649/47254940352"
+ ],
+ "reported_total": 958,
+ "requests": 142,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-31T13:10:35Z",
+ "status": "complete"
+}

@@ -1,0 +1,28 @@
+{
+ "ats": "phenom",
+ "company": "lilly",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-31",
+ "details_fetched": 68,
+ "details_pending": 23,
+ "duration_s": 180.3,
+ "fetched": 766,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for R-117819: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117819/Medical-Representative",
+  "detail error for R-117790: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117790/-Sr-DM-CMH",
+  "detail error for R-117793: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117793/Medical-Representative",
+  "detail error for R-117242: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117242/\u533b\u836f\u4ee3\u8868-\u5fc3\u8840\u7ba1\u4ee3\u8c22\u5065\u5eb7\u4e8b\u4e1a\u90e8",
+  "detail error for R-117801: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117801/\u533b\u836f\u4ee3\u8868-\u5fc3\u8840\u7ba1\u4ee3\u8c22\u5065\u5eb7\u4e8b\u4e1a\u90e8",
+  "detail phase stopped: 15 consecutive detail pages failed"
+ ],
+ "reported_total": 766,
+ "requests": 91,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-31T13:10:20Z",
+ "status": "complete"
+}

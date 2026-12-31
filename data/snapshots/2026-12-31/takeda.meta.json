@@ -1,0 +1,25 @@
+{
+ "ats": "jsonld",
+ "company": "takeda",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-31",
+ "details_fetched": 131,
+ "details_pending": 0,
+ "duration_s": 270.3,
+ "fetched": 897,
+ "gated": false,
+ "http_errors": 2,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "volatile list token: 893 of 893 described postings carry a new list token today; treated as a site-wide regeneration stamp, not as edits (details are re-read on the 14-day refresh cycle instead)",
+  "detail error for 103835540704: HttpError: HTTP 404 for https://jobs.takeda.com/job/bengaluru/audit-inspection-readiness-and-capa-lead/1113/103835540704",
+  "detail error for 104108941376: HttpError: HTTP 404 for https://jobs.takeda.com/job/rieti/qc-technician/1113/104108941376"
+ ],
+ "reported_total": 897,
+ "requests": 135,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-31T13:15:17Z",
+ "status": "complete"
+}

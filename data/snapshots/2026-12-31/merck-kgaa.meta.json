@@ -1,0 +1,24 @@
+{
+ "ats": "phenom",
+ "company": "merck-kgaa",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-31",
+ "details_fetched": 24,
+ "details_pending": 0,
+ "duration_s": 58.3,
+ "fetched": 937,
+ "gated": false,
+ "http_errors": 2,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for 304733: HttpError: HTTP 410 for https://careers.emdgroup.com/us/en/job/304733/Sr-QA-officer",
+  "detail error for 301101: HttpError: HTTP 410 for https://careers.emdgroup.com/us/en/job/301101/\u552e\u540e\u670d\u52a1\u526f\u7ecf\u7406"
+ ],
+ "reported_total": 937,
+ "requests": 30,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-31T13:19:34Z",
+ "status": "complete"
+}

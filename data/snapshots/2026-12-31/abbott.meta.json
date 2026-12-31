@@ -1,0 +1,29 @@
+{
+ "ats": "phenom",
+ "company": "abbott",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-31",
+ "details_fetched": 38,
+ "details_pending": 88,
+ "duration_s": 160.3,
+ "fetched": 1801,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "vanish guard: 214 of 1988 postings listed on 2026-12-30 are missing today. The lifecycle engine does not count today towards their closure until later crawls confirm it (a real mass closure is confirmed, an unstable listing is not)",
+  "detail error for 31170722: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170722/Operator-II",
+  "detail error for 31170818: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170818/Manufacturing-Operator-Packaging-Night-Shift-6-30p-7-00a-rotating-weekends-Tipp-City-Plant",
+  "detail error for 31170576: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170576/Screening-Sales-Representative-Long-Beach-CA",
+  "detail error for 31170831: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170831/Inventory-Control-Coordinator",
+  "detail error for 31170573: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170573/Screening-Sales-Representative-Santa-Maria-CA",
+  "detail phase stopped: 15 consecutive detail pages failed"
+ ],
+ "reported_total": 1801,
+ "requests": 81,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-31T13:20:36Z",
+ "status": "complete"
+}

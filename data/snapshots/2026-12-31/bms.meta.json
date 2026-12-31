@@ -1,0 +1,22 @@
+{
+ "ats": "eightfold",
+ "company": "bms",
+ "completeness": 1.0,
+ "crawl_date": "2026-12-31",
+ "details_fetched": 17,
+ "details_pending": 0,
+ "duration_s": 128.2,
+ "fetched": 463,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "vanish guard: 142 of 599 postings listed on 2026-12-30 are missing today. The lifecycle engine does not count today towards their closure until later crawls confirm it (a real mass closure is confirmed, an unstable listing is not)"
+ ],
+ "reported_total": 463,
+ "requests": 65,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2026-12-31T13:14:51Z",
+ "status": "complete"
+}
