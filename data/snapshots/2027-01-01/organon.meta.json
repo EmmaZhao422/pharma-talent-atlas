@@ -1,0 +1,24 @@
+{
+ "ats": "phenom",
+ "company": "organon",
+ "completeness": 1.0,
+ "crawl_date": "2027-01-01",
+ "details_fetched": 7,
+ "details_pending": 1,
+ "duration_s": 30.2,
+ "fetched": 81,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "441 sitemap URLs were further locale / location copies of a listed id (English page preferred; 0 replaced a non-English first hit)",
+  "detail error for R543828: ValueError: no schema.org JobPosting found at https://jobs.organon.com/us/en/job/R543828/Sr-Customer-Rep-Sales-GHH"
+ ],
+ "reported_total": 81,
+ "requests": 16,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2027-01-01T13:48:13Z",
+ "status": "complete"
+}

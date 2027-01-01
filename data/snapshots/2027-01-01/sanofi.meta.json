@@ -1,0 +1,24 @@
+{
+ "ats": "jsonld",
+ "company": "sanofi",
+ "completeness": 1.0,
+ "crawl_date": "2027-01-01",
+ "details_fetched": 110,
+ "details_pending": 0,
+ "duration_s": 224.1,
+ "fetched": 742,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "vanish guard: 219 of 958 postings listed on 2026-12-31 are missing today. The lifecycle engine does not count today towards their closure until later crawls confirm it (a real mass closure is confirmed, an unstable listing is not)",
+  "volatile list token: 738 of 739 described postings carry a new list token today; treated as a site-wide regeneration stamp, not as edits (details are re-read on the 14-day refresh cycle instead)"
+ ],
+ "reported_total": 742,
+ "requests": 113,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2027-01-01T13:43:07Z",
+ "status": "complete"
+}

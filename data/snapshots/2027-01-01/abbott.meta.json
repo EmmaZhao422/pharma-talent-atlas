@@ -1,0 +1,28 @@
+{
+ "ats": "phenom",
+ "company": "abbott",
+ "completeness": 1.0,
+ "crawl_date": "2027-01-01",
+ "details_fetched": 872,
+ "details_pending": 90,
+ "duration_s": 1796.3,
+ "fetched": 1811,
+ "gated": false,
+ "http_errors": 1,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for 31170698: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170698/Supervisor",
+  "detail error for 31170450: HttpError: HTTP 410 for https://www.jobs.abbott/us/en/job/31170450/Officer-Quality-Assurance",
+  "detail error for 31170936: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170936/Senior-Sales-Specialist",
+  "detail error for 31166557: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31166557/Field-Technical-Engineer-Electrophysiology-Rouen-Lille-Paris-Reims-H-F",
+  "detail error for 31169838: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31169838/Revenue-Cycle-Specialist-III",
+  "detail phase stopped: 15 consecutive detail pages failed"
+ ],
+ "reported_total": 1811,
+ "requests": 899,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2027-01-01T13:55:29Z",
+ "status": "complete"
+}

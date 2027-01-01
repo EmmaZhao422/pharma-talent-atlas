@@ -1,0 +1,22 @@
+{
+ "ats": "jsonld",
+ "company": "abbvie",
+ "completeness": 1.0,
+ "crawl_date": "2027-01-01",
+ "details_fetched": 69,
+ "details_pending": 0,
+ "duration_s": 144.4,
+ "fetched": 1731,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total"
+ ],
+ "reported_total": 1731,
+ "requests": 73,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2027-01-01T13:42:48Z",
+ "status": "complete"
+}

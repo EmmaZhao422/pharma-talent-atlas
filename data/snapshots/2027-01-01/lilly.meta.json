@@ -1,0 +1,27 @@
+{
+ "ats": "phenom",
+ "company": "lilly",
+ "completeness": 1.0,
+ "crawl_date": "2027-01-01",
+ "details_fetched": 76,
+ "details_pending": 21,
+ "duration_s": 200.2,
+ "fetched": 758,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "detail error for R-117438: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117438/Sr-Manager-Consumer-Campaign-Planning",
+  "detail error for R-117267: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117267/Specialist-Business-Manager-Obesity",
+  "detail error for R-117801: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117801/\u533b\u836f\u4ee3\u8868-\u5fc3\u8840\u7ba1\u4ee3\u8c22\u5065\u5eb7\u4e8b\u4e1a\u90e8",
+  "detail error for R-117645: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117645/\u533b\u836f\u4ee3\u8868-\u76ae\u79d1\u514d\u75ab",
+  "detail error for R-117840: ValueError: no schema.org JobPosting found at https://careers.lilly.com/us/en/job/R-117840/\u533b\u836f\u4ee3\u8868-\u5fc3\u8840\u7ba1\u4ee3\u8c22\u5065\u5eb7\u4e8b\u4e1a\u90e8"
+ ],
+ "reported_total": 758,
+ "requests": 101,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2027-01-01T13:42:51Z",
+ "status": "complete"
+}

@@ -1,0 +1,23 @@
+{
+ "ats": "successfactors",
+ "company": "sun-pharma",
+ "completeness": 1.0,
+ "crawl_date": "2027-01-01",
+ "details_fetched": 13,
+ "details_pending": 0,
+ "duration_s": 28.4,
+ "fetched": 265,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "vanish guard: 50 of 315 postings listed on 2026-12-31 are missing today. The lifecycle engine does not count today towards their closure until later crawls confirm it (a real mass closure is confirmed, an unstable listing is not)"
+ ],
+ "reported_total": 265,
+ "requests": 15,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2027-01-01T13:57:08Z",
+ "status": "complete"
+}
