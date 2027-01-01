@@ -1,0 +1,10 @@
+statistic,postings,observed,poststratified,strata_without_data,missing_mass,bound_low,bound_high,bound_low_half_m,bound_high_half_m,bound_low_double_m,bound_high_double_m,loo_min,loo_max
+"R&D functions (research, clinical development, data/computational)",3349,0.1591,0.1631,,0.338,0.1052,0.4435,0.1321,0.3013,0.0514,0.728,0.1518,0.1663
+function: research,1327,0.063,0.0588,,0.338,0.0417,0.38,0.0524,0.2215,0.0204,0.697,0.0577,0.0662
+function: commercial,5028,0.2388,0.2534,,0.338,0.158,0.4963,0.1984,0.3675,0.0772,0.7538,0.223,0.2495
+function: manufacturing / CMC,3655,0.1736,0.1754,,0.338,0.1149,0.4532,0.1442,0.3134,0.0561,0.7327,0.1678,0.1787
+modality: monoclonal_antibody,1075,0.0511,0.061,,0.338,0.0338,0.3721,0.0424,0.2116,0.0165,0.6931,0.0461,0.0556
+modality: vaccine,859,0.0408,0.0298,,0.338,0.027,0.3653,0.0339,0.203,0.0132,0.6898,0.027,0.0445
+modality: cell_therapy,362,0.0172,0.0133,,0.338,0.0114,0.3497,0.0143,0.1834,0.0056,0.6822,0.0101,0.019
+modality: adc,275,0.0131,0.0124,,0.338,0.0086,0.3469,0.0109,0.18,0.0042,0.6808,0.0111,0.0138
+modality: radiopharmaceutical,90,0.0043,0.0033,,0.338,0.0028,0.3411,0.0036,0.1727,0.0014,0.678,0.0028,0.0047

@@ -1,0 +1,707 @@
+{
+ "schema": "label-sheet/1",
+ "project": "pharma-talent-atlas",
+ "sheet_id": "atlas-blind-20261214",
+ "items": [
+  {
+   "item_id": "boehringer-ingelheim:successfactors:1461043233",
+   "title": "Cost Estimation Engineer",
+   "company": "Boehringer Ingelheim",
+   "location": "not stated",
+   "url": "https://jobs.boehringer-ingelheim.com/job/Ingelheim-Cost-Estimation-Engineer-Germ/1461043233/"
+  },
+  {
+   "item_id": "kyowa-kirin:greenhouse:8105765003",
+   "title": "Lead Maintenance and Utilities Technician",
+   "company": "Kyowa Kirin",
+   "location": "Sanford, NC, US",
+   "url": "https://job-boards.greenhouse.io/kyowakirinusa90/jobs/8105765003"
+  },
+  {
+   "item_id": "csl:jsonld:r-297246",
+   "title": "(Senior) Field Marketing Manager (Shanghai)",
+   "company": "CSL",
+   "location": "Shanghai, Shanghai, CN",
+   "url": "https://jobs.csl.com/en/jobs/senior-field-marketing-manager-shanghai-en-r-297246"
+  },
+  {
+   "item_id": "jazz:jsonld:102287578080",
+   "title": "Senior Manager, Clinical Trial Finance Management",
+   "company": "Jazz Pharmaceuticals",
+   "location": "London, City of (+2 more locations)",
+   "url": "https://careers.jazzpharma.com/job/london/senior-manager-clinical-trial-finance-management/50396/102287578080"
+  },
+  {
+   "item_id": "incyte:jsonld:6838",
+   "title": "International Supply Chain, Intern",
+   "company": "Incyte",
+   "location": "Morges, Vaud, CH",
+   "url": "https://careers.incyte.com/jobs/6838?lang=en-us"
+  },
+  {
+   "item_id": "boehringer-ingelheim:successfactors:1429914733",
+   "title": "Assistant QC Manager",
+   "company": "Boehringer Ingelheim",
+   "location": "not stated",
+   "url": "https://jobs.boehringer-ingelheim.com/job/Shanghai-Assistant-QC-Manager-Chin/1429914733/"
+  },
+  {
+   "item_id": "kyowa-kirin:greenhouse:7660688003",
+   "title": "Associate Director, Veeva Vault Architect",
+   "company": "Kyowa Kirin",
+   "location": "Princeton, NJ, US",
+   "url": "https://job-boards.greenhouse.io/kyowakirinusa90/jobs/7660688003"
+  },
+  {
+   "item_id": "jnj:jsonld:r-103983",
+   "title": "Technical Product Manager -Intercompany & VCM",
+   "company": "Johnson & Johnson (Innovative Medicine)",
+   "location": "Bangalore, Karnātaka, IN (+1 more location)",
+   "url": "https://www.careers.jnj.com/en/jobs/r-103983/technical-product-manager-intercompany-vcm/"
+  },
+  {
+   "item_id": "merck-kgaa:phenom:305580",
+   "title": "Global Asset and Network Strategy Lead",
+   "company": "Merck KGaA (EMD)",
+   "location": "Carlsbad, CA, US",
+   "url": "https://careers.emdgroup.com/us/en/job/305580/Global-Asset-and-Network-Strategy-Lead"
+  },
+  {
+   "item_id": "astrazeneca:jsonld:104306595696",
+   "title": "Personal Assistant, Global Medical",
+   "company": "AstraZeneca",
+   "location": "Barcelona, ES",
+   "url": "https://careers.astrazeneca.com/job/barcelona/personal-assistant-global-medical/7684/104306595696"
+  },
+  {
+   "item_id": "abbott:phenom:31162729",
+   "title": "Manager Data Analytics",
+   "company": "Abbott Laboratories (pharma segment ranked)",
+   "location": "Alameda, CA, US",
+   "url": "https://www.jobs.abbott/us/en/job/31162729/Manager-Data-Analytics"
+  },
+  {
+   "item_id": "ucb:phenom:93930",
+   "title": "Legal Lead Rare & Epilepsy US",
+   "company": "UCB",
+   "location": "Atlanta, GA, US",
+   "url": "https://careers.ucb.com/global/en/job/93930/Legal-Lead-Rare-Epilepsy-US"
+  },
+  {
+   "item_id": "jazz:jsonld:103476231696",
+   "title": "Director, HCP Marketing Lead, Epilepsy & Movement Disorders (EMD) (Remote - US)",
+   "company": "Jazz Pharmaceuticals",
+   "location": "Pennsylvania (+5 more locations)",
+   "url": "https://careers.jazzpharma.com/job/philadelphia/director-hcp-marketing-lead-epilepsy-and-movement-disorders-emd-remote-us/50396/103476231696"
+  },
+  {
+   "item_id": "roche:phenom:ROCHGLOBAL202109125765EXTERNALENGLOBAL",
+   "title": "Lab Technician (contract)",
+   "company": "Roche (incl. Genentech)",
+   "location": "Rotkreuz, Zug, CH",
+   "url": "https://careers.roche.com/global/en/job/ROCHGLOBAL202109125765EXTERNALENGLOBAL/Lab-Technician-contract"
+  },
+  {
+   "item_id": "novartis:jsonld:req-10081857",
+   "title": "Principal Scientist II",
+   "company": "Novartis",
+   "location": "Cambridge (USA), MA, US",
+   "url": "https://www.novartis.com/careers/career-search/job/details/req-10081857-principal-scientist-ii"
+  },
+  {
+   "item_id": "eisai:phenom:R4220",
+   "title": "Senior Manager, Patent Information Scientist (Chemist)",
+   "company": "Eisai",
+   "location": "Cambridge, MA, US",
+   "url": "https://careers.eisai.com/us/en/job/R4220/Senior-Manager-Patent-Information-Scientist-Chemist"
+  },
+  {
+   "item_id": "bayer:jsonld:JR10001322",
+   "title": "Primary Care Sales Consultant",
+   "company": "Bayer",
+   "location": "Washington, DC, US",
+   "url": "https://jobs.bayer.com/primary-care-sales-consultant/job/JR10001322"
+  },
+  {
+   "item_id": "lilly:phenom:R-116624",
+   "title": "Associate Director – LVA Immunology Market Access, Dermatology",
+   "company": "Eli Lilly",
+   "location": "Indianapolis, IN, US",
+   "url": "https://careers.lilly.com/us/en/job/R-116624/Associate-Director-LVA-Immunology-Market-Access-Dermatology"
+  },
+  {
+   "item_id": "sanofi:jsonld:45957419264",
+   "title": "GTMC-CXC Operations Excellence Manager-Shanghai",
+   "company": "Sanofi",
+   "location": "Shanghai, CN",
+   "url": "https://jobs.sanofi.com/en/job/shanghai/gtmc-cxc-operations-excellence-manager-shanghai/2649/45957419264"
+  },
+  {
+   "item_id": "astellas:successfactors:1455018800",
+   "title": "Specialist, Oncology Hospital Sales, Australia",
+   "company": "Astellas",
+   "location": "AU, 2113",
+   "url": "https://careers.astellas.com/job/Macquarie-Park-Specialist%2C-Oncology-Hospital-Sales%2C-Australia-NSW-2113/1455018800/"
+  },
+  {
+   "item_id": "jazz:jsonld:102333894576",
+   "title": "Research Scientist",
+   "company": "Jazz Pharmaceuticals",
+   "location": "North Carolina",
+   "url": "https://careers.jazzpharma.com/job/durham/research-scientist/50396/102333894576"
+  },
+  {
+   "item_id": "novartis:jsonld:req-10094024",
+   "title": "Associate Director DDIT ISC - Cyber Defense Strategy & Transformation",
+   "company": "Novartis",
+   "location": "East Hanover, NJ, US",
+   "url": "https://www.novartis.com/careers/career-search/job/details/req-10094024-associate-director-ddit-isc-cyber-defense-strategy-transformation"
+  },
+  {
+   "item_id": "ucb:phenom:93555",
+   "title": "Automation Development scientist",
+   "company": "UCB",
+   "location": "Slough, Berkshire, GB",
+   "url": "https://careers.ucb.com/global/en/job/93555/Automation-Development-scientist"
+  },
+  {
+   "item_id": "bayer:jsonld:JR10002396",
+   "title": "Seeds Product Development Scientist (F/H/NB) - Toury/Boissay (28)",
+   "company": "Bayer",
+   "location": "Toury, Eure-, FR",
+   "url": "https://jobs.bayer.com/seeds-product-development-scientist-f-h-nb-toury-boissay-28/job/JR10002396"
+  },
+  {
+   "item_id": "takeda:jsonld:103439992080",
+   "title": "Associate Director, Global Regulatory Lead, GRAD Oncology",
+   "company": "Takeda",
+   "location": "Boston, MA, US",
+   "url": "https://jobs.takeda.com/job/boston/associate-director-global-regulatory-lead-grad-oncology/1113/103439992080"
+  },
+  {
+   "item_id": "organon:phenom:R541928",
+   "title": "Senior Professional Sales Representative – CV",
+   "company": "Organon",
+   "location": "Causeway Bay, HK",
+   "url": "https://jobs.organon.com/br/pt/job/R541928/Senior-Professional-Sales-Representative-CV"
+  },
+  {
+   "item_id": "perrigo:successfactors:1418280300",
+   "title": "Quality Supervisor",
+   "company": "Perrigo",
+   "location": "US, 10457",
+   "url": "https://careers.perrigo.com/job/Bronx-Quality-Supervisor-NY-10457/1418280300/"
+  },
+  {
+   "item_id": "ucb:phenom:94104",
+   "title": "Candidate Benefit Risk Lead (Global Program Safety Lead)",
+   "company": "UCB",
+   "location": "Raleigh, NC, US",
+   "url": "https://careers.ucb.com/global/en/job/94104/Candidate-Benefit-Risk-Lead-Global-Program-Safety-Lead"
+  },
+  {
+   "item_id": "novartis:jsonld:req-10091761",
+   "title": "Global Labelling Manager, Content",
+   "company": "Novartis",
+   "location": "London (The Westworks), GB",
+   "url": "https://www.novartis.com/careers/career-search/job/details/req-10091761-global-labelling-manager-content"
+  },
+  {
+   "item_id": "eisai:phenom:R4304",
+   "title": "Associate Director, Medical Affairs Training and Development, Alzheimer's Disease",
+   "company": "Eisai",
+   "location": "Nutley, NJ, US",
+   "url": "https://careers.eisai.com/us/en/job/R4304/Associate-Director-Medical-Affairs-Training-and-Development-Alzheimer-s-Disease"
+  },
+  {
+   "item_id": "novartis:jsonld:req-10090123",
+   "title": "Director, Field Intelligence Strategy & Governance",
+   "company": "Novartis",
+   "location": "Remote Position (USA), Remote, US",
+   "url": "https://www.novartis.com/careers/career-search/job/details/req-10090123-director-field-intelligence-strategy-governance"
+  },
+  {
+   "item_id": "abbvie:jsonld:36496",
+   "title": "Director I, Pipeline Market Access (PMAX) - Neuroimmunology",
+   "company": "AbbVie",
+   "location": "Mettawa, IL, US",
+   "url": "https://careers.abbvie.com/en/job/director-i-pipeline-market-access-pmax-neuroimmunology-in-mettawa-il-jid-36496"
+  },
+  {
+   "item_id": "novartis:jsonld:req-10093529",
+   "title": "Clinical Research Associate",
+   "company": "Novartis",
+   "location": "Amsterdam, NL",
+   "url": "https://www.novartis.com/careers/career-search/job/details/req-10093529-clinical-research-associate"
+  },
+  {
+   "item_id": "daiichi-sankyo:successfactors:61443744",
+   "title": "Assistant General Counsel, Business Development",
+   "company": "Daiichi Sankyo",
+   "location": "not stated",
+   "url": "https://careers.daiichisankyo.com/job/Basking-Ridge-Assistant-General-Counsel%2C-Business-Development-NJ-07920/61443744/"
+  },
+  {
+   "item_id": "astrazeneca:jsonld:101618832800",
+   "title": "Senior Director Global Analytics & Insights Oncology - 10-months Secondment or Fixed-term Contract",
+   "company": "AstraZeneca",
+   "location": "Cambridge, GB",
+   "url": "https://careers.astrazeneca.com/job/cambridge/senior-director-global-analytics-and-insights-oncology-10-months-secondment-or-fixed-term-contract/7684/101618832800"
+  },
+  {
+   "item_id": "novo-nordisk:successfactors:1462748533",
+   "title": "Director, Executive Assistant to Global Research",
+   "company": "Novo Nordisk",
+   "location": "Måløv, Capital Region of Denmark, DK",
+   "url": "https://careers.novonordisk.com/job/M%C3%A5l%C3%B8v-Director%2C-Executive-Assistant-to-Global-Research-Capi/1462748533/"
+  },
+  {
+   "item_id": "bausch-health:successfactors:1379868257",
+   "title": "Senior Executive, Marketing",
+   "company": "Bausch Health",
+   "location": "not stated",
+   "url": "https://careers.bauschhealth.com/job/Shanghai-Senior-Executive%2C-Marketing-SH/1379868257/"
+  },
+  {
+   "item_id": "astrazeneca:jsonld:102759811760",
+   "title": "Oncology Account Specialist (Jakarta)",
+   "company": "AstraZeneca",
+   "location": "DKI Jakarta, Jakarta Raya, ID",
+   "url": "https://careers.astrazeneca.com/job/jakarta/oncology-account-specialist-jakarta/7684/102759811760"
+  },
+  {
+   "item_id": "merck-kgaa:phenom:306497",
+   "title": "Internship in Quality Team - AI Projects - All Genders",
+   "company": "Merck KGaA (EMD)",
+   "location": "Corsier-sur-Vevey, Vaud, CH",
+   "url": "https://careers.emdgroup.com/us/en/job/306497/Internship-in-Quality-Team-AI-Projects-All-Genders"
+  },
+  {
+   "item_id": "amgen:jsonld:103701530576",
+   "title": "Undergrad Co-op - Operations - Facilities & Engineering (Electrical) (Jan -Mar 2027)",
+   "company": "Amgen",
+   "location": "West Greenwich, RI, US",
+   "url": "https://careers.amgen.com/en/job/west-greenwich/undergrad-co-op-operations-facilities-and-engineering-electrical-jan-mar-2027/87/103701530576"
+  },
+  {
+   "item_id": "abbott:phenom:31168464",
+   "title": "Procedure Specialist - Electrophysiology (Edmonton)",
+   "company": "Abbott Laboratories (pharma segment ranked)",
+   "location": "Alberta, AB, CA",
+   "url": "https://www.jobs.abbott/us/en/job/31168464/Procedure-Specialist-Electrophysiology-Edmonton"
+  },
+  {
+   "item_id": "takeda:jsonld:104343815952",
+   "title": "Manager, Pharmacovigilance Operations",
+   "company": "Takeda",
+   "location": "Bengaluru, Karnātaka, IN",
+   "url": "https://jobs.takeda.com/job/bengaluru/manager-pharmacovigilance-operations/1113/104343815952"
+  },
+  {
+   "item_id": "amgen:jsonld:104487972720",
+   "title": "Senior Manager, Events and Experiences",
+   "company": "Amgen",
+   "location": "Thousand Oaks, CA, US",
+   "url": "https://careers.amgen.com/en/job/thousand-oaks/senior-manager-events-and-experiences/87/104487972720"
+  },
+  {
+   "item_id": "takeda:jsonld:98759906464",
+   "title": "BioLife Marketing Lead - Indonesia",
+   "company": "Takeda",
+   "location": "Jakarta, ID",
+   "url": "https://jobs.takeda.com/job/jakarta/biolife-marketing-lead-indonesia/1113/98759906464"
+  },
+  {
+   "item_id": "astrazeneca:jsonld:104428951296",
+   "title": "Study Contract Specialist - Cell Therapy",
+   "company": "AstraZeneca",
+   "location": "Cotia, São Paulo, BR",
+   "url": "https://careers.astrazeneca.com/job/cotia/study-contract-specialist-cell-therapy/7684/104428951296"
+  },
+  {
+   "item_id": "takeda:jsonld:103233749360",
+   "title": "Associate Director, Process Engineering",
+   "company": "Takeda",
+   "location": "Social Circle, GA, US",
+   "url": "https://jobs.takeda.com/job/social-circle/associate-director-process-engineering/1113/103233749360"
+  },
+  {
+   "item_id": "bms:eightfold:137484195047",
+   "title": "enior Key Account Executive / Key Account Executive / Senior Sales Representative / Sales Representative",
+   "company": "Bristol Myers Squibb",
+   "location": "HK",
+   "url": "https://jobs.bms.com/careers/job/137484195047"
+  },
+  {
+   "item_id": "stada:successfactors:1460139733",
+   "title": "Material Planner",
+   "company": "STADA Arzneimittel",
+   "location": "Šabac|Serbia",
+   "url": "https://jobs.stada.com/job/%C5%A0abac-Material-Planner-15000/1460139733/"
+  },
+  {
+   "item_id": "bms:eightfold:137484764276",
+   "title": "Hema Medical Information Communication Specialist",
+   "company": "Bristol Myers Squibb",
+   "location": "Beijing, Beijing, CN",
+   "url": "https://jobs.bms.com/careers/job/137484764276"
+  },
+  {
+   "item_id": "roche:phenom:ROCHGLOBAL202610127695EXTERNALENGLOBAL",
+   "title": "Customer Partner",
+   "company": "Roche (incl. Genentech)",
+   "location": "Petaling Jaya, Selangor, MY",
+   "url": "https://careers.roche.com/global/en/job/ROCHGLOBAL202610127695EXTERNALENGLOBAL/Customer-Partner"
+  },
+  {
+   "item_id": "roche:phenom:ROCHGLOBAL202607119638EXTERNALENGLOBAL",
+   "title": "Data Engineer Submission Data and Content Generation & Reuse (AIDCG) - Pharma R&D",
+   "company": "Roche (incl. Genentech)",
+   "location": "Hyderabad, Telangāna, IN",
+   "url": "https://careers.roche.com/global/en/job/ROCHGLOBAL202607119638EXTERNALENGLOBAL/Data-Engineer-Submission-Data-and-Content-Generation-Reuse-AIDCG-Pharma-R-D"
+  },
+  {
+   "item_id": "sanofi:jsonld:47484992640",
+   "title": "Regional Buyer Construction & CAPEX - Europe",
+   "company": "Sanofi",
+   "location": "Budapest, HU",
+   "url": "https://jobs.sanofi.com/en/job/budapest/regional-buyer-construction-and-capex-europe/2649/47484992640"
+  },
+  {
+   "item_id": "grifols:successfactors:1462657633",
+   "title": "Sales Operations & Effectiveness, Associate Director",
+   "company": "Grifols",
+   "location": "NC-RTP, US",
+   "url": "https://jobsearch.grifols.com/job/NC-RTP-Sales-Operations-&-Effectiveness%2C-Associate-Director-CA/1462657633/"
+  },
+  {
+   "item_id": "jnj:jsonld:r-078643",
+   "title": "Director Medical Affairs Strategic Markets EMEA – Electrophysiology (m/f/d)",
+   "company": "Johnson & Johnson (Innovative Medicine)",
+   "location": "Hamburg, DE (+2 more locations)",
+   "url": "https://www.careers.jnj.com/en/jobs/r-078643/director-medical-affairs-strategic-markets-emea-electrophysiology-mfd/"
+  },
+  {
+   "item_id": "boehringer-ingelheim:successfactors:1431947233",
+   "title": "Senior Clinical Data Scientist | Staff |医薬開発本部エクスペリメンタルメディシンジャパン",
+   "company": "Boehringer Ingelheim",
+   "location": "not stated",
+   "url": "https://jobs.boehringer-ingelheim.com/job/Shinagawa-Senior-Clinical-Data-Scientist-Staff-%E5%8C%BB%E8%96%AC%E9%96%8B%E7%99%BA%E6%9C%AC%E9%83%A8%E3%82%A8%E3%82%AF%E3%82%B9%E3%83%9A%E3%83%AA%E3%83%A1%E3%83%B3%E3%82%BF%E3%83%AB%E3%83%A1%E3%83%87%E3%82%A3%E3%82%B7%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3-Japa/1431947233/"
+  },
+  {
+   "item_id": "eisai:phenom:R4200",
+   "title": "Sr. Oncology Sales Specialist- S1 - (Miami, FL)",
+   "company": "Eisai",
+   "location": "Miami, FL, US",
+   "url": "https://careers.eisai.com/us/en/job/R4200/Exec-Oncology-Sales-Specialist-S1-Miami-FL"
+  },
+  {
+   "item_id": "bayer:jsonld:JR10000024",
+   "title": "Event & Digital Content Producer (Part Time or Contract)",
+   "company": "Bayer",
+   "location": "Osaka, JP",
+   "url": "https://jobs.bayer.com/event-digital-content-producer-part-time-or-contract/job/JR10000024"
+  },
+  {
+   "item_id": "bms:eightfold:137484703449",
+   "title": "Senior Associate II Manufacturing, Cell Therapy",
+   "company": "Bristol Myers Squibb",
+   "location": "Leiden, ZH, NL",
+   "url": "https://jobs.bms.com/careers/job/137484703449"
+  },
+  {
+   "item_id": "sanofi:jsonld:46474272384",
+   "title": "MES Engineer/Specialist",
+   "company": "Sanofi",
+   "location": "Singapore, SG",
+   "url": "https://jobs.sanofi.com/en/job/singapore/mes-engineer-specialist/2649/46474272384"
+  },
+  {
+   "item_id": "takeda:jsonld:103541463952",
+   "title": "Oncology Territory Manager, Hematology - Atlanta, North",
+   "company": "Takeda",
+   "location": "Georgia - Virtual, GA, US (+1 more location)",
+   "url": "https://jobs.takeda.com/job/georgia/oncology-territory-manager-hematology-atlanta-north/1113/103541463952"
+  },
+  {
+   "item_id": "csl:jsonld:r-293818",
+   "title": "Associate Director, Forecasting & Performance Analytics",
+   "company": "CSL",
+   "location": "King of Prussia, PA, US",
+   "url": "https://jobs.csl.com/en/jobs/associate-director-forecasting-performance-analytics-en-r-293818"
+  },
+  {
+   "item_id": "sanofi:jsonld:47059690240",
+   "title": "US Commercial Operations Finance Business Partner - US Vaccines",
+   "company": "Sanofi",
+   "location": "Morristown, US (+2 more locations)",
+   "url": "https://jobs.sanofi.com/en/job/morristown/us-commercial-operations-finance-business-partner-us-vaccines/2649/47059690240"
+  },
+  {
+   "item_id": "bms:eightfold:137480506396",
+   "title": "Associate Director, In-Vivo Pharmacology",
+   "company": "Bristol Myers Squibb",
+   "location": "San Diego, CA, US",
+   "url": "https://jobs.bms.com/careers/job/137480506396"
+  },
+  {
+   "item_id": "incyte:jsonld:6565",
+   "title": "Customer Engagement Manager Dermatology (m/f/d) Berlin, Leipzig, Dresden",
+   "company": "Incyte",
+   "location": "Germany Remote Location, DE",
+   "url": "https://careers.incyte.com/jobs/6565?lang=en-us"
+  },
+  {
+   "item_id": "stada:successfactors:1463326033",
+   "title": "National Account Manager - Health & Beauty (Boots)",
+   "company": "STADA Arzneimittel",
+   "location": "GB",
+   "url": "https://jobs.stada.com/job/National-Account-Manager-Health-&-Beauty-%28Boots%29/1463326033/"
+  },
+  {
+   "item_id": "sun-pharma:successfactors:54947344",
+   "title": "Manager -2",
+   "company": "Sun Pharmaceutical",
+   "location": "Halol 2, Plant",
+   "url": "https://careers.sunpharma.com/job/Halol-Manager-2/54947344/"
+  },
+  {
+   "item_id": "abbvie:jsonld:36166",
+   "title": "Future Opportunities | Medical Science Liaison | Join Our Talent Community – All Provinces in Canada",
+   "company": "AbbVie",
+   "location": "Montreal, QC, CA",
+   "url": "https://careers.abbvie.com/en/job/future-opportunities-medical-science-liaison-join-our-talent-community-all-provinces-in-canada-in-montreal-qc-jid-36166"
+  },
+  {
+   "item_id": "merck-kgaa:phenom:305258",
+   "title": "Vendor Master Data Specialist",
+   "company": "Merck KGaA (EMD)",
+   "location": "Bonifacio Global City, Metro Manila, PH",
+   "url": "https://careers.emdgroup.com/us/en/job/305258/Vendor-Master-Data-Specialist"
+  },
+  {
+   "item_id": "merck:phenom:R416575",
+   "title": "Senior Machine Learning Scientist, Foundation Model",
+   "company": "Merck & Co. (MSD)",
+   "location": "Cambridge, MA, US",
+   "url": "https://jobs.merck.com/ca/fr/job/R416575/Senior-Machine-Learning-Scientist-Foundation-Model"
+  },
+  {
+   "item_id": "kyowa-kirin:greenhouse:8208381003",
+   "title": "Senior Director, Global Medical Scientific Communications",
+   "company": "Kyowa Kirin",
+   "location": "Princeton, NJ, US",
+   "url": "https://job-boards.greenhouse.io/kyowakirinusa90/jobs/8208381003"
+  },
+  {
+   "item_id": "servier:successfactors:1380180055",
+   "title": "Senior Director, Learning & Development (Commercial & Medical)",
+   "company": "Servier",
+   "location": "Boston, US",
+   "url": "https://jobs.servier.com/job/Boston-Senior-Director%2C-Learning-&-Development-%28Commercial-&-Medical%29-Mass/1380180055/"
+  },
+  {
+   "item_id": "sun-pharma:successfactors:58354644",
+   "title": "Manager - IT (SAP PM)",
+   "company": "Sun Pharmaceutical",
+   "location": "Sun House, Corporate Office",
+   "url": "https://careers.sunpharma.com/job/Mumbai-Manager-IT-%28SAP-PM%29/58354644/"
+  },
+  {
+   "item_id": "gsk:phenom:448102",
+   "title": "Senior Financial Reporting Specialist",
+   "company": "GSK",
+   "location": "Poznan, PL",
+   "url": "https://jobs.gsk.com/it/it/job/448102/Senior-Financial-Reporting-Specialist"
+  },
+  {
+   "item_id": "abbott:phenom:31161936",
+   "title": "Sales Specialist",
+   "company": "Abbott Laboratories (pharma segment ranked)",
+   "location": "Kaohsiung, Kaohsiung City, TW",
+   "url": "https://www.jobs.abbott/us/en/job/31161936/Sales-Specialist"
+  },
+  {
+   "item_id": "novartis:jsonld:req-10087252",
+   "title": "QA Manager, ESO SRT China",
+   "company": "Novartis",
+   "location": "Changshu (Jiangsu Province), CN",
+   "url": "https://www.novartis.com/careers/career-search/job/details/req-10087252-qa-manager-eso-srt-china"
+  },
+  {
+   "item_id": "novartis:jsonld:req-10089453",
+   "title": "Warehouse Automation Expert (m/f/d)",
+   "company": "Novartis",
+   "location": "Schaftenau, AT",
+   "url": "https://www.novartis.com/careers/career-search/job/details/req-10089453-warehouse-automation-expert-mfd"
+  },
+  {
+   "item_id": "csl:jsonld:r-293553",
+   "title": "Phlebotomist (Bilingual – English/Spanish)",
+   "company": "CSL",
+   "location": "Riviera Beach, FL, US",
+   "url": "https://jobs.csl.com/en/jobs/phlebotomist-bilingual-english-spanish-en-r-293553"
+  },
+  {
+   "item_id": "incyte:jsonld:6576",
+   "title": "Director, Search & Evaluation",
+   "company": "Incyte",
+   "location": "Wilmington, DE, US",
+   "url": "https://careers.incyte.com/jobs/6576?lang=en-us"
+  },
+  {
+   "item_id": "merck:phenom:R430364",
+   "title": "Senior Specialist, Engineering",
+   "company": "Merck & Co. (MSD)",
+   "location": "West Point, PA, US (+1 more location)",
+   "url": "https://jobs.merck.com/ca/fr/job/R430364/Senior-Specialist-Engineering"
+  },
+  {
+   "item_id": "perrigo:successfactors:1452438300",
+   "title": "Manager E-Commerce, Omni-Channel & Last Mile Delivery",
+   "company": "Perrigo",
+   "location": "US, 49503",
+   "url": "https://careers.perrigo.com/job/Grand-Rapids-Manager-E-Commerce%2C-Omni-Channel-&-Last-Mile-Delivery-MI-49503/1452438300/"
+  },
+  {
+   "item_id": "novo-nordisk:successfactors:1442590833",
+   "title": "Medical Advisor, Obesity and MASH, Metabolic dysfunction-associated steatohepatitis (Regular)",
+   "company": "Novo Nordisk",
+   "location": "Seoul, Seoul, KR",
+   "url": "https://careers.novonordisk.com/job/Seoul-Medical-Advisor%2C-Obesity-and-MASH%2C-Metabolic-dysfunction-associated-steatohepatitis-%28Regular%29-Seou/1442590833/"
+  },
+  {
+   "item_id": "bms:eightfold:137484903787",
+   "title": "Agentic AI & Knowledge Graphs Intern",
+   "company": "Bristol Myers Squibb",
+   "location": "San Diego, CA, US",
+   "url": "https://jobs.bms.com/careers/job/137484903787"
+  },
+  {
+   "item_id": "astrazeneca:jsonld:104405246144",
+   "title": "Summer 2027 Research Assistant – Novel Hematological Cancer Drug Research",
+   "company": "AstraZeneca",
+   "location": "Cambridge, MA, US",
+   "url": "https://careers.astrazeneca.com/job/cambridge/summer-2027-research-assistant-novel-hematological-cancer-drug-research/7684/104405246144"
+  },
+  {
+   "item_id": "eisai:phenom:R4114",
+   "title": "Director, Organization Development & Learning",
+   "company": "Eisai",
+   "location": "Nutley, NJ, US",
+   "url": "https://careers.eisai.com/us/en/job/R4114/Director-Organization-Development-Learning"
+  },
+  {
+   "item_id": "amgen:jsonld:102666684688",
+   "title": "Account Manager - TAVNEOS - Fort Worth TX",
+   "company": "Amgen",
+   "location": "Washington, DC, US",
+   "url": "https://careers.amgen.com/en/job/washington-d-c/account-manager-tavneos-fort-worth-tx/87/102666684688"
+  },
+  {
+   "item_id": "novartis:jsonld:req-10087836",
+   "title": "Senior Patent Paralegal",
+   "company": "Novartis",
+   "location": "Basel (City), CH",
+   "url": "https://www.novartis.com/careers/career-search/job/details/req-10087836-senior-patent-paralegal"
+  },
+  {
+   "item_id": "astrazeneca:jsonld:104306590432",
+   "title": "Associate Principal Scientist, Vaccine Drug Product Development",
+   "company": "AstraZeneca",
+   "location": "Gaithersburg, MD, US",
+   "url": "https://careers.astrazeneca.com/job/gaithersburg/associate-principal-scientist-vaccine-drug-product-development/7684/104306590432"
+  },
+  {
+   "item_id": "boehringer-ingelheim:successfactors:1441489633",
+   "title": "Automation, Material and Analytical Sciences - Co-Op",
+   "company": "Boehringer Ingelheim",
+   "location": "not stated",
+   "url": "https://jobs.boehringer-ingelheim.com/job/Ridgefield%2C-CT-Automation%2C-Material-and-Analytical-Sciences-Co-Op-Unit/1441489633/"
+  },
+  {
+   "item_id": "sun-pharma:successfactors:57946244",
+   "title": "EA to Chief Operating Officer",
+   "company": "Sun Pharmaceutical",
+   "location": "Sun House, Corporate Office",
+   "url": "https://careers.sunpharma.com/job/Mumbai-EA-to-Chief-Operating-Officer/57946244/"
+  },
+  {
+   "item_id": "teva:eightfold:563602813416470",
+   "title": "Director Corporate Development",
+   "company": "Teva",
+   "location": "Tel Aviv, IL",
+   "url": "https://www.careers.teva/careers/job/563602813416470"
+  },
+  {
+   "item_id": "grifols:successfactors:1454479733",
+   "title": "IT Systems Technician - Modern Workplace",
+   "company": "Grifols",
+   "location": "NC-Clayton, US",
+   "url": "https://jobsearch.grifols.com/job/NC-Clayton-IT-Systems-Technician-Modern-Workplace-CA/1454479733/"
+  },
+  {
+   "item_id": "roche:phenom:ROCHGLOBAL202612131905EXTERNALENGLOBAL",
+   "title": "Clinical Demand & Supply Leader - 1 year temp contract",
+   "company": "Roche (incl. Genentech)",
+   "location": "Kaiseraugst, Aargau, CH",
+   "url": "https://careers.roche.com/global/en/job/ROCHGLOBAL202612131905EXTERNALENGLOBAL/Clinical-Demand-Supply-Leader-1-year-temp-contract"
+  },
+  {
+   "item_id": "chiesi:successfactors:1380076957",
+   "title": "Head of Global Medical Affairs, HAE, Global Rare Diseases",
+   "company": "Chiesi Farmaceutici",
+   "location": "Boston, MA, US",
+   "url": "https://careers.chiesi.com/job/Boston%2C-MA-Head-of-Global-Medical-Affairs%2C-HAE%2C-Global-Rare-Diseases-MA-02108/1380076957/"
+  },
+  {
+   "item_id": "gsk:phenom:451356",
+   "title": "ViiV Healthcare (GSK) Launch Field Engagement & Adoption Marketing Manager",
+   "company": "GSK",
+   "location": "Durham, North Carolina, Stati Uniti d'America",
+   "url": "https://jobs.gsk.com/it/it/job/451356/ViiV-Healthcare-GSK-Launch-Field-Engagement-Adoption-Marketing-Manager"
+  },
+  {
+   "item_id": "jnj:jsonld:r-107293",
+   "title": "Staff Manufacturing Mechanical Engineer",
+   "company": "Johnson & Johnson (Innovative Medicine)",
+   "location": "San Jose, CA, US",
+   "url": "https://www.careers.jnj.com/en/jobs/r-107293/staff-manufacturing-mechanical-engineer/"
+  },
+  {
+   "item_id": "daiichi-sankyo:successfactors:56883244",
+   "title": "Head of New Technology Formulation (m/w/d) Design/Process Development",
+   "company": "Daiichi Sankyo",
+   "location": "not stated",
+   "url": "https://careers.daiichisankyo.com/job/Pfaffenhofen-an-der-Ilm-Head-of-New-Technology-Formulation-%28mwd%29-DesignProcess-Development-85276/56883244/"
+  },
+  {
+   "item_id": "takeda:jsonld:103995331520",
+   "title": "Platform Director, Takeda.com",
+   "company": "Takeda",
+   "location": "Bengaluru, Karnātaka, IN",
+   "url": "https://jobs.takeda.com/job/bengaluru/platform-director-takeda-com/1113/103995331520"
+  },
+  {
+   "item_id": "servier:successfactors:1343525055",
+   "title": "Production Planner",
+   "company": "Servier",
+   "location": "Warszawa, PL",
+   "url": "https://jobs.servier.com/job/Warszawa-Production-Planner-mazo-03-236/1343525055/"
+  },
+  {
+   "item_id": "takeda:jsonld:103584937952",
+   "title": "Director, Combination Product Platforms",
+   "company": "Takeda",
+   "location": "Lexington, MA, US",
+   "url": "https://jobs.takeda.com/job/lexington/director-combination-product-platforms/1113/103584937952"
+  },
+  {
+   "item_id": "chiesi:successfactors:1374745557",
+   "title": "EU Lead, Commercial Excellence, Global Rare Diseases",
+   "company": "Chiesi Farmaceutici",
+   "location": "Parma, IT",
+   "url": "https://careers.chiesi.com/job/Parma-EU-Lead%2C-Commercial-Excellence%2C-Global-Rare-Diseases/1374745557/"
+  }
+ ]
+}

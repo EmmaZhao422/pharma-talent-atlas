@@ -1,0 +1,34 @@
+company,postings,n_sites,hhi,effective_sites,top_site,top_site_share,unknown_share
+abbott,2020.0,728,0.0145,68.74,"Madison, WI, US",0.0743,0.0495
+abbvie,1738.0,288,0.081,12.35,"North Chicago, IL, US",0.2526,0.0
+amgen,1305.0,349,0.1211,8.25,"Hyderabad, IN",0.3188,-0.0
+astellas,56.0,21,0.1046,9.56,"Tralee, IE",0.25,0.0
+astrazeneca,774.0,125,0.0337,29.71,"Gaithersburg, MD, US",0.1182,0.0052
+bausch-health,91.0,45,0.0493,20.28,"Bridgewater, NJ, US",0.1471,0.2527
+bayer,426.0,121,0.0461,21.68,"USA-AA, US",0.1541,0.0023
+bms,606.0,200,0.0505,19.81,"Princeton, NJ, US",0.1606,0.0
+boehringer-ingelheim,898.0,11,0.3392,2.95,CN,0.551,0.8909
+chiesi,126.0,50,0.0991,10.09,"Parma, IT",0.2619,0.0
+csl,1091.0,291,0.0085,117.87,"King of Prussia, PA, US",0.0413,0.0009
+daiichi-sankyo,314.0,0,,,,,1.0
+eisai,47.0,44,0.2138,4.68,"Nutley, NJ, US",0.4496,-0.0
+grifols,917.0,244,0.0177,56.61,"Parets del Valles, ES",0.0927,0.0
+gsk,853.0,304,0.0223,44.89,"London, GB",0.0588,0.0047
+jazz,63.0,48,0.0719,13.91,California,0.1693,0.0
+jnj,1158.0,384,0.0169,59.23,"Chiyoda, Tokyo, JP",0.0681,0.0
+kyowa-kirin,18.0,9,0.2099,4.76,"Princeton, NJ, US",0.3333,0.0
+lilly,768.0,80,0.1305,7.66,"Indianapolis, IN, US",0.3294,0.0286
+merck,263.0,184,0.125,8.0,"Rahway, NJ, US",0.2999,0.0304
+merck-kgaa,939.0,156,0.0271,36.96,"Bangalore, Karnataka, IN",0.0863,0.0
+novartis,1124.0,92,0.0308,32.49,"Shanghai (Shanghai), CN",0.0703,0.6077
+novo-nordisk,641.0,148,0.0286,34.91,"Bagsværd, Capital Region of Denmark, DK",0.0718,0.0
+organon,84.0,64,0.1107,9.04,"Molenstraat, Oss, NL",0.3012,0.0119
+perrigo,81.0,23,0.0879,11.37,"US, 10457",0.1605,0.0
+roche,1174.0,252,0.0328,30.53,"Shanghai, Shanghai, CN",0.1065,0.006
+sanofi,961.0,90,0.0406,24.64,"Beijing, CN",0.0953,0.0114
+servier,260.0,75,0.0719,13.92,"Budapest, HU",0.2115,0.0
+stada,158.0,24,0.0666,15.02,Sant Just Desvern|Spain,0.1125,0.4937
+sun-pharma,321.0,87,0.0888,11.27,"Sun House, Corporate Office",0.2523,0.0
+takeda,897.0,180,0.0386,25.9,"Boston, MA, US",0.1133,0.0011
+teva,533.0,263,0.0316,31.68,"Ulm, DE",0.0844,0.0
+ucb,351.0,54,0.0894,11.19,"Anderlecht, Brussels, BE",0.1595,0.0
