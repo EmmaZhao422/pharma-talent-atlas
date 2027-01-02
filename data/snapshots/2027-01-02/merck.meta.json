@@ -1,0 +1,28 @@
+{
+ "ats": "phenom",
+ "company": "merck",
+ "completeness": 1.0,
+ "crawl_date": "2027-01-02",
+ "details_fetched": 10,
+ "details_pending": 8,
+ "duration_s": 40.3,
+ "fetched": 230,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "191 sitemap URLs were further locale / location copies of a listed id (English page preferred; 191 replaced a non-English first hit)",
+  "detail error for R424714: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R424714/Senior-Specialist-Digital-Process-Data-Analysis",
+  "detail error for R432559: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R432559/Associate-Warehouse-Technician",
+  "detail error for R432535: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R432535/Associate-Director-Study-Data-Services",
+  "detail error for R430653: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R430653/Associate-Director-Finance-Planning-Analysis-Hybrid-NJ-or-PA",
+  "detail error for R432814: ValueError: no schema.org JobPosting found at https://jobs.merck.com/us/en/job/R432814/Companion-Animal-Senior-Territory-Representative-North-Atlanta-GA"
+ ],
+ "reported_total": 230,
+ "requests": 21,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2027-01-02T12:17:27Z",
+ "status": "complete"
+}

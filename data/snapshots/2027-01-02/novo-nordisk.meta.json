@@ -1,0 +1,22 @@
+{
+ "ats": "successfactors",
+ "company": "novo-nordisk",
+ "completeness": 1.0,
+ "crawl_date": "2027-01-02",
+ "details_fetched": 32,
+ "details_pending": 0,
+ "duration_s": 66.4,
+ "fetched": 596,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total"
+ ],
+ "reported_total": 596,
+ "requests": 34,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2027-01-02T12:19:38Z",
+ "status": "complete"
+}

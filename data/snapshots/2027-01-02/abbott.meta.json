@@ -1,0 +1,29 @@
+{
+ "ats": "phenom",
+ "company": "abbott",
+ "completeness": 1.0,
+ "crawl_date": "2027-01-02",
+ "details_fetched": 97,
+ "details_pending": 61,
+ "duration_s": 288.3,
+ "fetched": 1367,
+ "gated": false,
+ "http_errors": 0,
+ "notes": [
+  "enumerated from sitemap: total is the sitemap URL count, not an ATS total",
+  "vanish guard: 535 of 1811 postings listed on 2027-01-01 are missing today. The lifecycle engine does not count today towards their closure until later crawls confirm it (a real mass closure is confirmed, an unstable listing is not)",
+  "detail error for 31170878: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170878/GERENTE-DE-CONTROL-DE-CALIDAD",
+  "detail error for 31170874: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170874/CAS-Specialist-Cadiz-CORE-LABS",
+  "detail error for 31169743: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31169743/Analista-Control-de-Gesti\u00f3n",
+  "detail error for 31170660: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170660/Area-Business-Manager-Restora-Pune",
+  "detail error for 31170626: ValueError: no schema.org JobPosting found at https://www.jobs.abbott/us/en/job/31170626/Trade-Marketing-Manager-Pharma-OTC",
+  "detail phase stopped: 15 consecutive detail pages failed"
+ ],
+ "reported_total": 1367,
+ "requests": 145,
+ "retries": 0,
+ "runner": "github-actions",
+ "simulated": false,
+ "started_at": "2027-01-02T12:25:42Z",
+ "status": "complete"
+}
